@@ -13,6 +13,10 @@ import { pendentes } from '/nucleo/pecas.js';
 import { CIRCUITOS, svgCircuito, textoCircuito, conferirPinos } from './circuitos.js';
 import { Oficinas } from './oficinas.js';
 import { AgenteBMO, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
+// Seleção de exportação: defeitos conhecidos exigem autorização de diagnóstico.
+function selecionarPecasSTL(imp, controles, diagnostico = false) {
+  return controles.filter(c => c.checked && !c.disabled && /^\d+$/.test(c.dataset.stl)).map(c => imp[Number(c.dataset.stl)]).filter(obj => obj?.userData?.peca && (!obj.userData.peca.auditoriaSTL || diagnostico === true));
+}
 const pastaStl = id => ({ eilik: 'eilik_branco', emo_original: 'emo' }[id] || id);
 const esperarModelos = async () => { for (let i = 0; i < 600 && pendentes.n > 0; i++) await new Promise(r => setTimeout(r, 50)); return pendentes.n === 0; };
 
@@ -512,27 +516,34 @@ function renderPainel() {
     criador.render(p);
   } else if (abaAtual === 'imprimir') {
     const imp = R.pecas.filter(x => x.userData.peca.imprimivel);
+    const pendentesSTL = imp.filter(x => x.userData.peca.auditoriaSTL);
     p.innerHTML = `<h3>Impressão 3D — ${imp.length} peças</h3>
-      <div class="dica"><b>Prontas para imprimir (ocas, 1,6–2 mm de parede, feitas pelo SCAN3D):</b> ${R.id === 'walle' ? 'o WALL-E não tem casca: a estrutura é de fio de latão soldado; imprima só as peças pequenas pelo botão abaixo' : 'PROGRAMA\\SAIDA\\STL_impressao\\' + esc(pastaStl(R.id))}. O botão abaixo também exporta cada peça da cena como STL em PROGRAMA\\SAIDA\\STL\\${esc(R.id)}.</div>
+      <div class="dica"><b>Arquivos de referência para impressão (validar cada malha e os encaixes antes de fabricar):</b> ${R.id === 'walle' ? 'o WALL-E não tem casca: a estrutura é de fio de latão soldado; imprima só as peças pequenas pelo botão abaixo' : 'PROGRAMA\\SAIDA\\STL_impressao\\' + esc(pastaStl(R.id))}. O botão abaixo também exporta cada peça da cena como STL em PROGRAMA\\SAIDA\\STL\\${esc(R.id)}.</div>
       ${R.licenca ? `<div class="aviso">O BMO original tem arquivos oficiais no Printables (Bren Poly, ${esc(R.licenca)}). Os STL daqui são a réplica feita pela ROBOFICINA.</div>` : ''}
-      <table><thead><tr><th></th><th>Peça</th><th>Material</th></tr></thead><tbody>${imp.map((x, i) => `<tr><td><input type="checkbox" data-stl="${i}" checked></td><td>${esc(x.userData.peca.nome)}</td><td>${esc(x.userData.peca.material || 'PLA')}</td></tr>`).join('')}</tbody></table>
+      ${pendentesSTL.length ? '<div class="aviso">Há ' + pendentesSTL.length + ' peças com defeitos geométricos conhecidos. Elas ficam desmarcadas e só podem ser exportadas como diagnóstico, não como STL homologado.</div><label><input type="checkbox" id="bStlDiagnostico"> Permitir exportação de peças pendentes para diagnóstico</label>' : ''}
+      <table><thead><tr><th></th><th>Peça</th><th>Material</th></tr></thead><tbody>${imp.map((x, i) => `<tr><td><input type="checkbox" data-stl="${i}" ${x.userData.peca.auditoriaSTL ? 'disabled' : 'checked'}></td><td>${esc(x.userData.peca.nome)}${x.userData.peca.auditoriaSTL ? '<br><small class="aviso">' + esc(x.userData.peca.auditoriaSTL) + '</small>' : ''}</td><td>${esc(x.userData.peca.material || 'PLA')}</td></tr>`).join('')}</tbody></table>
       <div class="linha"><button class="btn" id="bStl">Exportar STL</button><button class="btn s" id="bManual">Gerar manual de construção</button><button class="btn s" id="bPasta">Abrir pasta</button></div>
       <div class="texto"><p><b>Ajustes sugeridos:</b> PLA, bico 0,4 mm, camada 0,16 mm (peças pequenas: 0,08 mm com bico 0,2), 3 paredes, 20% de preenchimento giroide, suporte só onde houver balanço maior que 50°.</p></div>
       <div class="log" id="logStl"></div>`;
+    const liberarDiagnostico = p.querySelector('#bStlDiagnostico');
+    if (liberarDiagnostico) liberarDiagnostico.onchange = () => {
+      p.querySelectorAll('[data-stl]').forEach(c => { if (imp[+c.dataset.stl]?.userData.peca.auditoriaSTL) { c.disabled = !liberarDiagnostico.checked; if (c.disabled) c.checked = false; } });
+    };
     $('#bStl').onclick = async () => {
       const alvo = ator, L = $('#logStl'); L.textContent = 'Verificando modelos 3D…';
       if (!await esperarModelos()) { L.textContent = 'Modelos ainda não carregados. Não exportado.'; return; }
       if (ator !== alvo || abaAtual !== 'imprimir' || !L.isConnected) return;
       const ex = new STLExporter(); L.textContent = '';
-      const marcados = [...p.querySelectorAll('[data-stl]')].filter(c => c.checked).map(c => imp[+c.dataset.stl]);
+      const marcados = selecionarPecasSTL(imp, [...p.querySelectorAll('[data-stl]')], !!liberarDiagnostico?.checked);
       let n = 0;
       for (const [i, obj] of marcados.entries()) {
         if (ator !== alvo || !L.isConnected) break;
+        if (obj.userData.peca.auditoriaSTL && !liberarDiagnostico?.checked) { L.textContent += 'Diagnóstico não autorizado: ' + obj.userData.peca.nome + '\n'; continue; }
         let triangulos = 0; obj.traverse(o => { if (o.isMesh && o.geometry?.attributes?.position) triangulos += Math.floor((o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3); });
         if (!triangulos) { L.textContent += `ERRO: peça sem malha carregada (${obj.userData.peca.nome})\n`; continue; }
         const g = new THREE.Group(); const copia = obj.clone(true); copia.position.set(0, 0, 0); copia.rotation.set(0, 0, 0); copia.updateMatrixWorld(true); g.add(copia);
         const stl = ex.parse(g, { binary: false });
-        const nome = `STL/${R.id}/${String(i + 1).padStart(2, '0')}_${obj.userData.peca.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 50)}.stl`;
+        const nome = `${obj.userData.peca.auditoriaSTL ? 'STL_diagnostico' : 'STL'}/${R.id}/${String(i + 1).padStart(2, '0')}_${obj.userData.peca.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 50)}.stl`;
         try { const r = await api('/api/salvar', { caminho: nome, texto: stl }); n++; L.textContent += `ok  ${r.salvo} (${Math.round(r.bytes / 1024)} KB)\n`; } catch (e) { L.textContent += `ERRO ${nome}: ${e.message}\n`; }
       }
       log(`${n} STL salvos`);
