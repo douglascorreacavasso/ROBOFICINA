@@ -85,27 +85,55 @@ export function roboParametrico(p) {
 export function analisarImagem(img) {
   const w = img?.naturalWidth || img?.width, h = img?.naturalHeight || img?.height;
   if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0 || h / w > 20 || w / h > 20) return null;
-  const escala = Math.min(200 / w, 800 / h), W = Math.max(20, Math.round(w * escala)), H = Math.max(20, Math.round(h * escala));
+  const escala = Math.min(200 / w, 800 / h), W = Math.max(1, Math.round(w * escala)), H = Math.max(1, Math.round(h * escala));
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
   ctx.drawImage(img, 0, 0, W, H); const d = ctx.getImageData(0, 0, W, H).data;
   const px = (x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; };
-  // fundo = média dos cantos
+  // Fundo estimado pelos cantos; preservar a proporção da referência.
   const cantos = [px(1, 1), px(W - 2, 1), px(1, H - 2), px(W - 2, H - 2)];
   const opacos = cantos.filter(c => c[3] >= 32);
   const transparente = opacos.length <= 1;
   const fundo = [0, 1, 2].map(k => opacos.reduce((s, c) => s + c[k], 0) / Math.max(1, opacos.length));
   const dif = c => c[3] < 32 ? 0 : transparente ? 255 : Math.hypot(c[0] - fundo[0], c[1] - fundo[1], c[2] - fundo[2]);
+  // Componentes conexos: suprimir ruído isolado, preservando peças separadas relevantes.
+  const mascara = new Uint8Array(W * H), fila = new Int32Array(W * H), rotulos = new Int32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (dif(px(x,y)) >= 48) mascara[y*W+x] = 1;
+  const partes = [];
+  for (let i = 0; i < mascara.length; i++) {
+    if (!mascara[i] || rotulos[i]) continue;
+    const id = partes.length + 1; let ini = 0, fim = 1;
+    fila[0] = i; rotulos[i] = id;
+    let xmin=W, xmax=0, ymin=H, ymax=0;
+    while (ini < fim) {
+      const p=fila[ini++], x=p%W, y=Math.floor(p/W);
+      xmin=Math.min(xmin,x); xmax=Math.max(xmax,x); ymin=Math.min(ymin,y); ymax=Math.max(ymax,y);
+      for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+        const nx=x+dx,ny=y+dy;
+        if(nx<0||nx>=W||ny<0||ny>=H)continue;
+        const q=ny*W+nx;
+        if(mascara[q]&&!rotulos[q]){rotulos[q]=id;fila[fim++]=q;}
+      }
+    }
+    partes.push({id,n:fim,xmin,xmax,ymin,ymax});
+  }
+  if (!partes.length) return null;
+  const principal = partes.reduce((a,b)=>a.n>=b.n?a:b);
+  if (principal.n < Math.max(6, W*H*0.001)) return null;
+  const alcance = Math.max(3, Math.max(principal.xmax-principal.xmin, principal.ymax-principal.ymin)*0.2);
+  const aceitos = new Set(partes.filter(p=>p.id===principal.id || (p.n>=Math.max(6,principal.n*0.025) &&
+    Math.max(0,p.xmin-principal.xmax,principal.xmin-p.xmax,p.ymin-principal.ymax,principal.ymin-p.ymax)<=alcance)).map(p=>p.id));
+  const objeto = (x,y)=>aceitos.has(rotulos[y*W+x]);
   let x0 = W, x1 = 0, y0 = H, y1 = 0; const larguras = new Array(H).fill(0); const cores = [];
   let escuroCima = 0, totalCima = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const c = px(x, y); if (dif(c) < 48) continue;
+    const c = px(x, y); if (!objeto(x,y)) continue;
     x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); larguras[y]++;
     if ((x + y) % 3 === 0) cores.push(c);
   }
   if (x1 <= x0 || y1 <= y0) return null;
-  const altura = y1 - y0, largura = x1 - x0;
-  for (let y = y0; y < y0 + altura * 0.55; y++) for (let x = x0; x <= x1; x++) { const c = px(x, y); if (dif(c) < 48) continue; totalCima++; if (c[0] + c[1] + c[2] < 120) escuroCima++; }
+  const altura = y1 - y0 + 1, largura = x1 - x0 + 1;
+  for (let y = y0; y < y0 + altura * 0.55; y++) for (let x = x0; x <= x1; x++) { const c = px(x, y); if (!objeto(x,y)) continue; totalCima++; if (c[0] + c[1] + c[2] < 120) escuroCima++; }
   // k-médias simples (k=3) para as cores principais
   let cent = [cores[0], cores[Math.floor(cores.length / 2)], cores[cores.length - 1]].map(c => [...(c || [128, 128, 128])]);
   for (let it = 0; it < 8; it++) {
@@ -114,24 +142,26 @@ export function analisarImagem(img) {
     cent = soma.map((s, i) => s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3], s[3]] : [...cent[i].slice(0, 3), 0]);
   }
   cent.sort((a, b) => b[3] - a[3]);
-  const naoEscuras = cent.filter(c => c[0] + c[1] + c[2] > 150);
+  const ocupadas = cent.filter(c => c[3] > 0);
+  const dominante = ocupadas[0] || cent[0];
   const hex = c => '#' + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
   // pescoço: a linha mais estreita entre 35% e 75% da altura
   let pesc = -1, menor = 1e9;
   for (let y = y0 + Math.floor(altura * 0.35); y < y0 + altura * 0.75; y++) if (larguras[y] > 0 && larguras[y] < menor) { menor = larguras[y]; pesc = y; }
   const maxLarg = Math.max(...larguras);
   const temPescoco = pesc > 0 && menor < maxLarg * 0.75;
-  const fracCabeca = temPescoco ? (pesc - y0) / altura : 0.6;
+  const fracCabeca = temPescoco ? (pesc - y0) / altura : 1;
+  const larguraCabeca = Math.max(1,...larguras.slice(y0, Math.min(y1+1,y0+Math.max(1,Math.round(altura*fracCabeca)))));
   const proporcao = largura / altura;
   const p = {
-    origem: 'clone por imagem', cor: hex(naoEscuras[0] || cent[0]), cor2: hex(naoEscuras[1] || cent[1] || cent[0]),
+    origem: 'clone por imagem', cor: hex(dominante), cor2: hex(ocupadas[1] || dominante),
     cabeca: proporcao > 0.95 && !temPescoco ? 'tv' : (larguras[Math.floor(y0 + altura * fracCabeca * 0.5)] / maxLarg > 0.9 ? 'caixa' : 'redonda'),
     corpo: temPescoco ? (fracCabeca < 0.5 ? 'grande' : 'pequeno') : 'nenhum',
     tela: totalCima && escuroCima / totalCima > 0.18 ? 0.72 : 0.6,
     rosto: totalCima && escuroCima / totalCima > 0.18 ? 'emo' : 'bmo',
-    largura: 70, alturaCabeca: Math.round(70 * Math.max(0.5, Math.min(1.6, (altura * fracCabeca) / largura))),
+    largura: 70, alturaCabeca: Math.round(70 * Math.max(0.5, Math.min(1.6, (altura * fracCabeca) / larguraCabeca))),
   };
-  return { p, medidas: { largura, altura, proporcao: +proporcao.toFixed(2), pescoco: temPescoco, fracCabeca: +fracCabeca.toFixed(2), telaEscura: +(totalCima ? escuroCima / totalCima : 0).toFixed(2) }, caixa: [x0 / W, y0 / H, x1 / W, y1 / H] };
+  return { p, medidas: { largura, altura, proporcao: +proporcao.toFixed(2), pescoco: temPescoco, fracCabeca: +fracCabeca.toFixed(2), telaEscura: +(totalCima ? escuroCima / totalCima : 0).toFixed(2) }, caixa: [x0 / W, y0 / H, (x1 + 1) / W, (y1 + 1) / H] };
 }
 
 // pedidos em português ("quero rodas", "cabeça maior", "cor laranja", "sem braços")
@@ -188,7 +218,7 @@ export class Criador {
     if (this.modo === 'replica') corpo = `<div class="texto"><p>Réplicas dos robôs reais, montadas a partir dos vídeos, das medidas do fabricante e das peças publicadas.</p></div>
       <div class="grade">${CATALOGO.map(c => `<button class="cap" data-rep="${c.id}">${esc(c.nome)}</button>`).join('')}</div>
       <div class="dica">Original ao lado da réplica: galeria em REFERENCIAS\\GALERIA_ORIGINAL_X_REPLICA.html.</div>`;
-    else if (this.modo === 'imagem') corpo = `<div class="texto"><p>Jogue uma foto, print ou esboço de papel. O programa mede o contorno, a proporção, o pescoço, a área escura da tela e as cores, e monta o robô. Depois é só pedir ajustes.</p></div>
+    else if (this.modo === 'imagem') corpo = `<div class="texto"><p>Jogue uma foto, print ou esboço de papel. O programa estima o contorno, proporções, pescoço, área escura e cores para montar um modelo paramétrico aproximado. Uma foto não determina a profundidade nem o tamanho real. Depois é só pedir ajustes.</p></div>
       <input type="file" id="arqImg" accept="image/*"><div id="imgArea"></div><div id="medidasImg" class="log"></div>
       <div class="linha"><button class="btn" id="bIA" title="Motor 3D aberto e offline (E:\\MOTOR_3D_ABERTO). Põe a forma ao lado do robô montado.">Forma 3D da foto com IA local</button></div><div class="dica" id="msgIA"></div>${this._ajustes()}`;
     else corpo = `<div class="texto"><p>Responda e veja o robô mudar na hora. Também dá para escrever o que quer ("quero rodas", "cabeça maior", "cor laranja", "sem braços").</p></div>${this._ajustes()}`;
