@@ -83,14 +83,19 @@ export function roboParametrico(p) {
 
 // --------------------------------------------------------------- análise de imagem (clone por imagem)
 export function analisarImagem(img) {
-  const W = 200, H = Math.max(20, Math.round(200 * img.height / img.width));
+  const w = img?.naturalWidth || img?.width, h = img?.naturalHeight || img?.height;
+  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0 || h / w > 20 || w / h > 20) return null;
+  const escala = Math.min(200 / w, 800 / h), W = Math.max(20, Math.round(w * escala)), H = Math.max(20, Math.round(h * escala));
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return null;
   ctx.drawImage(img, 0, 0, W, H); const d = ctx.getImageData(0, 0, W, H).data;
-  const px = (x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+  const px = (x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; };
   // fundo = média dos cantos
   const cantos = [px(1, 1), px(W - 2, 1), px(1, H - 2), px(W - 2, H - 2)];
-  const fundo = [0, 1, 2].map(k => cantos.reduce((s, c) => s + c[k], 0) / 4);
-  const dif = c => Math.hypot(c[0] - fundo[0], c[1] - fundo[1], c[2] - fundo[2]);
+  const opacos = cantos.filter(c => c[3] >= 32);
+  const transparente = opacos.length <= 1;
+  const fundo = [0, 1, 2].map(k => opacos.reduce((s, c) => s + c[k], 0) / Math.max(1, opacos.length));
+  const dif = c => c[3] < 32 ? 0 : transparente ? 255 : Math.hypot(c[0] - fundo[0], c[1] - fundo[1], c[2] - fundo[2]);
   let x0 = W, x1 = 0, y0 = H, y1 = 0; const larguras = new Array(H).fill(0); const cores = [];
   let escuroCima = 0, totalCima = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -148,7 +153,7 @@ export function aplicarPedido(p, texto) {
 
 export class Criador {
   constructor(ctx) { this.ctx = ctx; this.modo = 'replica'; this.p = { ...PADRAO }; this.img = null; this.analise = null; this.ep = null; }
-  sair() {}
+  sair() { this._pedidoImagem = (this._pedidoImagem || 0) + 1; }
   reconstruir(origem = 'do zero') {
     const R = roboParametrico({ ...this.p, origem });
     this.ator = this.ctx.colocarRobo(R);
@@ -171,7 +176,7 @@ export class Criador {
     painel.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { const R = criarRobo(b.dataset.rep); this.ctx.colocarRobo(R); });
     this._ligarAjustes(painel);
     const arq = painel.querySelector('#arqImg');
-    if (arq) arq.onchange = () => { const f = arq.files[0]; if (!f) return; const url = URL.createObjectURL(f); const im = new Image(); im.onload = () => this._clonar(im, url, f.name); im.src = url; };
+    if (arq) arq.onchange = () => { const f = arq.files[0]; if (!f) return; const pedido = this._pedidoImagem = (this._pedidoImagem || 0) + 1; const url = URL.createObjectURL(f); const im = new Image(); im.onload = () => { if (pedido !== this._pedidoImagem || !arq.isConnected) { URL.revokeObjectURL(url); return; } try { this._clonar(im, url, f.name); } catch (e) { const msg = this.painel.querySelector('#medidasImg'); if (msg) msg.textContent = 'Não consegui analisar a imagem: ' + e.message; if (this.img?.url !== url) URL.revokeObjectURL(url); } }; im.onerror = () => { URL.revokeObjectURL(url); if (pedido === this._pedidoImagem && arq.isConnected) { const msg = this.painel.querySelector('#medidasImg'); if (msg) msg.textContent = 'Arquivo de imagem inválido ou não suportado.'; } }; im.src = url; };
     if (this.img && painel.querySelector('#imgArea')) this._mostrarImg();
     const bIA = painel.querySelector('#bIA');
     if (bIA) bIA.onclick = () => this._formaIA(painel);
@@ -238,8 +243,10 @@ export class Criador {
     };
   }
   _clonar(img, url, nome) {
-    this.img = { img, url, nome }; const a = analisarImagem(img);
-    if (!a) { this.painel.querySelector('#medidasImg').textContent = 'Não achei o contorno do robô (o fundo precisa ser diferente do robô).'; return; }
+    if (this.img?.url && this.img.url !== url) URL.revokeObjectURL(this.img.url);
+    this.img = { img, url, nome }; this.analise = null;
+    const a = analisarImagem(img);
+    if (!a) { this._mostrarImg(); const msg = this.painel.querySelector('#medidasImg'); if (msg) msg.textContent = 'Não achei um contorno utilizável do robô (fundo distinto ou transparente, imagem com proporção válida).'; return; }
     this.analise = a; Object.assign(this.p, a.p, { nome: 'Clone de ' + nome.replace(/\.[a-z]+$/i, '') });
     this.reconstruir('clone por imagem'); this.render(this.painel);
   }

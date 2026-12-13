@@ -131,5 +131,45 @@
     "Homologação física, circuito e impressão",
     "Reparo topológico do Faceplate, letras e perna direita",
     "Comparação visual com fotos do BMO e validação de acabamento"
-  ]
+  ],
+  "clonagem": {
+    "before": {
+      "opaco": {
+        "ok": 6,
+        "fail": 0
+      },
+      "transparente": {
+        "ok": 0,
+        "fail": 6
+      },
+      "vazio": {
+        "ok": 6,
+        "fail": 0
+      },
+      "dimensoes": {
+        "ok": 0,
+        "fail": 6
+      }
+    },
+    "after": {
+      "opaco": {
+        "ok": 6,
+        "fail": 0
+      },
+      "transparente": {
+        "ok": 6,
+        "fail": 0
+      },
+      "vazio": {
+        "ok": 6,
+        "fail": 0
+      },
+      "dimensoes": {
+        "ok": 6,
+        "fail": 0
+      }
+    },
+    "casos_por_rodada": 24,
+    "ambiente": "V8 com canvas sintético (silhuetas opacas, PNG transparente simulado, fundo vazio e dimensões inválidas). Não comprova fidelidade 3D nem execução do motor externo."
+  }
 }
