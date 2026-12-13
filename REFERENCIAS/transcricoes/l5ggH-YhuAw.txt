@@ -1,0 +1,531 @@
+[0:00] Perhaps the greatest challenge isn't
+[0:02] creating intelligence, but understanding
+[0:04] what it means to be truly human.
+[0:06] &gt;&gt; I'm going to build my own as an
+[0:08] embodied local AI agent. That means
+[0:11] it'll use onboard AI to make its own
+[0:13] decisions. Let's talk about BMO's parts.
+[0:15] We're going to need a small screen and
+[0:17] some kind of microphone and speaker for
+[0:19] us to talk to them.
+[0:21] Looking at BMO's front panel, we'll need
+[0:23] two USB ports and a bunch of different
+[0:24] buttons, including a D-pad. Using a tiny
+[0:27] Raspberry Pi computer as the brains of
+[0:30] This runs a full Linux-based operating
+[0:32] system along with our own custom Python
+[0:34] scripts that we'll use to build our AI
+[0:36] agent. This is the Raspberry Pi 5 with
+[0:38] 16 GB of RAM. This is the most powerful
+[0:41] Pi available at the time of recording
+[0:42] this video and it will be more than
+[0:44] enough to load all the local AI models
+[0:46] we'll be using into memory. Now, I I
+[0:48] bought this when it first came out.
+[0:49] Prices have gone way up thanks to the
+[0:51] spike in RAM demand. You can get away
+[0:53] with a cheaper model with less RAM. It
+[0:55] all depends on the size of the models
+[0:57] you plan on using. For BMO's screen,
+[0:59] I've got this 5-in 800 by 480 pixel IPS
+[1:02] touchscreen display. It has mounts for
+[1:05] the Pi right on the back and connects
+[1:07] with a display cable.
+[1:09] I also have this official Raspberry Pi
+[1:11] camera module. This is the V2 module, so
+[1:14] it's a bit old, but I can never really
+[1:16] find a good project to use it with, so
+[1:18] into it goes. The Pi has four USB
+[1:21] ports. We'll use one for this little USB
+[1:23] microphone, so can hear us.
+[1:28] And this set of USB speakers, so they
+[1:30] can talk back.
+[1:33] We're going to extend and split this
+[1:35] third port with these adapters to make
+[1:38] the two USB ports on the front of BMO's
+[1:39] face plate. So, we could connect all
+[1:41] these buttons to these GPIO pins on the
+[1:43] Pi, but then I can only use them when
+[1:46] I'm running my own scripts.
+[1:48] So, instead, I'm going to use this
+[1:49] microcontroller to turn the raw button
+[1:51] presses into keyboard commands that we
+[1:54] can send to the Pi or any other device
+[1:56] over USB.
+[1:58] I want these buttons to work more like a
+[1:59] real game controller that we can use
+[2:01] with any program running on the OS.
+[2:05] &gt;&gt; I am a beautiful big man here.
+[2:07] &gt;&gt; Now that we have our hardware, we can
+[2:08] start designing BMO's body.
+[2:11] I'll start by measuring the components
+[2:12] we have. I'll build out things like the
+[2:15] screen and camera as simple 2D shapes so
+[2:18] I can start planning out the overall
+[2:19] form of BMO's enclosure.
+[2:22] I still need to design a custom PCB for
+[2:24] the buttons. So, I'll first lay out some
+[2:26] shapes to use that to figure out where
+[2:28] all the little switches need to go. Now
+[2:30] again, I've never designed my own PCB
+[2:32] before so take what I'm going to do with
+[2:34] a grain of salt. Actually, I've never
+[2:36] done any of this before so take
+[2:37] everything I'm doing with a big grain of
+[2:39] salt. I'm using an application called
+[2:41] KiCad to design my PCB.
+[2:44] I first create a schematic of the board
+[2:45] including the connections with the
+[2:47] microcontroller and then use my 2D
+[2:49] mock-up to lay out the switches.
+[2:51] Then I send the files off to the PCB
+[2:53] printing service
+[2:55] and wait for them to get delivered.
+[2:56] While I wait, I start 3D modeling BMO's
+[2:59] body. The PCB printing service provides
+[3:01] a 3D model of the board so I'm going to
+[3:04] import that into Blender as my point of
+[3:06] reference. From here, I start modeling
+[3:08] BMO's buttons in place using my 2D mocks
+[3:10] to make sure I have the scale correct.
+[3:13] I'll also create geometry to represent
+[3:15] some of the other hardware like the
+[3:16] screen, camera, and USB ports.
+[3:19] I'll then make BMO's face plate and
+[3:21] include cutouts for the buttons and
+[3:22] other components.
+[3:24] I'll also use this free plugin to add
+[3:26] mounting bolts for the PCB that I can
+[3:28] keep in place with nuts later on. Now
+[3:30] I'll build the main enclosure that the
+[3:31] face plate will attach to.
+[3:33] I make sure there's a place for all the
+[3:35] hardware to sit snugly in.
+[3:37] Then I add details like BMO's vents,
+[3:39] speaker holes, and letters. I also carve
+[3:41] out some holes that I can glue magnets
+[3:43] into and this is what's going to hold
+[3:45] the whole body together.
+[3:46] I then made some arms and legs with
+[3:48] little pegs that will slot in and out of
+[3:50] holes in the body.
+[3:52] I'm really happy with what I made here,
+[3:53] but I want the option to swap these out
+[3:55] for other poses in the future.
+[3:57] I struggled with what to do with this
+[3:58] little hatch on BMO's back. The
+[4:01] Raspberry Pi 5 has been really
+[4:02] challenging to work with when it comes
+[4:04] to power management. So, you may have
+[4:06] noticed I haven't quite figured out how
+[4:07] to make battery powered just yet.
+[4:10] So, I came up with this design that I
+[4:11] could just slide into a larger opening
+[4:13] in BMO's back. And if I want to make
+[4:15] something like a battery holder in the
+[4:17] future, then I can swap this out rather
+[4:19] than having to rebuild the entire
+[4:21] enclosure. And with that, it's time to
+[4:23] 3D print the enclosure.
+[4:25] My 3D printer is pretty small, but
+[4:27] thankfully my model just fits on the
+[4:28] build plate.
+[4:30] I'd be lying if I said all my
+[4:31] measurements worked out perfectly,
+[4:33] but after a few reprints, I finally had
+[4:35] a real body.
+[4:37] Next, it was time to sand the 3D prints.
+[4:41] Then I applied a filler and primer
+[4:44] and sanded it with a finer grit.
+[4:46] Next came painting. As a bit of a happy
+[4:48] accident, the spray paint on the
+[4:50] enclosure came out with a spackle
+[4:51] texture.
+[4:53] I think it's because I left the teal
+[4:54] paint in my garage and it's freezing
+[4:56] where I live right now.
+[4:58] It actually reminded me of the texture
+[4:59] of my old Super Nintendo, so I decided
+[5:02] to keep it.
+[5:04] I then added some matte clear coat to
+[5:06] protect it and left it all to dry.
+[5:10] &gt;&gt; Oh, are you my grandpa?
+[5:12] &gt;&gt; Let's start designing our software now.
+[5:14] So, first, full disclosure, I'm trying
+[5:16] to use as many open source tools as
+[5:18] possible, but I'm not a professional
+[5:20] developer. I just like to make things.
+[5:22] So, I'm going to plan the overall user
+[5:24] flow and architecture myself, but I'm
+[5:27] going to be leaning on Gemini to help me
+[5:28] write the actual code. We'll lay out the
+[5:30] core loop first. is going to wait
+[5:33] around in an idle state until we wake
+[5:35] them up to start listening to us. We'll
+[5:37] record and transcribe the user's voice
+[5:39] and send that to our local LLM. When the
+[5:41] response is ready, will read it out
+[5:44] loud and then go back into the idle
+[5:45] state.
+[5:47] We're going to have a couple of ways to
+[5:48] wake up. First, I'm going to use one
+[5:50] of their buttons to toggle voice
+[5:52] recording manually,
+[5:54] but I'm also going to train a custom
+[5:55] wake word model, so I can just use my
+[5:57] voice.
+[5:58] There are a lot of great paid and free
+[6:00] options for training these types of
+[6:02] models, but in the spirit of making sure
+[6:04] everything I use is open and local, I'm
+[6:06] using something called Open Wake Word.
+[6:09] It can feel a little intimidating at
+[6:10] first, but there's a fantastic Colab
+[6:13] linked on their GitHub page, which walks
+[6:15] you through everything you need to do.
+[6:17] It takes a while to train, but
+[6:19] eventually you get a machine learning
+[6:20] model to download. Okay, so will
+[6:23] start in the idle state
+[6:25] running the wake word model until it
+[6:26] hears us say, "Hey BMO."
+[6:29] or we push the record button.
+[6:31] It'll then transition into the listening
+[6:33] state, where it needs to record and
+[6:35] transcribe our voice into text.
+[6:38] For this, we'll be using another
+[6:39] open-source model from OpenAI called
+[6:42] Whisper.
+[6:43] The model comes in different sizes, and
+[6:45] we'll be using a smaller version. It's a
+[6:47] little less accurate, but it'll run
+[6:49] faster on our hardware.
+[6:51] Once our speech is transcribed into
+[6:52] text, we'll enter a thinking state and
+[6:55] hand off that text prompt to a local
+[6:57] large language model to generate a
+[6:59] response. To do this, we'll be using an
+[7:02] open-source tool called Ollama.
+[7:04] Ollama will let us run open-weight LLMs
+[7:06] locally on the Pi or any other device.
+[7:10] You're probably familiar with large
+[7:11] language models like Gemini and GPT-5.
+[7:14] Those are proprietary models that run in
+[7:16] the cloud powered by huge data centers.
+[7:19] The models will be using are much
+[7:21] smaller, but they have many of the same
+[7:22] capabilities and will run locally on our
+[7:25] hardware. No internet or expensive
+[7:27] subscriptions required. Ollama makes it
+[7:29] really easy to download and run these
+[7:31] models, so I'm going to test a few out.
+[7:33] Since has a camera, I think it'll be
+[7:36] cool if I use a model that can work with
+[7:38] both text and images as input. I've got
+[7:41] 16 gigs of RAM to work with, but I'll
+[7:43] still need to keep my model size small.
+[7:46] So, for the first pass, I'm going to try
+[7:48] using Google's smallest multimodal
+[7:50] version of Gemma. This is the quantized
+[7:52] version of Gemma 3. It's a little less
+[7:55] precise, but it doesn't use as much
+[7:57] memory. Once we have Ollama installed,
+[7:59] we can download any model we want by
+[8:01] name.
+[8:02] Running it is super simple. We get a
+[8:04] text prompt interface in the terminal,
+[8:06] and we just type in our prompts. We can
+[8:08] also pass images to the models by
+[8:10] including the file path. So, what we're
+[8:12] going to do is take our transcribed
+[8:13] speech from Whisper and send that to
+[8:16] Ollama. That will be our text prompt to
+[8:18] Gemma 3, and we'll wait for a response.
+[8:22] This can take a while, so we'll also
+[8:24] include visual and audio feedback so it
+[8:27] doesn't feel like was just broken or
+[8:28] unresponsive. In fact, we'll do this for
+[8:30] all our states. We're going to change
+[8:32] BMO's face after each state transition,
+[8:35] and we'll also play some voice clips.
+[8:36] There are some great free open-source
+[8:39] text-to-speech models that we can run
+[8:40] locally on our Pi. For this project,
+[8:42] I've decided to use Piper. No, we can't
+[8:45] generate BMO's voice exactly, but we can
+[8:48] find an out-of-the-box voice that
+[8:49] matches their personality good enough.
+[8:52] I've tested out a few, and I really like
+[8:53] this one.
+[8:54] &gt;&gt; The rainbow is a meteorological
+[8:56] phenomenon that is caused by reflection.
+[8:58] Reflection
+[8:58] &gt;&gt; So, I wrote a script that generates a
+[9:00] bunch of voice clips that will use
+[9:02] to give feedback to the user. These will
+[9:04] be played randomly so they don't feel
+[9:06] like automated canned responses, even
+[9:08] though they are. Now, after the LLM is
+[9:11] finished generating a response based on
+[9:12] our text or image prompts, we'll want
+[9:15] to read that response out loud. For
+[9:17] that, we can also use Piper and the same
+[9:20] voice model we used for the canned audio
+[9:21] clips. But instead, Ollama will stream
+[9:24] the response as text, and we'll generate
+[9:26] and play voice clips on the fly. Once
+[9:28] is finished speaking, it'll
+[9:30] transition back to the idle state and go
+[9:32] back to waiting for the wake word. So,
+[9:34] let's put this all together and test out
+[9:35] our flow. Hey
+[9:38] tell me a joke.
+[9:42] &gt;&gt; On it.
+[9:46] &gt;&gt; I think we're going to have to make a
+[9:47] few changes to speed things up.
+[9:50] &gt;&gt; Checking on this.
+[9:52] &gt;&gt; A lot of the delay we're seeing is
+[9:53] because Olama is reloading our model
+[9:55] every time we enter a prompt.
+[9:57] &gt;&gt; Checking on this.
+[9:57] &gt;&gt; It's like stopping and starting the
+[9:58] engine of a car every time we need to
+[9:59] break. So, we'll create an additional
+[10:02] warm-up state that keeps the engine
+[10:04] running. We'll load all the models into
+[10:06] memory at startup and just keep them
+[10:08] going. We'll also update our hardware to
+[10:10] use an NVMe SSD instead of running
+[10:13] everything off of the SD card. This
+[10:15] should also help with our loading times.
+[10:17] We'll also speed things up by using an
+[10:19] even smaller model. Multimodal models
+[10:22] are nice because they can perform a lot
+[10:23] of tasks in one package, but they're
+[10:26] actually a big mix of many models and
+[10:28] that can slow things down for us. So,
+[10:30] instead we'll build our own mix of
+[10:32] smaller models to do just what we need.
+[10:35] I'm going to use a smaller version of
+[10:37] Gemma 3 that only deals with text
+[10:39] prompts,
+[10:40] and then we'll switch to entirely
+[10:41] different model called Moon Dream for
+[10:43] image analysis.
+[10:53] &gt;&gt; Flow, I am ready to play.
+[10:57] &gt;&gt; Hey
+[10:58] tell me a joke.
+[11:01] &gt;&gt; Okay.
+[11:05] Computing.
+[11:09] Why did the robot cross the road? To get
+[11:12] to the other side.
+[11:13] &gt;&gt; This crazy monkey's torqued up on
+[11:15] automotive science.
+[11:18] Yeah, boy.
+[11:19] &gt;&gt; So, rather than just sending everything
+[11:21] into one model, we need some logic to do
+[11:24] the model switching. Now, we could
+[11:26] hardcode this. Like, if I say, "Take a
+[11:28] photo." That exact phrase could be our
+[11:30] trigger.
+[11:32] But, that feels a bit restrictive.
+[11:33] Instead, we can do something that will
+[11:35] transform from a simple chatbot into
+[11:38] what's known as an agent. So, rather
+[11:40] than triggering our model handoff using
+[11:42] hard-coded phrases, we can have Gemma 3
+[11:45] enter a sort of loop when it receives a
+[11:47] prompt. Instead of spitting out text
+[11:50] right away, it first attempts to see if
+[11:52] there are any tools it can use to inform
+[11:54] its response. These tools can come in
+[11:56] different shapes and sizes, but they're
+[11:58] often just functions living in the
+[11:59] agent's code.
+[12:01] If the LLM decides to use the tool, it
+[12:04] generates text that is readable by the
+[12:06] function, like JSON, rather than full
+[12:08] sentences.
+[12:09] It then takes the output of the tool and
+[12:11] goes back to the beginning of the loop.
+[12:14] Is there anything else I need to do to
+[12:16] inform my response? If not, it can then
+[12:19] use the context of the output of the
+[12:20] tool to generate sentences to say out
+[12:23] loud or perform other actions.
+[12:25] So, let's apply this to our camera.
+[12:28] We'll leave it up to to decide if it
+[12:29] should take a photo and switch models,
+[12:32] or just stick with Gemma and generate a
+[12:34] chat response. And we can keep building
+[12:36] more tools and actions in the same way.
+[12:39] Right now, if you ask for the
+[12:40] current time or about anything that's
+[12:43] not part of its LLM's training data, it
+[12:45] will confidently hallucinate a made-up
+[12:47] answer.
+[12:48] So, to help have more informed,
+[12:51] accurate responses, we'll use a
+[12:53] technique called retrieval augmented
+[12:55] generation, or RAG. Think of it as
+[12:58] giving AI access to a search engine. So,
+[13:01] it can look up real-world data and use
+[13:03] that to inform what it says.
+[13:06] &gt;&gt; Time for the night shift.
+[13:09] &gt;&gt; Let's finally put it all together.
+[13:11] Before I start assembling there are
+[13:13] a few changes I'm going to make to our
+[13:14] hardware.
+[13:15] &gt;&gt; [music]
+[13:16] &gt;&gt; After a lot of trial and error, I found
+[13:18] a hat that lets me power the Raspberry
+[13:19] Pi 5 and all the peripherals I have
+[13:22] using just batteries.
+[13:23] &gt;&gt; [music]
+[13:24] &gt;&gt; At the same time, I'm going to swap out
+[13:26] the hat I'm using for my SSD
+[13:28] &gt;&gt; [music]
+[13:28] &gt;&gt; for this dual M.2 PCIe switch. This
+[13:31] gives me an extra port that I can
+[13:33] hopefully use for something like an AI
+[13:35] accelerator chip.
+[13:36] &gt;&gt; [music]
+[13:37] &gt;&gt; There already is an official Raspberry
+[13:38] Pi accelerator, but it doesn't work with
+[13:40] LLMs. It's more for a computer vision
+[13:42] projects. But I'm hopeful we'll see
+[13:44] something like this for LLMs in the
+[13:46] future.
+[13:47] It's me from the future to say as I was
+[13:49] working on this video, Raspberry Pi
+[13:51] ended up releasing an accelerator chip
+[13:54] that works with local LLMs.
+[13:56] Uh the good news is I got my hands on
+[13:59] one. The bad news is it's not going to
+[14:02] slot into my M.2 port like I was hoping.
+[14:05] But I did find this other accelerator
+[14:07] chip that should.
+[14:09] So I think I'm going to make another
+[14:11] video comparing both of these chips with
+[14:14] the build we have today.
+[14:16] Okay, [music] let's get back to the
+[14:17] build.
+[14:19] Here's the PCB I had made.
+[14:21] The microcontroller should fit right
+[14:22] into the board. [music]
+[14:24] Let's assemble the rest of the
+[14:25] faceplate.
+[14:27] &gt;&gt; [music]
+[14:48] &gt;&gt; Now let's add the rest of the hardware.
+[14:52] &gt;&gt; [music]
+[16:11] &gt;&gt; I will save you a better reality.
+[16:17] &gt;&gt; Let's test our AI agent. Just like
+[16:19] the real I can connect my keyboard
+[16:21] to them and navigate to my script.
+[16:27] &gt;&gt; BMO's online.
+[16:29] &gt;&gt; Hey
+[16:31] Can you write me a short poem about
+[16:33] dinosaurs?
+[16:34] &gt;&gt; Okay.
+[16:35] &gt;&gt; Here, you can see quickly decides to
+[16:37] just behave as a chatbot and generates a
+[16:40] response to my prompt right away.
+[16:42] &gt;&gt; Here's a short poem about dinosaurs.
+[16:47] Scales of green, a mighty stride.
+[16:51] Long-necked giants side by side.
+[16:55] T-Rex roared, a fearsome sound.
+[16:59] Dinosaurs roamed all around.
+[17:03] Fossil bones, a wondrous sight.
+[17:06] Ancient creatures shining bright.
+[17:11] &gt;&gt; Hey
+[17:13] Search for news about Canada.
+[17:15] &gt;&gt; it. In this case, recognizes that
+[17:18] asked it to do something that requires
+[17:19] using the search tool we made. This
+[17:21] takes a bit longer, but in the
+[17:22] background, BMO's running a search query
+[17:24] using DuckDuckGo, and then using what it
+[17:27] finds to generate its response.
+[17:28] &gt;&gt; Okay, here's a cute, short sentence
+[17:31] summarizing the data.
+[17:33] Candidates straight with the US could be
+[17:35] a big problem for the scent, warning it
+[17:36] would be a disaster.
+[17:40] &gt;&gt; Let's test our camera now.
+[17:43] Hey
+[17:45] What do you see?
+[17:47] &gt;&gt; On it.
+[17:50] Go kitty.
+[17:51] needs to understand that answering
+[17:53] the question, "What do you see?"
+[17:55] means it will need to use their camera.
+[17:58] This takes a bit of time to figure out,
+[18:00] but eventually they take a photo.
+[18:04] &gt;&gt; Taking a this.
+[18:05] &gt;&gt; Now that photo goes back into the loop,
+[18:08] so the agent again receives the prompt,
+[18:10] "What do you see?" But now it also has
+[18:12] the image captured by the camera.
+[18:15] It switches from using Gemma to using
+[18:17] Moon Dream, and generates a text
+[18:18] description of the image. This looping
+[18:21] and model swapping takes around a minute
+[18:22] to complete, so I'll speed things up for
+[18:24] this video.
+[18:26] &gt;&gt; In the image, a person is holding up an
+[18:28] orange and white toy mushroom with its
+[18:30] eyes closed.
+[18:33] The mushroom has a red hat on top of it
+[18:35] as well.
+[18:37] The scene takes place in front of a
+[18:39] wall, which could be part of another
+[18:40] room or specific area within a building.
+[18:45] This unique toy mushroom seems to be the
+[18:47] main focus of the person's attention.
+[18:53] &gt;&gt; Say something insightful about life in
+[18:56] the age of artificial intelligence.
+[18:58] &gt;&gt; Okay.
+[19:00] &gt;&gt; And BMO's buttons are all functional.
+[19:02] They send keyboard commands to the pie
+[19:03] directly. I use the enter key as an
+[19:06] alternative way to trigger voice
+[19:07] capture.
+[19:09] And finally, we can of course use these
+[19:11] to play video games.
+[19:14] I had a ton of fun building
+[19:16] I hope you really enjoyed following
+[19:17] along. Again, I'm not a professional
+[19:20] developer, so I can't really say whether
+[19:22] this is the right way to approach making
+[19:24] your own embodied AI agents.
+[19:26] This was really just an opportunity for
+[19:28] me to learn more about technology that
+[19:30] we're all being told is going to reshape
+[19:32] our lives, and see whether the benefits
+[19:34] of AI can really only be achieved by
+[19:36] resource-consuming data centers and
+[19:39] stealing intellectual property. Now, I'm
+[19:41] not saying local models solve all the
+[19:43] problems with AI today. There are a lot
+[19:45] of downsides to them.
+[19:47] Because they're offline and open, it's
+[19:49] really difficult to put guardrails in
+[19:51] place and enforce them.
+[19:53] So, are we doomed?
+[19:54] It's not difficult to imagine the
+[19:56] current AI boom is rushing us towards
+[19:58] some kind of apocalyptic future, one
+[20:00] where a Skynet or HAL 9000 or GLaDOS
+[20:03] values growth at all costs more than
+[20:05] human lives.
+[20:07] But maybe if we take a step back and
+[20:09] really learn about these tools we're
+[20:10] being sold,
+[20:12] maybe we can build something different.
+[20:15] And that's what makes one of my
+[20:16] favorite characters.
+[20:18] Even when faced with the end of the
+[20:19] world, they teach us to be kind,
+[20:21] creative, and take care of one another.
+[20:25] is a reminder that we can always be
+[20:27] more.

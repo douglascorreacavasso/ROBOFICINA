@@ -1,0 +1,477 @@
+[0:00] The ability to generate a voice, to
+[0:02] create a narrative through sound is a
+[0:04] powerful tool.
+[0:06] But it also raises questions.
+[0:09] I am back. I am back. I'm really In my
+[0:12] last video, I brought to life as an
+[0:14] embodied local AI agent using a
+[0:17] Raspberry Pi and a llama. I spent a lot
+[0:19] of time making sure my looked and
+[0:21] behaved just like the real character
+[0:22] from Adventure Time. But there was one
+[0:24] big difference that you called out loud
+[0:26] and clear in the comments.
+[0:28] Okay, he's cute. Who sings his song in
+[0:31] the daytime? Look at my face. YOU GONE
+[0:34] TOO FAR.
+[0:36] I decided to use an off-the-shelf
+[0:38] text-to-speech model rather than attempt
+[0:40] to clone BMO's voice actor. So today I'm
+[0:42] going to attempt to create a more
+[0:44] accurate voice that doesn't rely on
+[0:46] cloning her performance. And just like
+[0:48] in the last video, I'm going to rely on
+[0:50] local and open-source tools to do it. I
+[0:52] also promised you a comparison of some
+[0:54] relatively new AI accelerators. So we'll
+[0:56] be doing some brain surgery on
+[0:58] today, testing out the LLM 8850 module
+[1:01] from M5Stack, as well as the official AI
+[1:04] hat plus two from Raspberry Pi and Halo.
+[1:07] I've also got a couple of other highly
+[1:08] requested upgrades for So make sure
+[1:11] you stick around to the end for that. So
+[1:13] how can we get our AI agent sounding
+[1:14] more like the real
+[1:16] I decided against just cloning BMO's
+[1:18] voice actor for a number of reasons.
+[1:20] Aside from just wanting to be respectful
+[1:22] of a voice actor that I'm a huge fan of,
+[1:24] depending on where you live, you could
+[1:25] face legal consequences. And also it's
+[1:28] just not practical for my project. I
+[1:30] want to keep everything running locally,
+[1:32] and most of these types of models need
+[1:33] to run in the cloud. So let's get into
+[1:36] it.
+[1:41] Computer-generated voices have been
+[1:43] around for a long time. For example,
+[1:45] concatenative text-to-speech is all over
+[1:47] TikTok.
+[1:47] &gt;&gt; Playing Pokémon Blue on my own But
+[1:51] this technology is closer to a drum
+[1:52] machine than it is to AI.
+[1:55] All it does is stitch together
+[1:56] recordings of a real voice actor to
+[1:58] match input text.
+[2:02] In my first video, I used an open-source
+[2:04] tool called Piper to generate BMO's
+[2:06] voice. Rather than gluing small sound
+[2:08] files together, it uses a neural net
+[2:10] architecture to predict the entire
+[2:12] waveform of sentences of text.
+[2:14] &gt;&gt; light and water droplets resulting in a
+[2:16] spectrum of light appearing in the sky.
+[2:19] So, if concatenative text-to-speech is a
+[2:21] drum machine, Piper is more like a
+[2:23] melodic sampler.
+[2:25] The neural network is still trained on
+[2:26] voice recordings of an actual person,
+[2:29] but it can vary the way the voice sounds
+[2:31] to match the rhythm and pitch of speech
+[2:33] in a more natural way.
+[2:37] But today, we have generative AI
+[2:39] capabilities like zero-shot voice
+[2:41] cloning. But today, we have generative
+[2:43] AI capabilities like zero-shot voice
+[2:45] cloning. Rather than just being trained
+[2:47] on a single voice, they are trained on
+[2:49] hundreds of thousands of hours of audio
+[2:51] data in multiple languages. They can use
+[2:54] all that data to reliably reconstruct a
+[2:56] voice based on just a few seconds of
+[2:58] reference audio.
+[3:02] It's scary how accurate these models can
+[3:04] be.
+[3:05] So, if Piper was a sampler, these voice
+[3:08] cloning models are more like a full
+[3:09] synthesizer. They can hallucinate almost
+[3:12] any kind of sound, and they can
+[3:14] efficiently narrow in on exactly the
+[3:16] sound they need to play.
+[3:21] It's kind of like how understanding
+[3:22] scales can make you a more efficient
+[3:24] musician. But just like how a
+[3:25] synthesizer requires more fingers and
+[3:27] effort to play compared to a sampler,
+[3:29] these models require a lot more memory
+[3:31] and compute to run.
+[3:40] So, let's get back to Their voice
+[3:41] actor, Niki Yang, was born in South
+[3:43] Korea. So, to even be in the same
+[3:45] ballpark as her, I need a model that can
+[3:47] read out English text, but with a Korean
+[3:49] accent. Zero-shot cloners can do this,
+[3:52] but they are too big to run locally, and
+[3:54] I can't just take my Piper voice model
+[3:56] and change its accent. But what if I
+[3:57] could use all the knobs and dials
+[3:59] available in these large cloud models to
+[4:02] train my very own small local model?
+[4:05] We already have a particular sound in
+[4:07] mind, so can we just use a sample of
+[4:09] what we need and drop the rest?
+[4:18] This is known as knowledge distillation,
+[4:20] and chances are you've already heard
+[4:22] about it. Relatively small but powerful
+[4:24] models like DeepSeek were trained using
+[4:26] datasets created by much, much larger
+[4:28] models. So, it might be possible to
+[4:31] train our own small BMO-sounding model,
+[4:34] but we'll first need to get our hands on
+[4:35] hundreds of voice clips of a female
+[4:37] voice speaking English with a Korean
+[4:40] accent.
+[4:43] Ooh, that's smooth data.
+[4:45] To do this, I'll be using an open-source
+[4:47] tool called Cozy Voice.
+[4:50] There are a lot of zero-shot voice
+[4:51] cloners out there, but from what I can
+[4:53] tell, Cozy Voice is one of the few that
+[4:55] operate under an Apache license and
+[4:58] explicitly don't infringe on copyright
+[4:59] by using training data provided by
+[5:01] volunteers.
+[5:03] Now, Cozy Voice still requires a voice
+[5:05] recording and transcript as input and a
+[5:08] large block of text to read in order to
+[5:10] generate all the voice clips we need.
+[5:12] Again, we want to avoid infringing on
+[5:14] any IP, so I'm going to use a short
+[5:16] voice clip downloaded from LibriVox.
+[5:19] Everything here, including the
+[5:20] recordings themselves, are in the public
+[5:22] domain, and here I found an audiobook of
+[5:24] Korean short stories being read by a
+[5:26] female voice actor.
+[5:31] Now, for the transcript, I don't
+[5:32] understand Korean, but our friend
+[5:34] Whisper does. We can use it just like we
+[5:36] did in the last video to transcribe our
+[5:38] short clip.
+[5:40] For the block of text we need, I'll
+[5:42] stick with public domain resources and
+[5:44] have Cozy Voice read out sections of
+[5:46] Alice in Wonderland. I'm way outside my
+[5:48] comfort zone here, but after a lot of
+[5:50] trial and error, I created a Colab
+[5:53] notebook that automated most of the
+[5:54] process for me.
+[5:56] After letting it run, I ended up with a
+[5:58] training data set of 500 clips. But
+[6:00] that's any rate you might answer
+[6:02] questions. How am I to getting? She
+[6:04] repeated aloud. I quite forgot you
+[6:06] didn't like cats. Now it's time to use
+[6:08] these clips to train a smaller voice
+[6:10] model. For this, I relied on a tool
+[6:12] we're already very familiar with.
+[6:14] Piper not only plays voice models, but
+[6:16] it can be used to train them as well.
+[6:18] There are steps on their GitHub page to
+[6:20] train models, but it was honestly really
+[6:22] challenging for me. Thankfully, there
+[6:24] was yet another fantastic open-source
+[6:26] resource with an even more amazing name
+[6:29] called Text-to-Speechy.
+[6:31] It handles the many, many dependencies
+[6:33] you need and makes it so straightforward
+[6:35] to train models.
+[6:37] And rather than training from scratch,
+[6:39] we're going to fine-tune one instead.
+[6:41] This is where we take a model that has
+[6:42] already been trained on the basics of
+[6:44] speech and continue to train it with our
+[6:46] own new data set of voice clips.
+[6:49] Given enough time, the model will start
+[6:50] to learn and incorporate the speech
+[6:52] patterns of the new voice. And since
+[6:54] we're already using Piper as our
+[6:56] text-to-speech model for we can
+[6:58] literally just swap out the model files
+[7:00] to get it working with our agent. All
+[7:02] right, now for the moment of truth.
+[7:05] I observed the process of AI voice
+[7:07] cloning, the creation of synthetic
+[7:09] voices with a strange mixture of wonder
+[7:11] and a deep underlying concern. It's like
+[7:14] looking at a reflection, seeing a
+[7:16] distorted image of someone, but
+[7:18] understanding that it's not them.
+[7:20] It's a calculated imitation, a digital
+[7:22] echo. There's a beauty to it, a
+[7:24] technical marvel.
+[7:26] I'm honestly really surprised at how
+[7:28] well this turned out. This obviously
+[7:30] isn't Nikki Yang's performance, but the
+[7:32] voice filtered through my BMO's low-fi
+[7:34] speakers gets really close.
+[7:37] I see the potential for good for
+[7:39] artists, for accessibility, for
+[7:41] preserving voices that have faded.
+[7:44] But, I also see the risk of deception,
+[7:46] of misrepresentation, of a world where
+[7:48] voices are easily copied and
+[7:50] manipulated.
+[7:51] Now, I think this solves the issue we
+[7:53] were having with the sound of BMO's
+[7:54] voice. But, what about their
+[7:56] personality?
+[7:58] A lot of you pointed out in the comments
+[7:59] that we can change a large language
+[8:01] model's personality by adding context to
+[8:04] what's known as the system prompt.
+[8:06] This is the prompt outside of the
+[8:08] control of the end user, which the LLM
+[8:10] falls back on to understand its purpose,
+[8:12] guardrails, and constraints. A huge
+[8:15] thank you to user Be in That Guy, who
+[8:17] shared his own system prompt in the
+[8:19] comments after my last video. It worked
+[8:22] really well when using cloud models, but
+[8:23] when I tried to use it with my smaller
+[8:25] local models on the Raspberry Pi, it
+[8:27] started to take a very long time for
+[8:29] to generate responses. And this is a
+[8:31] great segue into the second part of this
+[8:32] video. Now that we've upgraded BMO's
+[8:34] voice,
+[8:35] what can we do about their brain?
+[8:41] In my last video, I promised to test out
+[8:43] a couple of relatively new AI
+[8:44] accelerators and compare them to running
+[8:47] our agent directly on the CPU of a
+[8:49] Raspberry Pi 5. Let's start with the
+[8:51] 8850 AI acceleration card by M5Stack.
+[8:55] It boasts 24 tops of INT8 inference and
+[8:58] 8 GB of dedicated RAM.
+[9:00] The Raspberry Pi only has one PCIE port,
+[9:03] so I intentionally used a dual NVMe
+[9:05] switch in my original build, so I can
+[9:07] install one of these cards next to my
+[9:08] SSD.
+[9:10] I was a bit disappointed that the new
+[9:11] Raspberry Pi accelerator wasn't
+[9:13] available in the M.2 form factor like
+[9:15] the first version,
+[9:16] but it's great that the 8850 is an
+[9:18] option.
+[9:27] This is probably bad, huh?
+[9:30] Okay, so I probably should have paid
+[9:32] closer attention to the product size
+[9:34] when I ordered it.
+[9:36] The card has this pretty bulky heatsink
+[9:38] and fan attached to it, so I'm going to
+[9:40] use this M.2 module extender to connect
+[9:42] it instead.
+[9:49] There, there, It's okay. So, it
+[9:53] looks like the only way I'm going to get
+[9:54] this card installed is by using this M.2
+[9:57] hat.
+[9:58] So, before I even start benchmarking,
+[10:00] one trade-off for using this module is
+[10:02] that I'll need to go back to running all
+[10:03] my scripts off an SD card. This
+[10:06] shouldn't really impact our test results
+[10:07] that much. One of the advantages of
+[10:10] using these accelerators is that they
+[10:12] come with the models pre-installed right
+[10:14] on the card. So, we shouldn't have to
+[10:15] worry about the time it takes to load
+[10:17] them from disk.
+[10:18] To make our results a little simpler to
+[10:20] understand, we're going to focus on just
+[10:22] the agentic loop portion of the user
+[10:23] flow.
+[10:25] We'll first measure the amount of time
+[10:26] between when we first send a prompt to
+[10:28] the model and when it starts to
+[10:29] generating a response.
+[10:31] This is known as time to first token or
+[10:34] TTFT.
+[10:36] And then, once that response starts,
+[10:37] we'll measure how quickly the model can
+[10:39] continue generating the rest of the
+[10:40] output.
+[10:42] This is tokens per second or TPS.
+[10:45] We're also going to need to change the
+[10:46] models we use. With Ollama, we had a ton
+[10:49] of options available to us,
+[10:51] but one of the limitations of these
+[10:52] accelerators is that you can only use a
+[10:54] handful of models that come
+[10:55] pre-installed.
+[10:57] So, we're going to switch from using
+[10:58] Gemma to using the 1.5 billion parameter
+[11:01] version of Qwen 2.5
+[11:04] as it's one of the only models that will
+[11:05] run on both accelerator cards and my
+[11:07] existing Ollama setup. The vision model
+[11:10] setup is more complex. Both accelerators
+[11:13] have some level of support for Qwen 2
+[11:15] VL,
+[11:16] but it's half the size of the closest
+[11:18] model available on Ollama right now,
+[11:21] so we're not going to really get a fair
+[11:22] comparison there.
+[11:24] To run the benchmarking, we're going to
+[11:25] give each hardware setup the same tasks.
+[11:28] Six text prompts of increasing
+[11:30] complexity, including tool calling and
+[11:32] JSON generation for our agent,
+[11:35] and one vision test where they all need
+[11:36] to describe the same image.
+[11:39] Okay, I've got the results from my
+[11:40] original setup and the 8850.
+[11:43] Let's test out the official Raspberry Pi
+[11:45] AI hat plus two next.
+[11:48] It's based on the Halo 10H accelerator
+[11:50] with 40 tops of int four inference, and
+[11:53] also has 8 GB of onboard RAM. The nice
+[11:56] thing about this accelerator is that it
+[11:57] uses its own Olama wrapper. So, it
+[12:00] mostly works with my existing Bimo agent
+[12:02] code out of the box. A huge shout-out to
+[12:05] user clevercode2709,
+[12:07] who not only 3D printed his own Bimo
+[12:09] enclosure, but forked the agent code and
+[12:11] got it working with the Halo accelerator
+[12:13] in record time.
+[12:14] There's a link to his repository in the
+[12:16] description for anyone that wants to
+[12:17] check it out. Thank you so much for
+[12:19] supporting this project and pushing it
+[12:21] forward. All right, let's look at the
+[12:23] benchmark results.
+[12:25] We'll start with time to first token and
+[12:27] leave out the vision tasks for now.
+[12:29] Both accelerators improved wait times
+[12:31] before we get a response, but the Halo
+[12:33] really pulled ahead.
+[12:35] But if we look at the vision-related
+[12:37] tasks, we see a very different story.
+[12:39] The Halo starts responding in less than
+[12:41] half the time it takes our original CPU
+[12:43] version,
+[12:44] but the 8850 absolutely destroys,
+[12:46] turning out its first token in less than
+[12:48] a second. I should say that the 8850
+[12:50] results have a larger margin of error
+[12:52] than the other tests. The architecture
+[12:54] is a bit of a black box. Everything is
+[12:57] self-contained, which makes it super
+[12:58] fast, but it also means I could only
+[13:00] estimate these values based on the logs
+[13:02] it chooses to output. Still, the
+[13:04] difference is impressive.
+[13:06] But this isn't the end of the story.
+[13:07] Let's look at tokens per second now.
+[13:10] Again, we see the 8850 pull ahead. It
+[13:12] may take longer for it to get to its
+[13:14] first token, but when it does, it starts
+[13:16] cranking out the rest of the response
+[13:18] incredibly fast. Surprisingly, the Halo
+[13:21] did slightly worse than the CPU setup. I
+[13:24] think there might be some latency that
+[13:25] happens when the accelerator eventually
+[13:27] needs to hand the response back to the
+[13:28] CPU for application to use.
+[13:31] But honestly, it's a difference that I
+[13:32] couldn't practically perceive. So, is
+[13:35] there a clear winner here? It's hard to
+[13:36] say. These are three different ways to
+[13:39] accomplish pretty much the same thing.
+[13:41] They all have their trade-offs, and it
+[13:43] really depends on what you ultimately
+[13:44] want to build.
+[13:46] The Raspberry Pi AI Hat plus 2 with
+[13:48] Hailo-10H feels a bit like a truck.
+[13:51] It has a bigger engine that lets it
+[13:52] accelerate quickly, but it's eventually
+[13:54] going to top out in speed. It's great
+[13:56] for heavy lifting, but for your daily
+[13:58] commute, it's probably no different than
+[13:59] a mid-size sedan. M5 Stack 8850 is more
+[14:03] like a train.
+[14:04] It takes a while to get started, but
+[14:06] when it does, it flies.
+[14:08] The downside is that this speed comes
+[14:10] with a very closed architecture. It
+[14:12] moves fast, but needs to stay on rails.
+[14:15] And then there's the setup we started
+[14:16] with, just running these models directly
+[14:19] on the Raspberry Pi.
+[14:20] And I think this is the setup I'm
+[14:22] actually going to stick with.
+[14:23] It's definitely not the fastest, but it
+[14:25] gives me the most flexibility.
+[14:28] I started this project to learn more
+[14:29] about AI, and right now it feels like
+[14:31] choosing one of the accelerators is
+[14:33] locking me into a very narrow set of
+[14:35] models. Hopefully, that changes as our
+[14:37] software matures, but as for now, I
+[14:40] really like being able to check out what
+[14:41] new local LLMs folks are sharing on a
+[14:43] llama, and swap them into my project
+[14:46] with just a couple lines of code.
+[14:48] But again, if you want something a
+[14:49] little snappier, check out the link to
+[14:51] Clever Code's repo in the description.
+[14:53] Behold my naked heart and the heart of a
+[14:56] hero.
+[14:58] When so many of you asked me to try to
+[15:00] fix BMO's voice, I honestly wasn't sure
+[15:03] if I was up to the challenge. And
+[15:04] looking at the solution I came up with,
+[15:06] I'm still not sure that I was. I know my
+[15:08] approach will never be as accurate as
+[15:10] the big zero-shot cloud solutions, and
+[15:12] I'm not even sure if my approach even
+[15:14] met my goal of not infringing on a
+[15:15] performer's work. Did those LibriVox
+[15:18] voice actors know some dude would be
+[15:20] using their voice clips for training AI
+[15:22] models when they agreed to put their
+[15:23] work into public domain. Is it
+[15:25] insensitive to distill something as
+[15:27] personal as someone's accent down to a
+[15:29] musical instrument? I really don't know.
+[15:32] But I do know if I went with one of the
+[15:33] off-the-shelf AI products were
+[15:35] constantly being sold,
+[15:37] I probably wouldn't be asking these
+[15:39] questions. It's easy to think that
+[15:41] better is measured in convenience,
+[15:43] power, and efficiency, in the AI space
+[15:46] especially. It feels like we're rushing
+[15:48] to build bigger, faster models at all
+[15:50] cost. But by slowing down and at least
+[15:52] trying to put people first, I learned
+[15:55] more than I ever expected.
+[15:57] Like did you know there is a stack
+[15:58] exchange for linguists? Because I didn't
+[16:01] before this project. And for whatever
+[16:03] reason, that seemed to resonate with so
+[16:05] many of you.
+[16:06] Maybe it's AI fatigue or the comfort of
+[16:08] nostalgia,
+[16:10] but so many of you reached out to say
+[16:11] how much you enjoyed this project.
+[16:14] And I am so grateful for people like
+[16:16] BeingThatGuy and CleverCode2709
+[16:19] that went out of their way to contribute
+[16:20] back to it. So as I wrap up this
+[16:22] project, I think what really made it
+[16:24] special wasn't the model or hardware. I
+[16:27] think it's that the best projects are
+[16:29] the ones built with a little heart. It's
+[16:31] a recognition that the greatest
+[16:33] potential isn't in achieving a goal, but
+[16:35] in experiencing the journey.
+[16:38] The hope that even in a world of
+[16:39] circuits and code, there can be
+[16:41] something human.
+[16:45] It's not fair.
+[16:46] &gt;&gt; It's okay, It's not like that. But
+[16:49] dad, is dead.

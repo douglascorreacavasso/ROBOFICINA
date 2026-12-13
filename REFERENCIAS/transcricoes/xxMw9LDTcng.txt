@@ -1,0 +1,213 @@
+[0:00] Oi, Wally.
+[0:01] Olá, parceiro de oficina. Pronto para
+[0:04] construir algo incrível hoje?
+[0:06] Ok, venha aqui.
+[0:07] Deixe-me ir até você.
+[0:10] Diga olá a todos.
+[0:13] Olá, pessoal. Wally está acenando seu
+[0:16] pequeno braço robótico para todos
+[0:17] vocês. Espero que estejam tendo um dia
+[0:19] fantástico.
+[0:21] O robô suporta qualquer idioma que
+[0:22] você queira usar. Pode me mostrar uma
+[0:27] dança?
+[0:28] Com certeza. Deixe-me mostrar uns
+[0:30] passos. Woohoo!
+[0:37] Olhe para mim.
+[0:38] Ah, você quer que eu dê uma olhada?
+[0:40] Estou vendo você. Um cara legal de
+[0:43] camiseta branca com um colar de prata
+[0:45] me dando um joinha. Visual bacana,
+[0:47] parceiro. Qual é o projeto de hoje?
+[0:50] O que é isto?
+[0:53] Hã, para o que você está apontando?
+[0:56] Ah, isso é um Raspberry Pi. Uma das
+[0:59] minhas coisas favoritas. É uma placa
+[1:02] de computador minúscula que você pode
+[1:03] usar para vários projetos legais.
+[1:05] Você está pensando em construir algo
+[1:07] com ela?
+[1:09] Ok. Agora, conte-me uma piada.
+[1:11] Hmm, eu adoraria te contar uma piada.
+[1:14] Mas antes, você quer ouvir uma?
+[1:16] Algumas pessoas não estão com humor
+[1:17] para piadas, então só queria conferir
+[1:19] .
+[1:21] Sim.
+[1:24] Ok, aqui vai uma. Por que o robô
+[1:26] entrou em dieta? Porque ele tinha
+[1:28] muitos bytes. Quer outra?
+[1:34] Vai chover hoje?
+[1:36] Hmm, você quer dizer o clima em Nova
+[1:38] York? Deixe-me verificar. Em Nova York
+[1:42] agora, estão 21 ° C e nublado.
+[1:44] Sensação térmica de 23 ° C. Sem
+[1:46] chuva no momento, então está ótimo
+[1:48] para treinar. Tenha uma ótima sessão.
+[1:52] Vamos começar. Primeiro, vou esboçar
+[1:56] a estrutura externa do robô. Se você
+[2:09] quiser construir um, pode baixar e
+[2:11] imprimir o modelo A4 em tamanho real
+[2:13] pelo link na descrição do vídeo.
+[2:15] Para a estrutura, estou usando tubos de
+[2:18] latão de 1,5 mm. Dobre o tubo de
+[2:21] latão para corresponder ao contorno.
+[2:36] Faça outra estrutura idêntica da
+[2:38] mesma maneira. Então, solde as juntas.
+[2:42] Não se esqueça de aplicar um pouco de
+[2:44] fluxo antes. Oito peças de 3,2 cm.
+[2:58] Solde sete das peças nas seções
+[3:00] dobradas. Então, una os dois lados da
+[3:06] estrutura soldando-os no lugar. Por fim
+[3:17] , solde a última peça no topo para
+[3:19] completar a estrutura. Para os trilhos,
+[3:28] usarei a corrente de um fidget spinner
+[3:31] de engrenagem. Você pode escolher a
+[3:33] cor que quiser. Vou desmontar o
+[3:41] brinquedo e modificá-lo para que possa
+[3:43] ser montado em nosso robô. Aplique um
+[3:46] pouco de fluxo e depois estanhe a barra
+[3:48] transversal do eixo do trilho com uma
+[3:50] pequena quantidade de solda. Solde duas
+[3:54] peças de 4 mm de tubo de latão nele.
+[4:02] Faça o mesmo do outro lado, mas
+[4:03] certifique-se de que fique espelhado.
+[4:16] Depois de fixado, adicione um pouco
+[4:18] mais de solda para reforçar as juntas.
+[4:22] Estou usando dois motores com
+[4:23] engrenagens para esta montagem. A
+[4:27] engrenagem traseira pequena não
+[4:29] precisa de modificações. No entanto,
+[4:32] precisaremos alargar um pouco o
+[4:33] orifício central da engrenagem frontal
+[4:35] maior para encaixar no eixo do motor.
+[4:48] Use um pouco de cola para fixá-la na
+[4:50] engrenagem maior. E aplique uma pequena
+[4:55] quantidade no eixo do motor também.
+[4:59] Prenda os motores à estrutura
+[5:01] soldando-os no lugar. Se você achar
+[5:03] esse passo muito difícil, usar cola
+[5:05] também é perfeitamente aceitável.
+[5:27] Para o cérebro do robô, estou usando
+[5:30] o Seeed Studio ESP32 S3 Sense. É uma
+[5:34] placa compacta que vem com microfone e
+[5:37] câmera integrados. Estou usando fio de
+[5:41] latão de 1 mm para conectar todos os
+[5:43] componentes. Um módulo amplificador
+[5:50] para saída de áudio. Você pode
+[5:54] encontrar o diagrama de fiação na
+[5:56] descrição do vídeo. O próximo item
+[6:02] é uma tela TFT de 1,5 polegadas. Eu
+[6:06] separei a tela da placa de circuito
+[6:07] impresso (PCB). Tenha cuidado para não
+[6:10] danificar o cabo flat por baixo. Em
+[6:19] seguida, corte parte da PCB para tornar
+[6:21] o módulo de exibição compacto o
+[6:22] suficiente para caber dentro da
+[6:24] estrutura que construímos antes.
+[6:28] Cortei levemente a antena do ESP32 e a
+[6:31] montei atrás da tela. Para o
+[6:42] alto-falante, estou usando um modelo
+[6:44] ultrafino de 20 por 14 mm. Em seguida,
+[6:47] fixe-o na parte de trás da tela
+[6:49] também. Por fim, empilhe as três
+[6:52] camadas como um hambúrguer. Depois,
+[7:04] solde primeiro o pino de aterramento da
+[7:06] tela ao ESP32. Incline a tela
+[7:10] ligeiramente para cima. Então, solde
+[7:15] as conexões restantes.
+[7:37] Agora, conectarei a antena ao ESP32 e
+[7:43] ligarei o alto-falante ao módulo
+[7:44] amplificador. Cortei um pouco mais da
+[7:48] PCB na parte inferior e deslizei todo o
+[7:50] conjunto para dentro da estrutura de
+[7:52] latão. Aplique uma pequena quantidade
+[7:54] de cola acima e abaixo da tela para
+[7:56] fixá-la na estrutura de latão.
+[8:00] Conectei os fios de energia e
+[8:02] aterramento do módulo amplificador. É
+[8:08] hora de instalar o módulo driver de
+[8:10] motor jewel.
+[8:25] As conexões de aterramento restantes
+[8:27] serão todas soldadas diretamente à
+[8:28] estrutura de latão. O invólucro
+[8:53] metálico do conector USB tipo C do
+[8:56] ESP32 também é conectado ao terra.
+[8:59] Antes de continuar, conecte o
+[9:01] dispositivo ao seu computador e
+[9:02] carregue o firmware a partir do link na
+[9:04] descrição do vídeo.
+[9:30] Entre no modo de configuração de
+[9:32] Wi-Fi.
+[9:36] Assim que o firmware estiver instalado,
+[9:38] conecte-se ao dispositivo via Wi-Fi e
+[9:39] conclua a configuração. Você pode
+[10:03] escolher o idioma do dispositivo, a voz
+[10:09] Olá a todos. Sou uma garota que
+[10:11] realmente adora fazer
+[10:12] Olá. Sou um garoto que ama esportes.
+[10:14] Oh, eu vi algo muito fofo
+[10:16] Como você está hoje? Eu tive um
+[10:18] realmente
+[10:18] E até criar uma personalidade para seu
+[10:20] robô. Eu descrevo o meu como um
+[10:24] pequeno companheiro fofo que fica na
+[10:26] minha mesa. Depois, verifique se tudo
+[10:50] está funcionando corretamente antes de
+[10:52] continuar.
+[10:58] Ei, Wally.
+[11:01] Olá. É o Wally. Ou Wally, se preferir
+[11:06] . E aí, parceiro de oficina? Tem algum
+[11:10] projeto legal sendo preparado?
+[11:14] Estou usando um módulo de carregamento
+[11:15] de power bank para carregar a bateria
+[11:17] do dispositivo. Conecte a saída de 5 V
+[11:27] do módulo de carga ao ESP32 através
+[11:30] de um pequeno interruptor. Estou usando
+[11:55] uma bateria recarregável de 3,7 V que
+[11:57] tem o tamanho aproximado de uma pilha
+[11:59] AAA. Monte a câmera em um ângulo
+[12:28] levemente inclinado para cima, na
+[12:30] altura dos olhos. Também fiz uma
+[12:33] pequena moldura de latão para dar um
+[12:36] acabamento melhor. Por fim, prenda as
+[12:40] esteiras ao robô. Movi a antena para a
+[12:52] parte inferior para que a tela não
+[12:54] interfira no sinal. Adicionei outra
+[13:13] bateria em paralelo para maior
+[13:14] duração e troquei as esteiras para
+[13:16] dourado para combinar com o design
+[13:18] geral.
+[13:20] Oi, Wally.
+[13:22] Olá, amigo de oficina. Pronto para
+[13:24] construir algo incrível hoje?
+[13:26] Ok, venha aqui.
+[13:29] Ah, você quer que eu role? Deixe-me ir
+[13:32] até você.
+[13:34] Diga olá para todos.
+[13:37] Olá a todos. Wally está acenando seu
+[13:40] pequeno braço robótico para vocês.
+[13:42] Espero que estejam tendo um dia
+[13:43] fantástico.
+[13:45] Pode me mostrar uma dança?
+[13:47] Com certeza. Deixe-me mostrar um passo.
+[13:54] Oh ho. O que achou? Girando para a
+[13:57] esquerda, girando para a direita, um
+[13:59] passinho para frente e para trás, meu
+[14:00] passo de dança característico. Quer
+[14:02] outra rodada ou algo diferente? Pode ir
+[14:05] para frente e girar? Você quer que eu
+[14:09] vá para frente e gire? Vamos nessa.
+[14:15] Acelerando para frente e girando. O que
+[14:18] achou? Quer que eu tente outra coisa?
+[14:21] Olhe para mim. Ah, quer que eu dê uma
+[14:24] olhada? Deixe-me tirar uma foto. Estou
+[14:28] vendo você. Um cara legal de camiseta
+[14:31] branca com um colar de prata me dando
+[14:33] um joinha. Está com um visual bom,
+[14:35] parceiro. Esse é o projeto de hoje.
+[14:39] Afaste-se e vá dormir. Ok, ok,
+[14:42] entrando no modo de suspensão agora.
+[14:43] Boa noite.
+[14:45] Obrigado por assistir até o fim e nos
+[14:47] vemos no próximo projeto.
