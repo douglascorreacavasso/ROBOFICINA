@@ -115,13 +115,14 @@ export class Ator {
     this.aplicarPosicao();
   }
   get nome() { return this.R.nome; }
-  tem(j) { return !!this.R.juntas[j]; }
+  tem(j) { return Object.hasOwn(this.R.juntas, j) && !!this.R.juntas[j]; }
   j(nome, graus) {
-    const J = this.R.juntas[nome]; if (!J) return false;
+    if (!this.tem(nome) || !Number.isFinite(graus)) return false;
+    const J = this.R.juntas[nome];
     J.alvo = THREE.MathUtils.clamp(THREE.MathUtils.degToRad(graus), J.min, J.max); return true;
   }
-  zerar() { for (const J of Object.values(this.R.juntas)) J.alvo = 0; }
-  cancelar() { this.token++; this.alvo = null; this.ocupado = false; }
+  zerar() { for (const J of Object.values(this.R.juntas)) J.alvo = THREE.MathUtils.clamp(0, J.min, J.max); }
+  cancelar() { this.token++; this.alvo = null; this.andando = 0; this.ocupado = false; }
   async esperar(ms, token = this.token) {
     const fim = performance.now() + ms;
     while (performance.now() < fim) { if (token !== this.token) throw new Cancelado(); await new Promise(r => setTimeout(r, Math.min(50, fim - performance.now()))); }
@@ -140,7 +141,7 @@ export class Ator {
     return this.voz.falar(texto, { emocao: emocao || 'neutro', ...opcoes });
   }
   andarPara(x, z, token = this.token) {
-    if (!this.velMax) return Promise.resolve(false);
+    if (!this.velMax || !Number.isFinite(x) || !Number.isFinite(z)) return Promise.resolve(false);
     this.alvo = new THREE.Vector2(x, z);
     return new Promise((res, rej) => {
       const chk = () => {
@@ -168,6 +169,8 @@ export class Ator {
   }
   // um passo de simulação (dt em segundos)
   tick(dt, agora) {
+    if (!Number.isFinite(dt) || dt < 0) return;
+    dt = Math.min(dt, 0.1); // protege a simulação contra retomadas após suspensão
     const R = this.R;
     for (const J of Object.values(R.juntas)) {
       const d = J.alvo - J.valor, m = J.vel * dt;

@@ -14,7 +14,7 @@ import { CIRCUITOS, svgCircuito, textoCircuito, conferirPinos } from './circuito
 import { Oficinas } from './oficinas.js';
 import { AgenteBMO, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
 const pastaStl = id => ({ eilik: 'eilik_branco', emo_original: 'emo' }[id] || id);
-const esperarModelos = async () => { for (let i = 0; i < 600 && pendentes.n > 0; i++) await new Promise(r => setTimeout(r, 50)); };
+const esperarModelos = async () => { for (let i = 0; i < 600 && pendentes.n > 0; i++) await new Promise(r => setTimeout(r, 50)); return pendentes.n === 0; };
 
 const PARAM = new URLSearchParams(location.search);
 const FOTO = PARAM.has('foto');
@@ -74,12 +74,13 @@ function escolherRobo(id) {
   if (ator) { guardarEstadoAtor(ator); removerAtor(ator); }
   ator = montarAtor(id, { x: 0, z: 40 });
   aplicarVista();
-  esperarModelos().then(() => { aplicarVista(); $('#stPecas').textContent = `${contarPecas(ator.R).total} peças · ${ator.R.medidas.l}×${ator.R.medidas.p}×${ator.R.medidas.a} mm`; });
+  const montado = ator;
+  esperarModelos().then(ok => { if (ator !== montado) return; aplicarVista(); $('#stPecas').textContent = ok ? `${contarPecas(montado.R).total} peças · ${montado.R.medidas.l}×${montado.R.medidas.p}×${montado.R.medidas.a} mm` : 'Modelos 3D ainda não carregados'; });
   enquadrar(PARAM.get('vista') || 'tres4');
   document.querySelectorAll('.robo-item').forEach(el => el.classList.toggle('on', el.dataset.id === id));
   $('#hudRobo').textContent = ator.R.nome;
   $('#stPecas').textContent = `${contarPecas(ator.R).total} peças · ${ator.R.medidas.l}×${ator.R.medidas.p}×${ator.R.medidas.a} mm`;
-  if (!FOTO) setTimeout(() => ator && ator.falar(ator.conversa.frase('oi'), 'feliz'), 400);
+  if (!FOTO) setTimeout(() => { if (ator === montado) montado.falar(montado.conversa.frase('oi'), 'feliz'); }, 400);
   renderPainel();
 }
 
@@ -95,6 +96,13 @@ function enquadrar(vista) {
 
 // ------------------------------------------------------------ vistas: montado / explodido / raio-X / passo
 let passoMontagem = 99, destaque = null;
+function clonarMaterialVista(original) {
+  const copia = original.clone();
+  // Material.clone() não preserva os callbacks de shader; o acabamento do BMO deve sobreviver ao raio-X/destaque.
+  copia.onBeforeCompile = original.onBeforeCompile;
+  copia.customProgramCacheKey = original.customProgramCacheKey;
+  return copia;
+}
 function aplicarVista() {
   if (!ator) return;
   for (const p of ator.R.pecas) {
@@ -109,9 +117,9 @@ function aplicarVista() {
       const transparente = modoVista === 'raiox' && (d.categoria === 'casca' || d.categoria === 'tela');
       const apagado = destaque && destaque !== p;
       if (transparente || apagado) {
-        m = m.clone(); m.transparent = true; m.opacity = apagado ? 0.12 : 0.18; m.depthWrite = false;
+        m = clonarMaterialVista(m); m.transparent = true; m.opacity = apagado ? 0.12 : 0.18; m.depthWrite = false;
       }
-      if (destaque === p) { m = m.clone(); m.emissive = new THREE.Color(0xf59e0b); m.emissiveIntensity = 0.35; }
+      if (destaque === p) { m = clonarMaterialVista(m); m.emissive = new THREE.Color(0xf59e0b); m.emissiveIntensity = 0.35; }
       o.material = m;
     });
   }
@@ -126,7 +134,7 @@ function contarPecas(R) {
 
 // ------------------------------------------------------------ executar ações (com aprendizado)
 async function executar(a, nome, opc = {}) {
-  const fn = ACOES[nome]; if (!fn) { log(`ação desconhecida: ${nome}`); return; }
+  const fn = Object.hasOwn(ACOES, nome) ? ACOES[nome] : null; if (!a || typeof fn !== 'function') { log(`ação desconhecida: ${nome}`); return; }
   if (!opc.reacao) { a.cancelar(); }
   const token = a.token; a.ocupado = true;
   $('#ultimaAcao').textContent = `${a.R.nome}: ${nome.replace(/_/g, ' ')}`;
@@ -405,7 +413,7 @@ window.addEventListener('pointerup', () => {
 
 // ------------------------------------------------------------ painéis
 function irPara(aba) { abaAtual = aba; oficinas.ativo = aba === 'oficinas'; if (aba !== 'oficinas') oficinas.rodando = false; document.querySelectorAll('#fita .b').forEach(b => b.classList.toggle('on', b.dataset.aba === aba)); renderPainel(); }
-document.querySelectorAll('#fita .b').forEach(b => b.onclick = () => irPara(b.dataset.aba));
+document.querySelectorAll('#fita .b[data-aba]').forEach(b => b.onclick = () => irPara(b.dataset.aba));
 let criador = null;
 function renderPainel() {
   const p = $('#painel'); if (!ator) return;
@@ -418,7 +426,7 @@ function renderPainel() {
       <h3>Testar tudo</h3><button class="btn s" id="bTodas">▶ Fazer todas em sequência (simulação própria)</button><div class="dica">Cada capacidade vira um episódio no grafo com a origem "simulação própria".</div>
       <h3>Registro</h3><div class="log" id="logEventos"></div>`;
     p.querySelectorAll('[data-acao]').forEach(b => b.onclick = () => executar(ator, b.dataset.acao));
-    $('#bTodas').onclick = async () => { for (const [id] of R.capacidades) { if (['velha', 'jogos', 'botoes', 'jogar', 'gesto', 'moedas', 'conversa'].includes(id)) continue; await executar(ator, id, { origem: 'simulacao_propria' }); await new Promise(r => setTimeout(r, 400)); } log('sequência completa'); };
+    $('#bTodas').onclick = async () => { const alvo = ator, botao = $('#bTodas'); botao.disabled = true; try { for (const [id] of R.capacidades) { if (ator !== alvo || abaAtual !== 'capacidades' || !botao.isConnected) return; if (['velha', 'jogos', 'botoes', 'jogar', 'gesto', 'moedas', 'conversa'].includes(id)) continue; await executar(alvo, id, { origem: 'simulacao_propria' }); await new Promise(r => setTimeout(r, 400)); } log('sequência completa'); } finally { botao.disabled = false; } };
     log('');
   } else if (abaAtual === 'conversa') {
     p.innerHTML = `<h3>Conversa com ${esc(R.nome)}</h3><div class="chat" id="chatLog"></div>
@@ -482,7 +490,7 @@ function renderPainel() {
     const atualizar = () => { const v = +$('#passo').value; passoMontagem = v >= R.passos.length ? 99 : v; $('#passoN').textContent = passoMontagem === 99 ? 'pronto' : `${v}/${R.passos.length}`; R.passos.forEach((_, i) => { const li = $('#p' + (i + 1)); if (li) li.style.opacity = i < v || passoMontagem === 99 ? 1 : 0.45; }); aplicarVista(); };
     $('#passo').oninput = atualizar; $('#explode').oninput = e => { fatorExplode = e.target.value / 50; if (modoVista !== 'explodido') { modoVista = 'explodido'; marcarVista(); } aplicarVista(); };
     $('#bTudo').onclick = () => { $('#passo').value = R.passos.length; atualizar(); };
-    $('#bAnimar').onclick = async () => { modoVista = 'explodido'; marcarVista(); for (let i = 0; i <= R.passos.length; i++) { $('#passo').value = i; atualizar(); for (let k = 30; k >= 0; k--) { fatorExplode = k / 30 * 1.2; aplicarVista(); await new Promise(r => setTimeout(r, 25)); } await new Promise(r => setTimeout(r, 500)); } modoVista = 'montado'; marcarVista(); aplicarVista(); };
+    $('#bAnimar').onclick = async () => { const alvo = ator, botao = $('#bAnimar'); const ativo = () => ator === alvo && abaAtual === 'montagem' && botao.isConnected; botao.disabled = true; try { modoVista = 'explodido'; marcarVista(); for (let i = 0; i <= R.passos.length; i++) { if (!ativo()) return; $('#passo').value = i; atualizar(); for (let k = 30; k >= 0; k--) { if (!ativo()) return; fatorExplode = k / 30 * 1.2; aplicarVista(); await new Promise(r => setTimeout(r, 25)); } await new Promise(r => setTimeout(r, 500)); } } finally { botao.disabled = false; if (ativo()) { modoVista = 'montado'; marcarVista(); aplicarVista(); } } };
     atualizar();
   } else if (abaAtual === 'juntas') {
     const js = Object.entries(R.juntas);
@@ -512,10 +520,16 @@ function renderPainel() {
       <div class="texto"><p><b>Ajustes sugeridos:</b> PLA, bico 0,4 mm, camada 0,16 mm (peças pequenas: 0,08 mm com bico 0,2), 3 paredes, 20% de preenchimento giroide, suporte só onde houver balanço maior que 50°.</p></div>
       <div class="log" id="logStl"></div>`;
     $('#bStl').onclick = async () => {
-      const ex = new STLExporter(); const L = $('#logStl'); L.textContent = '';
+      const alvo = ator, L = $('#logStl'); L.textContent = 'Verificando modelos 3D…';
+      if (!await esperarModelos()) { L.textContent = 'Modelos ainda não carregados. Não exportado.'; return; }
+      if (ator !== alvo || abaAtual !== 'imprimir' || !L.isConnected) return;
+      const ex = new STLExporter(); L.textContent = '';
       const marcados = [...p.querySelectorAll('[data-stl]')].filter(c => c.checked).map(c => imp[+c.dataset.stl]);
       let n = 0;
       for (const [i, obj] of marcados.entries()) {
+        if (ator !== alvo || !L.isConnected) break;
+        let triangulos = 0; obj.traverse(o => { if (o.isMesh && o.geometry?.attributes?.position) triangulos += Math.floor((o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3); });
+        if (!triangulos) { L.textContent += `ERRO: peça sem malha carregada (${obj.userData.peca.nome})\n`; continue; }
         const g = new THREE.Group(); const copia = obj.clone(true); copia.position.set(0, 0, 0); copia.rotation.set(0, 0, 0); copia.updateMatrixWorld(true); g.add(copia);
         const stl = ex.parse(g, { binary: false });
         const nome = `STL/${R.id}/${String(i + 1).padStart(2, '0')}_${obj.userData.peca.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 50)}.stl`;
@@ -630,7 +644,7 @@ function redimensionar() {
 new ResizeObserver(redimensionar).observe($('#cena'));
 function laco(agora) {
   requestAnimationFrame(laco);
-  const dt = Math.min(0.1, (agora - ultimo) / 1000); ultimo = agora;
+  const dt = Math.max(0, Math.min(0.1, (agora - ultimo) / 1000)); ultimo = agora;
   if (velha && ator.R !== velha.a.R) velha = null;
   if (oficinas.ativo) oficinas.tick(dt, agora); else oficinas.ocultar();
   for (const a of [ator, ator2]) if (a) a.tick(dt, agora);
@@ -689,7 +703,7 @@ tela3d.addEventListener('click', ev => {
   }
   setTimeout(() => { $('#stVoz').textContent = ator.voz.temVoz() ? `voz: ${ator.voz.vozPt.name}` : 'voz: bipes (sem voz pt-BR)'; }, 1500);
   redimensionar(); requestAnimationFrame(laco);
-  esperarModelos().then(() => setTimeout(() => { if (PARAM.get('modo')) aplicarVista(); window.__pronto = true; }, FOTO ? 1500 : 0));
+  esperarModelos().then(ok => setTimeout(() => { if (PARAM.get('modo')) aplicarVista(); window.__pronto = ok; window.__erroModelos = ok ? null : 'Tempo limite no carregamento de modelos'; }, FOTO ? 1500 : 0));
   window.__app = { oficinas, get ator() { return ator; }, get ator2() { return ator2; }, executar, escolherRobo, irPara, API, aprendiz, contarPecas, M, colocarSegundo, tirarSegundo };
   // ?teste=capacidades: roda todas as capacidades dos robôs e salva SAIDA\testes\capacidades.json.
   // Não grava nada no grafo (os pedidos /api/gep do teste são descartados) para não sujar o aprendizado do doug.
@@ -707,7 +721,10 @@ tela3d.addEventListener('click', ev => {
         r.total++;
         if (!AC[c]) { r.semAcao.push(`${id}/${c}`); continue; }
         const antes = (window.__erros || []).length;
-        await Promise.race([executar(ator, c), new Promise(ok => setTimeout(ok, 8000))]);
+        let temporizador;
+        const alvo = ator;
+        const terminou = await Promise.race([executar(alvo, c).then(() => true), new Promise(ok => { temporizador = setTimeout(() => ok(false), 8000); })]).finally(() => clearTimeout(temporizador));
+        if (!terminou) { alvo.cancelar(); r.erros.push(`${id}/${c}: tempo limite`); r.robos[id].erros++; }
         await new Promise(ok => setTimeout(ok, 200));
         const novos = (window.__erros || []).slice(antes);
         if (novos.length) { r.erros.push(...novos); r.robos[id].erros += novos.length; }

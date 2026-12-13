@@ -590,14 +590,15 @@ function bmo(v = 'bren') {
 // corpo 140 × 178 × 60 mm, placa da frente com janela de tela 109 × 65 mm, botões, letras BMO, tampa de trás, braços e pernas com pino.
 // Rostos: PNG do repositório be-more-agent (MIT). Lógica do agente: web/bmo_agente.js (porte do agent.py, MIT). Antes (17/11) eu tinha estimado
 // 150 × 190 mm pelos quadros do vídeo: 7% grande e com os botões fora do lugar; as posições abaixo vêm das medidas do STL real.
-// 06/12: tinta "spackle" do BMO do Bren Poly (a tinta fria deu textura de Super Nintendo, e ele manteve): grãos finos sem precisar de UV (hash da posição no mundo)
+// 06/12: tinta "spackle" do BMO do Bren Poly. 13/12: grãos ancorados à peça, não ao mundo; não deslizam quando o robô gira.
 function materialManchado(cor, plano = false) {
   const m = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.82, metalness: 0.0, flatShading: plano });
   m.onBeforeCompile = sh => {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPm = (modelMatrix * vec4(position, 1.0)).xyz;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPm = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPm;\nfloat hg(vec3 q){ return fract(sin(dot(floor(q), vec3(12.9898,78.233,37.719))) * 43758.5453); }')
       .replace('#include <color_fragment>', '#include <color_fragment>\n{ float g = hg(vPm * 1.6) * 0.6 + hg(vPm * 0.45) * 0.4; diffuseColor.rgb *= 0.90 + 0.18 * g; }');
   };
+  m.customProgramCacheKey = () => 'bmo-spackle-local-v2';
   return m;
 }
 function bmoOficial() {
@@ -614,12 +615,6 @@ function bmoOficial() {
   // normais suaves para os STL, o que arredondava visualmente a tampa e fazia
   // o BMO parecer "derretido". Flat shading preserva os planos e contornos do
   // Faceplate_BMO.stl sem substituir nem deformar o modelo oficial.
-  const plastFrente = c => {
-    const material = plast(c).clone();
-    material.flatShading = true;
-    material.needsUpdate = true;
-    return material;
-  };
   const TEAL = 0x2fb09b, AZUL = 0x2a93cc;
   const teal = materialManchado(TEAL);
   const corpo = add(R, pecaModelo(M('corpo'), teal), R.corpo, 1, { nome: 'Corpo (Body_BMO.stl)', imprimivel: true, material: 'PLA oca; lixa, massa, primer, tinta verde-água e verniz fosco', explode: [0, 0, -50], spec: '140 × 178 × 60 mm, 5 ventilações, furos do alto-falante, furos dos pinos e dos 16 ímãs' });

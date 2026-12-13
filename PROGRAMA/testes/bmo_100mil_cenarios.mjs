@@ -14,11 +14,11 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, '..');
 const modelo = path.join(raiz, 'web', 'modelos', 'bmo_oficial');
 const fonteRobo = fs.readFileSync(path.join(raiz, 'web', 'robos.js'), 'utf8');
-let total = 0;
+let total = 0, falhasReais = 0;
 const falhas = [];
 const conferir = (nome, cond) => {
   total++;
-  if (!cond && falhas.length < 30) falhas.push(`${total}: ${nome}`);
+  if (!cond) { falhasReais++; if (falhas.length < 30) falhas.push(`${total}: ${nome}`); }
 };
 let seed = 0xB0B02026;
 const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 0x100000000);
@@ -79,6 +79,6 @@ for (let i = 0; i < 10000; i++) {
   conferir(`montagem/hardware ${p}/${i}`, fs.existsSync(arquivo) && fs.statSync(arquivo).size > 100 && contrato.test(fonteRobo));
 }
 
-console.log(`BMO 100 mil: ${total - falhas.length} passaram, ${falhas.length} falharam, ${total} cenários executados.`);
+console.log(`BMO 100 mil: ${total - falhasReais} passaram, ${falhasReais} falharam, ${total} cenários executados.`);
 if (falhas.length) console.error(falhas.join('\n'));
-process.exit(falhas.length ? 1 : 0);
+process.exit(falhasReais ? 1 : 0);

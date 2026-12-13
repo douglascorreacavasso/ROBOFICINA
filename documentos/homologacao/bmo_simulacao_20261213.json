@@ -1,0 +1,135 @@
+{
+  "base": "43009e3cd8fa94ea267a0d8ed9472eb7833e29bb",
+  "simulacao": {
+    "before": {
+      "juntas": {
+        "ok": 4000,
+        "fail": 0
+      },
+      "entradas": {
+        "ok": 0,
+        "fail": 4000
+      },
+      "calibracao": {
+        "ok": 0,
+        "fail": 4000
+      },
+      "passo": {
+        "ok": 800,
+        "fail": 3200
+      },
+      "cancelamento": {
+        "ok": 0,
+        "fail": 4000
+      }
+    },
+    "after": {
+      "juntas": {
+        "ok": 4000,
+        "fail": 0
+      },
+      "entradas": {
+        "ok": 4000,
+        "fail": 0
+      },
+      "calibracao": {
+        "ok": 4000,
+        "fail": 0
+      },
+      "passo": {
+        "ok": 4000,
+        "fail": 0
+      },
+      "cancelamento": {
+        "ok": 4000,
+        "fail": 0
+      }
+    },
+    "casos_por_rodada": 20000,
+    "ambiente": "V8, Ator real, dependências gráficas substituídas; não física WebGL"
+  },
+  "abas": {
+    "nomes": [
+      "capacidades",
+      "conversa",
+      "emocoes",
+      "pecas",
+      "montagem",
+      "juntas",
+      "mesa",
+      "doxodo",
+      "criar",
+      "circuito",
+      "oficinas",
+      "imprimir",
+      "aprendizado",
+      "ajuda"
+    ],
+    "sem_handler": [],
+    "verificacao": "estática, não cliques"
+  },
+  "bmo": {
+    "regressao_100mil": {
+      "ok": 100000,
+      "fail": 0,
+      "ambiente": "V8, agente real, metadados de arquivos do GitHub substituem fs; não áudio/câmera reais"
+    },
+    "superficie": {
+      "partes": 13,
+      "indices_invalidos": 0,
+      "desvio_max_mm": 0.004006,
+      "placa_frente": {
+        "triangulos": 99935,
+        "degenerados": 11,
+        "faces_invertidas_plano_frontal": 3,
+        "arestas_abertas": 30,
+        "arestas_nao_manifold": 40,
+        "criterio": "coordenadas agrupadas a 0,0001 mm; exclui degenerados"
+      },
+      "corpo": {
+        "triangulos": 97326,
+        "degenerados": 0,
+        "arestas_abertas": 0,
+        "arestas_nao_manifold": 0
+      },
+      "letras": {
+        "arestas_abertas": 1,
+        "arestas_nao_manifold": 3
+      },
+      "perna_d": {
+        "arestas_nao_manifold": 1
+      },
+      "stl_origem": {
+        "triangulos": 101140,
+        "degenerados": 40,
+        "duplicados": 12,
+        "arestas_abertas": 6,
+        "arestas_nao_manifold": 71,
+        "orientacao": 18,
+        "criterio": "coordenadas exatas"
+      },
+      "reparo_experimental": {
+        "antes": {
+          "abertas": 5,
+          "nao_manifold": 43,
+          "orientacao": 0
+        },
+        "depois": {
+          "abertas": 38,
+          "nao_manifold": 24,
+          "orientacao": 9
+        },
+        "criterio": "coordenadas exatas; remoção de 25 faces, inversão de 3",
+        "aceito": false
+      },
+      "alteracao": "acabamento ancorado às coordenadas da peça; preserva flat shading e callbacks em raio-X/destaque. Geometria original mantida."
+    }
+  },
+  "pendencias": [
+    "Renderização WebGL das 14 abas e 15 robôs",
+    "Núcleo compartilhado _COMUM/_NUCLEO_ROBOS ausente",
+    "Homologação física, circuito e impressão",
+    "Reparo topológico do Faceplate, letras e perna direita",
+    "Comparação visual com fotos do BMO e validação de acabamento"
+  ]
+}
