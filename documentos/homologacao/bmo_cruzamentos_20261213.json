@@ -1358,5 +1358,198 @@
         }
       ]
     }
+  },
+  "varreduraBracos": {
+    "passo": 5,
+    "intervalo": [
+      -35,
+      35
+    ],
+    "pecas": {
+      "braco_e": [
+        {
+          "ang": -35,
+          "pares": 5562,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -30,
+          "pares": 5520,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -25,
+          "pares": 5347,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -20,
+          "pares": 5354,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -15,
+          "pares": 5503,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -10,
+          "pares": 5538,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -5,
+          "pares": 5386,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "pares": 5214,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 5,
+          "pares": 5358,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 10,
+          "pares": 5488,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "pares": 5453,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 20,
+          "pares": 5285,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "pares": 5335,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 30,
+          "pares": 5463,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 35,
+          "pares": 5519,
+          "cruzamentos": 0,
+          "completo": true
+        }
+      ],
+      "braco_d": [
+        {
+          "ang": -35,
+          "pares": 5401,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -30,
+          "pares": 5339,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -25,
+          "pares": 5181,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -20,
+          "pares": 5167,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -15,
+          "pares": 5313,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -10,
+          "pares": 5362,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": -5,
+          "pares": 5223,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "pares": 5065,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 5,
+          "pares": 5220,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 10,
+          "pares": 5319,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "pares": 5309,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 20,
+          "pares": 5186,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "pares": 5202,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 30,
+          "pares": 5314,
+          "cruzamentos": 0,
+          "completo": true
+        },
+        {
+          "ang": 35,
+          "pares": 5386,
+          "cruzamentos": 0,
+          "completo": true
+        }
+      ]
+    }
   }
 }
