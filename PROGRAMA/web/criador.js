@@ -151,9 +151,29 @@ export function aplicarPedido(p, texto) {
   return mud;
 }
 
+// Contrato do visor: rejeitar dados inválidos antes de enviar à GPU.
+export function validarVisorIA(visor, decodificar = atob) {
+  if (!visor || typeof visor !== 'object') throw Error('Visor ausente');
+  const ler = (s, T, max) => {
+    if (typeof s !== 'string' || !s.length || s.length > max) throw Error('Dados do visor ausentes ou excessivos');
+    const b = decodificar(s), u = new Uint8Array(b.length);
+    if (u.length % T.BYTES_PER_ELEMENT) throw Error('Alinhamento binário inválido');
+    for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return new T(u.buffer);
+  };
+  const posicoes = ler(visor.posicoes, Float32Array, 32000000);
+  const indices = ler(visor.indices, Uint32Array, 48000000);
+  if (posicoes.length < 9 || posicoes.length % 3 || indices.length < 3 || indices.length % 3) throw Error('Malha incompleta');
+  for (const v of posicoes) if (!Number.isFinite(v)) throw Error('Coordenada inválida');
+  for (const i of indices) if (i >= posicoes.length / 3) throw Error('Índice fora da malha');
+  const cores = visor.cores == null ? null : ler(visor.cores, Uint8Array, 8000000);
+  if (cores && cores.length !== posicoes.length) throw Error('Cores incompatíveis com os vértices');
+  return { posicoes, indices, cores };
+}
+
 export class Criador {
   constructor(ctx) { this.ctx = ctx; this.modo = 'replica'; this.p = { ...PADRAO }; this.img = null; this.analise = null; this.ep = null; }
-  sair() { this._pedidoImagem = (this._pedidoImagem || 0) + 1; }
+  sair() { this._cancelarIA(); this._pedidoImagem = (this._pedidoImagem || 0) + 1; }
   reconstruir(origem = 'do zero') {
     const R = roboParametrico({ ...this.p, origem });
     this.ator = this.ctx.colocarRobo(R);
@@ -161,6 +181,7 @@ export class Criador {
     return R;
   }
   render(painel) {
+    this._cancelarIA();
     this.painel = painel;
     const abas = `<div class="chips" style="margin-bottom:8px">${[['replica', '1. Réplica (dos vídeos)'], ['imagem', '2. Clone por imagem'], ['zero', '3. Do zero']].map(([k, n]) => `<span class="chip ${this.modo === k ? 'on' : ''}" data-modo="${k}">${n}</span>`).join('')}</div>`;
     let corpo = '';
@@ -183,41 +204,78 @@ export class Criador {
   }
   // Opção nova (20/11): forma 3D da foto pelo MOTOR 3D aberto (serviço local 127.0.0.1:8851). Não mexe no robô montado:
   // a malha aparece AO LADO, com cor, e com links para baixar GLB/STL. O clone por medidas continua igual.
+  _cancelarIA() {
+    this._controleIA?.abort();
+    this._controleIA = null;
+  }
   async _formaIA(painel) {
-    const msg = painel.querySelector('#msgIA');
+    const msg = painel.querySelector('#msgIA'), botao = painel.querySelector('#bIA');
+    if (!msg) return;
     if (!this.img) { msg.textContent = 'Escolha a foto primeiro.'; return; }
+    this._cancelarIA();
+    const controle = new AbortController();
+    this._controleIA = controle;
+    const fonte = this.img;
+    const atual = () => this._controleIA === controle && this.img === fonte && msg.isConnected && !controle.signal.aborted;
     const MOTOR = 'http://127.0.0.1:8851';
-    const cv = document.createElement('canvas'); cv.width = this.img.img.naturalWidth; cv.height = this.img.img.naturalHeight;
-    cv.getContext('2d').drawImage(this.img.img, 0, 0);
-    msg.textContent = 'Motor 3D local trabalhando (1 a 4 minutos)...';
+    const limite = setTimeout(() => controle.abort(), 300000);
+    const json = async (url, opts = {}) => {
+      const r = await fetch(url, { ...opts, signal: controle.signal });
+      if (!r.ok) throw Error('HTTP ' + r.status);
+      return r.json();
+    };
+    const esperar = () => new Promise((ok, fail) => {
+      if (controle.signal.aborted) { fail(Error('Cancelado')); return; }
+      const cancelar = () => { clearTimeout(t); fail(Error('Cancelado')); };
+      const t = setTimeout(() => { controle.signal.removeEventListener('abort', cancelar); ok(); }, 2000);
+      controle.signal.addEventListener('abort', cancelar, { once: true });
+    });
+    if (botao) botao.disabled = true;
+    msg.textContent = 'Motor 3D local trabalhando...';
     try {
-      const r0 = await fetch(MOTOR + '/api/gerar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const img = fonte.img, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) throw Error('Dimensões inválidas');
+      const escala = Math.min(1, 2048 / Math.max(w, h));
+      const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * escala)); cv.height = Math.max(1, Math.round(h * escala));
+      const ctx = cv.getContext('2d'); if (!ctx) throw Error('Canvas indisponível');
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      const { tarefa, erro } = await json(MOTOR + '/api/gerar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ imagem: cv.toDataURL('image/png'), altura_mm: Math.round(this.p.alturaCabeca + (this.p.corpoAltura || 0) + 20), nome: 'roboficina_ia' }) });
-      const { tarefa, erro } = await r0.json(); if (!tarefa) throw new Error(erro || 'o motor recusou o pedido');
+      if (!atual()) return;
+      if (!tarefa) throw Error(erro || 'o motor recusou o pedido');
       let t;
       for (;;) {
-        await new Promise(ok => setTimeout(ok, 2000));
-        t = await (await fetch(MOTOR + '/api/tarefa?id=' + tarefa)).json();
+        await esperar(); if (!atual()) return;
+        t = await json(MOTOR + '/api/tarefa?id=' + encodeURIComponent(tarefa));
+        if (!atual()) return;
         if (t.estado === 'pronto' || t.estado === 'erro') break;
-        msg.textContent = `Motor 3D local: ${(t.passos || []).slice(-1)[0] || 'na fila'} (${t.segundos} s)`;
+        msg.textContent = 'Motor 3D local: ' + (Array.isArray(t.passos) ? t.passos.slice(-1)[0] || 'na fila' : 'na fila');
       }
-      if (t.estado === 'erro') throw new Error(t.erro);
-      const b64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+      if (t.estado === 'erro') throw Error(t.erro || 'falha no motor');
+      const v = validarVisorIA(t.visor);
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(b64(t.visor.posicoes, Float32Array), 3));
-      g.setIndex(new THREE.BufferAttribute(b64(t.visor.indices, Uint32Array), 1));
-      if (t.visor.cores) g.setAttribute('color', new THREE.BufferAttribute(b64(t.visor.cores, Uint8Array), 3, true));
+      g.setAttribute('position', new THREE.BufferAttribute(v.posicoes, 3));
+      g.setIndex(new THREE.BufferAttribute(v.indices, 1));
+      if (v.cores) g.setAttribute('color', new THREE.BufferAttribute(v.cores, 3, true));
       g.computeVertexNormals();
-      if (this.malhaIA) { this.ctx.M.cena.remove(this.malhaIA); this.malhaIA.geometry.dispose(); }
-      this.malhaIA = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: !!t.visor.cores, color: t.visor.cores ? 0xffffff : 0xcfd3da, roughness: 0.6 }));
-      this.malhaIA.position.set(160, 0, 40); this.malhaIA.castShadow = true; this.malhaIA.name = 'forma_ia';
-      this.ctx.M.cena.add(this.malhaIA);
-      const im = t.impressao || {};
-      const lk = Object.entries(t.arquivos || {}).map(([k, v]) => `<a href="${MOTOR + v}" download>${k.toUpperCase()}</a>`).join(' · ');
-      msg.innerHTML = `Forma pronta (ao lado do robô). ${im.imprimivel ? 'Fechada e pronta para imprimir.' : 'Precisa de ajuste para imprimir.'} A parte de trás foi inventada pelo modelo. Baixar: ${lk}`;
+      const nova = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: !!v.cores, color: v.cores ? 0xffffff : 0xcfd3da, roughness: 0.6 }));
+      nova.position.set(160, 0, 40); nova.castShadow = true; nova.name = 'forma_ia';
+      this.ctx.M.cena.add(nova);
+      if (this.malhaIA) { this.ctx.M.cena.remove(this.malhaIA); this.malhaIA.geometry.dispose(); this.malhaIA.material.dispose(); }
+      this.malhaIA = nova;
+      msg.textContent = 'Forma pronta (ao lado do robô). ' + (t.impressao?.imprimivel ? 'Motor informa malha fechada; fabricação ainda requer validação.' : 'Precisa de ajuste para imprimir.') + ' A parte de trás foi estimada pelo modelo. Baixar: ';
+      for (const [k, valor] of Object.entries(t.arquivos || {})) {
+        if (typeof valor !== 'string') continue;
+        let url; try { url = new URL(valor, MOTOR); } catch { continue; }
+        if (url.origin !== MOTOR || url.username || url.password) continue;
+        const a = document.createElement('a'); a.href = url.href; a.download = ''; a.textContent = k.toUpperCase(); msg.append(a, ' · ');
+      }
       if (this.ep) this.ctx.aprendiz.nota(this.ep, 0, 'forma 3D pela IA local', 'uso_programa');
     } catch (e) {
-      msg.textContent = 'Motor 3D local não respondeu (' + e.message + '). Abra E:\\MOTOR_3D_ABERTO\\INICIAR_MOTOR3D.bat e tente de novo.';
+      if (this._controleIA === controle && this.img === fonte && msg.isConnected) msg.textContent = controle.signal.aborted ? 'Tempo limite do motor 3D atingido.' : 'Motor 3D local: ' + e.message;
+    } finally {
+      clearTimeout(limite);
+      if (this._controleIA === controle) { this._controleIA = null; if (botao?.isConnected) botao.disabled = false; }
     }
   }
   _ajustes() {
@@ -243,6 +301,7 @@ export class Criador {
     };
   }
   _clonar(img, url, nome) {
+    this._cancelarIA();
     if (this.img?.url && this.img.url !== url) URL.revokeObjectURL(this.img.url);
     this.img = { img, url, nome }; this.analise = null;
     const a = analisarImagem(img);
