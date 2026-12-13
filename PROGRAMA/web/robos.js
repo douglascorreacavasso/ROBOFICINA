@@ -5,6 +5,7 @@
 // mini WALL-E do HVT Lab) e quadros dos vídeos (REFERENCIAS\quadros). O que não é público (peças internas dos robôs
 // comerciais) está marcado como "proposta ROBOFICINA" na lista de materiais: é a nossa forma de construir igual.
 import * as THREE from 'three';
+import { apoioBMO } from './bmo_apoio.js';
 import { Rosto } from '/nucleo/rosto.js';
 import { CORES, mat, peca, caixa, cilindro, esfera, torno, grupo, pos, rot, parafuso, porca, ima, engrenagem, placa, servo,
   motorN20, bateriaLipo, altoFalante, camera, tela, fioCurvo, tubo, barra, esteira, rodaDentada, barraPinos, pecaModelo, pendentes, correnteRolos, catraca, pelucia } from '/nucleo/pecas.js';
@@ -610,6 +611,7 @@ function bmoOficial() {
     resumo: 'BMO de Hora de Aventura como agente de IA que roda 100% local num Raspberry Pi 5: caixa impressa em 3D com frente presa por 16 ímãs, tela 5", câmera, microfone e alto-falante USB, botões de videogame numa placa própria com Feather 32u4. Palavra de despertar, Whisper, Gemma 3 e Moondream (Ollama), voz Piper. Nesta versão: braços e pernas com servo.',
     licenca: 'código do agente: MIT (brenpoly). Caixa, STL e PCB: CC BY-NC (Printables; o README do GitHub diz BY-NC-SA 4.0): só uso não comercial e com crédito. Personagem BMO © Cartoon Network / Warner Bros. Discovery (projeto de fã).',
   });
+  R.apoioMesa = () => apoioBMO(R.juntas);
   const M = n => `/modelos/bmo_oficial/${n}.visor.json`;
   const plast = c => mat(c, { rugosidade: 0.72 });
   // A placa frontal é uma peça rígida e plana. O carregador comum calcula
