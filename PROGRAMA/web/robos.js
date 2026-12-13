@@ -604,7 +604,8 @@ function materialManchado(cor, plano = false) {
 function bmoOficial() {
   const R = novoRobo('bmo', {
     nome: 'BMO (Bren Poly — modelo aberto)', fabricante: 'Bren Poly (projeto aberto: STL, PCB e código)', tipo: 'caseiro',
-    medidas: { l: 140, p: 64, a: 187, peso: 780, fonte: 'STL do criador (Printables 1582055): corpo 140 × 178 × 60 mm + placa da frente 16,5 mm; 187 mm com as pernas' },
+    medidas: { l: 140, p: 64, a: 187, peso: 780, fonte: 'STL do criador (Printables 1582055): largura e profundidade nominais da carcaça; altura com pernas; peso estimado' },
+    envelope: { l: 221.4, p: 85.51, a: 186.98, fonte: 'Limites das 13 malhas oficiais em pose neutra (_medidas.json), sem eletrônica adicional ou movimento' },
     locomocao: 'fixo', estiloRosto: 'bmo_oficial', voz: 'bmo', personalidade: 'brincalhao',
     resumo: 'BMO de Hora de Aventura como agente de IA que roda 100% local num Raspberry Pi 5: caixa impressa em 3D com frente presa por 16 ímãs, tela 5", câmera, microfone e alto-falante USB, botões de videogame numa placa própria com Feather 32u4. Palavra de despertar, Whisper, Gemma 3 e Moondream (Ollama), voz Piper. Nesta versão: braços e pernas com servo.',
     licenca: 'código do agente: MIT (brenpoly). Caixa, STL e PCB: CC BY-NC (Printables; o README do GitHub diz BY-NC-SA 4.0): só uso não comercial e com crédito. Personagem BMO © Cartoon Network / Warner Bros. Discovery (projeto de fã).',
