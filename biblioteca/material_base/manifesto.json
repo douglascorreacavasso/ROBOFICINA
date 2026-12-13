@@ -120,7 +120,9 @@
       "ref": "bee6f0a94e0e27786f6bc21aee3c775849fb50fd",
       "licenca_indice": "MIT",
       "uso": "CPU AVR",
-      "integrado": false
+      "integrado": false,
+      "estado_integracao": "parcial: GPIO digital via adaptador UnoDigital",
+      "arquivos_originais_publicados": 22
     },
     {
       "upstream": "wokwi/wokwi-elements",
@@ -283,5 +285,32 @@
   "arquivos_incompletos_detalhes": [
     "cyrcaleb_BMO/BMO-main/MP3 & MP4 Files/calcTrim.mp4",
     "dorianborian__sesame-robot/.../hardware/pcb/distro-v3.1/assets/Schematic_Sesame-Distro-Board-V3_2026-05-30.png"
-  ]
+  ],
+  "importacao_incremental": {
+    "data": "2026-12-13",
+    "upstream": "wokwi/avr8js",
+    "ref": "bee6f0a94e0e27786f6bc21aee3c775849fb50fd",
+    "arquivos_snapshot": 68,
+    "arquivos_originais_publicados": 22,
+    "pendentes_snapshot": 46,
+    "escopo": "Fontes de execução, licença MIT e configurações/documentação; integração digital inicial, não simulador completo.",
+    "commits": [
+      "8fad8ee96a7eb887169173b753af34cf01fa1ca3",
+      "c0251e390d670efc0e818085d41d60de2aa80d6b",
+      "603b5d46de3c4e09bd7d285fb204ff56d49fc5ce",
+      "4a4ad72bfdfc41c329c5c666197d41d4bf6d5bf4",
+      "142fe12c2821e21d094b8c909cd25f12f0371991"
+    ],
+    "teste_local": {
+      "compilacao": "ok",
+      "primeira_execucao": {
+        "ok": 5,
+        "falhas": 1
+      },
+      "segunda_execucao": {
+        "ok": 6,
+        "falhas": 0
+      }
+    }
+  }
 }
