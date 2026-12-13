@@ -13,6 +13,35 @@ import { pendentes } from '/nucleo/pecas.js';
 import { CIRCUITOS, svgCircuito, textoCircuito, conferirPinos } from './circuitos.js';
 import { Oficinas } from './oficinas.js';
 import { AgenteBMO, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
+// Confere estrutura e números do STL ASCII antes de gravar; não certifica topologia.
+function conferirSTLAscii(stl, esperado) {
+  if (typeof stl !== 'string' || !Number.isSafeInteger(esperado) || esperado <= 0) throw Error('STL ou quantidade de faces inválida');
+  const linhas=stl.trim().split(/\r?\n/);
+  if (!/^solid(?:\s|$)/.test(linhas[0]) || !/^endsolid(?:\s|$)/.test(linhas.at(-1))) throw Error('Cabeçalho ou fechamento STL inválido');
+  const vetor=(linha,prefixo)=>{
+    const t=linha.trim().split(/\s+/);
+    if(t.length!==prefixo.length+3||prefixo.some((v,i)=>v!==t[i]))throw Error('Registro STL inválido');
+    const vals=t.slice(prefixo.length);
+    if(vals.some(v=>!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(v)))throw Error('Coordenada STL inválida');
+    const p=vals.map(Number);
+    if(!p.every(Number.isFinite))throw Error('Valor STL não finito');
+    return p;
+  };
+  let faces=0,degeneradas=0;
+  for(let i=1;i<linhas.length-1;i+=7){
+    if(i+6>=linhas.length-1)throw Error('Face STL incompleta');
+    vetor(linhas[i],['facet','normal']);
+    if(linhas[i+1].trim()!=='outer loop'||linhas[i+5].trim()!=='endloop'||linhas[i+6].trim()!=='endfacet')throw Error('Estrutura da face STL inválida');
+    const [a,b,c]=[2,3,4].map(j=>vetor(linhas[i+j],['vertex']));
+    const u=b.map((v,k)=>v-a[k]),v=c.map((v,k)=>v-a[k]);
+    const area2=Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]);
+    if(!Number.isFinite(area2))throw Error('Área STL não finita');
+    if(area2<=1e-12)degeneradas++;
+    faces++;
+  }
+  if(faces!==esperado)throw Error('Quantidade de faces STL divergente');
+  return {faces,degeneradas};
+}
 // Seleção de exportação: defeitos conhecidos exigem autorização de diagnóstico.
 function selecionarPecasSTL(imp, controles, diagnostico = false) {
   return controles.filter(c => c.checked && !c.disabled && /^\d+$/.test(c.dataset.stl)).map(c => imp[Number(c.dataset.stl)]).filter(obj => obj?.userData?.peca && (!obj.userData.peca.auditoriaSTL || diagnostico === true));
@@ -529,24 +558,46 @@ function renderPainel() {
     if (liberarDiagnostico) liberarDiagnostico.onchange = () => {
       p.querySelectorAll('[data-stl]').forEach(c => { if (imp[+c.dataset.stl]?.userData.peca.auditoriaSTL) { c.disabled = !liberarDiagnostico.checked; if (c.disabled) c.checked = false; } });
     };
-    $('#bStl').onclick = async () => {
-      const alvo = ator, L = $('#logStl'); L.textContent = 'Verificando modelos 3D…';
-      if (!await esperarModelos()) { L.textContent = 'Modelos ainda não carregados. Não exportado.'; return; }
-      if (ator !== alvo || abaAtual !== 'imprimir' || !L.isConnected) return;
-      const ex = new STLExporter(); L.textContent = '';
-      const marcados = selecionarPecasSTL(imp, [...p.querySelectorAll('[data-stl]')], !!liberarDiagnostico?.checked);
-      let n = 0;
-      for (const [i, obj] of marcados.entries()) {
-        if (ator !== alvo || !L.isConnected) break;
-        if (obj.userData.peca.auditoriaSTL && !liberarDiagnostico?.checked) { L.textContent += 'Diagnóstico não autorizado: ' + obj.userData.peca.nome + '\n'; continue; }
-        let triangulos = 0; obj.traverse(o => { if (o.isMesh && o.geometry?.attributes?.position) triangulos += Math.floor((o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3); });
-        if (!triangulos) { L.textContent += `ERRO: peça sem malha carregada (${obj.userData.peca.nome})\n`; continue; }
-        const g = new THREE.Group(); const copia = obj.clone(true); copia.position.set(0, 0, 0); copia.rotation.set(0, 0, 0); copia.updateMatrixWorld(true); g.add(copia);
-        const stl = ex.parse(g, { binary: false });
-        const nome = `${obj.userData.peca.auditoriaSTL ? 'STL_diagnostico' : 'STL'}/${R.id}/${String(i + 1).padStart(2, '0')}_${obj.userData.peca.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 50)}.stl`;
-        try { const r = await api('/api/salvar', { caminho: nome, texto: stl }); n++; L.textContent += `ok  ${r.salvo} (${Math.round(r.bytes / 1024)} KB)\n`; } catch (e) { L.textContent += `ERRO ${nome}: ${e.message}\n`; }
-      }
-      log(`${n} STL salvos`);
+    const botaoStl = $('#bStl');
+    botaoStl.onclick = async () => {
+      if (botaoStl.disabled) return;
+      const alvo = ator, L = $('#logStl'); botaoStl.disabled = true;
+      const atual = () => ator === alvo && abaAtual === 'imprimir' && L.isConnected;
+      try {
+        L.textContent = 'Verificando modelos 3D…';
+        if (!await esperarModelos()) { if(atual()) L.textContent = 'Modelos ainda não carregados. Não exportado.'; return; }
+        if (!atual()) return;
+        const ex = new STLExporter(); L.textContent = '';
+        const marcados = selecionarPecasSTL(imp, [...p.querySelectorAll('[data-stl]')], !!liberarDiagnostico?.checked);
+        let n = 0, erros = 0;
+        if (!marcados.length) { L.textContent = 'Nenhuma peça selecionada.'; return; }
+        for (const obj of marcados) {
+          if (!atual()) break;
+          const peca = obj.userData.peca;
+          if (peca.auditoriaSTL && !liberarDiagnostico?.checked) { L.textContent += 'Diagnóstico não autorizado: ' + peca.nome + '\n'; continue; }
+          try {
+            let triangulos = 0;
+            obj.traverse(o => {
+              if (!o.isMesh) return;
+              const pos = o.geometry?.attributes?.position;
+              if (!pos || pos.itemSize !== 3) throw Error('Posições da malha ausentes');
+              const count = o.geometry.index?.count ?? pos.count;
+              if (!Number.isSafeInteger(count) || count < 3 || count % 3) throw Error('Contagem de vértices/índices inválida');
+              triangulos += count / 3;
+            });
+            if (!triangulos) throw Error('Peça sem malha carregada');
+            const g = new THREE.Group(), copia = obj.clone(true);
+            copia.position.set(0, 0, 0); copia.rotation.set(0, 0, 0); g.add(copia); g.updateMatrixWorld(true);
+            const stl = ex.parse(g, { binary: false }), auditoria = conferirSTLAscii(stl, triangulos);
+            const nome = `${peca.auditoriaSTL ? 'STL_diagnostico' : 'STL'}/${R.id}/${String(imp.indexOf(obj) + 1).padStart(2, '0')}_${peca.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 50)}.stl`;
+            if (auditoria.degeneradas) L.textContent += `AVISO: ${peca.nome}: ${auditoria.degeneradas} faces degeneradas; revisar antes de fabricar.\n`;
+            const r = await api('/api/salvar', { caminho: nome, texto: stl }); n++;
+            if(atual()) L.textContent += `ok  ${r.salvo} (${Math.round(r.bytes / 1024)} KB)\n`;
+          } catch(e) { erros++; if(atual()) L.textContent += `ERRO ${peca.nome}: ${e.message}\n`; }
+        }
+        log(`${n} STL salvos; ${erros} erros`);
+      } catch(e) { if(atual()) L.textContent += 'Erro na exportação: ' + e.message; }
+      finally { if(botaoStl.isConnected) botaoStl.disabled = false; }
     };
     $('#bManual').onclick = async () => { const md = gerarManual(R); try { const r = await api('/api/salvar', { caminho: `manuais/MANUAL_${R.id}.md`, texto: md }); $('#logStl').textContent = 'manual salvo em ' + r.salvo; } catch (e) { $('#logStl').textContent = 'erro: ' + e.message; } };
     $('#bPasta').onclick = () => api('/api/abrir_pasta', { qual: 'saida' });
@@ -607,7 +658,7 @@ function gerarManual(R) {
     lista.map(x => `| ${x.qtd} | ${x.nome} | ${x.categoria} | ${x.spec || ''} | ${x.imprimivel ? 'sim' : ''} |`).join('\n') +
     `\n\nItens com "proposta" são peças que o fabricante não divulga; a ROBOFICINA indica como construir igual.\n\n## Passo a passo\n\n` + R.passos.map(([t, d], i) => `${i + 1}. **${t}.** ${d}`).join('\n') +
     (CIRCUITOS[R.id] ? '\n\n## Circuito pino a pino e lógica de estados\n\n```\n' + textoCircuito(R.id) + '\n```' : '') +
-    `\n\n## Capacidades (vídeos)\n\n` + R.capacidades.map(([, n, f]) => `- ${n} (fonte: ${f})`).join('\n') + `\n\n## Impressão 3D\n\nPeças ocas prontas (feitas pelo SCAN3D): ${R.id === 'walle' ? 'nenhuma (estrutura de fio de latão)' : 'PROGRAMA\\SAIDA\\STL_impressao\\' + pastaStl(R.id)}. Também dá para exportar pela aba Impressão 3D. PLA, bico 0,4 mm, camada 0,16 mm, 3 paredes, 20% giroide.\n`;
+    `\n\n## Capacidades (vídeos)\n\n` + R.capacidades.map(([, n, f]) => `- ${n} (fonte: ${f})`).join('\n') + `\n\n## Impressão 3D\n\nArquivos de referência (não homologados para fabricação): ${R.id === 'walle' ? 'nenhuma (estrutura de fio de latão)' : 'PROGRAMA\\SAIDA\\STL_impressao\\' + pastaStl(R.id)}. Também dá para exportar pela aba Impressão 3D. Valide a topologia, as dimensões e os encaixes antes de fabricar.\n\n${R.pecas.filter(o => o.userData.peca?.auditoriaSTL).map(o => '- ' + o.userData.peca.nome + ': ' + o.userData.peca.auditoriaSTL).join('\n')}\n\nAjustes sugeridos: PLA, bico 0,4 mm, camada 0,16 mm, 3 paredes, 20% giroide.\n`;
 }
 
 // ------------------------------------------------------------ lateral e botões
