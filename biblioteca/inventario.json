@@ -1,0 +1,215 @@
+{
+  "origem": "ORIGEM_D_MY_AI.rar",
+  "prefixo": "ORIGEM_D_MY_AI/ROBO CORPO  IMAGENS/",
+  "sha256": "dc4710b0bfb1ea59b7de0ae602352d6eebe8139a617177ff2690447eb52412f7",
+  "bytes_compactados": 446990005,
+  "arquivos": 2296,
+  "diretorios": 39,
+  "bytes_descompactados": 460842994,
+  "extensoes": {
+    "jpg": 2255,
+    "webp": 23,
+    "png": 9,
+    "mp4": 7,
+    "gif": 1,
+    "jpeg": 1
+  },
+  "duplicatas_exatas_sha256": 0,
+  "erros_leitura": 0,
+  "licencas": "nao verificadas",
+  "midia_publicada": false,
+  "grupos": [
+    {
+      "pasta": "(raiz)",
+      "arquivos": 157,
+      "bytes": 32565279,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ANIMAIS/BALEIA",
+      "arquivos": 4,
+      "bytes": 804517,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ANIMAIS/Cavalo",
+      "arquivos": 30,
+      "bytes": 6044296,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ANIMAIS/LOBO + CACHORRO + GATO",
+      "arquivos": 28,
+      "bytes": 5876213,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ANIMAIS/MACACO",
+      "arquivos": 9,
+      "bytes": 2156387,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ANIMAIS/OUTROS ANIMAIS",
+      "arquivos": 17,
+      "bytes": 3437780,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ANIMAIS/PORCO",
+      "arquivos": 12,
+      "bytes": 2272473,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ANIMAIS/TUBARAM",
+      "arquivos": 13,
+      "bytes": 2535025,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ARDUINO",
+      "arquivos": 7,
+      "bytes": 1690785,
+      "prioritaria": false
+    },
+    {
+      "pasta": "CRIATIVO/Robos criativos",
+      "arquivos": 413,
+      "bytes": 86557913,
+      "prioritaria": false
+    },
+    {
+      "pasta": "INSETOS/ABELHA",
+      "arquivos": 179,
+      "bytes": 36000781,
+      "prioritaria": false
+    },
+    {
+      "pasta": "INSETOS/ARANHA",
+      "arquivos": 39,
+      "bytes": 7908482,
+      "prioritaria": false
+    },
+    {
+      "pasta": "INSETOS/BEZOURO",
+      "arquivos": 39,
+      "bytes": 7591616,
+      "prioritaria": false
+    },
+    {
+      "pasta": "INSETOS/BORBOLETA",
+      "arquivos": 12,
+      "bytes": 2491595,
+      "prioritaria": false
+    },
+    {
+      "pasta": "INSETOS/LOUVA DEUS",
+      "arquivos": 21,
+      "bytes": 4056080,
+      "prioritaria": false
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/ANIMAL",
+      "arquivos": 14,
+      "bytes": 820563,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/CAVEIRA",
+      "arquivos": 3,
+      "bytes": 43792,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/DRONE",
+      "arquivos": 9,
+      "bytes": 212244,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/ESTERIA",
+      "arquivos": 9,
+      "bytes": 554023,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/FOCO",
+      "arquivos": 6,
+      "bytes": 276633,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/FOCO/Braço",
+      "arquivos": 19,
+      "bytes": 2622158,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/FOCO/MINI ROBO",
+      "arquivos": 10,
+      "bytes": 1062047,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/Mao + BRAÇO",
+      "arquivos": 79,
+      "bytes": 11834690,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/OUTROS",
+      "arquivos": 8,
+      "bytes": 164906,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/OVO",
+      "arquivos": 4,
+      "bytes": 226062,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/PERNAS",
+      "arquivos": 88,
+      "bytes": 4265074,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/ROBO",
+      "arquivos": 67,
+      "bytes": 3602006,
+      "prioritaria": true
+    },
+    {
+      "pasta": "O PRINCIPAL - ANALISAR E PROCESSAR/SOL",
+      "arquivos": 9,
+      "bytes": 234421,
+      "prioritaria": true
+    },
+    {
+      "pasta": "OUTROS",
+      "arquivos": 135,
+      "bytes": 52655769,
+      "prioritaria": false
+    },
+    {
+      "pasta": "Ovo",
+      "arquivos": 56,
+      "bytes": 9870679,
+      "prioritaria": false
+    },
+    {
+      "pasta": "ROBO",
+      "arquivos": 720,
+      "bytes": 156986997,
+      "prioritaria": false
+    },
+    {
+      "pasta": "Sol e Lua",
+      "arquivos": 80,
+      "bytes": 13421708,
+      "prioritaria": false
+    }
+  ]
+}
