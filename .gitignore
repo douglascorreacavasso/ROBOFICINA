@@ -1,0 +1,4 @@
+/biblioteca/originais/
+/biblioteca/local/
+*.rar
+__pycache__/
