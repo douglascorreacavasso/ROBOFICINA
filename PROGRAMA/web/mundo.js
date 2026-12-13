@@ -122,7 +122,7 @@ export class Ator {
     J.alvo = THREE.MathUtils.clamp(THREE.MathUtils.degToRad(graus), J.min, J.max); return true;
   }
   zerar() { for (const J of Object.values(this.R.juntas)) J.alvo = THREE.MathUtils.clamp(0, J.min, J.max); }
-  cancelar() { this.token++; this.alvo = null; this.andando = 0; this.ocupado = false; }
+  cancelar() { this.token++; this._pedidoAndar = null; this.alvo = null; this.andando = 0; this.ocupado = false; }
   async esperar(ms, token = this.token) {
     const fim = performance.now() + ms;
     while (performance.now() < fim) { if (token !== this.token) throw new Cancelado(); await new Promise(r => setTimeout(r, Math.min(50, fim - performance.now()))); }
@@ -141,22 +141,31 @@ export class Ator {
     return this.voz.falar(texto, { emocao: emocao || 'neutro', ...opcoes });
   }
   andarPara(x, z, token = this.token) {
-    if (!this.velMax || !Number.isFinite(x) || !Number.isFinite(z)) return Promise.resolve(false);
-    this.alvo = new THREE.Vector2(x, z);
+    if (token !== this.token) return Promise.reject(new Cancelado());
+    if (!Number.isFinite(this.velMax) || this.velMax <= 0 || !Number.isFinite(x) || !Number.isFinite(z)) return Promise.resolve(false);
+    const destino = new THREE.Vector2(x, z);
+    const pedido = { destino, chegou: false };
+    this._pedidoAndar = pedido; this.alvo = destino;
+    const fim = performance.now() + 120000;
     return new Promise((res, rej) => {
       const chk = () => {
         if (token !== this.token) return rej(new Cancelado());
-        if (!this.alvo) return res(this._chegou !== false);
+        if (this._pedidoAndar !== pedido) return res(false);
+        if (this.alvo !== destino) { this._pedidoAndar = null; return res(pedido.chegou); }
+        if (performance.now() >= fim) { this._pedidoAndar = null; this.alvo = null; this.andando = 0; this._chegou = false; return res(false); }
         setTimeout(chk, 50);
       };
       this._chegou = true; chk();
     });
   }
   async girar(graus, token = this.token) {
+    if (token !== this.token) throw new Cancelado();
+    if (!Number.isFinite(graus) || Math.abs(graus) > 3600 || !Number.isFinite(this.ang)) return false;
     const alvo = this.ang + THREE.MathUtils.degToRad(graus), passos = Math.max(1, Math.round(Math.abs(graus) / 6));
     const ini = this.ang;
-    for (let i = 1; i <= passos; i++) { this.ang = ini + (alvo - ini) * i / passos; this.andando = 0.6; await this.esperar(this.R.locomocao === 'pernas' ? 60 : 25, token); }
-    this.andando = 0;
+    for (let i = 1; i <= passos; i++) { if (token !== this.token) throw new Cancelado(); this.ang = ini + (alvo - ini) * i / passos; this.andando = 0.6; await this.esperar(this.R.locomocao === 'pernas' ? 60 : 25, token); }
+    if (token !== this.token) throw new Cancelado();
+    this.andando = 0; return true;
   }
   frente(dist) { return new THREE.Vector2(this.pos.x + Math.sin(this.ang) * dist, this.pos.y + Math.cos(this.ang) * dist); }
   aplicarPosicao() {
@@ -180,7 +189,7 @@ export class Ator {
     // locomoção
     if (this.alvo && this.velMax) {
       const d = new THREE.Vector2().subVectors(this.alvo, this.pos), dist = d.length();
-      if (dist < 4) { this.alvo = null; this.andando = 0; }
+      if (dist < 4) { if (this._pedidoAndar?.destino === this.alvo) this._pedidoAndar.chegou = true; this._chegou = true; this.alvo = null; this.andando = 0; }
       else {
         const angAlvo = Math.atan2(d.x, d.y);
         let da = angAlvo - this.ang; da = Math.atan2(Math.sin(da), Math.cos(da));
