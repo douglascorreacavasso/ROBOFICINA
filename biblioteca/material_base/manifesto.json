@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "origem": "MATERIAL_BASE.part1.rar + part2 + part3",
+  "data": "2026-12-13",
+  "status": "recuperacao_parcial",
+  "volumes": [
+    {
+      "parte": 1,
+      "bytes_lidos": 274219008,
+      "arquivos_ok": 1170
+    },
+    {
+      "parte": 2,
+      "bytes_lidos": 288931840,
+      "arquivos_ok": 11333
+    },
+    {
+      "parte": 3,
+      "bytes_lidos": 203985062,
+      "arquivos_ok": 2741
+    }
+  ],
+  "total_arquivos_ok": 14679,
+  "total_bytes_ok": 1083129226,
+  "arquivos_incompletos": 2,
+  "integridade": "SHA-256 por arquivo extraído; erros CRC/truncamento nos volumes 1 e 2; parte 3 chegou ao fim; não implica completude global",
+  "grupos": {
+    "bmo_brenpoly": 61,
+    "guias_web": 10,
+    "modelos_3d_reais": 559,
+    "mundo_simulado_3d_cad": 5299,
+    "oficina_arduino": 3763,
+    "oficina_programacao_falas": 1966,
+    "robos_completos": 3019,
+    "documentos_origem": 2
+  },
+  "referencias": [
+    {
+      "upstream": "dimforge/rapier.js",
+      "url": "https://github.com/dimforge/rapier.js",
+      "pasta": "mundo_simulado_3d_cad",
+      "arquivos_ok": 180,
+      "ref": "9f638c5384c282a8abd22515973ac7c82ccfbc43",
+      "licenca_indice": "Apache-2.0",
+      "uso": "física interativa",
+      "integrado": false
+    },
+    {
+      "upstream": "gkjohnson/urdf-loaders",
+      "url": "https://github.com/gkjohnson/urdf-loaders",
+      "pasta": "mundo_simulado_3d_cad",
+      "arquivos_ok": 235,
+      "ref": "c8c25c8cf6fcb84929b9a03ff866139a8a1e2a01",
+      "licenca_indice": "Apache-2.0",
+      "uso": "URDF",
+      "integrado": false
+    },
+    {
+      "upstream": "google-deepmind/mujoco",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "pasta": "mundo_simulado_3d_cad",
+      "arquivos_ok": 2436,
+      "ref": "b14a03e95ee28495d0c54b76109ff815e66b3775",
+      "licenca_indice": "Apache-2.0",
+      "uso": "dinâmica robótica",
+      "integrado": false
+    },
+    {
+      "upstream": "jscad/OpenJSCAD.org",
+      "url": "https://github.com/jscad/OpenJSCAD.org",
+      "pasta": "mundo_simulado_3d_cad",
+      "arquivos_ok": 2013,
+      "ref": "720f3688312ed3bad1702fe83906be153b8ab8fc",
+      "licenca_indice": "MIT",
+      "uso": "geometria paramétrica",
+      "integrado": false
+    },
+    {
+      "upstream": "sgenoud/replicad",
+      "url": "https://github.com/sgenoud/replicad",
+      "pasta": "mundo_simulado_3d_cad",
+      "arquivos_ok": 435,
+      "ref": "5e4ad9bb5a35bb9ae0571e91c25fa1897ba0570c",
+      "licenca_indice": "MIT",
+      "uso": "CAD B-rep",
+      "integrado": false
+    },
+    {
+      "upstream": "Arcachofo/SimulIDE-dev",
+      "url": "https://github.com/Arcachofo/SimulIDE-dev",
+      "pasta": "oficina_arduino",
+      "arquivos_ok": 1309,
+      "ref": "12ec3d55d5e8f423ddf514a2a2d211344a785b5e",
+      "licenca_indice": "AGPL-3.0",
+      "uso": "simulação de circuitos",
+      "integrado": false
+    },
+    {
+      "upstream": "arduino/arduino-cli",
+      "url": "https://github.com/arduino/arduino-cli",
+      "pasta": "oficina_arduino",
+      "arquivos_ok": 1584,
+      "ref": "56ae1599714124d3516479055656f0125738794d",
+      "licenca_indice": "GPL-3.0",
+      "uso": "compilação e placas",
+      "integrado": false
+    },
+    {
+      "upstream": "buserror/simavr",
+      "url": "https://github.com/buserror/simavr",
+      "pasta": "oficina_arduino",
+      "arquivos_ok": 609,
+      "ref": "30eef2530deda6bc2791864ebcc5f7fd75b3f714",
+      "licenca_indice": "GPL-3.0",
+      "uso": "AVR alternativo",
+      "integrado": false
+    },
+    {
+      "upstream": "wokwi/avr8js",
+      "url": "https://github.com/wokwi/avr8js",
+      "pasta": "oficina_arduino",
+      "arquivos_ok": 69,
+      "ref": "bee6f0a94e0e27786f6bc21aee3c775849fb50fd",
+      "licenca_indice": "MIT",
+      "uso": "CPU AVR",
+      "integrado": false
+    },
+    {
+      "upstream": "wokwi/wokwi-elements",
+      "url": "https://github.com/wokwi/wokwi-elements",
+      "pasta": "oficina_arduino",
+      "arquivos_ok": 192,
+      "ref": "5178c0cc1b455719fdf562169293797e29d73dac",
+      "licenca_indice": "MIT",
+      "uso": "componentes visuais",
+      "integrado": false
+    },
+    {
+      "upstream": "78/xiaozhi-esp32",
+      "url": "https://github.com/78/xiaozhi-esp32",
+      "pasta": "oficina_programacao_falas",
+      "arquivos_ok": 1834,
+      "ref": "aaf1eb7798cabee87a0c6a0649aabf4d17e9e383",
+      "licenca_indice": "MIT",
+      "uso": "firmware conversacional",
+      "integrado": false
+    },
+    {
+      "upstream": "FluxGarage/RoboEyes",
+      "url": "https://github.com/FluxGarage/RoboEyes",
+      "pasta": "oficina_programacao_falas",
+      "arquivos_ok": 16,
+      "ref": "0cacfa83e748b2ddd1a14891f55133bd866900ce",
+      "licenca_indice": "GPL-3.0",
+      "uso": "olhos OLED",
+      "integrado": false
+    },
+    {
+      "upstream": "lispking/pixel-pal",
+      "url": "https://github.com/lispking/pixel-pal",
+      "pasta": "oficina_programacao_falas",
+      "arquivos_ok": 32,
+      "ref": "4cad9d2f2034ee1daab2cd69284fb91fbff5acea",
+      "licenca_indice": "Apache-2.0",
+      "uso": "personagem virtual",
+      "integrado": false
+    },
+    {
+      "upstream": "orji123/Irisoled",
+      "url": "https://github.com/orji123/Irisoled",
+      "pasta": "oficina_programacao_falas",
+      "arquivos_ok": 84,
+      "ref": "338ca7c591e2fb230f11dda03e3aea6ae6171e44",
+      "licenca_indice": "MIT",
+      "uso": "expressões OLED",
+      "integrado": false
+    },
+    {
+      "upstream": "cgro00/desk-robot",
+      "url": "https://github.com/cgro00/desk-robot",
+      "pasta": "robos_completos",
+      "arquivos_ok": 74,
+      "ref": "68c98b904a17d685bd9f20678fdf3b602d6ed0ef",
+      "licenca_indice": "MIT",
+      "uso": "cabeça pan-tilt e voz",
+      "integrado": false
+    },
+    {
+      "upstream": "chillibasket/walle-replica",
+      "url": "https://github.com/chillibasket/walle-replica",
+      "pasta": "robos_completos",
+      "arquivos_ok": 108,
+      "ref": "378573dc0a59e606e6c64d467d7e20ac3d52d75b",
+      "licenca_indice": "GPL-3.0",
+      "uso": "esteiras e servos",
+      "integrado": false
+    },
+    {
+      "upstream": "dorianborian/sesame-robot",
+      "url": "https://github.com/dorianborian/sesame-robot",
+      "pasta": "robos_completos",
+      "arquivos_ok": 96,
+      "ref": "449ad1e237fa419f575ea1bb183716134e02310c",
+      "licenca_indice": "Apache-2.0",
+      "uso": "quadrúpede",
+      "integrado": false
+    },
+    {
+      "upstream": "jareddilley/Desk-Roomba",
+      "url": "https://github.com/jareddilley/Desk-Roomba",
+      "pasta": "robos_completos",
+      "arquivos_ok": 14,
+      "ref": "44728b1ab0387c3996b3db33ae5574082078554a",
+      "licenca_indice": "MIT",
+      "uso": "locomoção e obstáculos",
+      "integrado": false
+    },
+    {
+      "upstream": "OttoDIY/OttoDIYLib",
+      "url": "https://github.com/OttoDIY/OttoDIYLib",
+      "pasta": "robos_completos",
+      "arquivos_ok": 28,
+      "ref": "f384c00a641e11c8741487320c6f1d82ad72e6d5",
+      "licenca_indice": "GPL-3.0",
+      "uso": "bípede educacional",
+      "integrado": false
+    },
+    {
+      "upstream": "shekit/peeqo-robot",
+      "url": "https://github.com/shekit/peeqo-robot",
+      "pasta": "robos_completos",
+      "arquivos_ok": 2381,
+      "ref": "e4f313fa76698eaab34cd216c3136940d33baac1",
+      "licenca_indice": "GPL-3.0",
+      "uso": "robô expressivo",
+      "integrado": false
+    },
+    {
+      "upstream": "shekit/peeqo-robot-hardware",
+      "url": "https://github.com/shekit/peeqo-robot-hardware",
+      "pasta": "robos_completos",
+      "arquivos_ok": 35,
+      "ref": "f82b87acb15645686c0b6ea4a671cb9d9e4dffa0",
+      "licenca_indice": "GPL-3.0",
+      "uso": "hardware e CAD",
+      "integrado": false
+    },
+    {
+      "upstream": "uncle-mark/desk-emoji",
+      "url": "https://github.com/uncle-mark/desk-emoji",
+      "pasta": "robos_completos",
+      "arquivos_ok": 231,
+      "ref": "2cf54cc6bae81c91046b18483f77ec400bd2df6f",
+      "licenca_indice": "GPL-3.0",
+      "uso": "robô de mesa",
+      "integrado": false
+    },
+    {
+      "upstream": "v0vchyk/mimo-bot",
+      "url": "https://github.com/v0vchyk/mimo-bot",
+      "pasta": "robos_completos",
+      "arquivos_ok": 25,
+      "ref": "691a08116934d1dfe0e105ec8dc5a19f80e81de2",
+      "licenca_indice": "MIT",
+      "uso": "TFT, toque e som",
+      "integrado": false
+    },
+    {
+      "upstream": "yousifamanuel/clawd-mochi",
+      "url": "https://github.com/yousifamanuel/clawd-mochi",
+      "pasta": "robos_completos",
+      "arquivos_ok": 27,
+      "ref": "0a8e9f6844c28b54f12ee280cf1b3dcbca4560e1",
+      "licenca_indice": "MIT",
+      "uso": "companheiro de mesa",
+      "integrado": false
+    }
+  ],
+  "observacoes": [
+    "Licenças conforme índice de origem, não auditoria jurídica individual; refs derivadas dos nomes de diretório, não verificadas upstream.",
+    "hpy666666/xiaozhi-esp32-pet mencionado no índice, não localizado na extração.",
+    "Não executar código ou redistribuir mídia antes da revisão de segurança e licença.",
+    "Nenhum código dos projetos de terceiros foi publicado nesta etapa."
+  ]
+}
