@@ -170,7 +170,9 @@ export class Ator {
   frente(dist) { return new THREE.Vector2(this.pos.x + Math.sin(this.ang) * dist, this.pos.y + Math.cos(this.ang) * dist); }
   aplicarPosicao() {
     const g = this.R.grupo;
-    g.position.set(this.pos.x, this.altura, this.pos.y);
+    // Apoio geométrico opcional: corrige o plano y=0 em pose ereta, sem alterar juntas ou malhas.
+    const apoio = !this.virado && !(this.tremor > 0) && typeof this.R.apoioMesa === 'function' ? this.R.apoioMesa() : 0;
+    g.position.set(this.pos.x, this.altura + (Number.isFinite(apoio) ? Math.max(0, apoio) : 0), this.pos.y);
     g.rotation.set(0, this.ang, 0);
     if (this.virado) g.rotation.z = Math.PI * this.virado;
     if (this.tremor > 0) { g.position.x += (Math.random() - 0.5) * 14 * this.tremor; g.position.y += (Math.random() - 0.5) * 10 * this.tremor; g.rotation.z += (Math.random() - 0.5) * 0.5 * this.tremor; }
