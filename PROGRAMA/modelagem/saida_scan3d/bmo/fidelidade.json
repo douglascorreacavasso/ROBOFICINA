@@ -1,0 +1,14 @@
+[
+ {
+  "nota_pct": 83.9,
+  "distancia_contorno_pct": 2.91,
+  "yaw": -30.0,
+  "pitch": -15.0,
+  "escala": 0.92,
+  "faltou_pct": 10.3,
+  "sobrou_pct": 6.8,
+  "nome": "v07_mesa",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v07_bmo_build/q_0253.jpg",
+  "confianca_recorte": 0.301
+ }
+]

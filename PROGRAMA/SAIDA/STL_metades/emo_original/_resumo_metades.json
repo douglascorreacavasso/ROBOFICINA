@@ -1,0 +1,251 @@
+[
+ {
+  "nome": "emo_original_cabeca_casca",
+  "oco_mm": 1.8,
+  "tamanho_mm": [
+   73.7,
+   68.6,
+   63.5
+  ],
+  "tamanho_real_mm": [
+   68.4,
+   64.6,
+   63.2
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": -1.96,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 113640,
+   "triangulos": 227276,
+   "area_mm2": 20800.8,
+   "volume_mm3": 17721.8,
+   "tamanho_mm": [
+    69.04,
+    65.14,
+    31.7
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 119223,
+   "triangulos": 238458,
+   "area_mm2": 22070.5,
+   "volume_mm3": 19045.1,
+   "tamanho_mm": [
+    69.04,
+    65.15,
+    34.33
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "emo_original",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\emo_original\\cabeca_casca__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\emo_original\\cabeca_casca__B.stl"
+  },
+  "s": 7.2
+ },
+ {
+  "nome": "emo_original_aro_prateado",
+  "oco_mm": null,
+  "tamanho_mm": [
+   63.8,
+   55.5,
+   1.8
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_fone_arco",
+  "oco_mm": null,
+  "tamanho_mm": [
+   110.0,
+   110.0,
+   11.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_fone_faixas_verdes",
+  "oco_mm": null,
+  "tamanho_mm": [
+   110.0,
+   110.0,
+   11.5
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_fone_faixas_verdes_2",
+  "oco_mm": null,
+  "tamanho_mm": [
+   110.0,
+   110.0,
+   11.5
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_fone_concha_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   44.9,
+   44.9,
+   44.9
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_fone_miolo_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   17.0,
+   17.0,
+   17.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_fone_concha_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   44.9,
+   44.9,
+   44.9
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_fone_miolo_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   17.0,
+   17.0,
+   17.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_perna_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   17.8,
+   27.7,
+   35.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_pe_base_e",
+  "oco_mm": 1.6,
+  "tamanho_mm": [
+   31.3,
+   15.4,
+   35.0
+  ],
+  "inteira": "menor lado 15.4 mm < 16 mm",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_pe_sola_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   36.8,
+   4.6,
+   39.1
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_perna_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   17.8,
+   27.7,
+   35.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_pe_base_d",
+  "oco_mm": 1.6,
+  "tamanho_mm": [
+   31.3,
+   15.4,
+   35.0
+  ],
+  "inteira": "menor lado 15.4 mm < 16 mm",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_pe_sola_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   36.8,
+   4.6,
+   39.1
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_skate_tabua",
+  "oco_mm": null,
+  "tamanho_mm": [
+   175.5,
+   55.5,
+   64.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ },
+ {
+  "nome": "emo_original_skate_borda",
+  "oco_mm": null,
+  "tamanho_mm": [
+   152.0,
+   2.0,
+   66.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "emo_original",
+  "s": 0.0
+ }
+]

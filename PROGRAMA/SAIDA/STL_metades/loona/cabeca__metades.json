@@ -1,0 +1,57 @@
+{
+ "nome": "loona_cabeca",
+ "oco_mm": 2.0,
+ "tamanho_mm": [
+  92.0,
+  96.0,
+  84.0
+ ],
+ "tamanho_real_mm": [
+  91.5,
+  76.2,
+  83.6
+ ],
+ "parafusos": 4,
+ "eixo_corte": "Z",
+ "plano_corte_mm": 4.16,
+ "lábio": {
+  "altura_mm": 2.4,
+  "folga_mm": 0.25
+ },
+ "A": {
+  "vertices": 96510,
+  "triangulos": 193016,
+  "area_mm2": 26852.8,
+  "volume_mm3": 25553.0,
+  "tamanho_mm": [
+   92.04,
+   76.95,
+   41.94
+  ],
+  "fechada": true
+ },
+ "B": {
+  "vertices": 100929,
+  "triangulos": 201870,
+  "area_mm2": 28245.9,
+  "volume_mm3": 27196.8,
+  "tamanho_mm": [
+   92.04,
+   76.96,
+   44.54
+  ],
+  "fechada": true
+ },
+ "teste_encaixe": {
+  "invasao_mm3": 0.0,
+  "labio_fora_da_ranhura_mm3": 0.0
+ },
+ "resolucao_usada": 176,
+ "tentativas_de_fechar": 1,
+ "robo": "loona",
+ "arquivos": {
+  "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\cabeca__A.stl",
+  "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\cabeca__B.stl"
+ },
+ "s": 5.5
+}

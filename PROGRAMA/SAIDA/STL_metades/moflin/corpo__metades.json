@@ -1,0 +1,57 @@
+{
+ "nome": "moflin_corpo",
+ "oco_mm": 2.0,
+ "tamanho_mm": [
+  200.0,
+  120.0,
+  200.0
+ ],
+ "tamanho_real_mm": [
+  93.4,
+  81.9,
+  119.0
+ ],
+ "parafusos": 4,
+ "eixo_corte": "Z",
+ "plano_corte_mm": -0.0,
+ "lábio": {
+  "altura_mm": 2.4,
+  "folga_mm": 0.25
+ },
+ "A": {
+  "vertices": 28002,
+  "triangulos": 56000,
+  "area_mm2": 30772.4,
+  "volume_mm3": 32740.8,
+  "tamanho_mm": [
+   93.57,
+   83.53,
+   60.03
+  ],
+  "fechada": true
+ },
+ "B": {
+  "vertices": 29226,
+  "triangulos": 58464,
+  "area_mm2": 32439.2,
+  "volume_mm3": 34257.8,
+  "tamanho_mm": [
+   93.64,
+   83.63,
+   62.36
+  ],
+  "fechada": true
+ },
+ "teste_encaixe": {
+  "invasao_mm3": 0.0,
+  "labio_fora_da_ranhura_mm3": 0.0
+ },
+ "resolucao_usada": 176,
+ "tentativas_de_fechar": 1,
+ "robo": "moflin",
+ "arquivos": {
+  "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\moflin\\corpo__A.stl",
+  "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\moflin\\corpo__B.stl"
+ },
+ "s": 3.1
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "nota_pct": 83.1,
+  "distancia_contorno_pct": 2.49,
+  "yaw": 35.0,
+  "pitch": 22.5,
+  "escala": 0.998,
+  "faltou_pct": 3.5,
+  "sobrou_pct": 16.1,
+  "nome": "foto_skate_doug",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/fotos_doug/emo_original_skate.png",
+  "confianca_recorte": 1.0
+ },
+ {
+  "nota_pct": 75.2,
+  "distancia_contorno_pct": 4.0,
+  "yaw": -15.0,
+  "pitch": 20.5,
+  "escala": 0.848,
+  "faltou_pct": 15.4,
+  "sobrou_pct": 12.5,
+  "nome": "tiktok_frente",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/fotos_doug/emo_tiktok.png",
+  "confianca_recorte": 0.815
+ },
+ {
+  "nota_pct": 80.3,
+  "distancia_contorno_pct": 2.74,
+  "yaw": 110.0,
+  "pitch": 30.0,
+  "escala": 0.998,
+  "faltou_pct": 7.5,
+  "sobrou_pct": 15.1,
+  "nome": "tiktok_lado_costas",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v01_tiktok_emo/q_0012.jpg",
+  "confianca_recorte": 0.928
+ },
+ {
+  "nota_pct": 75.1,
+  "distancia_contorno_pct": 5.33,
+  "yaw": 170.0,
+  "pitch": 60.0,
+  "escala": 0.954,
+  "faltou_pct": 11.5,
+  "sobrou_pct": 17.8,
+  "nome": "tiktok_costas_34",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v01_tiktok_emo/q_0017.jpg",
+  "confianca_recorte": 0.776
+ }
+]

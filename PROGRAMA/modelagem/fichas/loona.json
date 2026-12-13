@@ -1,0 +1,885 @@
+{
+ "robo": "loona",
+ "nome": "Loona",
+ "pecas": [
+  {
+   "nome": "cabeca",
+   "camada": "casca",
+   "cor": "#e7e9ec",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0.0,
+      128.0,
+      4.0
+     ],
+     "tamanho": [
+      92,
+      80,
+      84
+     ],
+     "raio_canto": 34
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      82.0,
+      4.0
+     ],
+     "tamanho": [
+      60,
+      20,
+      60
+     ],
+     "raio_canto": 8,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 2.0
+   },
+   "res": 128
+  },
+  {
+   "nome": "rosto_vidro",
+   "camada": "casca",
+   "cor": "#06070a",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0.0,
+      128.0,
+      4.0
+     ],
+     "tamanho": [
+      93.6,
+      81.6,
+      85.6
+     ],
+     "raio_canto": 34.8
+    },
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS NERAEL\\33 - ROBOFICINA – clones 3D dos robozinhos\\PROGRAMA\\modelagem\\mascaras\\loona_rosto.png",
+     "largura": 74.0,
+     "profundidade": 60.0,
+     "centro": [
+      0,
+      129.0,
+      34.0
+     ],
+     "plano": "frente",
+     "op": "intersecao"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0.0,
+      128.0,
+      4.0
+     ],
+     "tamanho": [
+      89,
+      77,
+      81
+     ],
+     "raio_canto": 32.5,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": false,
+   "res": 96
+  },
+  {
+   "nome": "orelha_e",
+   "camada": "casca",
+   "cor": "#e7e9ec",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -30.0,
+      163.0,
+      -4.0
+     ],
+     "raio": 7.0,
+     "escala": [
+      1.0,
+      1.0,
+      0.45
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -32,
+      175.0,
+      -6.0
+     ],
+     "raio": 6.4,
+     "escala": [
+      1.0,
+      1.0,
+      0.45
+     ],
+     "op": "juntar_suave",
+     "suave": 5.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -34.5,
+      187.0,
+      -8.0
+     ],
+     "raio": 5.4,
+     "escala": [
+      1.0,
+      1.0,
+      0.45
+     ],
+     "op": "juntar_suave",
+     "suave": 5.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -36.5,
+      196.0,
+      -9.0
+     ],
+     "raio": 3.6,
+     "escala": [
+      1.0,
+      1.0,
+      0.45
+     ],
+     "op": "juntar_suave",
+     "suave": 5.0
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "orelha_base_e",
+   "camada": "casca",
+   "cor": "#a9aeb5",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -30.0,
+      163.0,
+      -4.0
+     ],
+     "raio": 7.0,
+     "altura": 6.0,
+     "raio_canto": 1.5
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "orelha_d",
+   "camada": "casca",
+   "cor": "#e7e9ec",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      30.0,
+      163.0,
+      -4.0
+     ],
+     "raio": 7.0,
+     "escala": [
+      1.0,
+      1.0,
+      0.45
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      32,
+      175.0,
+      -6.0
+     ],
+     "raio": 6.4,
+     "escala": [
+      1.0,
+      1.0,
+      0.45
+     ],
+     "op": "juntar_suave",
+     "suave": 5.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      34.5,
+      187.0,
+      -8.0
+     ],
+     "raio": 5.4,
+     "escala": [
+      1.0,
+      1.0,
+      0.45
+     ],
+     "op": "juntar_suave",
+     "suave": 5.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      36.5,
+      196.0,
+      -9.0
+     ],
+     "raio": 3.6,
+     "escala": [
+      1.0,
+      1.0,
+      0.45
+     ],
+     "op": "juntar_suave",
+     "suave": 5.0
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "orelha_base_d",
+   "camada": "casca",
+   "cor": "#a9aeb5",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      30.0,
+      163.0,
+      -4.0
+     ],
+     "raio": 7.0,
+     "altura": 6.0,
+     "raio_canto": 1.5
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "tronco",
+   "camada": "casca",
+   "cor": "#e2e4e8",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0.0,
+      74.0,
+      -6.0
+     ],
+     "tamanho": [
+      64,
+      58,
+      60
+     ],
+     "raio_canto": 22
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      96,
+      -2
+     ],
+     "raio": 30,
+     "escala": [
+      1.0,
+      0.6,
+      0.9
+     ],
+     "op": "juntar_suave",
+     "suave": 8.0
+    }
+   ],
+   "imprimir": {
+    "oco": 2.0
+   },
+   "res": 128
+  },
+  {
+   "nome": "sensor_frente",
+   "camada": "casca",
+   "cor": "#15171b",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      80,
+      23.0
+     ],
+     "raio": 7.0,
+     "escala": [
+      1.3,
+      0.8,
+      0.45
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 96
+  },
+  {
+   "nome": "sensor_lado_e",
+   "camada": "casca",
+   "cor": "#15171b",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -31.5,
+      64,
+      -6
+     ],
+     "raio": 4.0,
+     "altura": 2.0,
+     "raio_canto": 0.6,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 96
+  },
+  {
+   "nome": "braco_e",
+   "camada": "casca",
+   "cor": "#d9dce0",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -33,
+      88,
+      0
+     ],
+     "raio": 11,
+     "escala": [
+      0.9,
+      1,
+      1
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -40,
+      70,
+      14
+     ],
+     "raio": 10,
+     "escala": [
+      0.9,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -43,
+      58,
+      18
+     ],
+     "raio": 10.5,
+     "escala": [
+      0.9,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 96
+  },
+  {
+   "nome": "roda_frente_e",
+   "camada": "casca",
+   "cor": "#4a4d53",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -45,
+      50,
+      20
+     ],
+     "raio": 27.0,
+     "altura": 21.0,
+     "raio_canto": 6.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -55.6,
+      50,
+      20
+     ],
+     "raio": 13.0,
+     "altura": 3,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "cubo_frente_e",
+   "camada": "casca",
+   "cor": "#b7bcc3",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -53.2,
+      50,
+      20
+     ],
+     "raio": 13.0,
+     "altura": 3.6,
+     "raio_canto": 1.2,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "perna_e",
+   "camada": "casca",
+   "cor": "#d9dce0",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -25,
+      50,
+      -22
+     ],
+     "raio": 12,
+     "escala": [
+      0.9,
+      1,
+      1
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -28,
+      36,
+      -26
+     ],
+     "raio": 10.5,
+     "escala": [
+      0.9,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 96
+  },
+  {
+   "nome": "roda_tras_e",
+   "camada": "casca",
+   "cor": "#4a4d53",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -31,
+      23,
+      -30
+     ],
+     "raio": 23.0,
+     "altura": 18.0,
+     "raio_canto": 5.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -40.0,
+      23,
+      -30
+     ],
+     "raio": 11.0,
+     "altura": 3,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "cubo_tras_e",
+   "camada": "casca",
+   "cor": "#b7bcc3",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -38.0,
+      23,
+      -30
+     ],
+     "raio": 11.0,
+     "altura": 3.2,
+     "raio_canto": 1.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "sensor_lado_d",
+   "camada": "casca",
+   "cor": "#15171b",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      31.5,
+      64,
+      -6
+     ],
+     "raio": 4.0,
+     "altura": 2.0,
+     "raio_canto": 0.6,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 96
+  },
+  {
+   "nome": "braco_d",
+   "camada": "casca",
+   "cor": "#d9dce0",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      33,
+      88,
+      0
+     ],
+     "raio": 11,
+     "escala": [
+      0.9,
+      1,
+      1
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      40,
+      70,
+      14
+     ],
+     "raio": 10,
+     "escala": [
+      0.9,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      43,
+      58,
+      18
+     ],
+     "raio": 10.5,
+     "escala": [
+      0.9,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 96
+  },
+  {
+   "nome": "roda_frente_d",
+   "camada": "casca",
+   "cor": "#4a4d53",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      45,
+      50,
+      20
+     ],
+     "raio": 27.0,
+     "altura": 21.0,
+     "raio_canto": 6.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      55.6,
+      50,
+      20
+     ],
+     "raio": 13.0,
+     "altura": 3,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "cubo_frente_d",
+   "camada": "casca",
+   "cor": "#b7bcc3",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      53.2,
+      50,
+      20
+     ],
+     "raio": 13.0,
+     "altura": 3.6,
+     "raio_canto": 1.2,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "perna_d",
+   "camada": "casca",
+   "cor": "#d9dce0",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      25,
+      50,
+      -22
+     ],
+     "raio": 12,
+     "escala": [
+      0.9,
+      1,
+      1
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      28,
+      36,
+      -26
+     ],
+     "raio": 10.5,
+     "escala": [
+      0.9,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 96
+  },
+  {
+   "nome": "roda_tras_d",
+   "camada": "casca",
+   "cor": "#4a4d53",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      31,
+      23,
+      -30
+     ],
+     "raio": 23.0,
+     "altura": 18.0,
+     "raio_canto": 5.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      40.0,
+      23,
+      -30
+     ],
+     "raio": 11.0,
+     "altura": 3,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  },
+  {
+   "nome": "cubo_tras_d",
+   "camada": "casca",
+   "cor": "#b7bcc3",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      38.0,
+      23,
+      -30
+     ],
+     "raio": 11.0,
+     "altura": 3.2,
+     "raio_canto": 1.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 96
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "v05_carregando",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0097.jpg",
+   "yaw": -35,
+   "pitch": 10,
+   "buscar_angulo": 30,
+   "caixa": [
+    30,
+    60,
+    300,
+    260
+   ]
+  },
+  {
+   "nome": "v05_sentada",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0069.jpg",
+   "yaw": -30,
+   "pitch": 5,
+   "buscar_angulo": 35,
+   "caixa": [
+    280,
+    40,
+    270,
+    290
+   ]
+  }
+ ]
+}

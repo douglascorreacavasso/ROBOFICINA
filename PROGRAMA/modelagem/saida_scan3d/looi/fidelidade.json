@@ -1,0 +1,14 @@
+[
+ {
+  "nota_pct": 80.1,
+  "distancia_contorno_pct": 3.58,
+  "yaw": -34.0,
+  "pitch": 35.0,
+  "escala": 1.04,
+  "faltou_pct": 9.5,
+  "sobrou_pct": 13.0,
+  "nome": "v05_produto",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0037.jpg",
+  "confianca_recorte": 0.947
+ }
+]

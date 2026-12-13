@@ -1,0 +1,14 @@
+[
+ {
+  "nota_pct": 79.5,
+  "distancia_contorno_pct": 5.55,
+  "yaw": 2.5,
+  "pitch": 5.0,
+  "escala": 0.998,
+  "faltou_pct": 15.8,
+  "sobrou_pct": 5.8,
+  "nome": "foto_doug_dq",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/fotos_doug/eilik_dq_laranja.png",
+  "confianca_recorte": 1.0
+ }
+]

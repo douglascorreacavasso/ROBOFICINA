@@ -1,0 +1,5 @@
+Modelo aberto do BMO do Bren Poly (Printables 1582055: https://www.printables.com/model/1582055). Licença CC BY-NC (o README do GitHub diz BY-NC-SA 4.0):
+uso pessoal, sem fins comerciais, com crédito a brenpoly. Aqui os STL já estão em milímetros (no arquivo original o corpo mede 0,14 e é preciso ampliar 1000x).
+Peças: Body (corpo), Faceplate (frente), Text (letras), 4 botões, HatchFrame/HatchDoor (escotilha), Arms (braços), Legs (pernas); os *_case_v2 são extras do criador.
+Placa dos botões: GERBER-BMO_Controller_PCB.zip em MATERIAL_BASE\bmo_brenpoly\printables_1582055. Personagem BMO (c) Cartoon Network / Warner Bros. Discovery.
+Posição montada (referencial do criador). Convertido pelo Claude em 01/12/2026.

@@ -1,0 +1,50 @@
+# Manual de construção — LOOI
+
+Gerado pela ROBOFICINA em 16/11/2026, 20:35:36.
+
+Base com rodas que segura o celular por ímã; o celular vira rosto, câmera e cérebro. Pescoço inclina o celular.
+
+- Medidas: 110 × 98 × 110 mm, 385 g (ficha (110 × 98 × 110 mm, 385 g, bateria 6.000 mAh))
+- Fabricante/origem: TangibleFuture
+
+## Lista de materiais (13 peças)
+
+| Qtd | Peça | Categoria | Especificação | Impressa |
+|---|---|---|---|---|
+| 1 | Bateria LiPo | bateria | 6.000 mAh (também carrega o celular sem fio 10 W) |  |
+| 1 | Braço do pescoço | casca |  | sim |
+| 1 | Chassi central | casca | 62 × 34 × 80 mm | sim |
+| 1 | Lateral com roda D | casca |  | sim |
+| 1 | Lateral com roda E | casca |  | sim |
+| 1 | Barra de luz frontal | eletronica | LED azul |  |
+| 1 | Celular (o rosto e o cérebro do LOOI) | eletronica | iOS 17+ / Android 12+, o seu celular |  |
+| 1 | Placa de controle (motores + Bluetooth) | eletronica | proposta: ESP32-C3 + driver DRV8833 |  |
+| 1 | Suporte magnético (MagSafe) com carga sem fio | eletronica | ímã + bobina Qi 10 W |  |
+| 1 | Roda D com motor | motor | motor N20 + roda Ø26 |  |
+| 1 | Roda E com motor | motor | motor N20 + roda Ø26 |  |
+| 1 | Servo do pescoço | motor | micro servo metálico (proposta: MG90S) |  |
+| 1 | Tela do celular | tela | tela do seu celular |  |
+
+Itens com "proposta" são peças que o fabricante não divulga; a ROBOFICINA indica como construir igual.
+
+## Passo a passo
+
+1. **Imprimir.** Chassi, laterais, braço do pescoço e suporte.
+2. **Motores.** Dois motores N20 com rodas dentro das laterais; driver na placa de controle.
+3. **Bateria.** Bateria 6.000 mAh no fundo do chassi.
+4. **Pescoço.** Servo do pescoço na traseira; braço preso no eixo; suporte magnético com bobina Qi no topo.
+5. **Celular.** Prenda o celular no ímã e abra o aplicativo do rosto.
+
+## Capacidades (vídeos)
+
+- O celular vira o rosto com emoções (fonte: v05 0:35)
+- Conversa (no original, ChatGPT só em inglês; aqui em português) (fonte: v05 0:45 (melhoria))
+- Segue o movimento e repara quando você chega perto (fonte: v10 4:26)
+- Relógio de mesa (fonte: v05 1:01)
+- Jogos (fonte: v05 1:01)
+- Base carrega o celular sem fio (10 W) (fonte: v05 1:01)
+- Memória da rotina (fonte: v05 0:56)
+
+## Impressão 3D
+
+Exporte os STL na aba Impressão 3D. PLA, bico 0,4 mm, camada 0,16 mm, 3 paredes, 20% giroide.

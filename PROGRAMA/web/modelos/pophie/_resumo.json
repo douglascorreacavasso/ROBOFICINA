@@ -1,0 +1,17 @@
+{
+ "coracao": {
+  "tela": {
+   "vertices": 15196,
+   "triangulos": 30388,
+   "area_mm2": 1190.3,
+   "volume_mm3": 2210.3,
+   "tamanho_mm": [
+    28.37,
+    20.95,
+    6.02
+   ],
+   "fechada": true
+  },
+  "s": 0.7
+ }
+}

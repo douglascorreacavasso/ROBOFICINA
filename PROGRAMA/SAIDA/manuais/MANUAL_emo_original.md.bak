@@ -1,0 +1,77 @@
+# Manual de construção — EMO (original)
+
+Gerado pela ROBOFICINA em 16/11/2026, 20:35:27.
+
+Robô de mesa com cabeça-tela, fones de ouvido com LED, duas pernas e 4 servos (2 giram as pernas, 2 levantam os pés).
+
+- Medidas: 95 × 67 × 118 mm, 248 g (FCC / manual (95×67×118 mm), 248 g em anúncio)
+- Fabricante/origem: Living.AI
+
+## Lista de materiais (30 peças)
+
+| Qtd | Peça | Categoria | Especificação | Impressa |
+|---|---|---|---|---|
+| 1 | Bateria LiPo 603450 | bateria | 3,7 V 1200 mAh (KYS 603450, alta descarga) |  |
+| 1 | Arco do fone de ouvido | casca | tubo Ø6,8 mm | sim |
+| 1 | Casco da cabeça (frente + trás) | casca | 66 × 60 × 58 mm, cantos R14 | sim |
+| 1 | Concha do fone direita | casca | Ø30 × 9 mm | sim |
+| 1 | Concha do fone esquerda | casca | Ø30 × 9 mm | sim |
+| 1 | Pé direito | casca | 22 × 12 × 44 mm | sim |
+| 1 | Pé esquerdo | casca | 22 × 12 × 44 mm | sim |
+| 1 | Perna direita (casca) | casca | 16 × 36 × 14 mm | sim |
+| 1 | Perna esquerda (casca) | casca | 16 × 36 × 14 mm | sim |
+| 1 | Alto-falante | eletronica | 20 mm 1 W |  |
+| 1 | Anel de LED do fone D | eletronica | anel WS2812 / LED ciano |  |
+| 1 | Anel de LED do fone E | eletronica | anel WS2812 / LED ciano |  |
+| 1 | Bobina de recarga sem fio (Qi) no pé | eletronica | receptor Qi 5 V — carrega no skate/base |  |
+| 1 | Fita de LED do pé d | eletronica | LED SMD ciano |  |
+| 1 | Fita de LED do pé e | eletronica | LED SMD ciano |  |
+| 1 | Placa de 4 microfones (localiza o som) | eletronica | matriz de 4 microfones MEMS |  |
+| 1 | Placa principal (processador com rede neural 1,2 TOPS) | eletronica | SoC não divulgado pela Living.AI; proposta: ESP32-S3 + coprocessador |  |
+| 1 | Servo do quadril d | motor | micro servo digital (o EMO usa servo próprio; proposta: MG90D digital) |  |
+| 1 | Servo do quadril e | motor | micro servo digital (o EMO usa servo próprio; proposta: MG90D digital) |  |
+| 1 | Servo do tornozelo d | motor | micro servo digital (proposta: MG90D) |  |
+| 1 | Servo do tornozelo e | motor | micro servo digital (proposta: MG90D) |  |
+| 4 | Parafuso M1.7×5 cabeça Phillips | parafuso | M1.7 × 5 mm, aço inox |  |
+| 1 | Câmera HD (reconhecimento de rosto) | sensor | câmera frontal acima da tela |  |
+| 1 | Sensor de borda (IR) no pé d | sensor | infravermelho reflexivo (anti-queda) |  |
+| 1 | Sensor de borda (IR) no pé e | sensor | infravermelho reflexivo (anti-queda) |  |
+| 1 | Sensor de toque da cabeça (placa capacitiva) | sensor | cobre adesivo + chip de toque |  |
+| 1 | Tela do rosto | tela | IPS colorida ~2" (proposta: ST7789 240×280) |  |
+
+Itens com "proposta" são peças que o fabricante não divulga; a ROBOFICINA indica como construir igual.
+
+## Passo a passo
+
+1. **Imprimir as peças.** Imprima o casco da cabeça (frente e trás), as pernas, os pés, as conchas e o arco do fone (PLA 0,16 mm, 20% de preenchimento, suporte só nas conchas).
+2. **Eletrônica da cabeça.** Fixe a placa principal atrás da tela, a placa de 4 microfones no topo, o sensor de toque colado por dentro do topo, a bateria 603450 embaixo e o alto-falante atrás.
+3. **Servos do quadril.** Os dois servos do quadril ficam na base da cabeça com o eixo para baixo: eles giram cada perna para os lados.
+4. **Pernas.** Encaixe cada perna no eixo do servo do quadril e prenda com o parafuso do braço do servo.
+5. **Pés e tornozelos.** Os servos do tornozelo ficam dentro das pernas e levantam a ponta do pé. Cole a sola de silicone, a fita de LED, os sensores de borda e a bobina Qi no pé direito.
+6. **Tela.** Encaixe a tela com a moldura na frente do casco e a câmera no furo de cima.
+7. **Fones de ouvido.** Monte os anéis de LED nas conchas e prenda o arco por cima da cabeça.
+8. **Fechar.** Feche a tampa de trás com 4 parafusos M1,7×5 e calibre os 4 servos com o EMO em pé (posição zero).
+
+## Capacidades (vídeos)
+
+- Andar pela mesa sem cair (sensores de borda) (fonte: v05 5:35; site Living.AI)
+- Dançar quando ouve música (fonte: v03 7:38; v05 5:35)
+- Show de mágica (fonte: v02 7:04)
+- Imitar um patinho (fonte: v02 7:51)
+- Voltar sozinho para a base (luz verde) e carregar (fonte: v02 9:17; v03 10:19)
+- Comemorar aniversário com bolo e música (sopra a vela) (fonte: v05 5:20; site)
+- Mostrar o tempo no rosto (fonte: site Living.AI)
+- Tirar foto (fonte: site Living.AI)
+- Jogo da velha na tela (fonte: v03 7:38)
+- Contar piada / animar quando você está triste (fonte: v03 2:40)
+- Responder conta (no vídeo errou a raiz de 75; aqui acerta: 8,66) (fonte: v03 2:40 (melhoria))
+- Fica bravo quando é sacudido (fonte: v03 5:30)
+- Reage ao carinho na cabeça (fonte: site Living.AI)
+- Vira para o lado do som (4 microfones) (fonte: site Living.AI)
+- Fica doente, espirra e melhora com cuidado (fonte: site Living.AI)
+- Dormir e acordar (fonte: v02)
+- Acender a luminária (fonte: v02 2:44)
+
+## Impressão 3D
+
+Exporte os STL na aba Impressão 3D. PLA, bico 0,4 mm, camada 0,16 mm, 3 paredes, 20% giroide.

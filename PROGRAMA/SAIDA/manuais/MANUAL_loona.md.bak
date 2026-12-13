@@ -1,0 +1,58 @@
+# Manual de construção — Loona
+
+Gerado pela ROBOFICINA em 16/11/2026, 20:35:34.
+
+Pet de chão: cabeça grande com tela 2,4", orelhas que mexem, duas patas dianteiras com rodas e duas rodas atrás.
+
+- Medidas: 210 × 172 × 172 mm, 1100 g (ficha KEYi Tech (21 × 17,2 × 17,2 cm, 1,1 kg))
+- Fabricante/origem: KEYi Tech
+
+## Lista de materiais (19 peças)
+
+| Qtd | Peça | Categoria | Especificação | Impressa |
+|---|---|---|---|---|
+| 1 | Bateria de lítio | bateria | 7,4 V ~2.500 mAh (proposta; não divulgada) |  |
+| 1 | Cabeça (casca) | casca | 104 × 86 × 80 mm | sim |
+| 1 | Corpo (casca) | casca | 84 × 52 × 118 mm | sim |
+| 1 | Orelha d | casca |  | sim |
+| 1 | Orelha e | casca |  | sim |
+| 1 | Pata dianteira df | casca |  | sim |
+| 1 | Pata dianteira ef | casca |  | sim |
+| 1 | Vidro do rosto | casca |  |  |
+| 1 | IMU (acelerômetro + giroscópio 3 eixos) | eletronica | MPU-6050 ou similar |  |
+| 1 | Placa principal (4 núcleos A53 + BPU 5 TOPS) | eletronica | quad-core Cortex-A53 1,5 GHz + BPU dual 5 TOPS |  |
+| 1 | Motor da orelha d | motor | motor DC escovado com redução |  |
+| 1 | Motor da orelha e | motor | motor DC escovado com redução |  |
+| 1 | Roda df | motor | roda Ø52 com motor brushless de rotor externo |  |
+| 1 | Roda dt | motor | roda Ø52 |  |
+| 1 | Roda ef | motor | roda Ø52 com motor brushless de rotor externo |  |
+| 1 | Roda et | motor | roda Ø52 |  |
+| 1 | Câmera RGB 720p | sensor | HD 720p |  |
+| 1 | Sensor 3D ToF | sensor | tempo de voo 3D (distância/obstáculos) |  |
+| 1 | Tela LCD do rosto | tela | LCD 2,4" (320×240) |  |
+
+Itens com "proposta" são peças que o fabricante não divulga; a ROBOFICINA indica como construir igual.
+
+## Passo a passo
+
+1. **Imprimir.** Corpo (2 metades), cabeça (frente e trás), orelhas, patas dianteiras, cubos das rodas (PETG).
+2. **Chassi.** Bateria e IMU no corpo; motores brushless nas rodas das patas; rodas traseiras livres.
+3. **Patas.** Patas dianteiras nos servos dos ombros (para levantar o corpo).
+4. **Cabeça.** Placa principal, câmera, sensor ToF, tela 2,4" e os dois motores das orelhas.
+5. **Fechar.** Pescoço com servo de giro e de inclinação; feche a cabeça e encaixe as orelhas.
+
+## Capacidades (vídeos)
+
+- Corre pela casa sozinha (fonte: v05 3:37)
+- Persegue brinquedos (bola) (fonte: v05 3:37)
+- Reconhece gestos com a câmera (fonte: v05 3:42)
+- Reações de cachorrinho/gatinho carente (fonte: v05 3:47)
+- Conversa por voz (fonte: v05 3:52)
+- Monitor de segurança: câmera controlada pelo celular (fonte: v05 3:56)
+- Segue você com os olhos e inclina a cabeça (fonte: v10 3:04)
+- Fica empolgada quando você volta (fonte: v10 3:04)
+- Mexe as orelhas (fonte: quadros v05)
+
+## Impressão 3D
+
+Exporte os STL na aba Impressão 3D. PLA, bico 0,4 mm, camada 0,16 mm, 3 paredes, 20% giroide.

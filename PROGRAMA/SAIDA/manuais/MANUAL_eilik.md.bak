@@ -1,0 +1,64 @@
+# Manual de construção — Eilik
+
+Gerado pela ROBOFICINA em 16/11/2026, 20:35:29.
+
+Corpinho em forma de ovo sobre base redonda, cabeça com tela OLED 128×64, dois braços; 4 servos EM3 (cintura, tronco e braços).
+
+- Medidas: 108 × 105 × 133 mm, 230 g (ficha técnica Energize Lab (108×105×133 mm, 230 g))
+- Fabricante/origem: Energize Lab
+
+## Lista de materiais (21 peças)
+
+| Qtd | Peça | Categoria | Especificação | Impressa |
+|---|---|---|---|---|
+| 1 | Bateria LiPo | bateria | 3,7 V 450 mAh (~1,5 h de uso) |  |
+| 1 | Base redonda | casca | Ø104 × 8 mm | sim |
+| 1 | Braço direito | casca | 14 × 35 × 12 mm | sim |
+| 1 | Braço esquerdo | casca | 14 × 35 × 12 mm | sim |
+| 1 | Cabeça (casca) | casca | 66 × 55 × 59 mm | sim |
+| 1 | Corpo (casca em forma de ovo) | casca | Ø65 × 61 mm | sim |
+| 1 | Gola verde-água | casca |  | sim |
+| 1 | Orelha D (disco) | casca |  | sim |
+| 1 | Orelha E (disco) | casca |  | sim |
+| 1 | Topete verde-água | casca |  | sim |
+| 1 | Viseira preta do rosto | casca |  | sim |
+| 1 | Alto-falante 3 W | eletronica | 3 W |  |
+| 1 | Placa principal (MCU, modelo não divulgado) | eletronica | proposta ROBOFICINA: ESP32-S3 (Wi-Fi + Bluetooth) |  |
+| 1 | Servo da cintura | motor | servo EM3 (proposta: MG90S) |  |
+| 1 | Servo do braço d | motor | servo EM3 com embreagem de sobrecarga (Kpower/Energize); proposta: SG90 com embreagem |  |
+| 1 | Servo do braço e | motor | servo EM3 com embreagem de sobrecarga (Kpower/Energize); proposta: SG90 com embreagem |  |
+| 1 | Servo do tronco | motor | servo EM3 (proposta: MG90S) |  |
+| 1 | Sensor de toque da barriga | sensor | pad capacitivo |  |
+| 1 | Sensor de toque das costas | sensor | pad capacitivo |  |
+| 1 | Sensor infravermelho | sensor | IR de presença |  |
+| 1 | Tela OLED do rosto (atrás da viseira curva) | tela | OLED 1,54" 128×64 (SSD1309) |  |
+
+Itens com "proposta" são peças que o fabricante não divulga; a ROBOFICINA indica como construir igual.
+
+## Passo a passo
+
+1. **Imprimir.** Imprima base, corpo (2 metades), gola, braços, cabeça (frente e trás), viseira e orelhas.
+2. **Servos.** Servo da cintura preso na base (eixo para cima); servo do tronco acima dele; um servo em cada ombro.
+3. **Eletrônica.** Bateria 450 mAh nas costas, placa principal na frente, pads de toque colados por dentro da barriga e das costas, alto-falante embaixo.
+4. **Braços.** Encaixe os braços nos servos dos ombros.
+5. **Cabeça.** Monte a viseira e a tela OLED na frente da cabeça; sensor IR embaixo da tela; pad de toque no topo.
+6. **Fechar.** Encaixe a cabeça no tronco, a gola por cima e o topete.
+
+## Capacidades (vídeos)
+
+- Carinho na cabeça: fica feliz (fonte: v05 7:01)
+- Toque na barriga: cócegas (fonte: v05 7:01)
+- Toque nas costas: relaxa (fonte: v05 7:01)
+- Fica bravo se for sacudido (fonte: v05 7:10)
+- Morre de medo de altura quando tirado da mesa (fonte: v05 7:10)
+- Dois Eiliks conversam e brigam sozinhos (fonte: v05 7:15; v10 1:25)
+- Dança (fonte: v10 1:25)
+- Minijogos (fonte: v10 1:25)
+- Parado, ele se entretém sozinho (fonte: v10 1:25)
+- Dias bons e dias ranzinzas (humor muda) (fonte: v05 7:05; v10)
+- Fica atento quando alguém fala perto (fonte: v10 1:25)
+- Dormir (fonte: loja Energize Lab)
+
+## Impressão 3D
+
+Exporte os STL na aba Impressão 3D. PLA, bico 0,4 mm, camada 0,16 mm, 3 paredes, 20% giroide.

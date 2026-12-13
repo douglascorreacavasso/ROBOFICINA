@@ -1,0 +1,488 @@
+[
+ {
+  "nome": "loona_cabeca",
+  "oco_mm": 2.0,
+  "tamanho_mm": [
+   92.0,
+   96.0,
+   84.0
+  ],
+  "tamanho_real_mm": [
+   91.5,
+   76.2,
+   83.6
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": 4.16,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 96510,
+   "triangulos": 193016,
+   "area_mm2": 26852.8,
+   "volume_mm3": 25553.0,
+   "tamanho_mm": [
+    92.04,
+    76.95,
+    41.94
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 100929,
+   "triangulos": 201870,
+   "area_mm2": 28245.9,
+   "volume_mm3": 27196.8,
+   "tamanho_mm": [
+    92.04,
+    76.96,
+    44.54
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "loona",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\cabeca__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\cabeca__B.stl"
+  },
+  "s": 5.5
+ },
+ {
+  "nome": "loona_orelha_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   17.1,
+   43.6,
+   16.4
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_orelha_base_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   14.0,
+   6.0,
+   14.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_orelha_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   17.1,
+   43.6,
+   16.4
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_orelha_base_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   14.0,
+   6.0,
+   14.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_tronco",
+  "oco_mm": 2.0,
+  "tamanho_mm": [
+   64.0,
+   81.0,
+   64.0
+  ],
+  "tamanho_real_mm": [
+   64.3,
+   68.4,
+   60.7
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": -5.35,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 81604,
+   "triangulos": 163204,
+   "area_mm2": 16213.7,
+   "volume_mm3": 16801.4,
+   "tamanho_mm": [
+    64.47,
+    69.02,
+    30.84
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 85486,
+   "triangulos": 170984,
+   "area_mm2": 16853.4,
+   "volume_mm3": 17152.8,
+   "tamanho_mm": [
+    64.42,
+    68.86,
+    33.09
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "loona",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\tronco__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\tronco__B.stl"
+  },
+  "s": 4.2
+ },
+ {
+  "nome": "loona_braco_e",
+  "oco_mm": 1.8,
+  "tamanho_mm": [
+   31.5,
+   51.5,
+   39.5
+  ],
+  "tamanho_real_mm": [
+   29.0,
+   51.1,
+   39.2
+  ],
+  "parafusos": 1,
+  "eixo_corte": "Z",
+  "plano_corte_mm": 8.82,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 47054,
+   "triangulos": 94096,
+   "area_mm2": 3519.0,
+   "volume_mm3": 2894.4,
+   "tamanho_mm": [
+    25.09,
+    46.83,
+    19.71
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 46448,
+   "triangulos": 92892,
+   "area_mm2": 3433.7,
+   "volume_mm3": 2995.4,
+   "tamanho_mm": [
+    25.65,
+    47.4,
+    22.24
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "loona",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\braco_e__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\braco_e__B.stl"
+  },
+  "s": 1.9
+ },
+ {
+  "nome": "loona_roda_frente_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   76.7,
+   76.7,
+   76.7
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_cubo_frente_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   36.9,
+   36.9,
+   36.9
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_perna_e",
+  "oco_mm": 1.8,
+  "tamanho_mm": [
+   25.5,
+   36.5,
+   26.5
+  ],
+  "tamanho_real_mm": [
+   23.1,
+   36.2,
+   26.2
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": -23.27,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 71382,
+   "triangulos": 142768,
+   "area_mm2": 2732.4,
+   "volume_mm3": 2191.3,
+   "tamanho_mm": [
+    22.84,
+    36.14,
+    13.3
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 83704,
+   "triangulos": 167428,
+   "area_mm2": 3264.3,
+   "volume_mm3": 2792.3,
+   "tamanho_mm": [
+    23.18,
+    36.41,
+    15.64
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "loona",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\perna_e__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\perna_e__B.stl"
+  },
+  "s": 3.7
+ },
+ {
+  "nome": "loona_roda_tras_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   65.3,
+   65.3,
+   65.3
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_cubo_tras_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   31.2,
+   31.2,
+   31.2
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_braco_d",
+  "oco_mm": 1.8,
+  "tamanho_mm": [
+   31.5,
+   51.5,
+   39.5
+  ],
+  "tamanho_real_mm": [
+   29.0,
+   51.1,
+   39.2
+  ],
+  "parafusos": 1,
+  "eixo_corte": "Z",
+  "plano_corte_mm": 8.82,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 47031,
+   "triangulos": 94058,
+   "area_mm2": 3514.2,
+   "volume_mm3": 2888.7,
+   "tamanho_mm": [
+    25.13,
+    46.83,
+    19.7
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 46394,
+   "triangulos": 92784,
+   "area_mm2": 3429.9,
+   "volume_mm3": 2991.8,
+   "tamanho_mm": [
+    25.61,
+    47.4,
+    22.24
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "loona",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\braco_d__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\braco_d__B.stl"
+  },
+  "s": 2.1
+ },
+ {
+  "nome": "loona_roda_frente_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   76.7,
+   76.7,
+   76.7
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_cubo_frente_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   36.9,
+   36.9,
+   36.9
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_perna_d",
+  "oco_mm": 1.8,
+  "tamanho_mm": [
+   25.5,
+   36.5,
+   26.5
+  ],
+  "tamanho_real_mm": [
+   23.1,
+   36.2,
+   26.2
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": -23.27,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 71247,
+   "triangulos": 142498,
+   "area_mm2": 2729.6,
+   "volume_mm3": 2189.8,
+   "tamanho_mm": [
+    22.85,
+    36.14,
+    13.3
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 83673,
+   "triangulos": 167366,
+   "area_mm2": 3262.1,
+   "volume_mm3": 2795.0,
+   "tamanho_mm": [
+    23.17,
+    36.41,
+    15.64
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "loona",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\perna_d__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\perna_d__B.stl"
+  },
+  "s": 3.3
+ },
+ {
+  "nome": "loona_roda_tras_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   65.3,
+   65.3,
+   65.3
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ },
+ {
+  "nome": "loona_cubo_tras_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   31.2,
+   31.2,
+   31.2
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "loona",
+  "s": 0.0
+ }
+]

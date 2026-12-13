@@ -1,0 +1,12 @@
+{
+ "nome": "eilik_branco_base",
+ "oco_mm": 1.6,
+ "tamanho_mm": [
+  109.0,
+  7.6,
+  109.0
+ ],
+ "inteira": "menor lado 7.6 mm < 16 mm",
+ "robo": "eilik_branco",
+ "s": 0.0
+}

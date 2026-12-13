@@ -1,0 +1,92 @@
+{
+ "mascara": {
+  "tela": {
+   "vertices": 19552,
+   "triangulos": 39100,
+   "area_mm2": 27557.4,
+   "volume_mm3": 252320.1,
+   "tamanho_mm": [
+    135.16,
+    114.2,
+    31.2
+   ],
+   "fechada": true
+  },
+  "s": 0.3
+ },
+ "olho_e": {
+  "tela": {
+   "vertices": 26168,
+   "triangulos": 52332,
+   "area_mm2": 693.7,
+   "volume_mm3": 1256.1,
+   "tamanho_mm": [
+    18.99,
+    18.99,
+    6.65
+   ],
+   "fechada": true
+  },
+  "s": 0.4
+ },
+ "olho_d": {
+  "tela": {
+   "vertices": 26168,
+   "triangulos": 52332,
+   "area_mm2": 693.7,
+   "volume_mm3": 1256.1,
+   "tamanho_mm": [
+    18.99,
+    18.99,
+    6.65
+   ],
+   "fechada": true
+  },
+  "s": 0.3
+ },
+ "pupila_e": {
+  "tela": {
+   "vertices": 24712,
+   "triangulos": 49420,
+   "area_mm2": 143.1,
+   "volume_mm3": 107.0,
+   "tamanho_mm": [
+    8.8,
+    8.8,
+    2.64
+   ],
+   "fechada": true
+  },
+  "s": 0.3
+ },
+ "pupila_d": {
+  "tela": {
+   "vertices": 24712,
+   "triangulos": 49420,
+   "area_mm2": 143.1,
+   "volume_mm3": 107.0,
+   "tamanho_mm": [
+    8.8,
+    8.8,
+    2.64
+   ],
+   "fechada": true
+  },
+  "s": 0.4
+ },
+ "nariz": {
+  "tela": {
+   "vertices": 27016,
+   "triangulos": 54028,
+   "area_mm2": 111.0,
+   "volume_mm3": 98.8,
+   "tamanho_mm": [
+    7.68,
+    6.4,
+    3.84
+   ],
+   "fechada": true
+  },
+  "s": 0.4
+ }
+}

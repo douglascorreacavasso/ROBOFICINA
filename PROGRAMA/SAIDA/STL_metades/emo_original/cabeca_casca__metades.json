@@ -1,0 +1,57 @@
+{
+ "nome": "emo_original_cabeca_casca",
+ "oco_mm": 1.8,
+ "tamanho_mm": [
+  73.7,
+  68.6,
+  63.5
+ ],
+ "tamanho_real_mm": [
+  68.4,
+  64.6,
+  63.2
+ ],
+ "parafusos": 4,
+ "eixo_corte": "Z",
+ "plano_corte_mm": -1.96,
+ "lábio": {
+  "altura_mm": 2.4,
+  "folga_mm": 0.25
+ },
+ "A": {
+  "vertices": 113640,
+  "triangulos": 227276,
+  "area_mm2": 20800.8,
+  "volume_mm3": 17721.8,
+  "tamanho_mm": [
+   69.04,
+   65.14,
+   31.7
+  ],
+  "fechada": true
+ },
+ "B": {
+  "vertices": 119223,
+  "triangulos": 238458,
+  "area_mm2": 22070.5,
+  "volume_mm3": 19045.1,
+  "tamanho_mm": [
+   69.04,
+   65.15,
+   34.33
+  ],
+  "fechada": true
+ },
+ "teste_encaixe": {
+  "invasao_mm3": 0.0,
+  "labio_fora_da_ranhura_mm3": 0.0
+ },
+ "resolucao_usada": 176,
+ "tentativas_de_fechar": 1,
+ "robo": "emo_original",
+ "arquivos": {
+  "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\emo_original\\cabeca_casca__A.stl",
+  "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\emo_original\\cabeca_casca__B.stl"
+ },
+ "s": 7.2
+}

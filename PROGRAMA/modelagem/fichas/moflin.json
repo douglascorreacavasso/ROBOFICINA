@@ -1,0 +1,169 @@
+{
+ "robo": "moflin",
+ "nome": "Casio Moflin",
+ "pecas": [
+  {
+   "nome": "corpo",
+   "camada": "casca",
+   "cor": "#d8d4cc",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      45,
+      -6
+     ],
+     "raio": 90,
+     "escala": [
+      0.72,
+      0.5,
+      0.95
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      52,
+      62
+     ],
+     "raio": 38,
+     "escala": [
+      0.98,
+      0.9,
+      1.0
+     ],
+     "op": "juntar_suave",
+     "suave": 22
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      -2,
+      0
+     ],
+     "tamanho": [
+      260,
+      10,
+      300
+     ],
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 2.0
+   },
+   "res": 112
+  },
+  {
+   "nome": "aro_e",
+   "camada": "casca",
+   "cor": "#cfd6cf",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -27,
+      58,
+      86
+     ],
+     "raio": 8.5,
+     "escala": [
+      1,
+      1,
+      0.45
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "aro_d",
+   "camada": "casca",
+   "cor": "#cfd6cf",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      27,
+      58,
+      86
+     ],
+     "raio": 8.5,
+     "escala": [
+      1,
+      1,
+      0.45
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "olho_e",
+   "camada": "casca",
+   "cor": "#0b0b0d",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -27,
+      58,
+      89.5
+     ],
+     "raio": 3.2,
+     "escala": [
+      1,
+      1,
+      0.6
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "olho_d",
+   "camada": "casca",
+   "cor": "#0b0b0d",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      27,
+      58,
+      89.5
+     ],
+     "raio": 3.2,
+     "escala": [
+      1,
+      1,
+      0.6
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "v10_moflin",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v10_top10_pets/q_0032.jpg",
+   "yaw": -20,
+   "pitch": 10,
+   "buscar_angulo": 35,
+   "caixa": [
+    130,
+    30,
+    280,
+    270
+   ]
+  }
+ ]
+}

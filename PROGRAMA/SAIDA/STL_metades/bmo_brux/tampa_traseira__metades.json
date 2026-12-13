@@ -1,0 +1,12 @@
+{
+ "nome": "bmo_brux_tampa_traseira",
+ "oco_mm": null,
+ "tamanho_mm": [
+  80.0,
+  70.0,
+  3.2
+ ],
+ "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+ "robo": "bmo_brux",
+ "s": 0.0
+}

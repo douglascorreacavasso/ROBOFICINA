@@ -1,0 +1,26 @@
+[
+ {
+  "nota_pct": 73.4,
+  "distancia_contorno_pct": 3.68,
+  "yaw": -2.5,
+  "pitch": 30.0,
+  "escala": 0.995,
+  "faltou_pct": 10.1,
+  "sobrou_pct": 22.5,
+  "nome": "v09_frente",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v09_bmo_handheld/q_0058.jpg",
+  "confianca_recorte": 0.557
+ },
+ {
+  "nota_pct": 79.7,
+  "distancia_contorno_pct": 4.45,
+  "yaw": -46.0,
+  "pitch": 19.0,
+  "escala": 0.995,
+  "faltou_pct": 4.6,
+  "sobrou_pct": 19.6,
+  "nome": "v09_lado",
+  "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v09_bmo_handheld/q_0053.jpg",
+  "confianca_recorte": 0.536
+ }
+]

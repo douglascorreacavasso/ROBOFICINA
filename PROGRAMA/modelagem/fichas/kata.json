@@ -1,0 +1,333 @@
+{
+ "robo": "kata",
+ "nome": "SwitchBot KATA Friends",
+ "pecas": [
+  {
+   "nome": "corpo",
+   "camada": "casca",
+   "cor": "#f3f1ee",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      125,
+      0
+     ],
+     "raio": 100,
+     "escala": [
+      0.78,
+      1.0,
+      0.72
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -42,
+      212,
+      0
+     ],
+     "raio": 20,
+     "escala": [
+      1.0,
+      1.25,
+      0.75
+     ],
+     "op": "juntar_suave",
+     "suave": 12
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      42,
+      212,
+      0
+     ],
+     "raio": 20,
+     "escala": [
+      1.0,
+      1.25,
+      0.75
+     ],
+     "op": "juntar_suave",
+     "suave": 12
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      14,
+      0
+     ],
+     "tamanho": [
+      300,
+      24,
+      300
+     ],
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 2.0
+   },
+   "res": 112
+  },
+  {
+   "nome": "mascara",
+   "camada": "casca",
+   "cor": "#6b6d72",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      150,
+      58
+     ],
+     "raio": 48,
+     "escala": [
+      1.15,
+      0.72,
+      0.28
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "olho_e",
+   "camada": "casca",
+   "cor": "#5ab4ff",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -30,
+      152,
+      69
+     ],
+     "raio": 12,
+     "escala": [
+      1,
+      1,
+      0.35
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "olho_d",
+   "camada": "casca",
+   "cor": "#5ab4ff",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      30,
+      152,
+      69
+     ],
+     "raio": 12,
+     "escala": [
+      1,
+      1,
+      0.35
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "pupila_e",
+   "camada": "casca",
+   "cor": "#0d1a2e",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -30,
+      152,
+      72
+     ],
+     "raio": 5.5,
+     "escala": [
+      1,
+      1,
+      0.3
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "pupila_d",
+   "camada": "casca",
+   "cor": "#0d1a2e",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      30,
+      152,
+      72
+     ],
+     "raio": 5.5,
+     "escala": [
+      1,
+      1,
+      0.3
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "nariz",
+   "camada": "casca",
+   "cor": "#141418",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      138,
+      71
+     ],
+     "raio": 4.0,
+     "escala": [
+      1.2,
+      1,
+      0.6
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "base_rodas",
+   "camada": "casca",
+   "cor": "#8a8d93",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      30,
+      0
+     ],
+     "tamanho": [
+      124,
+      12,
+      104
+     ],
+     "raio_canto": 6
+    }
+   ],
+   "imprimir": {
+    "oco": 1.6
+   },
+   "res": 112
+  },
+  {
+   "nome": "roda_e",
+   "camada": "casca",
+   "cor": "#6f7277",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -56,
+      16,
+      8
+     ],
+     "raio": 16,
+     "altura": 14,
+     "raio_canto": 3,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "roda_d",
+   "camada": "casca",
+   "cor": "#6f7277",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      56,
+      16,
+      8
+     ],
+     "raio": 16,
+     "altura": 14,
+     "raio_canto": 3,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "roda_boba",
+   "camada": "casca",
+   "cor": "#6f7277",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      8,
+      -40
+     ],
+     "raio": 8,
+     "escala": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "v10_kata_chao",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v10_top10_pets/q_0184.jpg",
+   "yaw": 70,
+   "pitch": 5,
+   "buscar_angulo": 40,
+   "caixa": [
+    195,
+    118,
+    110,
+    128
+   ],
+   "ponto": [
+    248,
+    175
+   ]
+  }
+ ]
+}

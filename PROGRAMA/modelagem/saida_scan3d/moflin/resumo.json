@@ -1,0 +1,98 @@
+{
+ "robo": "moflin",
+ "nome": "Casio Moflin",
+ "quando": "2026-11-17 06:04:28",
+ "pecas": [
+  {
+   "nome": "corpo",
+   "camada": "casca",
+   "cor": [
+    184,
+    182,
+    178
+   ],
+   "segundos": 0.18,
+   "vertices": 11616,
+   "triangulos": 23228,
+   "area_mm2": 32088.0,
+   "volume_mm3": 525350.7,
+   "tamanho_mm": [
+    93.59,
+    83.61,
+    119.95
+   ],
+   "fechada": true,
+   "aviso_oco": "parede de 2.00 mm é fina demais para a grade (passo 2.02 mm): usei 4.04 mm",
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/moflin\\corpo.stl",
+    "oco_mm": 4.036036072072072,
+    "vertices": 21212,
+    "triangulos": 42416,
+    "area_mm2": 58706.6,
+    "volume_mm3": 129152.1,
+    "tamanho_mm": [
+     93.58,
+     83.6,
+     119.96
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "olho_e",
+   "camada": "casca",
+   "cor": [
+    11,
+    11,
+    13
+   ],
+   "segundos": 0.28,
+   "vertices": 33896,
+   "triangulos": 67788,
+   "area_mm2": 165.6,
+   "volume_mm3": 186.1,
+   "tamanho_mm": [
+    8.4,
+    8.4,
+    5.04
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "olho_d",
+   "camada": "casca",
+   "cor": [
+    11,
+    11,
+    13
+   ],
+   "segundos": 0.26,
+   "vertices": 33896,
+   "triangulos": 67788,
+   "area_mm2": 165.6,
+   "volume_mm3": 186.1,
+   "tamanho_mm": [
+    8.4,
+    8.4,
+    5.04
+   ],
+   "fechada": true
+  }
+ ],
+ "vistas": [
+  {
+   "nota_pct": 44.6,
+   "distancia_contorno_pct": 4.21,
+   "yaw": 15.0,
+   "pitch": 10.0,
+   "escala": 0.922,
+   "faltou_pct": 22.8,
+   "sobrou_pct": 73.2,
+   "nome": "v10_moflin",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v10_top10_pets/q_0032.jpg",
+   "confianca_recorte": 0.062
+  }
+ ],
+ "fidelidade_media_pct": 44.6,
+ "segundos": 9.3
+}

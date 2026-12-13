@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROBOFICINA — clones 3D dos robozinhos</title>
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"/nucleo/vendor/three/three.module.min.js","three/addons/":"/nucleo/vendor/three/addons/"}}</script>
+</head>
+<body>
+<div class="janela">
+  <div class="fita" id="fita">
+    <span class="marca"><i>⚙</i>ROBOFICINA</span>
+    <button class="b on" data-aba="capacidades">Capacidades</button>
+    <button class="b" data-aba="conversa">Conversa</button>
+    <button class="b" data-aba="emocoes">Emoções</button>
+    <button class="b" data-aba="pecas">Peças</button>
+    <button class="b" data-aba="montagem">Montagem</button>
+    <button class="b" data-aba="juntas">Juntas</button>
+    <button class="b" data-aba="mesa">Mesa com vários</button>
+    <span class="sep"></span>
+    <button class="b" data-aba="criar">Criar robô</button>
+    <button class="b" data-aba="circuito">Circuito</button>
+    <button class="b" data-aba="imprimir">Impressão 3D</button>
+    <button class="b" data-aba="aprendizado">Aprendizado</button>
+    <button class="b" data-aba="ajuda">Ajuda</button>
+    <button class="b" id="bLetra" title="Letra maior ou menor">A+</button>
+  </div>
+  <div class="corpo">
+    <div class="vidro lateral" id="lateral">
+      <h3>Robôs dos vídeos</h3>
+      <div id="listaRobos"></div>
+      <h3>Vista</h3>
+      <div class="chips" id="vistas">
+        <span class="chip on" data-vista="montado">Montado</span>
+        <span class="chip" data-vista="explodido">Explodido</span>
+        <span class="chip" data-vista="raiox">Raio-X</span>
+      </div>
+      <h3>Câmera</h3>
+      <div class="chips" id="cameras">
+        <span class="chip" data-cam="frente">Frente</span><span class="chip" data-cam="lado">Lado</span>
+        <span class="chip" data-cam="tres4">3/4</span><span class="chip" data-cam="cima">Cima</span><span class="chip" data-cam="tras">Trás</span><span class="chip" data-cam="perto">Perto</span>
+      </div>
+      <h3>Mexer com ele</h3>
+      <div class="grade">
+        <button class="btn s" id="bSacudir" title="Sacudir o robô">Sacudir</button>
+        <button class="btn s" id="bLevantar" title="Tirar da mesa">Levantar</button>
+        <button class="btn s" id="bVirar" title="De cabeça para baixo">Virar</button>
+        <button class="btn s" id="bBola" title="Jogar uma bolinha na mesa">Bolinha</button>
+        <button class="btn s" id="bMusica">Música</button>
+        <button class="btn s" id="bBarulho">Barulho</button>
+      </div>
+      <div class="dica">Clique no robô: carinho onde clicar (cabeça, barriga, costas). Clique duplo: cutucão. Arraste o robô para movê-lo na mesa.</div>
+    </div>
+    <div class="vidro cena" id="cena">
+      <div class="hud" id="hud"><span class="pill" id="hudRobo">—</span><span class="pill" id="hudEmocao">—</span><span class="pill" id="hudModo">montado</span></div>
+      <div class="hud-dir"><button class="btn s" id="bVoz" title="Ligar/desligar a voz">🔊 Voz</button><button class="btn s" id="bFotoCena" title="Salvar a imagem da cena">📷</button></div>
+      <div class="balao" id="balao"></div>
+      <div class="rodape-cena">
+        <span class="pill" id="ultimaAcao">pronto</span>
+        <button class="btn ok" id="bGostei">👍 Gostei</button>
+        <button class="btn ruim" id="bNaoGostei">👎 Não gostei</button>
+        <span class="pill" id="pillAprende">aprendizado: …</span>
+      </div>
+    </div>
+    <div class="vidro painel" id="painel"></div>
+  </div>
+  <div class="status" id="status"><span id="stMotor">3D: …</span><span id="stFps">— qps</span><span id="stPecas">— peças</span><span id="stGep">grafo: …</span><span id="stVoz">voz: …</span></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

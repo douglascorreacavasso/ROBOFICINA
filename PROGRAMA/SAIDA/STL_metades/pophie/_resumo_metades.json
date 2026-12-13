@@ -1,0 +1,116 @@
+[
+ {
+  "nome": "pophie_corpo_rosa",
+  "oco_mm": 1.8,
+  "tamanho_mm": [
+   200.0,
+   97.0,
+   200.0
+  ],
+  "tamanho_real_mm": [
+   78.1,
+   44.8,
+   78.1
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": -0.0,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 13546,
+   "triangulos": 27080,
+   "area_mm2": 15867.7,
+   "volume_mm3": 15194.8,
+   "tamanho_mm": [
+    79.58,
+    46.99,
+    40.03
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 14724,
+   "triangulos": 29460,
+   "area_mm2": 17449.4,
+   "volume_mm3": 16352.6,
+   "tamanho_mm": [
+    79.99,
+    47.01,
+    42.34
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "pophie",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\pophie\\corpo_rosa__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\pophie\\corpo_rosa__B.stl"
+  },
+  "s": 2.4
+ },
+ {
+  "nome": "pophie_cabeca",
+  "oco_mm": 2.0,
+  "tamanho_mm": [
+   92.4,
+   95.2,
+   92.4
+  ],
+  "tamanho_real_mm": [
+   91.4,
+   78.0,
+   82.9
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": 1.9,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 85539,
+   "triangulos": 171086,
+   "area_mm2": 21376.2,
+   "volume_mm3": 22534.9,
+   "tamanho_mm": [
+    92.41,
+    74.24,
+    42.0
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 93252,
+   "triangulos": 186520,
+   "area_mm2": 23463.4,
+   "volume_mm3": 25014.0,
+   "tamanho_mm": [
+    92.4,
+    78.34,
+    44.15
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "pophie",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\pophie\\cabeca__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\pophie\\cabeca__B.stl"
+  },
+  "s": 6.4
+ }
+]

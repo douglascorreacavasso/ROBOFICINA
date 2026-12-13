@@ -1,0 +1,2320 @@
+{
+ "robo": "bmo_brux",
+ "nome": "BMO portátil do Brux (mini PC)",
+ "pecas": [
+  {
+   "nome": "caixa",
+   "camada": "casca",
+   "cor": "#4cc8b2",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      90.0,
+      -37.0
+     ],
+     "tamanho": [
+      150.0,
+      180.0,
+      128.0
+     ],
+     "raio_canto": 10.0
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      90.0,
+      27.0
+     ],
+     "tamanho": [
+      142.0,
+      172.0,
+      6
+     ],
+     "raio_canto": 4.0,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -75.0,
+      150,
+      -24
+     ],
+     "tamanho": [
+      4,
+      34,
+      4.4
+     ],
+     "raio_canto": 1.4,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -75.0,
+      150,
+      -15
+     ],
+     "tamanho": [
+      4,
+      34,
+      4.4
+     ],
+     "raio_canto": 1.4,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -75.0,
+      150,
+      -6
+     ],
+     "tamanho": [
+      4,
+      34,
+      4.4
+     ],
+     "raio_canto": 1.4,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -75.0,
+      150,
+      3
+     ],
+     "tamanho": [
+      4,
+      34,
+      4.4
+     ],
+     "raio_canto": 1.4,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -75.0,
+      150,
+      12
+     ],
+     "tamanho": [
+      4,
+      34,
+      4.4
+     ],
+     "raio_canto": 1.4,
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      62,
+      -18
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      68,
+      -18
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      74,
+      -18
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      62,
+      -12
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      68,
+      -12
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      74,
+      -12
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      62,
+      -6
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      68,
+      -6
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -75.0,
+      74,
+      -6
+     ],
+     "raio": 1.3,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      100,
+      -101.0
+     ],
+     "tamanho": [
+      82,
+      72,
+      6
+     ],
+     "raio_canto": 3.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 2.0
+   },
+   "res": 160
+  },
+  {
+   "nome": "letras_bmo",
+   "camada": "casca",
+   "cor": "#1d3b35",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS NERAEL\\33 - ROBOFICINA – clones 3D dos robozinhos\\PROGRAMA\\modelagem\\mascaras\\bmo_letras.png",
+     "largura": 34.0,
+     "profundidade": 2.4,
+     "centro": [
+      75.9,
+      120,
+      -31.0
+     ],
+     "plano": "lado",
+     "raio_borda": 0.4
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "tampa_frente",
+   "camada": "casca",
+   "cor": "#52cdb8",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      90.0,
+      29.0
+     ],
+     "tamanho": [
+      141.6,
+      171.6,
+      10.0
+     ],
+     "raio_canto": 4.0
+    },
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS NERAEL\\33 - ROBOFICINA – clones 3D dos robozinhos\\PROGRAMA\\modelagem\\mascaras\\bmo_janela_100.png",
+     "largura": 108.0,
+     "profundidade": 6,
+     "centro": [
+      0,
+      128,
+      34.0
+     ],
+     "plano": "frente",
+     "raio_borda": 0.6,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -4,
+      88,
+      34.0
+     ],
+     "tamanho": [
+      72,
+      6,
+      5
+     ],
+     "raio_canto": 1.6,
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      46,
+      88,
+      34.0
+     ],
+     "raio": 3.8,
+     "altura": 5,
+     "raio_canto": 0.0,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -38,
+      56,
+      34.0
+     ],
+     "tamanho": [
+      30,
+      10.5,
+      6
+     ],
+     "raio_canto": 2.0,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -38,
+      56,
+      34.0
+     ],
+     "tamanho": [
+      10.5,
+      30,
+      6
+     ],
+     "raio_canto": 2.0,
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      22,
+      63,
+      34.0
+     ],
+     "raio": 9.5,
+     "altura": 6,
+     "raio_canto": 0.0,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      48,
+      56,
+      34.0
+     ],
+     "raio": 6.5,
+     "altura": 6,
+     "raio_canto": 0.0,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      32,
+      32,
+      34.0
+     ],
+     "raio": 12.2,
+     "altura": 6,
+     "raio_canto": 0.0,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -46,
+      18,
+      34.0
+     ],
+     "tamanho": [
+      15,
+      7.5,
+      6
+     ],
+     "raio_canto": 1.0,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -26,
+      18,
+      34.0
+     ],
+     "tamanho": [
+      15,
+      7.5,
+      6
+     ],
+     "raio_canto": 1.0,
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      178,
+      34.0
+     ],
+     "raio": 2.2,
+     "altura": 6,
+     "raio_canto": 0.0,
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 160
+  },
+  {
+   "nome": "botao_dpad",
+   "camada": "casca",
+   "cor": "#f2d33a",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      -38,
+      56,
+      35.2
+     ],
+     "tamanho": [
+      28,
+      9,
+      6
+     ],
+     "raio_canto": 2.0
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -38,
+      56,
+      35.2
+     ],
+     "tamanho": [
+      9,
+      28,
+      6
+     ],
+     "raio_canto": 2.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "botao_triangulo",
+   "camada": "casca",
+   "cor": "#2f6fd8",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS NERAEL\\33 - ROBOFICINA – clones 3D dos robozinhos\\PROGRAMA\\modelagem\\mascaras\\bmo_triangulo.png",
+     "largura": 17.0,
+     "profundidade": 6.0,
+     "centro": [
+      22,
+      63,
+      35.2
+     ],
+     "plano": "frente",
+     "raio_borda": 1.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "botao_verde",
+   "camada": "casca",
+   "cor": "#2fae4a",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      48,
+      56,
+      35.2
+     ],
+     "raio": 5.6,
+     "altura": 6,
+     "raio_canto": 1.6,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "botao_vermelho",
+   "camada": "casca",
+   "cor": "#d8343e",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      32,
+      32,
+      35.2
+     ],
+     "raio": 11.2,
+     "altura": 6,
+     "raio_canto": 2.4,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "led_verde",
+   "camada": "casca",
+   "cor": "#2f7a46",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      46,
+      88,
+      31.0
+     ],
+     "raio": 3.6,
+     "altura": 3,
+     "raio_canto": 1.0,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "portas_usb",
+   "camada": "casca",
+   "cor": "#18191b",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      -46,
+      18,
+      29.0
+     ],
+     "tamanho": [
+      14,
+      6.5,
+      8
+     ],
+     "raio_canto": 0.8
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -26,
+      18,
+      29.0
+     ],
+     "tamanho": [
+      14,
+      6.5,
+      8
+     ],
+     "raio_canto": 0.8
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "tampa_traseira",
+   "camada": "casca",
+   "cor": "#4cc8b2",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      100,
+      -99.4
+     ],
+     "tamanho": [
+      80,
+      70,
+      3.2
+     ],
+     "raio_canto": 3.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "braco_e",
+   "camada": "casca",
+   "cor": "#4cc8b2",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -78.0,
+      96.0,
+      -4.0
+     ],
+     "raio": 7.0,
+     "escala": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -79.42857142857143,
+      94.0,
+      -3.428571428571429
+     ],
+     "raio": 6.771428571428571,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -80.85714285714286,
+      92.0,
+      -2.857142857142857
+     ],
+     "raio": 6.542857142857143,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -82.28571428571429,
+      90.0,
+      -2.2857142857142856
+     ],
+     "raio": 6.314285714285715,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -83.71428571428571,
+      88.0,
+      -1.7142857142857144
+     ],
+     "raio": 6.085714285714286,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -85.14285714285714,
+      86.0,
+      -1.1428571428571428
+     ],
+     "raio": 5.857142857142858,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -86.57142857142857,
+      84.0,
+      -0.5714285714285716
+     ],
+     "raio": 5.628571428571429,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -88.0,
+      82.0,
+      0.0
+     ],
+     "raio": 5.4,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -88.41666666666667,
+      79.5,
+      0.5
+     ],
+     "raio": 5.383333333333334,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -88.83333333333333,
+      77.0,
+      1.0
+     ],
+     "raio": 5.366666666666667,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -89.25,
+      74.5,
+      1.5
+     ],
+     "raio": 5.3500000000000005,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -89.66666666666667,
+      72.0,
+      2.0
+     ],
+     "raio": 5.333333333333334,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -90.08333333333333,
+      69.5,
+      2.5
+     ],
+     "raio": 5.316666666666667,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -90.5,
+      67.0,
+      3.0
+     ],
+     "raio": 5.300000000000001,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -90.91666666666667,
+      64.5,
+      3.5
+     ],
+     "raio": 5.283333333333333,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -91.33333333333333,
+      62.0,
+      4.0
+     ],
+     "raio": 5.266666666666667,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -91.75,
+      59.5,
+      4.5
+     ],
+     "raio": 5.25,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -92.16666666666667,
+      57.0,
+      5.0
+     ],
+     "raio": 5.233333333333333,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -92.58333333333333,
+      54.5,
+      5.5
+     ],
+     "raio": 5.216666666666667,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -93.0,
+      52.0,
+      6.0
+     ],
+     "raio": 5.2,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -93.3,
+      49.4,
+      6.6
+     ],
+     "raio": 5.220000000000001,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -93.6,
+      46.8,
+      7.2
+     ],
+     "raio": 5.24,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -93.9,
+      44.2,
+      7.8
+     ],
+     "raio": 5.26,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -94.2,
+      41.6,
+      8.4
+     ],
+     "raio": 5.28,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -94.5,
+      39.0,
+      9.0
+     ],
+     "raio": 5.300000000000001,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -94.8,
+      36.4,
+      9.6
+     ],
+     "raio": 5.32,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -95.1,
+      33.8,
+      10.2
+     ],
+     "raio": 5.34,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -95.4,
+      31.2,
+      10.8
+     ],
+     "raio": 5.36,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -95.7,
+      28.599999999999998,
+      11.4
+     ],
+     "raio": 5.380000000000001,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -96.0,
+      26,
+      12
+     ],
+     "raio": 5.4,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "cone",
+     "centro": [
+      -97.0,
+      17,
+      14
+     ],
+     "raio_base": 9.0,
+     "raio_topo": 5.0,
+     "altura": 9,
+     "op": "juntar_suave",
+     "suave": 3.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "perna_e",
+   "camada": "casca",
+   "cor": "#4cc8b2",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -34.0,
+      14.0,
+      10.0
+     ],
+     "raio": 6.2,
+     "escala": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -34.25,
+      13.25,
+      12.5
+     ],
+     "raio": 6.175,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -34.5,
+      12.5,
+      15.0
+     ],
+     "raio": 6.15,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -34.75,
+      11.75,
+      17.5
+     ],
+     "raio": 6.125,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -35.0,
+      11.0,
+      20.0
+     ],
+     "raio": 6.1,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -35.25,
+      10.25,
+      22.5
+     ],
+     "raio": 6.075,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -35.5,
+      9.5,
+      25.0
+     ],
+     "raio": 6.05,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -35.75,
+      8.75,
+      27.5
+     ],
+     "raio": 6.025,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -36.0,
+      8.0,
+      30.0
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -36.25,
+      7.75,
+      32.5
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -36.5,
+      7.5,
+      35.0
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -36.75,
+      7.25,
+      37.5
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -37.0,
+      7.0,
+      40.0
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -37.25,
+      6.75,
+      42.5
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -37.5,
+      6.5,
+      45.0
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -37.75,
+      6.25,
+      47.5
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -38,
+      6,
+      50
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -39,
+      5.5,
+      62
+     ],
+     "raio": 11.5,
+     "escala": [
+      0.9,
+      0.5,
+      1.4
+     ],
+     "op": "juntar_suave",
+     "suave": 4.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "braco_d",
+   "camada": "casca",
+   "cor": "#4cc8b2",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      78.0,
+      96.0,
+      -4.0
+     ],
+     "raio": 7.0,
+     "escala": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      79.42857142857143,
+      94.0,
+      -3.428571428571429
+     ],
+     "raio": 6.771428571428571,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      80.85714285714286,
+      92.0,
+      -2.857142857142857
+     ],
+     "raio": 6.542857142857143,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      82.28571428571429,
+      90.0,
+      -2.2857142857142856
+     ],
+     "raio": 6.314285714285715,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      83.71428571428571,
+      88.0,
+      -1.7142857142857144
+     ],
+     "raio": 6.085714285714286,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      85.14285714285714,
+      86.0,
+      -1.1428571428571428
+     ],
+     "raio": 5.857142857142858,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      86.57142857142857,
+      84.0,
+      -0.5714285714285716
+     ],
+     "raio": 5.628571428571429,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      88.0,
+      82.0,
+      0.0
+     ],
+     "raio": 5.4,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      88.41666666666667,
+      79.5,
+      0.5
+     ],
+     "raio": 5.383333333333334,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      88.83333333333333,
+      77.0,
+      1.0
+     ],
+     "raio": 5.366666666666667,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      89.25,
+      74.5,
+      1.5
+     ],
+     "raio": 5.3500000000000005,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      89.66666666666667,
+      72.0,
+      2.0
+     ],
+     "raio": 5.333333333333334,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      90.08333333333333,
+      69.5,
+      2.5
+     ],
+     "raio": 5.316666666666667,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      90.5,
+      67.0,
+      3.0
+     ],
+     "raio": 5.300000000000001,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      90.91666666666667,
+      64.5,
+      3.5
+     ],
+     "raio": 5.283333333333333,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      91.33333333333333,
+      62.0,
+      4.0
+     ],
+     "raio": 5.266666666666667,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      91.75,
+      59.5,
+      4.5
+     ],
+     "raio": 5.25,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      92.16666666666667,
+      57.0,
+      5.0
+     ],
+     "raio": 5.233333333333333,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      92.58333333333333,
+      54.5,
+      5.5
+     ],
+     "raio": 5.216666666666667,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      93.0,
+      52.0,
+      6.0
+     ],
+     "raio": 5.2,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      93.3,
+      49.4,
+      6.6
+     ],
+     "raio": 5.220000000000001,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      93.6,
+      46.8,
+      7.2
+     ],
+     "raio": 5.24,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      93.9,
+      44.2,
+      7.8
+     ],
+     "raio": 5.26,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      94.2,
+      41.6,
+      8.4
+     ],
+     "raio": 5.28,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      94.5,
+      39.0,
+      9.0
+     ],
+     "raio": 5.300000000000001,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      94.8,
+      36.4,
+      9.6
+     ],
+     "raio": 5.32,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      95.1,
+      33.8,
+      10.2
+     ],
+     "raio": 5.34,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      95.4,
+      31.2,
+      10.8
+     ],
+     "raio": 5.36,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      95.7,
+      28.599999999999998,
+      11.4
+     ],
+     "raio": 5.380000000000001,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      96.0,
+      26,
+      12
+     ],
+     "raio": 5.4,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "cone",
+     "centro": [
+      97.0,
+      17,
+      14
+     ],
+     "raio_base": 9.0,
+     "raio_topo": 5.0,
+     "altura": 9,
+     "op": "juntar_suave",
+     "suave": 3.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "perna_d",
+   "camada": "casca",
+   "cor": "#4cc8b2",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      34.0,
+      14.0,
+      10.0
+     ],
+     "raio": 6.2,
+     "escala": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      34.25,
+      13.25,
+      12.5
+     ],
+     "raio": 6.175,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      34.5,
+      12.5,
+      15.0
+     ],
+     "raio": 6.15,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      34.75,
+      11.75,
+      17.5
+     ],
+     "raio": 6.125,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      35.0,
+      11.0,
+      20.0
+     ],
+     "raio": 6.1,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      35.25,
+      10.25,
+      22.5
+     ],
+     "raio": 6.075,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      35.5,
+      9.5,
+      25.0
+     ],
+     "raio": 6.05,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      35.75,
+      8.75,
+      27.5
+     ],
+     "raio": 6.025,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      36.0,
+      8.0,
+      30.0
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      36.25,
+      7.75,
+      32.5
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      36.5,
+      7.5,
+      35.0
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      36.75,
+      7.25,
+      37.5
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      37.0,
+      7.0,
+      40.0
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      37.25,
+      6.75,
+      42.5
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      37.5,
+      6.5,
+      45.0
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      37.75,
+      6.25,
+      47.5
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      38,
+      6,
+      50
+     ],
+     "raio": 6.0,
+     "escala": [
+      1,
+      1,
+      1
+     ],
+     "op": "juntar_suave",
+     "suave": 6.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      39,
+      5.5,
+      62
+     ],
+     "raio": 11.5,
+     "escala": [
+      0.9,
+      0.5,
+      1.4
+     ],
+     "op": "juntar_suave",
+     "suave": 4.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "v09_frente",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v09_bmo_handheld/q_0058.jpg",
+   "yaw": 0,
+   "pitch": 5,
+   "buscar_angulo": 25
+  },
+  {
+   "nome": "v09_lado",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v09_bmo_handheld/q_0053.jpg",
+   "yaw": -55,
+   "pitch": 10,
+   "buscar_angulo": 30,
+   "caixa": [
+    190,
+    0,
+    270,
+    300
+   ],
+   "ponto": [
+    320,
+    150
+   ]
+  }
+ ]
+}

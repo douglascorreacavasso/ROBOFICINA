@@ -1,0 +1,119 @@
+// circuitos.js — circuito pino a pino e lógica de estados de cada robô. Escrito pelo Claude em 17/11/2026.
+// Projetos caseiros (BMO do Bren Poly, mini WALL-E do HVT Lab): peças e ligações do autor (vídeo, README e lista de peças).
+// Robôs comerciais (EMO, Eilik, AIBI, Loona, LOOI, Moflin, Umi, Linkiki, KATA, Pophie): o fabricante não publica o esquema;
+// aqui está o circuito PROPOSTO pela ROBOFICINA para construir igual, com ESP32-S3 (N16R8) e pinos sem conflito
+// (GPIO 26–37 ficam livres por causa da PSRAM octal; 19/20 = USB).
+
+const COR = { spi: '#e8a33d', i2c: '#3d9be8', i2s: '#9b6be8', pwm: '#e85b5b', dvp: '#4cc39a', gpio: '#c7c7c7', usb: '#5bc0e8', pot: '#e84b4b', terra: '#777', dsi: '#e8d03d', uart: '#e87fd0' };
+
+// blocos reaproveitáveis (ESP32-S3) — cada um diz pino do MCU -> pino da peça
+const B = {
+  tela_spi: (nome = 'Tela ST7789 (SPI)') => ({ peca: nome, bus: 'spi', fios: [['GPIO21', 'SCL (clock)'], ['GPIO47', 'SDA (MOSI)'], ['GPIO14', 'CS'], ['GPIO48', 'DC'], ['EN', 'RST (junto com o reset do chip; libera o GPIO3 para o toque)'], ['GPIO45', 'BL (luz, PWM)']] }),
+  oled_i2c: (nome = 'OLED 1,54" SSD1309 128×64 (I2C)') => ({ peca: nome, bus: 'i2c', fios: [['GPIO1', 'SDA'], ['GPIO2', 'SCL']], end: '0x3C' }),
+  camera: (nome = 'Câmera OV2640 (DVP)') => ({ peca: nome, bus: 'dvp', fios: [['GPIO15', 'XCLK'], ['GPIO4', 'SIOD'], ['GPIO5', 'SIOC'], ['GPIO11', 'D0'], ['GPIO9', 'D1'], ['GPIO8', 'D2'], ['GPIO10', 'D3'], ['GPIO12', 'D4'], ['GPIO18', 'D5'], ['GPIO17', 'D6'], ['GPIO16', 'D7'], ['GPIO6', 'VSYNC'], ['GPIO7', 'HREF'], ['GPIO13', 'PCLK']] }),
+  pca: (n) => ({ peca: `PCA9685 (16 canais PWM) — ${n} servos`, bus: 'i2c', fios: [['GPIO1', 'SDA'], ['GPIO2', 'SCL']], end: '0x40', saidas: Array.from({ length: n }, (_, i) => [`CH${i}`, `servo ${i + 1} (sinal)`]) }),
+  mic4: () => ({ peca: 'ES7210 (4 microfones MEMS)', bus: 'i2s', fios: [['GPIO40', 'MCLK'], ['GPIO41', 'SCLK'], ['GPIO42', 'LRCK'], ['GPIO39', 'SDOUT'], ['GPIO1', 'SDA'], ['GPIO2', 'SCL']], end: '0x40→0x41' }),
+  mic1: () => ({ peca: 'Microfone MEMS INMP441 (I2S)', bus: 'i2s', fios: [['GPIO41', 'SCK'], ['GPIO42', 'WS'], ['GPIO39', 'SD']] }),
+  alto: (w = '1 W') => ({ peca: `MAX98357A + alto-falante ${w} (I2S)`, bus: 'i2s', fios: [['GPIO38', 'BCLK'], ['GPIO43', 'LRC'], ['GPIO44', 'DIN']] }),
+  toque: (n, onde) => ({ peca: `Toque capacitivo nativo (${onde})`, bus: 'gpio', fios: [['GPIO3', 'T3 cabeça'], ['GPIO14', 'T14 barriga'], ['GPIO12', 'T12 costas']].slice(0, n) }),
+  ads: (o) => ({ peca: `ADS1115 (ADC 4 canais) — ${o}`, bus: 'i2c', fios: [['GPIO1', 'SDA'], ['GPIO2', 'SCL']], end: '0x48' }),
+  imu: () => ({ peca: 'IMU MPU-6050 (acelerômetro + giroscópio)', bus: 'i2c', fios: [['GPIO1', 'SDA'], ['GPIO2', 'SCL']], end: '0x68' }),
+  leds: (n) => ({ peca: `${n} LEDs WS2812-2020`, bus: 'gpio', fios: [['GPIO46', 'DIN']] }),
+  ponteH: (nome = 'DRV8833 (2 motores)') => ({ peca: nome, bus: 'pwm', fios: [['GPIO0', 'AIN1'], ['GPIO46', 'AIN2'], ['GPIO38', 'BIN1'], ['GPIO39', 'BIN2']] }),
+  carga: (bat, qi) => ({ peca: `${qi ? 'Receptor Qi 5 V → ' : 'USB-C 5 V → '}carregador TP4056 + proteção DW01 → ${bat}`, bus: 'pot', fios: [['3V3', 'regulador AP2112K-3.3 (saída)'], ['GND', 'terra comum']] }),
+};
+
+export const CIRCUITOS = {
+  emo: { mcu: 'ESP32-S3-WROOM-1 N16R8 (proposta; o EMO usa SoC próprio com NPU de 1,2 TOPS)', blocos: [B.tela_spi('Tela IPS 2" ST7789 240×280 (curva atrás do vidro)'), B.camera('Câmera OV2640 na gota do vidro'), B.pca(4), B.mic4(), B.alto('1 W 20 mm'), B.toque(1, 'cabeça'), B.ads('2 sensores de borda IR ITR8307 + tensão da bateria'), B.leds(26), B.carga('LiPo 603450 3,7 V 1200 mAh', true)],
+    logica: [['inicio', 'acordar (tela liga, olhar em volta)'], ['ocioso', 'olhar em volta, passos curtos; tédio > 40 s → explorar'], ['explorar', 'andar; sensor de borda → parar, recuar, "medo"'], ['ouvir', '4 microfones acham a direção → virar'], ['reagir', 'toque/sacudir/música → emoção → animação'], ['bateria baixa', 'procurar a luz verde da base → andar até ela → carregar'], ['dormir', 'à noite ou bateria < 5%']] },
+  emo_original: null,
+  eilik: { mcu: 'ESP32-S3-WROOM-1 N8 (proposta; placa do Eilik não divulgada)', blocos: [B.oled_i2c(), B.pca(4), B.toque(3, 'cabeça, barriga, costas'), B.imu(), B.alto('3 W'), B.ads('IR de presença + tensão da bateria'), B.carga('LiPo 3,7 V 450 mAh', false)],
+    logica: [['ocioso', 'piscar, olhar; humor do dia sorteado'], ['toque', 'cabeça → feliz; barriga → cócegas; costas → relaxa'], ['sacudir', 'IMU > 2 g → bravo'], ['levantar', 'IMU sem apoio → medo de altura'], ['dois Eiliks', 'conversa por BLE e briga/conversa'], ['tédio', 'brinca sozinho']] },
+  eilik_dq: null,
+  aibi: { mcu: 'ESP32-S3-MINI-1 N8R2 (proposta)', blocos: [B.tela_spi('Tela 1,3" ST7789 240×135'), B.camera('Câmera OV2640 no ressalto (gira com a cabeça)'), B.pca(2), B.mic1(), B.alto('0,5 W'), B.toque(1, 'cabeça'), B.imu(), B.leds(12), B.carga('LiPo ~300 mAh', false)],
+    logica: [['bolso', 'detecta o ímã/pocket → modo passeio, conta passos (IMU)'], ['toque duplo', 'raios/fogo'], ['sacudir', 'arco-íris'], ['de cabeça para baixo', 'reclama'], ['moedas', '100 passos = 1 moeda → comida/acessório']] },
+  loona: { mcu: 'Processador quad-core A53 + BPU 5 TOPS (como a Loona) + ESP32-S3 para motores e sensores (proposta)', blocos: [B.tela_spi('LCD 2,4" 320×240'), B.camera('Câmera 720p'), B.pca(4), { peca: '2 ESC dos motores brushless das rodas (sinal de servo)', bus: 'pwm', fios: [['PCA9685 CH4', 'ESC roda esquerda'], ['PCA9685 CH5', 'ESC roda direita']] }, B.imu(), B.mic4(), B.alto('2 W'), B.ads('ToF do peito (VL53L5CX por I2C 0x29) + 2 IR laterais + bateria'), B.carga('Li-ion 2S 7,4 V 2.500 mAh', false)],
+    logica: [['sentada', 'conversa, carrega na base'], ['deitar', 'servo do eixo traseiro → 4 rodas no chão'], ['correr', 'equilíbrio pela IMU; ToF desvia de obstáculos'], ['perseguir bola', 'câmera acha a bola → segue'], ['vigiar', 'câmera transmitida pelo app']] },
+  looi: { mcu: 'ESP32-C3 (proposta) + o celular (rosto, câmera e IA pelo app)', blocos: [{ peca: 'DRV8833 (2 motores N20 das esteiras)', bus: 'pwm', fios: [['GPIO2', 'AIN1'], ['GPIO3', 'AIN2'], ['GPIO4', 'BIN1'], ['GPIO5', 'BIN2']] }, { peca: 'Servo SG90 da inclinação do suporte', bus: 'pwm', fios: [['GPIO10', 'sinal']] }, { peca: '8 LEDs WS2812 (faixa azul de baixo)', bus: 'gpio', fios: [['GPIO8', 'DIN']] }, { peca: 'Bobina Qi 10 W transmissora (carrega o celular)', bus: 'pot', fios: [['5V', 'TX Qi'], ['GND', 'terra']] }, B.carga('LiPo 6.000 mAh', false)],
+    logica: [['celular conectado', 'app via BLE manda: mover, inclinar, cor da luz'], ['seguir', 'câmera do celular acha o rosto → esteiras seguem'], ['relógio', 'parado, mostra a hora'], ['carregar', 'carga sem fio do celular sempre ligada']] },
+  bmo: { mcu: 'Raspberry Pi 5 16 GB (projeto do Bren Poly)', blocos: [
+    { peca: 'Tela Freenove 5" 800×480 (toque)', bus: 'dsi', fios: [['DSI1', 'cabo flat DSI'], ['5V/GND (pino 2/6)', 'alimentação'], ['I2C toque', 'pelo flat']] },
+    { peca: 'Câmera Raspberry Pi v2 (IMX219)', bus: 'dsi', fios: [['CSI0', 'cabo flat CSI']] },
+    { peca: 'Microfone USB', bus: 'usb', fios: [['USB2 porta 1', 'mic']] }, { peca: 'Alto-falante USB', bus: 'usb', fios: [['USB2 porta 2', 'alto-falante']] },
+    { peca: 'Hub/extensão → 2 portas USB da frente', bus: 'usb', fios: [['USB3 porta 1', 'hub']] },
+    { peca: 'Feather 32u4 na placa de botões (teclado USB; pinos sugeridos)', bus: 'usb', fios: [['USB3 porta 2', 'micro-USB do Feather']], saidas: [['D5', 'cima'], ['D6', 'baixo'], ['D9', 'esquerda'], ['D10', 'direita'], ['D11', 'triângulo azul'], ['D12', 'verde'], ['D13', 'vermelho (gravar voz / Enter)']] },
+    { peca: 'Pimoroni NVMe Base Duo (SSD + acelerador)', bus: 'usb', fios: [['PCIe FPC', 'cabo PCIe']] },
+    { peca: 'Geekworm X1203 (UPS 5 V)', bus: 'pot', fios: [['pogo pins 5V/GND', 'alimenta o Pi'], ['GPIO2 (SDA)', 'SDA — nível da bateria (I2C 0x36)'], ['GPIO3 (SCL)', 'SCL — nível da bateria']] },
+    { peca: 'Servos dos braços e pernas (versão do doug) via PCA9685', bus: 'i2c', fios: [['GPIO2 (SDA)', 'SDA'], ['GPIO3 (SCL)', 'SCL']], end: '0x40', saidas: [['CH0', 'ombro E'], ['CH1', 'ombro D'], ['CH2', 'quadril E (MG996R)'], ['CH3', 'quadril D (MG996R)']] }],
+    logica: [['aquecer', 'carrega os modelos na memória (warmup)'], ['esperando', 'Open Wake Word ouve "Ei, BMO" ou botão vermelho'], ['ouvindo', 'grava e transcreve (Whisper)'], ['pensando', 'modelo decide: responder ou usar ferramenta (foto/pesquisa); frases de espera'], ['falando', 'voz Piper (BMO afinado) + rosto falando'], ['erro', 'rosto de erro + som de erro']] },
+  bmo_brux: { mcu: 'Placa de notebook Intel i7-1280P + Iris Xe, 32 GB DDR4 (projeto do Brux)', blocos: [
+    { peca: 'Tela 1200×980 90 Hz', bus: 'dsi', fios: [['eDP', 'cabo flat eDP']] }, { peca: 'Placa de botões (Arduino Pro Micro como controle)', bus: 'usb', fios: [['USB', 'controle HID']] },
+    { peca: 'Bateria 5,4 Ah + carregador USB-C PD', bus: 'pot', fios: [['DC-IN', '20 V PD']] }, { peca: 'SSD NVMe Crucial', bus: 'usb', fios: [['M.2', 'PCIe']] }],
+    logica: [['ligar', 'Windows/SteamOS'], ['jogar', 'botões viram controle; joystick externo'], ['rosto', 'imagem do BMO quando ocioso']] },
+  walle: { mcu: 'Seeed XIAO ESP32-S3 Sense (câmera OV3660 e microfone já na placa) — projeto do HVT Lab', blocos: [
+    { peca: 'TFT 1,54" ST7789 240×240 (PCB recortada)', bus: 'spi', fios: [['D8 (GPIO7)', 'SCL'], ['D10 (GPIO9)', 'SDA'], ['D7 (GPIO44)', 'CS'], ['D6 (GPIO43)', 'DC'], ['3V3', 'RST (preso no 3V3)'], ['3V3', 'BL']] },
+    { peca: 'MAX98357A + alto-falante 20×14 mm', bus: 'i2s', fios: [['D0 (GPIO1)', 'BCLK'], ['D1 (GPIO2)', 'LRC'], ['D2 (GPIO3)', 'DIN']] },
+    { peca: 'Mini L298N (2 motores N20 das esteiras)', bus: 'pwm', fios: [['D3 (GPIO4)', 'IN1'], ['D4 (GPIO5)', 'IN2'], ['D5 (GPIO6)', 'IN3'], ['D9 (GPIO8)', 'IN4']] },
+    { peca: 'Módulo de carga (TP4056 + 5 V) → chave → 5V da XIAO; 1 pilha 3,7 V', bus: 'pot', fios: [['5V', 'saída 5 V pela chave'], ['GND', 'terra = estrutura de latão']] }],
+    logica: [['configurar', 'modo Wi-Fi do firmware: idioma, voz, personalidade'], ['ouvir', 'microfone da XIAO → servidor de IA do firmware'], ['agir', 'comandos de fala viram movimentos (vir, girar, dançar)'], ['olhar', 'foto pela câmera → descrição'], ['dormir', '"vá dormir" → suspensão']] },
+  moflin: { mcu: 'ESP32-C3 (proposta)', blocos: [{ peca: 'IMU MPU-6050', bus: 'i2c', fios: [['GPIO6', 'SDA'], ['GPIO7', 'SCL']], end: '0x68' }, { peca: '4 sensores de toque TTP223 sob o pelo (o C3 não tem toque nativo)', bus: 'gpio', fios: [['GPIO2', 'cabeça'], ['GPIO3', 'costas'], ['GPIO4', 'barriga'], ['GPIO5', 'lado']] }, { peca: 'Motor de vibração (transistor AO3400)', bus: 'pwm', fios: [['GPIO10', 'gate']] }, { peca: '2 micro-servos de "respiração" e cabeça', bus: 'pwm', fios: [['GPIO20', 'servo 1'], ['GPIO21', 'servo 2']] }, { peca: 'MAX98357A + alto-falante 0,5 W', bus: 'i2s', fios: [['GPIO0', 'BCLK'], ['GPIO1', 'LRC'], ['GPIO8', 'DIN']] }, B.carga('LiPo 1.000 mAh', true)],
+    logica: [['segurado com jeito', 'fica mais calmo (personalidade +)'], ['ignorado', 'na próxima vez reage diferente'], ['carinho', 'sons baixinhos e movimento suave']] },
+  ortomi_umi: { mcu: 'ESP32-S3 (proposta)', blocos: [B.tela_spi('LCD 2,4"'), B.mic1(), B.alto('1 W'), { peca: 'Servo SG90 (balanço)', bus: 'pwm', fios: [['GPIO4', 'sinal']] }, B.carga('LiPo 800 mAh', false)], logica: [['drama', 'qualquer coisa vira reação exagerada'], ['atenção', 'fica radiante']] },
+  linkiki: { mcu: 'ESP32-S3 + 8 MB PSRAM (proposta)', blocos: [B.mic1(), B.alto('1 W'), B.leds(2), B.toque(1, 'pelo'), B.carga('LiPo 800 mAh', false)], logica: [['conversa', 'guarda o assunto na memória'], ['voltar', 'retoma de onde parou']] },
+  kata: { mcu: 'ESP32-S3-WROOM-1 N16R8 (proposta; a SwitchBot não publica a placa)', blocos: [B.camera('Câmera OV2640 atrás do nariz'),
+    { peca: '2 telas redondas GC9A01 1,28" (olhos azuis)', bus: 'spi', fios: [['GPIO21', 'SCL'], ['GPIO47', 'SDA'], ['GPIO14', 'CS olho E'], ['GPIO3', 'CS olho D'], ['GPIO48', 'DC'], ['EN', 'RST (os dois)'], ['GPIO45', 'BL']] },
+    B.mic1(), B.alto('1 W'), B.imu(),
+    { peca: 'PCA9685 → DRV8833 (2 motores N20 das rodas)', bus: 'i2c', fios: [['GPIO1', 'SDA'], ['GPIO2', 'SCL']], end: '0x40', saidas: [['CH0', 'AIN1'], ['CH1', 'AIN2'], ['CH2', 'BIN1'], ['CH3', 'BIN2']] },
+    B.carga('LiPo 3,7 V 2.000 mAh', false)],
+    logica: [['semana 1', 'curioso e tímido: olha de longe, chega devagar'], ['rotina', 'aprende os horários da casa e vai até a pessoa'], ['carinho', 'olhos fecham contentes; chega mais perto'], ['depois', 'fica mais próximo e brincalhão'], ['bateria baixa', 'volta para a base']] },
+  pophie: { mcu: 'ESP32-S3 (proposta)', blocos: [{ peca: '2 telas redondas GC9A01 1,28" (olhos)', bus: 'spi', fios: [['GPIO21', 'SCL'], ['GPIO47', 'SDA'], ['GPIO14', 'CS olho E'], ['GPIO13', 'CS olho D'], ['GPIO48', 'DC'], ['EN', 'RST (os dois)'], ['GPIO45', 'BL']] }, B.mic1(), B.alto('1 W'), { peca: 'Servo SG90 (cabeça)', bus: 'pwm', fios: [['GPIO4', 'sinal']] }, B.toque(1, 'cabeça'), B.carga('LiPo 1.000 mAh', false)], logica: [['toque', 'responde'], ['conversa', 'espera sua vez de falar'], ['tempo', 'personalidade vai se formando']] },
+};
+CIRCUITOS.emo_original = CIRCUITOS.emo; CIRCUITOS.eilik_dq = CIRCUITOS.eilik;
+
+// conferência: nenhum pino do MCU usado por duas peças (só o barramento I2C e as linhas SPI comuns podem ser divididos)
+export function conferirPinos(id) {
+  const C = CIRCUITOS[id]; if (!C) return [];
+  const uso = {}, prob = [];
+  for (const b of C.blocos) for (const [p, a] of b.fios) {
+    const m = /^GPIO(\d+)/.exec(p); if (!m) continue;
+    const comp = b.bus === 'i2c' || /SDA|SCL|I2C/.test(a) || (id === 'pophie' && b.bus === 'spi' && !/CS/.test(a));
+    const k = m[1]; if (uso[k] && !(uso[k].comp && comp)) prob.push(`GPIO${k}: ${uso[k].peca} × ${b.peca}`);
+    uso[k] = uso[k] || { peca: b.peca, comp };
+  }
+  if (/ESP32-S3/.test(C.mcu) && !/XIAO/.test(C.mcu)) for (const k of Object.keys(uso)) if ((+k >= 26 && +k <= 37) || +k === 19 || +k === 20) prob.push(`GPIO${k} reservado (memória/USB)`);
+  if (/ESP32-C3/.test(C.mcu)) for (const k of Object.keys(uso)) if (+k > 21) prob.push(`GPIO${k} não existe no C3`);
+  return prob;
+}
+
+// desenha o esquema: MCU à esquerda, peças à direita, um fio colorido por ligação
+export function svgCircuito(id) {
+  const C = CIRCUITOS[id]; if (!C) return '<p class="dica">Sem circuito para este robô.</p>';
+  const linhas = []; let y = 20;
+  // fio reto: cada ligação tem a sua altura, então os nomes dos pinos nunca se encostam
+  const blocos = C.blocos.map(b => { const n = b.fios.length + (b.saidas || []).length; const h = 30 + 18 * n; const r = { ...b, y, h }; y += h + 12; return r; });
+  const H = Math.max(y, 140), mcuH = H - 22;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  linhas.push(`<rect x="8" y="14" width="150" height="${mcuH}" rx="10" fill="#22262e" stroke="#8a93a6"/><text x="83" y="36" fill="#e8ecf4" font-size="14" text-anchor="middle" font-weight="600">Placa</text>`);
+  (C.mcu.match(/.{1,20}(\s|$)/g) || []).slice(0, 6).forEach((t, i) => linhas.push(`<text x="83" y="${56 + i * 15}" fill="#aab3c5" font-size="11" text-anchor="middle">${esc(t.trim())}</text>`));
+  for (const b of blocos) {
+    const cor = COR[b.bus] || '#999';
+    linhas.push(`<rect x="290" y="${b.y}" width="400" height="${b.h}" rx="8" fill="#1f2229" stroke="${cor}"/><text x="300" y="${b.y + 19}" fill="#e8ecf4" font-size="12.5" font-weight="600">${esc(b.peca.slice(0, 66))}${b.end ? ' · I2C ' + esc(b.end) : ''}</text>`);
+    b.fios.forEach(([pino, alvo], i) => {
+      const yy = b.y + 38 + i * 18;
+      linhas.push(`<line x1="158" y1="${yy}" x2="290" y2="${yy}" stroke="${cor}" stroke-width="1.6"/><circle cx="158" cy="${yy}" r="2.6" fill="${cor}"/><circle cx="290" cy="${yy}" r="2.6" fill="${cor}"/>`);
+      linhas.push(`<text x="164" y="${yy - 4}" fill="${cor}" font-size="11">${esc(pino)}</text><text x="300" y="${yy + 4}" fill="#c9d1df" font-size="11.5">${esc(alvo)}</text>`);
+    });
+    (b.saidas || []).forEach(([p, a], i) => linhas.push(`<text x="312" y="${b.y + 42 + (b.fios.length + i) * 18}" fill="#9fb0c8" font-size="11">↳ ${esc(p)} → ${esc(a)}</text>`));
+  }
+  return `<svg viewBox="0 0 700 ${H + 6}" width="100%" style="background:#171a20;border-radius:10px">${linhas.join('')}</svg>`;
+}
+export function textoCircuito(id) {
+  const C = CIRCUITOS[id]; if (!C) return '';
+  let t = `MCU: ${C.mcu}\n\n`;
+  for (const b of C.blocos) { t += `• ${b.peca}${b.end ? ' (endereço ' + b.end + ')' : ''} [${b.bus}]\n`; for (const [p, a] of b.fios) t += `    ${p}  →  ${a}\n`; for (const [p, a] of b.saidas || []) t += `    ${p}  →  ${a}\n`; }
+  t += id === 'bmo' ? '\nAlimentação: X1203 dá 5 V/5 A ao Pi 5 pelos pinos de mola; os servos dos braços e pernas usam um regulador 5 V/3 A separado (UBEC) ligado na bateria, com terra comum ao Pi e capacitor de 1000 µF no PCA9685.\n'
+    : id === 'bmo_brux' ? '\nAlimentação: bateria 5,4 Ah com carregador USB-C PD de 65 W ligado na entrada DC da placa do notebook.\n'
+    : '\nAlimentação: bateria → proteção (DW01) → regulador 3,3 V para a lógica; servos e motores na tensão da bateria (ou 5 V por conversor boost) com capacitor de 470–1000 µF perto deles; terra comum a todas as peças.\n';
+  t += '\nLógica (estados):\n' + C.logica.map(([e, d]) => `  ${e}: ${d}`).join('\n');
+  return t;
+}

@@ -1,0 +1,250 @@
+// criador.js — "Criar robô" com os 3 modos (regra do doug, 16/11, igual ao CIS):
+//   1) RÉPLICA: os robôs reais dos vídeos, já reconstruídos;
+//   2) CLONE POR IMAGEM: a pessoa joga uma foto, print ou esboço; o programa mede proporções e cores e monta um robô igual;
+//   3) DO ZERO: a pessoa monta respondendo perguntas e pedindo mudanças ("quero rodas", "cabeça maior", "cor laranja"),
+//      e o robô é reconstruído na hora (retorno instantâneo).
+// Escrito pelo Claude em 16/11/2026 (infraestrutura). O que a pessoa aprova vira receita no grafo GEP.
+import * as THREE from 'three';
+import { CATALOGO, criarRobo, novoRobo, junta, add, sensorToque, rostoEm } from './robos.js';
+import { CORES, mat, caixa, cilindro, esfera, torno, pos, rot, servo, motorN20, placa, bateriaLipo, altoFalante, camera, parafuso, esteira, rodaDentada } from '/nucleo/pecas.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export const PADRAO = { nome: 'Meu robô', cabeca: 'caixa', largura: 70, alturaCabeca: 60, corpo: 'pequeno', corpoAltura: 30, locomocao: 'pernas',
+  bracos: true, orelhas: 'nenhuma', fones: false, cor: '#e9edf2', cor2: '#3ff0ee', rosto: 'emo', tela: 0.7, base: false };
+
+const PERGUNTAS = [
+  ['cabeca', 'Como é a cabeça?', [['caixa', 'quadrada (tipo EMO)'], ['redonda', 'redonda (tipo Eilik)'], ['tv', 'tela grande (tipo BMO)'], ['ovo', 'ovo']]],
+  ['locomocao', 'Como ele anda?', [['pernas', 'duas pernas'], ['rodas', 'rodas'], ['esteira', 'esteiras'], ['fixo', 'fica parado'], ['base', 'gira numa base']]],
+  ['bracos', 'Tem braços?', [[true, 'sim'], [false, 'não']]],
+  ['orelhas', 'Orelhas ou antena?', [['nenhuma', 'nada'], ['orelhas', 'orelhas'], ['antena', 'antena'], ['fones', 'fones de ouvido']]],
+  ['rosto', 'Que rosto?', [['emo', 'olhos quadrados'], ['eilik', 'olhos de OLED'], ['loona', 'olhos grandes'], ['bmo', 'carinha desenhada'], ['looi', 'meia-lua'], ['aibi', 'pílula']]],
+  ['corpo', 'Corpo?', [['nenhum', 'só cabeça'], ['pequeno', 'pequeno'], ['grande', 'grande']]],
+];
+const NOMES_COR = { branco: '#eef1f4', preto: '#202226', cinza: '#9aa0a8', azul: '#2f6fd8', vermelho: '#d8343e', verde: '#4fc65a', amarelo: '#f2d33a', laranja: '#f2a018', roxo: '#6a4ad8', rosa: '#ff7ab6', 'verde-agua': '#62d2bd', marrom: '#7a5236', dourado: '#c9a24a' };
+
+// --------------------------------------------------------------- robô paramétrico (do zero e clone por imagem)
+export function roboParametrico(p) {
+  p = { ...PADRAO, ...p };
+  const R = novoRobo('meu_' + (p.id || 'robo'), { nome: p.nome, fabricante: 'você (ROBOFICINA)', tipo: 'criado', medidas: { l: 0, p: 0, a: 0, peso: 0, fonte: p.origem || 'criado do zero' },
+    locomocao: p.locomocao === 'base' ? 'fixo' : p.locomocao, estiloRosto: p.rosto, voz: p.rosto, personalidade: 'brincalhao', resumo: 'Robô criado na ROBOFICINA.' });
+  const c1 = new THREE.Color(p.cor).getHex(), c2 = new THREE.Color(p.cor2).getHex();
+  const L = THREE.MathUtils.clamp(+p.largura || 70, 20, 300), H = THREE.MathUtils.clamp(+p.alturaCabeca || 60, 20, 300);
+  let y = 0, passo = 1;
+  // locomoção
+  if (p.locomocao === 'pernas') {
+    for (const lado of [-1, 1]) { const q = junta(R, `quadril_${lado < 0 ? 'e' : 'd'}`, R.corpo, lado * L * 0.22, L * 0.6, 0, 'y', -35, 35); add(R, pos(caixa(L * 0.24, L * 0.5, L * 0.2, c1, 3), 0, -L * 0.25, 0), q, 3, { nome: 'Perna', imprimivel: true, explode: [lado * 20, -10, 0] });
+      const t = junta(R, `tornozelo_${lado < 0 ? 'e' : 'd'}`, q, 0, -L * 0.5, 0, 'x', -30, 30); add(R, pos(caixa(L * 0.32, L * 0.12, L * 0.6, c1, 3), 0, -L * 0.06, L * 0.1), t, 3, { nome: 'Pé', imprimivel: true, explode: [lado * 25, -20, 0] });
+      add(R, pos(servo('Servo da perna', CORES.servo_preto), 0, -L * 0.2, 0), q, 2, null).scale.setScalar(L / 110); }
+    y = L * 0.6;
+  } else if (p.locomocao === 'rodas') {
+    for (const lado of [-1, 1]) { const r = new THREE.Group(); r.position.set(lado * L * 0.45, L * 0.18, 0); R.corpo.add(r); add(R, rot(cilindro(L * 0.18, L * 0.18, L * 0.12, 0x222428, 32), 0, 0, Math.PI / 2), r, 2, { nome: 'Roda com motor N20', categoria: 'motor', spec: 'N20 + roda', explode: [lado * 30, 0, 0] }); R.rodas.push(r); }
+    y = L * 0.2;
+  } else if (p.locomocao === 'esteira') {
+    for (const lado of [-1, 1]) { const g = new THREE.Group(); g.position.set(lado * L * 0.42, L * 0.16, 0); R.corpo.add(g); const e = esteira(L * 0.14, L * 0.6, L * 0.12, c2, 26); g.add(e); R.esteiras.push(e); }
+    y = L * 0.2;
+  } else if (p.locomocao === 'base') {
+    add(R, pos(cilindro(L * 0.6, L * 0.65, 8, c1, 48), 0, 4, 0), R.corpo, 1, { nome: 'Base redonda', imprimivel: true, explode: [0, -20, 0] }); y = 8;
+  }
+  const giro = junta(R, 'cintura', R.corpo, 0, y, 0, 'y', -60, 60);
+  // corpo
+  if (p.corpo !== 'nenhum') {
+    const ch = p.corpo === 'grande' ? H * 0.9 : H * 0.45;
+    const corpo = add(R, pos(caixa(L * 0.75, ch, L * 0.6, c1, Math.min(ch, L) * 0.18), 0, ch / 2, 0), giro, 1, { nome: 'Corpo', imprimivel: true, material: 'PLA', explode: [0, 0, -30] });
+    sensorToque(R, 'barriga', [corpo]);
+    add(R, pos(bateriaLipo(L * 0.5, 6, L * 0.35, 'Bateria LiPo', '3,7 V'), 0, ch * 0.4, -L * 0.05), giro, 2, { explode: [0, 0, -40] });
+    add(R, pos(placa(L * 0.45, L * 0.35, 'Placa ESP32-S3', CORES.pcb_azul, [[0, 0, 7, 7]], 'Wi-Fi + Bluetooth'), 0, ch * 0.7, 0), giro, 2, { explode: [0, 10, 30] }).rotation.x = Math.PI / 2;
+    if (p.bracos) for (const lado of [-1, 1]) { const o = junta(R, `braco_${lado < 0 ? 'e' : 'd'}`, giro, lado * L * 0.4, ch * 0.85, 0, 'z', -20, 120); R.juntas[`braco_${lado < 0 ? 'e' : 'd'}`].sinal = lado; add(R, pos(esfera(L * 0.1, c1, 0.7, 2, 0.6), lado * 3, -L * 0.16, 0), o, 3, { nome: 'Braço', imprimivel: true, explode: [lado * 25, 0, 0] }); }
+    y = ch;
+  } else { y = 0; }
+  // cabeça
+  const cab = junta(R, 'cabeca_inclina', giro, 0, y, 0, 'x', -20, 20);
+  let cabM;
+  if (p.cabeca === 'redonda') cabM = esfera(L / 2, c1, 1, H / L, 0.9);
+  else if (p.cabeca === 'ovo') cabM = esfera(L / 2, c1, 1, (H / L) * 1.2, 0.95);
+  else cabM = caixa(L, H, p.cabeca === 'tv' ? L * 0.55 : L * 0.85, c1, Math.min(L, H) * (p.cabeca === 'tv' ? 0.08 : 0.2), 4);
+  cabM.position.y = H / 2; add(R, cabM, cab, 4, { nome: 'Cabeça (casca)', imprimivel: true, material: 'PLA', explode: [0, 30, 0] }); sensorToque(R, 'cabeca', [cabM]);
+  const prof = p.cabeca === 'tv' ? L * 0.275 : (p.cabeca === 'caixa' ? L * 0.425 : L * 0.45 * 0.9);
+  const tl = L * p.tela, ta = Math.min(H * 0.75, tl * 0.75);
+  const t = rostoEm(R, p.rosto, tl, ta, cab, 0, H / 2, prof + 1, 'Tela do rosto', 'TFT/IPS', 0x0a0c10, 1.5, 448); add(R, t.grupo, cab, 5, null); t.grupo.userData.peca.explode = [0, 30, 30];
+  if (p.orelhas === 'orelhas') for (const lado of [-1, 1]) { const o = junta(R, `orelha_${lado < 0 ? 'e' : 'd'}`, cab, lado * L * 0.32, H, 0, 'z', -40, 40); R.juntas[`orelha_${lado < 0 ? 'e' : 'd'}`].sinal = lado; add(R, pos(cilindro(2, L * 0.1, L * 0.35, c1, 20), 0, L * 0.17, 0), o, 6, { nome: 'Orelha', imprimivel: true, explode: [lado * 15, 25, 0] }).scale.z = 0.45; }
+  if (p.orelhas === 'antena') { add(R, pos(cilindro(1.2, 1.2, H * 0.5, 0x888888, 10), 0, H + H * 0.25, 0), cab, 6, { nome: 'Antena', categoria: 'casca', explode: [0, 30, 0] }); const bola = esfera(4, mat(c2, { emissivo: c2, brilho: 1.3 })); bola.position.y = H * 1.5; cab.add(bola); R.luzes.push(bola); }
+  if (p.orelhas === 'fones') { for (const lado of [-1, 1]) add(R, pos(rot(cilindro(H * 0.25, H * 0.25, 8, c2, 32), 0, 0, Math.PI / 2), lado * (L / 2 + 4), H * 0.55, 0), cab, 6, { nome: 'Concha do fone', imprimivel: true, explode: [lado * 20, 0, 0] }); }
+  add(R, pos(rot(altoFalante(16, 3, 'Alto-falante', '1 W'), Math.PI / 2, 0, 0), 0, H * 0.4, -prof * 0.8), cab, 2, { explode: [0, 0, -30] });
+  add(R, pos(camera('Câmera', 'OV2640/OV3660'), 0, H * 0.92, prof * 0.9), cab, 5, { explode: [0, 30, 20] }).rotation.x = Math.PI / 2;
+  const altura = y + H + (p.orelhas === 'antena' ? H * 0.6 : 0);
+  R.medidas = { l: Math.round(L * (p.locomocao === 'rodas' || p.locomocao === 'esteira' ? 1.1 : 1)), p: Math.round(L * 0.85), a: Math.round(altura), peso: Math.round(altura * L * 0.025), fonte: p.origem || 'criado do zero' };
+  R.capacidades = [['dancar', 'Dançar', 'ROBOFICINA'], ['carinho', 'Carinho', 'ROBOFICINA'], ['piada', 'Piada', 'ROBOFICINA'], ['foto', 'Foto e descrever a cena', 'ROBOFICINA'], ['sacudir', 'Reação a sacudir', 'ROBOFICINA'], ['levantar', 'Medo de altura', 'ROBOFICINA']];
+  if (R.locomocao !== 'fixo') R.capacidades.push(['andar', 'Andar sem cair da mesa', 'ROBOFICINA'], ['bola', 'Correr atrás da bolinha', 'ROBOFICINA']);
+  R.passos = [['Imprimir', 'Imprima cabeça, corpo e as peças marcadas como "impressa em 3D".'], ['Eletrônica', 'ESP32-S3, bateria e alto-falante dentro do corpo; câmera no topo da cabeça.'], ['Movimento', 'Servos ou motores conforme a locomoção escolhida.'], ['Cabeça', 'Tela na frente da cabeça, orelhas/antena por último.']];
+  R.parametros = p;
+  return R;
+}
+
+// --------------------------------------------------------------- análise de imagem (clone por imagem)
+export function analisarImagem(img) {
+  const W = 200, H = Math.max(20, Math.round(200 * img.height / img.width));
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, W, H); const d = ctx.getImageData(0, 0, W, H).data;
+  const px = (x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+  // fundo = média dos cantos
+  const cantos = [px(1, 1), px(W - 2, 1), px(1, H - 2), px(W - 2, H - 2)];
+  const fundo = [0, 1, 2].map(k => cantos.reduce((s, c) => s + c[k], 0) / 4);
+  const dif = c => Math.hypot(c[0] - fundo[0], c[1] - fundo[1], c[2] - fundo[2]);
+  let x0 = W, x1 = 0, y0 = H, y1 = 0; const larguras = new Array(H).fill(0); const cores = [];
+  let escuroCima = 0, totalCima = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const c = px(x, y); if (dif(c) < 48) continue;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); larguras[y]++;
+    if ((x + y) % 3 === 0) cores.push(c);
+  }
+  if (x1 <= x0 || y1 <= y0) return null;
+  const altura = y1 - y0, largura = x1 - x0;
+  for (let y = y0; y < y0 + altura * 0.55; y++) for (let x = x0; x <= x1; x++) { const c = px(x, y); if (dif(c) < 48) continue; totalCima++; if (c[0] + c[1] + c[2] < 120) escuroCima++; }
+  // k-médias simples (k=3) para as cores principais
+  let cent = [cores[0], cores[Math.floor(cores.length / 2)], cores[cores.length - 1]].map(c => [...(c || [128, 128, 128])]);
+  for (let it = 0; it < 8; it++) {
+    const soma = cent.map(() => [0, 0, 0, 0]);
+    for (const c of cores) { let m = 0, md = 1e9; cent.forEach((k, i) => { const dd = (c[0] - k[0]) ** 2 + (c[1] - k[1]) ** 2 + (c[2] - k[2]) ** 2; if (dd < md) { md = dd; m = i; } }); soma[m][0] += c[0]; soma[m][1] += c[1]; soma[m][2] += c[2]; soma[m][3]++; }
+    cent = soma.map((s, i) => s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3], s[3]] : [...cent[i].slice(0, 3), 0]);
+  }
+  cent.sort((a, b) => b[3] - a[3]);
+  const naoEscuras = cent.filter(c => c[0] + c[1] + c[2] > 150);
+  const hex = c => '#' + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+  // pescoço: a linha mais estreita entre 35% e 75% da altura
+  let pesc = -1, menor = 1e9;
+  for (let y = y0 + Math.floor(altura * 0.35); y < y0 + altura * 0.75; y++) if (larguras[y] > 0 && larguras[y] < menor) { menor = larguras[y]; pesc = y; }
+  const maxLarg = Math.max(...larguras);
+  const temPescoco = pesc > 0 && menor < maxLarg * 0.75;
+  const fracCabeca = temPescoco ? (pesc - y0) / altura : 0.6;
+  const proporcao = largura / altura;
+  const p = {
+    origem: 'clone por imagem', cor: hex(naoEscuras[0] || cent[0]), cor2: hex(naoEscuras[1] || cent[1] || cent[0]),
+    cabeca: proporcao > 0.95 && !temPescoco ? 'tv' : (larguras[Math.floor(y0 + altura * fracCabeca * 0.5)] / maxLarg > 0.9 ? 'caixa' : 'redonda'),
+    corpo: temPescoco ? (fracCabeca < 0.5 ? 'grande' : 'pequeno') : 'nenhum',
+    tela: totalCima && escuroCima / totalCima > 0.18 ? 0.72 : 0.6,
+    rosto: totalCima && escuroCima / totalCima > 0.18 ? 'emo' : 'bmo',
+    largura: 70, alturaCabeca: Math.round(70 * Math.max(0.5, Math.min(1.6, (altura * fracCabeca) / largura))),
+  };
+  return { p, medidas: { largura, altura, proporcao: +proporcao.toFixed(2), pescoco: temPescoco, fracCabeca: +fracCabeca.toFixed(2), telaEscura: +(totalCima ? escuroCima / totalCima : 0).toFixed(2) }, caixa: [x0 / W, y0 / H, x1 / W, y1 / H] };
+}
+
+// pedidos em português ("quero rodas", "cabeça maior", "cor laranja", "sem braços")
+export function aplicarPedido(p, texto) {
+  const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const mud = [];
+  const seT = (re, k, v, desc) => { if (re.test(t)) { p[k] = v; mud.push(desc); } };
+  seT(/\brodas?\b/, 'locomocao', 'rodas', 'rodas'); seT(/\bpernas?\b/, 'locomocao', 'pernas', 'pernas'); seT(/esteira/, 'locomocao', 'esteira', 'esteiras'); seT(/parado|fixo/, 'locomocao', 'fixo', 'parado'); seT(/base giratoria|base/, 'locomocao', 'base', 'base');
+  seT(/sem bracos?/, 'bracos', false, 'sem braços'); if (/\bcom bracos?|\bbracos?\b/.test(t) && !/sem bracos?/.test(t)) { p.bracos = true; mud.push('com braços'); }
+  seT(/orelha/, 'orelhas', 'orelhas', 'orelhas'); seT(/antena/, 'orelhas', 'antena', 'antena'); seT(/fone/, 'orelhas', 'fones', 'fones');
+  seT(/cabeca (quadrada|caixa)/, 'cabeca', 'caixa', 'cabeça quadrada'); seT(/cabeca redonda|redond/, 'cabeca', 'redonda', 'cabeça redonda'); seT(/tela grande|televis/, 'cabeca', 'tv', 'tela grande');
+  if (/(cabeca|tudo|ele) maior|maior/.test(t)) { p.largura = Math.min(300, p.largura * 1.2); p.alturaCabeca = Math.min(300, p.alturaCabeca * 1.2); mud.push('maior'); }
+  if (/(cabeca|tudo|ele) menor|menor/.test(t)) { p.largura = Math.max(20, p.largura / 1.2); p.alturaCabeca = Math.max(20, p.alturaCabeca / 1.2); mud.push('menor'); }
+  if (/sem corpo|so cabeca/.test(t)) { p.corpo = 'nenhum'; mud.push('só cabeça'); } else if (/corpo grande/.test(t)) { p.corpo = 'grande'; mud.push('corpo grande'); }
+  for (const [nome, hex] of Object.entries(NOMES_COR)) if (new RegExp(`\\b${nome.replace('-', '.?')}\\b`).test(t)) { if (/detalhe|segunda|luz/.test(t)) p.cor2 = hex; else p.cor = hex; mud.push('cor ' + nome); break; }
+  return mud;
+}
+
+export class Criador {
+  constructor(ctx) { this.ctx = ctx; this.modo = 'replica'; this.p = { ...PADRAO }; this.img = null; this.analise = null; this.ep = null; }
+  sair() {}
+  reconstruir(origem = 'do zero') {
+    const R = roboParametrico({ ...this.p, origem });
+    this.ator = this.ctx.colocarRobo(R);
+    this.ep = this.ctx.aprendiz.episodio(`criar_${this.modo}`, `params_${this.p.cabeca}_${this.p.locomocao}_${this.p.corpo}_${this.p.orelhas}`, JSON.stringify(this.p).slice(0, 500), 'uso_programa');
+    return R;
+  }
+  render(painel) {
+    this.painel = painel;
+    const abas = `<div class="chips" style="margin-bottom:8px">${[['replica', '1. Réplica (dos vídeos)'], ['imagem', '2. Clone por imagem'], ['zero', '3. Do zero']].map(([k, n]) => `<span class="chip ${this.modo === k ? 'on' : ''}" data-modo="${k}">${n}</span>`).join('')}</div>`;
+    let corpo = '';
+    if (this.modo === 'replica') corpo = `<div class="texto"><p>Réplicas dos robôs reais, montadas a partir dos vídeos, das medidas do fabricante e das peças publicadas.</p></div>
+      <div class="grade">${CATALOGO.map(c => `<button class="cap" data-rep="${c.id}">${esc(c.nome)}</button>`).join('')}</div>
+      <div class="dica">Original ao lado da réplica: galeria em REFERENCIAS\\GALERIA_ORIGINAL_X_REPLICA.html.</div>`;
+    else if (this.modo === 'imagem') corpo = `<div class="texto"><p>Jogue uma foto, print ou esboço de papel. O programa mede o contorno, a proporção, o pescoço, a área escura da tela e as cores, e monta o robô. Depois é só pedir ajustes.</p></div>
+      <input type="file" id="arqImg" accept="image/*"><div id="imgArea"></div><div id="medidasImg" class="log"></div>
+      <div class="linha"><button class="btn" id="bIA" title="Motor 3D aberto e offline (E:\\MOTOR_3D_ABERTO). Põe a forma ao lado do robô montado.">Forma 3D da foto com IA local</button></div><div class="dica" id="msgIA"></div>${this._ajustes()}`;
+    else corpo = `<div class="texto"><p>Responda e veja o robô mudar na hora. Também dá para escrever o que quer ("quero rodas", "cabeça maior", "cor laranja", "sem braços").</p></div>${this._ajustes()}`;
+    painel.innerHTML = `<h3>Criar robô</h3>${abas}${corpo}`;
+    painel.querySelectorAll('[data-modo]').forEach(c => c.onclick = () => { this.modo = c.dataset.modo; this.render(painel); if (this.modo === 'zero') this.reconstruir(); });
+    painel.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { const R = criarRobo(b.dataset.rep); this.ctx.colocarRobo(R); });
+    this._ligarAjustes(painel);
+    const arq = painel.querySelector('#arqImg');
+    if (arq) arq.onchange = () => { const f = arq.files[0]; if (!f) return; const url = URL.createObjectURL(f); const im = new Image(); im.onload = () => this._clonar(im, url, f.name); im.src = url; };
+    if (this.img && painel.querySelector('#imgArea')) this._mostrarImg();
+    const bIA = painel.querySelector('#bIA');
+    if (bIA) bIA.onclick = () => this._formaIA(painel);
+  }
+  // Opção nova (20/11): forma 3D da foto pelo MOTOR 3D aberto (serviço local 127.0.0.1:8851). Não mexe no robô montado:
+  // a malha aparece AO LADO, com cor, e com links para baixar GLB/STL. O clone por medidas continua igual.
+  async _formaIA(painel) {
+    const msg = painel.querySelector('#msgIA');
+    if (!this.img) { msg.textContent = 'Escolha a foto primeiro.'; return; }
+    const MOTOR = 'http://127.0.0.1:8851';
+    const cv = document.createElement('canvas'); cv.width = this.img.img.naturalWidth; cv.height = this.img.img.naturalHeight;
+    cv.getContext('2d').drawImage(this.img.img, 0, 0);
+    msg.textContent = 'Motor 3D local trabalhando (1 a 4 minutos)...';
+    try {
+      const r0 = await fetch(MOTOR + '/api/gerar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imagem: cv.toDataURL('image/png'), altura_mm: Math.round(this.p.alturaCabeca + (this.p.corpoAltura || 0) + 20), nome: 'roboficina_ia' }) });
+      const { tarefa, erro } = await r0.json(); if (!tarefa) throw new Error(erro || 'o motor recusou o pedido');
+      let t;
+      for (;;) {
+        await new Promise(ok => setTimeout(ok, 2000));
+        t = await (await fetch(MOTOR + '/api/tarefa?id=' + tarefa)).json();
+        if (t.estado === 'pronto' || t.estado === 'erro') break;
+        msg.textContent = `Motor 3D local: ${(t.passos || []).slice(-1)[0] || 'na fila'} (${t.segundos} s)`;
+      }
+      if (t.estado === 'erro') throw new Error(t.erro);
+      const b64 = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(b64(t.visor.posicoes, Float32Array), 3));
+      g.setIndex(new THREE.BufferAttribute(b64(t.visor.indices, Uint32Array), 1));
+      if (t.visor.cores) g.setAttribute('color', new THREE.BufferAttribute(b64(t.visor.cores, Uint8Array), 3, true));
+      g.computeVertexNormals();
+      if (this.malhaIA) { this.ctx.M.cena.remove(this.malhaIA); this.malhaIA.geometry.dispose(); }
+      this.malhaIA = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: !!t.visor.cores, color: t.visor.cores ? 0xffffff : 0xcfd3da, roughness: 0.6 }));
+      this.malhaIA.position.set(160, 0, 40); this.malhaIA.castShadow = true; this.malhaIA.name = 'forma_ia';
+      this.ctx.M.cena.add(this.malhaIA);
+      const im = t.impressao || {};
+      const lk = Object.entries(t.arquivos || {}).map(([k, v]) => `<a href="${MOTOR + v}" download>${k.toUpperCase()}</a>`).join(' · ');
+      msg.innerHTML = `Forma pronta (ao lado do robô). ${im.imprimivel ? 'Fechada e pronta para imprimir.' : 'Precisa de ajuste para imprimir.'} A parte de trás foi inventada pelo modelo. Baixar: ${lk}`;
+      if (this.ep) this.ctx.aprendiz.nota(this.ep, 0, 'forma 3D pela IA local', 'uso_programa');
+    } catch (e) {
+      msg.textContent = 'Motor 3D local não respondeu (' + e.message + '). Abra E:\\MOTOR_3D_ABERTO\\INICIAR_MOTOR3D.bat e tente de novo.';
+    }
+  }
+  _ajustes() {
+    return `<h3>Perguntas</h3>${PERGUNTAS.map(([k, perg, ops]) => `<div class="dica">${perg}</div><div class="chips">${ops.map(([v, n]) => `<span class="chip ${String(this.p[k]) === String(v) ? 'on' : ''}" data-k="${k}" data-v="${v}">${n}</span>`).join('')}</div>`).join('')}
+      <div class="linha"><label>cor</label><input type="color" id="cor1" value="${this.p.cor}"><label>detalhes</label><input type="color" id="cor2" value="${this.p.cor2}"></div>
+      <div class="linha"><label>tamanho</label><input type="range" id="tam" min="30" max="200" value="${Math.round(this.p.largura)}"></div>
+      <div class="linha"><input type="text" id="pedido" placeholder="Peça mudanças: quero rodas, cabeça maior, cor laranja…"></div><div class="dica" id="respPedido"></div>
+      <div class="linha"><input type="text" id="nomeRobo" value="${esc(this.p.nome)}"><button class="btn" id="bAprovar">👍 Ficou bom (guardar receita)</button></div>`;
+  }
+  _ligarAjustes(painel) {
+    painel.querySelectorAll('[data-k]').forEach(c => c.onclick = () => { let v = c.dataset.v; if (v === 'true') v = true; if (v === 'false') v = false; this.p[c.dataset.k] = v; this.reconstruir(this.modo === 'imagem' ? 'clone por imagem (ajustado)' : 'do zero'); this.render(painel); });
+    const c1 = painel.querySelector('#cor1'), c2 = painel.querySelector('#cor2'), tam = painel.querySelector('#tam');
+    if (c1) c1.onchange = () => { this.p.cor = c1.value; this.reconstruir(); };
+    if (c2) c2.onchange = () => { this.p.cor2 = c2.value; this.reconstruir(); };
+    if (tam) tam.onchange = () => { const k = +tam.value / this.p.largura; this.p.largura = +tam.value; this.p.alturaCabeca *= k; this.reconstruir(); };
+    const ped = painel.querySelector('#pedido');
+    if (ped) ped.onkeydown = e => { if (e.key !== 'Enter') return; const m = aplicarPedido(this.p, ped.value); painel.querySelector('#respPedido').textContent = m.length ? 'Feito: ' + m.join(', ') : 'Não entendi o pedido. Tente: rodas, pernas, esteira, orelhas, antena, maior, menor, cor azul…'; if (m.length) { this.reconstruir(); this.ctx.log('pedido: ' + ped.value); } ped.value = ''; };
+    const ap = painel.querySelector('#bAprovar');
+    if (ap) ap.onclick = async () => {
+      this.p.nome = painel.querySelector('#nomeRobo').value || 'Meu robô';
+      if (this.ep) this.ctx.aprendiz.nota(this.ep, 1, 'receita de robô aprovada', 'douglas_feedback');
+      try { const r = await this.ctx.api('/api/salvar', { caminho: `criados/${this.p.nome.replace(/[^A-Za-z0-9]+/g, '_')}.json`, texto: JSON.stringify(this.p, null, 1) }); this.ctx.log('receita salva: ' + r.salvo); } catch (e) { this.ctx.log('erro: ' + e.message); }
+    };
+  }
+  _clonar(img, url, nome) {
+    this.img = { img, url, nome }; const a = analisarImagem(img);
+    if (!a) { this.painel.querySelector('#medidasImg').textContent = 'Não achei o contorno do robô (o fundo precisa ser diferente do robô).'; return; }
+    this.analise = a; Object.assign(this.p, a.p, { nome: 'Clone de ' + nome.replace(/\.[a-z]+$/i, '') });
+    this.reconstruir('clone por imagem'); this.render(this.painel);
+  }
+  _mostrarImg() {
+    const area = this.painel.querySelector('#imgArea'); if (!area) return;
+    area.innerHTML = `<div style="position:relative"><img class="ref-img" src="${this.img.url}">${this.analise ? `<div style="position:absolute;border:2px dashed #f59e0b;left:${this.analise.caixa[0] * 100}%;top:${this.analise.caixa[1] * 100}%;width:${(this.analise.caixa[2] - this.analise.caixa[0]) * 100}%;height:${(this.analise.caixa[3] - this.analise.caixa[1]) * 100}%"></div>` : ''}</div>`;
+    if (this.analise) this.painel.querySelector('#medidasImg').textContent = `Medi: proporção ${this.analise.medidas.proporcao} (largura/altura), ${this.analise.medidas.pescoco ? 'tem pescoço' : 'sem pescoço'}, cabeça ${Math.round(this.analise.medidas.fracCabeca * 100)}% da altura, área escura de tela ${Math.round(this.analise.medidas.telaEscura * 100)}%. Cores: ${this.p.cor} e ${this.p.cor2}.`;
+  }
+}

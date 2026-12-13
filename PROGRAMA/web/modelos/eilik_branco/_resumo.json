@@ -1,0 +1,29 @@
+{
+ "gola": {
+  "tela": {
+   "vertices": 11282,
+   "triangulos": 22580,
+   "area_mm2": 3808.5,
+   "volume_mm3": 1397.8,
+   "tamanho_mm": [
+    44.14,
+    32.87,
+    47.78
+   ],
+   "fechada": true
+  },
+  "stl": {
+   "vertices": 8232,
+   "triangulos": 17192,
+   "area_mm2": 3822.5,
+   "volume_mm3": 1199.3,
+   "tamanho_mm": [
+    43.96,
+    32.92,
+    47.57
+   ],
+   "fechada": false
+  },
+  "s": 4.5
+ }
+}

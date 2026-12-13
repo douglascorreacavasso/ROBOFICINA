@@ -1,0 +1,83 @@
+[
+ {
+  "nome": "ortomi_umi_corpo",
+  "oco_mm": 1.6,
+  "tamanho_mm": [
+   80.0,
+   56.0,
+   59.5
+  ],
+  "tamanho_real_mm": [
+   79.4,
+   55.3,
+   57.3
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": -0.01,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 88112,
+   "triangulos": 176220,
+   "area_mm2": 19054.7,
+   "volume_mm3": 14469.3,
+   "tamanho_mm": [
+    80.01,
+    56.01,
+    28.86
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 93562,
+   "triangulos": 187136,
+   "area_mm2": 20104.5,
+   "volume_mm3": 15500.0,
+   "tamanho_mm": [
+    80.03,
+    56.03,
+    31.34
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "ortomi_umi",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\ortomi_umi\\corpo__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\ortomi_umi\\corpo__B.stl"
+  },
+  "s": 4.1
+ },
+ {
+  "nome": "ortomi_umi_base",
+  "oco_mm": null,
+  "tamanho_mm": [
+   70.0,
+   6.0,
+   52.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "ortomi_umi",
+  "s": 0.0
+ },
+ {
+  "nome": "ortomi_umi_antena",
+  "oco_mm": null,
+  "tamanho_mm": [
+   6.0,
+   14.0,
+   6.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "ortomi_umi",
+  "s": 0.0
+ }
+]

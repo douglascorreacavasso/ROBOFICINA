@@ -1,0 +1,276 @@
+{
+ "robo": "looi",
+ "nome": "LOOI",
+ "quando": "2026-11-17 21:38:30",
+ "pecas": [
+  {
+   "nome": "base",
+   "camada": "casca",
+   "cor": [
+    58,
+    61,
+    67
+   ],
+   "segundos": 0.46,
+   "vertices": 25994,
+   "triangulos": 51984,
+   "area_mm2": 15563.6,
+   "volume_mm3": 136984.8,
+   "tamanho_mm": [
+    58.01,
+    32.01,
+    80.04
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/looi\\base.stl",
+    "oco_mm": 1.8,
+    "vertices": 48396,
+    "triangulos": 96784,
+    "area_mm2": 29400.6,
+    "volume_mm3": 26518.6,
+    "tamanho_mm": [
+     58.01,
+     32.01,
+     80.03
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "barra_luz",
+   "camada": "casca",
+   "cor": [
+    90,
+    184,
+    255
+   ],
+   "segundos": 0.03,
+   "vertices": 2830,
+   "triangulos": 5656,
+   "area_mm2": 212.2,
+   "volume_mm3": 114.2,
+   "tamanho_mm": [
+    30.0,
+    2.39,
+    2.03
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "esteira_e",
+   "camada": "casca",
+   "cor": [
+    29,
+    31,
+    35
+   ],
+   "segundos": 0.19,
+   "vertices": 9584,
+   "triangulos": 19164,
+   "area_mm2": 8698.6,
+   "volume_mm3": 49677.6,
+   "tamanho_mm": [
+    19.02,
+    34.04,
+    86.03
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/looi\\esteira_e.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "esteira_tampa_e",
+   "camada": "casca",
+   "cor": [
+    140,
+    145,
+    152
+   ],
+   "segundos": 0.13,
+   "vertices": 3656,
+   "triangulos": 7312,
+   "area_mm2": 2368.3,
+   "volume_mm3": 1580.6,
+   "tamanho_mm": [
+    1.68,
+    21.91,
+    73.94
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/looi\\esteira_tampa_e.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "esteira_d",
+   "camada": "casca",
+   "cor": [
+    29,
+    31,
+    35
+   ],
+   "segundos": 0.17,
+   "vertices": 9584,
+   "triangulos": 19164,
+   "area_mm2": 8698.6,
+   "volume_mm3": 49677.6,
+   "tamanho_mm": [
+    19.02,
+    34.04,
+    86.03
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/looi\\esteira_d.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "esteira_tampa_d",
+   "camada": "casca",
+   "cor": [
+    140,
+    145,
+    152
+   ],
+   "segundos": 0.11,
+   "vertices": 3656,
+   "triangulos": 7312,
+   "area_mm2": 2368.3,
+   "volume_mm3": 1580.6,
+   "tamanho_mm": [
+    1.68,
+    21.91,
+    73.94
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/looi\\esteira_tampa_d.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "torre",
+   "camada": "casca",
+   "cor": [
+    63,
+    66,
+    73
+   ],
+   "segundos": 0.45,
+   "vertices": 30388,
+   "triangulos": 60772,
+   "area_mm2": 9151.5,
+   "volume_mm3": 74456.8,
+   "tamanho_mm": [
+    50.01,
+    44.46,
+    44.85
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/looi\\torre.stl",
+    "oco_mm": 1.8,
+    "vertices": 56478,
+    "triangulos": 112948,
+    "area_mm2": 17100.6,
+    "volume_mm3": 15400.8,
+    "tamanho_mm": [
+     50.0,
+     44.46,
+     44.85
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "torre_azul",
+   "camada": "casca",
+   "cor": [
+    58,
+    139,
+    224
+   ],
+   "segundos": 0.15,
+   "vertices": 17426,
+   "triangulos": 34852,
+   "area_mm2": 3384.2,
+   "volume_mm3": 1468.0,
+   "tamanho_mm": [
+    50.5,
+    9.26,
+    44.5
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "disco_magnetico",
+   "camada": "casca",
+   "cor": [
+    51,
+    54,
+    60
+   ],
+   "segundos": 0.26,
+   "vertices": 11992,
+   "triangulos": 23980,
+   "area_mm2": 7907.6,
+   "volume_mm3": 31359.6,
+   "tamanho_mm": [
+    64.01,
+    63.49,
+    21.93
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/looi\\disco_magnetico.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "disco_aro",
+   "camada": "casca",
+   "cor": [
+    154,
+    160,
+    168
+   ],
+   "segundos": 0.18,
+   "vertices": 3384,
+   "triangulos": 6768,
+   "area_mm2": 709.2,
+   "volume_mm3": 223.4,
+   "tamanho_mm": [
+    55.46,
+    54.05,
+    12.5
+   ],
+   "fechada": true
+  }
+ ],
+ "vistas": [
+  {
+   "nota_pct": 80.1,
+   "distancia_contorno_pct": 3.58,
+   "yaw": -34.0,
+   "pitch": 35.0,
+   "escala": 1.04,
+   "faltou_pct": 9.5,
+   "sobrou_pct": 13.0,
+   "nome": "v05_produto",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0037.jpg",
+   "confianca_recorte": 0.947
+  }
+ ],
+ "fidelidade_media_pct": 80.1,
+ "segundos": 20.2
+}

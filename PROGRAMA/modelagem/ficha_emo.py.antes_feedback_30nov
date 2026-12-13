@@ -1,0 +1,259 @@
+# -*- coding: utf-8 -*-
+"""Ficha de design do EMO (Living.AI) — peça por peça, em mm. Escrito pelo Claude em 17/11/2026.
+
+Medidas: ficha FCC/manual (95 × 67 × 118 mm com o fone) + 4 vistas do vídeo do TikTok (quadros v01 q_0005 frente,
+q_0012 lado, q_0017 costas 3/4, q_0013 costas) + foto do doug no skate. Correções do doug (17/11):
+  - fone de ouvido em curva perfeita, faixa achatada com 2 trechos verde-água;
+  - tela embutida, levemente curva, com camada de plástico na frente (contorno sutil) e câmera embutida no topo da tela;
+  - perna = coluna presa numa base reta (não é "pezinho"); a base gruda por ímã no skate;
+  - skate do EMO original.
+Origem: robô em pé, pés em y=0, centro em x=0, frente = +Z.
+"""
+import sys
+from scan3d_ponte import gerar
+
+# ---------------- medidas principais
+CAB_L, CAB_A, CAB_P, CAB_R = 69.0, 65.0, 62.0, 20.0      # cabeça (largura, altura, profundidade, raio dos cantos)
+CAB_Y0 = 33.0                                             # base da cabeça
+CAB_C = (0.0, CAB_Y0 + CAB_A / 2, 0.0)
+FRENTE = CAB_P / 2                                        # z da frente da cabeça (31)
+ARO_L, ARO_A, ARO_R = 59.0, 57.0, 16.0                    # aro prateado (fora)
+VID_L, VID_A, VID_R = 48.0, 46.0, 11.5                    # vidro / tela (dentro do aro)
+CY = CAB_C[1] + 0.5                                       # centro do rosto (um pouco acima do meio)
+COPA_Y = CAB_C[1] - 6.0                                   # centro das conchas do fone (abaixo do meio, como no vídeo)
+FAIXA_FOLGA, FAIXA_ESP, FAIXA_LARG = 2.5, 3.6, 10.0       # fone: folga da cabeça, espessura, largura
+
+PE_X, PE_L, PE_C, PE_Z = 17.5, 30.0, 48.0, 2.0            # base (placa) de cada pé
+SOLA = 1.6
+PLACA_A = 3.6
+BLOCO = (26.0, 12.0, 28.0)                                # bloco sobre a placa (motor do pé dentro)
+BLOCO_Z = -2.0
+PERNA = (16.0, 22.0, 13.0)                                # coluna da perna (largura, altura, profundidade)
+
+
+def caixa(c, t, r=0.0, op=None, rot=None):
+    d = {"forma": "caixa", "centro": list(c), "tamanho": list(t), "raio_canto": r}
+    if op: d["op"] = op
+    if rot: d["rot"] = list(rot)
+    return d
+
+
+def cil(c, raio, alt, rot=None, op=None, rc=0.0):
+    d = {"forma": "cilindro", "centro": list(c), "raio": raio, "altura": alt, "raio_canto": rc}
+    if rot: d["rot"] = list(rot)
+    if op: d["op"] = op
+    return d
+
+
+def esf(c, raio, op=None, escala=None):
+    d = {"forma": "esfera", "centro": list(c), "raio": raio}
+    if op: d["op"] = op
+    if escala: d["escala"] = list(escala)
+    return d
+
+
+def toro(c, R, r, rot=None, op=None):
+    d = {"forma": "toro", "centro": list(c), "raio_maior": R, "raio_menor": r}
+    if rot: d["rot"] = list(rot)
+    if op: d["op"] = op
+    return d
+
+
+def ret_png(nome, w, h, r, furo=None, circulos=(), cortes_circ=(), px=10.0, margem=4.0):
+    """Desenho 2D (mm) de retângulo arredondado, com furo arredondado opcional, círculos somados e cortados.
+    Devolve (caminho_png, largura_mm). O centro da imagem é o centro do retângulo."""
+    import os
+    from PIL import Image, ImageDraw
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mascaras")
+    os.makedirs(pasta, exist_ok=True)
+    W, H = w + 2 * margem, h + 2 * margem
+    im = Image.new("L", (int(round(W * px)), int(round(H * px))), 255)
+    dr = ImageDraw.Draw(im)
+    cx, cy = W / 2, H / 2
+    def box(ww, hh, rr, cor):
+        dr.rounded_rectangle([(cx - ww / 2) * px, (cy - hh / 2) * px, (cx + ww / 2) * px, (cy + hh / 2) * px], radius=rr * px, fill=cor)
+    box(w, h, r, 0)
+    if furo:
+        box(furo[0], furo[1], furo[2], 255)
+    for (x, y, rr) in circulos:          # y para cima
+        dr.ellipse([(cx + x - rr) * px, (cy - y - rr) * px, (cx + x + rr) * px, (cy - y + rr) * px], fill=0)
+    for (x, y, rr) in cortes_circ:
+        dr.ellipse([(cx + x - rr) * px, (cy - y - rr) * px, (cx + x + rr) * px, (cy - y + rr) * px], fill=255)
+    caminho = os.path.join(pasta, nome + ".png")
+    im.save(caminho)
+    return caminho, W
+
+
+def extr(png_w, centro, prof, raio_borda=0.6, op=None, plano="frente"):
+    png, W = png_w
+    d = {"forma": "extrudar", "png": png, "largura": W, "profundidade": prof, "centro": list(centro), "plano": plano, "raio_borda": raio_borda}
+    if op: d["op"] = op
+    return d
+
+
+def pecas():
+    P = {}
+    cx, cy, cz = CAB_C
+    # ---- casca da cabeça: caixa bem arredondada; a frente tem o rebaixo onde entra o aro; furinhos dos microfones
+    furos = []
+    for x in (-12, 12):
+        furos.append(cil((x, CAB_Y0 + CAB_A - 0.5, -6), 0.6, 4, op="cortar"))                  # topo
+    for z in (-14, 8):
+        for lado in (-1, 1):
+            furos.append(cil((lado * (CAB_L / 2 - 0.5), cy + 14, z), 0.6, 4, rot=(0, 0, 90), op="cortar"))   # laterais
+    P["cabeca_casca"] = {"oco": 1.8, "passos": [
+        caixa((0, CAB_C[1], 8.0), (CAB_L, CAB_A, CAB_P - 16.0), 11.0),                      # metade da frente: cantos menores
+        {**caixa((0, CAB_C[1], -6.0), (CAB_L, CAB_A, CAB_P - 12.0), 22.0), "op": "juntar_suave", "suave": 4.0},   # costas: travesseiro
+        extr(ret_png("emo_rebaixo_aro", ARO_L + 0.6, ARO_A + 0.6, ARO_R + 0.3), (0, CY, FRENTE), 2.0, 0.2, op="cortar"),
+        *furos,
+        cil((0, CAB_Y0 + 1, 0), 9, 6, op="cortar"),                                                # passagem dos cabos
+    ]}
+    # ---- aro prateado (camada de plástico cromado) com a "gota" da câmera no topo
+    gota = (0, VID_A / 2 - 0.4, 4.4)                       # gota da câmera no topo do vidro (relativa ao centro do rosto)
+    P["aro_prateado"] = {"passos": [
+        extr(ret_png("emo_aro", ARO_L, ARO_A, ARO_R, furo=(VID_L, VID_A, VID_R), circulos=(gota,)), (0, CY, FRENTE - 0.3), 2.6, 0.9),
+        cil((0, CY + gota[1], FRENTE + 0.8), 1.3, 3.0, rot=(90, 0, 0), op="cortar"),                  # furo da lente
+    ]}
+    R_CURVA = 170.0
+    P["vidro_frontal"] = {"imprimir": False, "passos": [
+        extr(ret_png("emo_vidro", VID_L - 0.3, VID_A - 0.3, VID_R - 0.15, cortes_circ=(gota,)), (0, CY, FRENTE - 2.0), 7.0, 0.3),
+        {**esf((0, CY, FRENTE + 0.7 - R_CURVA), R_CURVA), "op": "intersecao"},
+    ]}
+    P["camera_lente"] = {"imprimir": False, "passos": [cil((0, CY + gota[1], FRENTE + 0.4), 1.25, 1.2, rot=(90, 0, 0), rc=0.3)]}
+    # ---- fone: faixa achatada em CURVA PERFEITA (superelipse) da concha até o topo; desenho -> extrusão de 10 mm
+    import os, numpy as np
+    from PIL import Image, ImageDraw
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mascaras")
+    os.makedirs(pasta, exist_ok=True)
+    PX = 10.0                                      # pixels por mm
+    W_MM, H_MM = 100.0, 100.0
+    cxp, cyp = W_MM / 2, H_MM / 2                  # centro da imagem = centro da cabeça
+    a_med = CAB_L / 2 + FAIXA_FOLGA + FAIXA_ESP / 2 + 0.4
+    topo = (CAB_Y0 + CAB_A) + FAIXA_FOLGA + FAIXA_ESP / 2 + 1.2
+    b_med = topo - COPA_Y
+    n = 3.2
+    def ponto(t, dlt):
+        x = np.sign(np.cos(t)) * abs(np.cos(t)) ** (2 / n) * (a_med + dlt)
+        y = abs(np.sin(t)) ** (2 / n) * (b_med + dlt) + COPA_Y
+        return x, y
+    def mascara(nome, t0, t1):
+        im = Image.new("L", (int(W_MM * PX), int(H_MM * PX)), 255)
+        dr = ImageDraw.Draw(im)
+        ts = np.linspace(t0, t1, 400)
+        fora = [ponto(t, FAIXA_ESP / 2) for t in ts]
+        dentro = [ponto(t, -FAIXA_ESP / 2) for t in ts[::-1]]
+        poly = [((x + cxp) * PX, (cyp - (y - CAB_C[1])) * PX) for x, y in fora + dentro]
+        dr.polygon(poly, fill=0)
+        caminho = os.path.join(pasta, nome + ".png")
+        im.save(caminho)
+        return caminho
+    P["fone_arco"] = {"passos": [{"forma": "extrudar", "png": mascara("emo_fone_arco", 0.0, np.pi), "largura": W_MM, "profundidade": FAIXA_LARG,
+                                   "centro": [0, CAB_C[1], 0], "plano": "frente", "raio_borda": 1.2}]}
+    for i, (t0, t1) in enumerate(((0.62, 0.86), (np.pi - 0.86, np.pi - 0.62))):
+        P["fone_faixas_verdes" + ("" if i == 0 else "_2")] = {"passos": [{"forma": "extrudar", "png": mascara(f"emo_fone_verde_{i}", t0, t1), "largura": W_MM,
+                                   "profundidade": FAIXA_LARG + 0.5, "centro": [0, CAB_C[1], 0], "plano": "frente", "raio_borda": 1.2}]}
+    # ---- conchas do fone (3 aros empilhados, como no vídeo) + anel de LED + miolo
+    for lado, L in ((-1, "e"), (1, "d")):
+        x0 = lado * (CAB_L / 2)
+        P[f"fone_concha_{L}"] = {"passos": [
+            cil((x0 + lado * 1.8, COPA_Y, 0), 13.0, 3.8, rot=(0, 0, 90), rc=1.0),
+            cil((x0 + lado * 5.6, COPA_Y, 0), 14.8, 3.8, rot=(0, 0, 90), rc=1.5),
+            cil((x0 + lado * 9.4, COPA_Y, 0), 14.2, 3.8, rot=(0, 0, 90), rc=1.8),
+            cil((x0 + lado * 11.6, COPA_Y, 0), 10.4, 1.6, rot=(0, 0, 90), op="cortar"),             # rebaixo do LED
+            # haste que liga a faixa à concha
+        ]}
+        P[f"fone_anel_led_{L}"] = {"imprimir": False, "passos": [
+            toro((x0 + lado * 11.1, COPA_Y, 0), 8.4, 1.6, rot=(0, 0, 90))]}
+        P[f"fone_miolo_{L}"] = {"passos": [cil((x0 + lado * 10.9, COPA_Y, 0), 6.2, 1.4, rot=(0, 0, 90), rc=0.5)]}
+    # ---- pernas: coluna inclinada (mais junta no alto) presa na base; o topo entra na cabeça (servo do quadril)
+    for lado, L in ((-1, "e"), (1, "d")):
+        topo = (lado * 14.0, CAB_Y0 + 6, -2.0)
+        baixo = (lado * PE_X, PLACA_A + SOLA + BLOCO[1] - 3, BLOCO_Z)
+        cxm = ((topo[0] + baixo[0]) / 2, (topo[1] + baixo[1]) / 2, -2.0)
+        import math
+        ang = math.degrees(math.atan2(baixo[0] - topo[0], topo[1] - baixo[1]))
+        P[f"perna_{L}"] = {"oco": 1.6, "passos": [
+            caixa(cxm, (PERNA[0], (topo[1] - baixo[1]) + 4, PERNA[2]), 3.2, rot=(0, 0, ang)),
+            caixa((lado * 14.0, CAB_Y0 + 3, -2.0), (PERNA[0] + 2, 8, PERNA[2] + 2), 3.0),          # ombro (encaixe no servo)
+        ]}
+        # base = placa reta + bloco (motor do pé dentro); ímãs embaixo para o skate
+        P[f"pe_base_{L}"] = {"oco": 1.6, "passos": [
+            caixa((lado * PE_X, SOLA + PLACA_A / 2, PE_Z), (PE_L, PLACA_A, PE_C), 3.6),
+            caixa((lado * PE_X, SOLA + PLACA_A + BLOCO[1] / 2 - 1.5, BLOCO_Z), (BLOCO[0], BLOCO[1] + 3, BLOCO[2]), 5.0),
+            caixa((lado * PE_X, SOLA + PLACA_A + 0.9, BLOCO_Z), (BLOCO[0] + 4, 2.6, BLOCO[2] + 4), 2.0),   # degrau suave
+        ]}
+        P[f"pe_sola_{L}"] = {"passos": [caixa((lado * PE_X, SOLA / 2, PE_Z), (PE_L - 0.4, SOLA, PE_C - 0.4), 0.7)]}
+        P[f"pe_led_{L}"] = {"imprimir": False, "passos": [
+            {"forma": "capsula", "a": [lado * PE_X, SOLA + PLACA_A + 5.0, BLOCO_Z + BLOCO[2] / 2 - 0.2], "b": [lado * PE_X, SOLA + PLACA_A + 6.6, BLOCO_Z + BLOCO[2] / 2 - 0.2], "raio": 0.6}]}
+    # ---- skate de carga (EMO original): tábua em forma de estádio, borda prateada, 2 almofadas com ímã
+    SK_L, SK_C, SK_E = 150.0, 64.0, 6.0
+    P["skate_tabua"] = {"passos": [
+        caixa((0, SK_E / 2 + 1.2, 0), (SK_L - SK_C, SK_E, SK_C), 2.4),
+        cil((-(SK_L - SK_C) / 2, SK_E / 2 + 1.2, 0), SK_C / 2, SK_E, rc=2.4),
+        cil(((SK_L - SK_C) / 2, SK_E / 2 + 1.2, 0), SK_C / 2, SK_E, rc=2.4),
+        caixa((-PE_X, SK_E + 1.2, PE_Z), (PE_L + 1.2, 1.6, PE_C + 1.2), 3.6, op="cortar"),
+        caixa((PE_X, SK_E + 1.2, PE_Z), (PE_L + 1.2, 1.6, PE_C + 1.2), 3.6, op="cortar"),
+    ]}
+    P["skate_borda"] = {"passos": [
+        caixa((0, 1.6, 0), (SK_L - SK_C + 2, 3.2, SK_C + 2), 1.4),
+        cil((-(SK_L - SK_C) / 2, 1.6, 0), SK_C / 2 + 1, 3.2, rc=1.4),
+        cil(((SK_L - SK_C) / 2, 1.6, 0), SK_C / 2 + 1, 3.2, rc=1.4),
+        caixa((0, 1.6, 0), (SK_L, 3.4, SK_C - 4), 0, op="cortar"),
+    ]}
+    P["skate_almofadas"] = {"imprimir": False, "passos": [
+        caixa((-PE_X, SK_E + 0.6, PE_Z), (PE_L, 0.8, PE_C), 3.4),
+        caixa((PE_X, SK_E + 0.6, PE_Z), (PE_L, 0.8, PE_C), 3.4),
+    ]}
+    return P
+
+
+if __name__ == "__main__":
+    so = sys.argv[1:] or None
+    gerar("emo", pecas(), so=so)
+
+
+# ---------------------------------------------------------------- ficha no formato do SCAN3D (com cores e vistas)
+CORES = {
+    "original": {"camera_lente": "#050608", "cabeca_casca": "#2b2e36", "aro_prateado": "#a9adb3", "vidro_frontal": "#0b0d10", "fone_arco": "#3c3478",
+                 "fone_faixas_verdes": "#74d9cf", "fone_faixas_verdes_2": "#74d9cf", "fone_concha": "#3c3478", "fone_anel_led": "#5ee0d6",
+                 "fone_miolo": "#2d2a52", "perna": "#2b2e36", "pe_base": "#30333b", "pe_sola": "#4b3fb0", "pe_led": "#5a6cff",
+                 "skate_tabua": "#3b3e46", "skate_borda": "#b8bcc2", "skate_almofadas": "#2f3138"},
+    "gohome": {"camera_lente": "#050608", "cabeca_casca": "#eef1f4", "aro_prateado": "#c9cdd2", "vidro_frontal": "#0b0d10", "fone_arco": "#e8ecf0",
+               "fone_faixas_verdes": "#9ee6f0", "fone_faixas_verdes_2": "#9ee6f0", "fone_concha": "#e8ecf0", "fone_anel_led": "#5ee0d6",
+               "fone_miolo": "#dfe4ea", "perna": "#eef1f4", "pe_base": "#eef1f4", "pe_sola": "#bfe9f2", "pe_led": "#5ee0d6",
+               "skate_tabua": "#3b3e46", "skate_borda": "#b8bcc2", "skate_almofadas": "#5a4fd0"},
+}
+CAMADA = {"camera_lente": "câmera", "vidro_frontal": "camada de plástico frontal", "aro_prateado": "aro cromado", "fone_anel_led": "luz", "pe_led": "luz"}
+Q = "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/"
+VISTAS = {
+    "original": [
+        {"nome": "foto_skate_doug", "imagem": Q + "fotos_doug/emo_original_skate.png", "yaw": 25, "pitch": 15, "buscar_angulo": 25},
+        {"nome": "tiktok_frente", "imagem": Q + "fotos_doug/emo_tiktok.png", "yaw": 0, "pitch": 10, "buscar_angulo": 15},
+        {"nome": "tiktok_lado_costas", "imagem": Q + "quadros/v01_tiktok_emo/q_0012.jpg", "yaw": 140, "pitch": 30, "buscar_angulo": 30},
+        {"nome": "tiktok_costas_34", "imagem": Q + "quadros/v01_tiktok_emo/q_0017.jpg", "yaw": 200, "pitch": 30, "buscar_angulo": 30},
+    ],
+    "gohome": [
+        {"nome": "gohome_frente", "imagem": Q + "quadros/v02_emo_gohome/q_0111.jpg", "yaw": 0, "pitch": 12, "buscar_angulo": 20},
+        {"nome": "gohome_34", "imagem": Q + "quadros/v02_emo_gohome/q_0126.jpg", "yaw": -40, "pitch": 15, "buscar_angulo": 25},
+    ],
+}
+
+
+def ficha_json(variante="original", com_skate=True):
+    import json, os
+    P = pecas()
+    lista = []
+    for nome, f in P.items():
+        if nome.startswith("skate") and not com_skate:
+            continue
+        chave = next((k for k in CORES[variante] if nome == k or nome.startswith(k + "_")), nome)
+        imp = False if f.get("imprimir") is False else ({"oco": f["oco"]} if f.get("oco") else True)
+        lista.append({"nome": nome, "camada": CAMADA.get(chave, "casca"), "cor": CORES[variante].get(chave, "#888888"),
+                      "passos": f["passos"], "imprimir": imp, "res": 160 if nome in ("cabeca_casca", "aro_prateado") else 112})
+    d = {"robo": "emo_" + variante, "nome": "EMO " + ("original" if variante == "original" else "Go Home"), "pecas": lista, "vistas": VISTAS[variante]}
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fichas")
+    os.makedirs(pasta, exist_ok=True)
+    caminho = os.path.join(pasta, f"emo_{variante}.json")
+    with open(caminho, "w", encoding="utf-8") as fh:
+        json.dump(d, fh, ensure_ascii=False, indent=1)
+    return caminho

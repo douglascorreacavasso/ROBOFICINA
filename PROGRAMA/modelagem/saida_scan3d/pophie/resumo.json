@@ -1,0 +1,152 @@
+{
+ "robo": "pophie",
+ "nome": "Pophie",
+ "quando": "2026-11-17 06:05:12",
+ "pecas": [
+  {
+   "nome": "corpo_rosa",
+   "camada": "casca",
+   "cor": [
+    244,
+    167,
+    189
+   ],
+   "segundos": 0.18,
+   "vertices": 5808,
+   "triangulos": 11612,
+   "area_mm2": 16968.9,
+   "volume_mm3": 186835.8,
+   "tamanho_mm": [
+    79.97,
+    47.07,
+    79.97
+   ],
+   "fechada": true,
+   "aviso_oco": "parede de 1.80 mm é fina demais para a grade (passo 2.02 mm): usei 4.04 mm",
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/pophie\\corpo_rosa.stl",
+    "oco_mm": 4.036036072072072,
+    "vertices": 10144,
+    "triangulos": 20280,
+    "area_mm2": 29873.3,
+    "volume_mm3": 66006.3,
+    "tamanho_mm": [
+     79.97,
+     47.05,
+     79.97
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "cabeca",
+   "camada": "casca",
+   "cor": [
+    246,
+    244,
+    242
+   ],
+   "segundos": 0.62,
+   "vertices": 35812,
+   "triangulos": 71620,
+   "area_mm2": 22079.6,
+   "volume_mm3": 295884.7,
+   "tamanho_mm": [
+    92.39,
+    78.18,
+    83.6
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/pophie\\cabeca.stl",
+    "oco_mm": 2.0,
+    "vertices": 67708,
+    "triangulos": 135408,
+    "area_mm2": 41712.6,
+    "volume_mm3": 47150.5,
+    "tamanho_mm": [
+     92.39,
+     78.19,
+     83.6
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "olho_tela_e",
+   "camada": "casca",
+   "cor": [
+    42,
+    22,
+    64
+   ],
+   "segundos": 0.21,
+   "vertices": 26056,
+   "triangulos": 52108,
+   "area_mm2": 1090.6,
+   "volume_mm3": 2758.2,
+   "tamanho_mm": [
+    21.99,
+    24.19,
+    9.9
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "olho_tela_d",
+   "camada": "casca",
+   "cor": [
+    42,
+    22,
+    64
+   ],
+   "segundos": 0.21,
+   "vertices": 26056,
+   "triangulos": 52108,
+   "area_mm2": 1090.6,
+   "volume_mm3": 2758.2,
+   "tamanho_mm": [
+    21.99,
+    24.19,
+    9.9
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "nariz",
+   "camada": "casca",
+   "cor": [
+    106,
+    90,
+    96
+   ],
+   "segundos": 0.19,
+   "vertices": 22752,
+   "triangulos": 45500,
+   "area_mm2": 72.5,
+   "volume_mm3": 51.7,
+   "tamanho_mm": [
+    6.76,
+    4.68,
+    3.12
+   ],
+   "fechada": true
+  }
+ ],
+ "vistas": [
+  {
+   "nota_pct": 87.1,
+   "distancia_contorno_pct": 6.22,
+   "yaw": 2.0,
+   "pitch": 30.0,
+   "escala": 1.0,
+   "faltou_pct": 10.4,
+   "sobrou_pct": 2.9,
+   "nome": "v10_pophie",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v10_top10_pets/q_0220.jpg",
+   "confianca_recorte": 0.41
+  }
+ ],
+ "fidelidade_media_pct": 87.1,
+ "segundos": 13.7
+}

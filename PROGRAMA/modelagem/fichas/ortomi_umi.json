@@ -1,0 +1,139 @@
+{
+ "robo": "ortomi_umi",
+ "nome": "Ortomi Umi",
+ "pecas": [
+  {
+   "nome": "corpo",
+   "camada": "casca",
+   "cor": "#4cb6d8",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      32,
+      0
+     ],
+     "tamanho": [
+      80,
+      56,
+      58
+     ],
+     "raio_canto": 16
+    },
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS NERAEL\\33 - ROBOFICINA – clones 3D dos robozinhos\\PROGRAMA\\modelagem\\mascaras\\umi_tela.png",
+     "largura": 66.0,
+     "profundidade": 3.0,
+     "centro": [
+      0,
+      34,
+      29
+     ],
+     "plano": "frente",
+     "raio_borda": 0.4,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.6
+   },
+   "res": 112
+  },
+  {
+   "nome": "tela_vidro",
+   "camada": "casca",
+   "cor": "#06080b",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS NERAEL\\33 - ROBOFICINA – clones 3D dos robozinhos\\PROGRAMA\\modelagem\\mascaras\\umi_tela_v.png",
+     "largura": 65.6,
+     "profundidade": 1.6,
+     "centro": [
+      0,
+      34,
+      27.9
+     ],
+     "plano": "frente",
+     "raio_borda": 0.6
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "base",
+   "camada": "casca",
+   "cor": "#3a8fb0",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      3,
+      -2
+     ],
+     "tamanho": [
+      70,
+      6,
+      52
+     ],
+     "raio_canto": 3
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "antena",
+   "camada": "casca",
+   "cor": "#f2c94c",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      14,
+      62,
+      -6
+     ],
+     "raio": 1.2,
+     "altura": 10,
+     "raio_canto": 0.5
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      14,
+      68,
+      -6
+     ],
+     "raio": 3.0,
+     "escala": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "v10_umi",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v10_top10_pets/q_0124.jpg",
+   "yaw": -10,
+   "pitch": 10,
+   "buscar_angulo": 25,
+   "caixa": [
+    380,
+    110,
+    200,
+    150
+   ]
+  }
+ ]
+}

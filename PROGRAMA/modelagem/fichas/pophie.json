@@ -1,0 +1,229 @@
+{
+ "robo": "pophie",
+ "nome": "Pophie",
+ "pecas": [
+  {
+   "nome": "corpo_rosa",
+   "camada": "casca",
+   "cor": "#f4a7bd",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      52,
+      0
+     ],
+     "raio": 58,
+     "escala": [
+      1.0,
+      0.85,
+      0.98
+     ]
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      -2,
+      0
+     ],
+     "tamanho": [
+      300,
+      10,
+      300
+     ],
+     "raio_canto": 0.0,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      106,
+      0
+     ],
+     "tamanho": [
+      300,
+      60,
+      300
+     ],
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 112
+  },
+  {
+   "nome": "cabeca",
+   "camada": "casca",
+   "cor": "#f6f4f2",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      112,
+      3
+     ],
+     "raio": 63,
+     "escala": [
+      1.0,
+      0.78,
+      0.97
+     ]
+    },
+    {
+     "forma": "cone",
+     "centro": [
+      -42,
+      152,
+      -3
+     ],
+     "raio_base": 17,
+     "raio_topo": 4,
+     "altura": 28,
+     "rot": [
+      0,
+      0,
+      24
+     ],
+     "op": "juntar_suave",
+     "suave": 7
+    },
+    {
+     "forma": "cone",
+     "centro": [
+      42,
+      152,
+      -3
+     ],
+     "raio_base": 17,
+     "raio_topo": 4,
+     "altura": 28,
+     "rot": [
+      0,
+      0,
+      -24
+     ],
+     "op": "juntar_suave",
+     "suave": 7
+    }
+   ],
+   "imprimir": {
+    "oco": 2.0
+   },
+   "res": 112
+  },
+  {
+   "nome": "mascara",
+   "camada": "casca",
+   "cor": "#e6e9ee",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      112,
+      56
+     ],
+     "raio": 40,
+     "escala": [
+      1.18,
+      0.82,
+      0.3
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "olho_tela_e",
+   "camada": "casca",
+   "cor": "#59647a",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -24,
+      116,
+      66
+     ],
+     "raio": 12,
+     "escala": [
+      1,
+      0.14,
+      0.4
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "olho_tela_d",
+   "camada": "casca",
+   "cor": "#59647a",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      24,
+      116,
+      66
+     ],
+     "raio": 12,
+     "escala": [
+      1,
+      0.14,
+      0.4
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "nariz",
+   "camada": "casca",
+   "cor": "#6a5a60",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      104,
+      69
+     ],
+     "raio": 3.2,
+     "escala": [
+      1.3,
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "v10_pophie",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v10_top10_pets/q_0220.jpg",
+   "yaw": 0,
+   "pitch": 10,
+   "buscar_angulo": 20,
+   "caixa": [
+    200,
+    40,
+    260,
+    300
+   ]
+  }
+ ]
+}

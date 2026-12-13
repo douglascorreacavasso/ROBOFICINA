@@ -1,0 +1,60 @@
+# Manual de construção — AIBI Pocket
+
+Gerado pela ROBOFICINA em 16/11/2026, 20:35:33.
+
+Bichinho de bolso: cabeça-tela que gira e inclina (câmera tipo gimbal), corpinho com ímã para prender na roupa, base de carga.
+
+- Medidas: 32 × 28 × 56 mm, 46 g (≈ caixa de fósforos; 46 g (guia Keyi); medidas pelos quadros)
+- Fabricante/origem: Living.AI
+
+## Lista de materiais (15 peças)
+
+| Qtd | Peça | Categoria | Especificação | Impressa |
+|---|---|---|---|---|
+| 1 | Bateria LiPo | bateria | 3,7 V ~300 mAh (não divulgada; 2–4 h) |  |
+| 1 | Base de carga (dock) | casca | Ø50 × 8 mm | sim |
+| 1 | Bracinho D | casca |  | sim |
+| 1 | Bracinho E | casca |  | sim |
+| 1 | Cabeça (casca) | casca | 32 × 25 × 26 mm | sim |
+| 1 | Corpo | casca | 23 × 20 × 19 mm | sim |
+| 1 | Pescoço giratório | casca |  | sim |
+| 1 | Anel de luz da base | eletronica | LED RGB |  |
+| 1 | Placa principal | eletronica | não divulgada; proposta: ESP32-S3 mini + radar 24 GHz |  |
+| 1 | Porta USB-C | eletronica | carga 5 V |  |
+| 1 | Ímã de neodímio 8×2 mm | fixacao | N52, Ø8 × 2 mm |  |
+| 2 | Motor N20 com redução (30 RPM) | motor | 3–6 V, 30 RPM, eixo D 3 mm |  |
+| 1 | Câmera de reconhecimento facial | sensor | câmera no topo (gira com a cabeça) |  |
+| 1 | Tela do rosto | tela | tela colorida ~1" (proposta: GC9A01/ST7735 recortada) |  |
+
+Itens com "proposta" são peças que o fabricante não divulga; a ROBOFICINA indica como construir igual.
+
+## Passo a passo
+
+1. **Imprimir.** Base, corpo, bracinhos, pescoço e cabeça (bico 0,2 mm, 0,08 mm de camada: peças pequenas).
+2. **Corpo.** Bateria, ímã nas costas e motor do pescoço (giro) dentro do corpo; USB-C embaixo da frente.
+3. **Cabeça.** Motor de inclinação, placa principal, câmera no topo e a tela na frente.
+4. **Juntar.** Encaixe a cabeça no pescoço giratório e os bracinhos na frente do corpo.
+
+## Capacidades (vídeos)
+
+- Acorda com carinho na cabeça (fonte: v04 1:10)
+- Muitas reações ao toque na cabeça (fonte: v04 1:15)
+- Toque duplo: fica irritado e solta raios/bolas de fogo (fonte: v04 1:20)
+- Sacudido com força: vomita arco-íris (fonte: v04 1:25)
+- De cabeça para baixo: reclama (fonte: v04 1:30)
+- Diz a hora (fonte: v04 2:10)
+- Diz o tempo (fonte: v04 2:05)
+- Timer (fonte: v04 2:15)
+- Tira foto (fonte: v04 2:20)
+- Canta e dança (gira) (fonte: v04 2:40; v03 7:38)
+- Passeio no bolso: olha tudo ao redor, conta passos (fonte: v04 3:00)
+- Passos viram moedas e moedas compram comida (donut 2, estrela 1) (fonte: v04 4:00; 10:40)
+- Fantasias: roupão de mago e orelhas de coelho (animação de coelho) (fonte: v04 5:30)
+- Acende e apaga a luminária-estrela (fonte: v04 6:20)
+- Lê cartas de tarô (fonte: v04 4:50)
+- Briga com o EMO, faz as pazes e dançam juntos (fonte: v04 7:00)
+- Despertador e lembrete de remédio (fonte: v05 2:26)
+
+## Impressão 3D
+
+Exporte os STL na aba Impressão 3D. PLA, bico 0,4 mm, camada 0,16 mm, 3 paredes, 20% giroide.

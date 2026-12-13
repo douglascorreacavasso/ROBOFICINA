@@ -1,0 +1,57 @@
+{
+ "nome": "loona_tronco",
+ "oco_mm": 2.0,
+ "tamanho_mm": [
+  64.0,
+  81.0,
+  64.0
+ ],
+ "tamanho_real_mm": [
+  64.3,
+  68.4,
+  60.7
+ ],
+ "parafusos": 4,
+ "eixo_corte": "Z",
+ "plano_corte_mm": -5.35,
+ "lábio": {
+  "altura_mm": 2.4,
+  "folga_mm": 0.25
+ },
+ "A": {
+  "vertices": 81604,
+  "triangulos": 163204,
+  "area_mm2": 16213.7,
+  "volume_mm3": 16801.4,
+  "tamanho_mm": [
+   64.47,
+   69.02,
+   30.84
+  ],
+  "fechada": true
+ },
+ "B": {
+  "vertices": 85486,
+  "triangulos": 170984,
+  "area_mm2": 16853.4,
+  "volume_mm3": 17152.8,
+  "tamanho_mm": [
+   64.42,
+   68.86,
+   33.09
+  ],
+  "fechada": true
+ },
+ "teste_encaixe": {
+  "invasao_mm3": 0.0,
+  "labio_fora_da_ranhura_mm3": 0.0
+ },
+ "resolucao_usada": 176,
+ "tentativas_de_fechar": 1,
+ "robo": "loona",
+ "arquivos": {
+  "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\tronco__A.stl",
+  "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\loona\\tronco__B.stl"
+ },
+ "s": 4.2
+}

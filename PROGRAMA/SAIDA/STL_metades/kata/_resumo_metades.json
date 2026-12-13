@@ -1,0 +1,107 @@
+[
+ {
+  "nome": "kata_corpo",
+  "oco_mm": 2.0,
+  "tamanho_mm": [
+   300.0,
+   235.0,
+   300.0
+  ],
+  "tamanho_real_mm": [
+   155.5,
+   209.3,
+   140.2
+  ],
+  "parafusos": 4,
+  "eixo_corte": "Z",
+  "plano_corte_mm": -0.0,
+  "lábio": {
+   "altura_mm": 2.4,
+   "folga_mm": 0.25
+  },
+  "A": {
+   "vertices": 35820,
+   "triangulos": 71652,
+   "area_mm2": 87359.5,
+   "volume_mm3": 95225.3,
+   "tamanho_mm": [
+    155.99,
+    210.08,
+    71.71
+   ],
+   "fechada": true
+  },
+  "B": {
+   "vertices": 36652,
+   "triangulos": 73316,
+   "area_mm2": 90145.3,
+   "volume_mm3": 98979.1,
+   "tamanho_mm": [
+    156.07,
+    210.78,
+    73.57
+   ],
+   "fechada": true
+  },
+  "teste_encaixe": {
+   "invasao_mm3": 0.0,
+   "labio_fora_da_ranhura_mm3": 0.0
+  },
+  "resolucao_usada": 176,
+  "tentativas_de_fechar": 1,
+  "robo": "kata",
+  "arquivos": {
+   "A": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\kata\\corpo__A.stl",
+   "B": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\SAIDA\\STL_metades\\kata\\corpo__B.stl"
+  },
+  "s": 4.2
+ },
+ {
+  "nome": "kata_base_rodas",
+  "oco_mm": 1.6,
+  "tamanho_mm": [
+   124.0,
+   12.0,
+   104.0
+  ],
+  "inteira": "menor lado 12.0 mm < 16 mm",
+  "robo": "kata",
+  "s": 0.0
+ },
+ {
+  "nome": "kata_roda_e",
+  "oco_mm": null,
+  "tamanho_mm": [
+   45.4,
+   45.4,
+   45.4
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "kata",
+  "s": 0.0
+ },
+ {
+  "nome": "kata_roda_d",
+  "oco_mm": null,
+  "tamanho_mm": [
+   45.4,
+   45.4,
+   45.4
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "kata",
+  "s": 0.0
+ },
+ {
+  "nome": "kata_roda_boba",
+  "oco_mm": null,
+  "tamanho_mm": [
+   16.0,
+   16.0,
+   16.0
+  ],
+  "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+  "robo": "kata",
+  "s": 0.0
+ }
+]

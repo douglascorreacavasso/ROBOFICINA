@@ -1,0 +1,17 @@
+{
+ "nome": "bmo_tampa_frente",
+ "oco_mm": 1.8,
+ "tamanho_mm": [
+  141.6,
+  181.6,
+  34.6
+ ],
+ "tamanho_real_mm": [
+  140.6,
+  180.1,
+  9.3
+ ],
+ "inteira": "menor lado real 9.3 mm < 16 mm",
+ "robo": "bmo",
+ "s": 1.1
+}

@@ -1,0 +1,110 @@
+{
+ "orelha_e": {
+  "tela": {
+   "vertices": 20032,
+   "triangulos": 40060,
+   "area_mm2": 2024.7,
+   "volume_mm3": 5990.5,
+   "tamanho_mm": [
+    28.62,
+    39.26,
+    11.95
+   ],
+   "fechada": true
+  },
+  "stl": {
+   "vertices": 49818,
+   "triangulos": 99632,
+   "area_mm2": 2025.3,
+   "volume_mm3": 5993.8,
+   "tamanho_mm": [
+    28.61,
+    39.27,
+    11.95
+   ],
+   "fechada": true
+  },
+  "s": 2.1
+ },
+ "orelha_base_e": {
+  "tela": {
+   "vertices": 32128,
+   "triangulos": 64252,
+   "area_mm2": 513.0,
+   "volume_mm3": 882.9,
+   "tamanho_mm": [
+    14.0,
+    6.0,
+    14.0
+   ],
+   "fechada": true
+  },
+  "stl": {
+   "vertices": 79264,
+   "triangulos": 158524,
+   "area_mm2": 513.1,
+   "volume_mm3": 883.1,
+   "tamanho_mm": [
+    14.0,
+    6.0,
+    14.0
+   ],
+   "fechada": true
+  },
+  "s": 2.6
+ },
+ "orelha_d": {
+  "tela": {
+   "vertices": 20016,
+   "triangulos": 40028,
+   "area_mm2": 2024.8,
+   "volume_mm3": 5990.7,
+   "tamanho_mm": [
+    28.75,
+    39.26,
+    11.95
+   ],
+   "fechada": true
+  },
+  "stl": {
+   "vertices": 49820,
+   "triangulos": 99636,
+   "area_mm2": 2025.4,
+   "volume_mm3": 5993.8,
+   "tamanho_mm": [
+    28.64,
+    39.27,
+    11.95
+   ],
+   "fechada": true
+  },
+  "s": 2.6
+ },
+ "orelha_base_d": {
+  "tela": {
+   "vertices": 32128,
+   "triangulos": 64252,
+   "area_mm2": 513.0,
+   "volume_mm3": 882.9,
+   "tamanho_mm": [
+    14.0,
+    6.0,
+    14.0
+   ],
+   "fechada": true
+  },
+  "stl": {
+   "vertices": 79264,
+   "triangulos": 158524,
+   "area_mm2": 513.1,
+   "volume_mm3": 883.1,
+   "tamanho_mm": [
+    14.0,
+    6.0,
+    14.0
+   ],
+   "fechada": true
+  },
+  "s": 2.4
+ }
+}

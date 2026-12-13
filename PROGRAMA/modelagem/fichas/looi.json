@@ -1,0 +1,464 @@
+{
+ "robo": "looi",
+ "nome": "LOOI",
+ "pecas": [
+  {
+   "nome": "base",
+   "camada": "casca",
+   "cor": "#3a3d43",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      19.0,
+      0
+     ],
+     "tamanho": [
+      58,
+      32.0,
+      80
+     ],
+     "raio_canto": 9
+    },
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS NERAEL\\33 - ROBOFICINA – clones 3D dos robozinhos\\PROGRAMA\\modelagem\\mascaras\\looi_fenda_luz.png",
+     "largura": 42.0,
+     "profundidade": 6,
+     "centro": [
+      0,
+      15,
+      40
+     ],
+     "plano": "frente",
+     "raio_borda": 0.5,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 112
+  },
+  {
+   "nome": "barra_luz",
+   "camada": "casca",
+   "cor": "#5ab8ff",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      15,
+      38.2
+     ],
+     "tamanho": [
+      30,
+      2.4,
+      1.6
+     ],
+     "raio_canto": 1.0
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "esteira_e",
+   "camada": "casca",
+   "cor": "#1d1f23",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      -39.0,
+      17,
+      0
+     ],
+     "tamanho": [
+      19,
+      34,
+      52
+     ],
+     "raio_canto": 3.5
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -39.0,
+      17,
+      26
+     ],
+     "raio": 17,
+     "altura": 19,
+     "raio_canto": 3.5,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -39.0,
+      17,
+      -26
+     ],
+     "raio": 17,
+     "altura": 19,
+     "raio_canto": 3.5,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "esteira_tampa_e",
+   "camada": "casca",
+   "cor": "#8c9198",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      -48.8,
+      17,
+      0
+     ],
+     "tamanho": [
+      1.6,
+      22,
+      52
+     ],
+     "raio_canto": 0.6
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -48.8,
+      17,
+      26
+     ],
+     "raio": 11,
+     "altura": 1.6,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -48.8,
+      17,
+      -26
+     ],
+     "raio": 11,
+     "altura": 1.6,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -48.8,
+      17,
+      0
+     ],
+     "tamanho": [
+      4,
+      8,
+      60
+     ],
+     "raio_canto": 1.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "esteira_d",
+   "camada": "casca",
+   "cor": "#1d1f23",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      39.0,
+      17,
+      0
+     ],
+     "tamanho": [
+      19,
+      34,
+      52
+     ],
+     "raio_canto": 3.5
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      39.0,
+      17,
+      26
+     ],
+     "raio": 17,
+     "altura": 19,
+     "raio_canto": 3.5,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      39.0,
+      17,
+      -26
+     ],
+     "raio": 17,
+     "altura": 19,
+     "raio_canto": 3.5,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "esteira_tampa_d",
+   "camada": "casca",
+   "cor": "#8c9198",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      48.8,
+      17,
+      0
+     ],
+     "tamanho": [
+      1.6,
+      22,
+      52
+     ],
+     "raio_canto": 0.6
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      48.8,
+      17,
+      26
+     ],
+     "raio": 11,
+     "altura": 1.6,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      48.8,
+      17,
+      -26
+     ],
+     "raio": 11,
+     "altura": 1.6,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      48.8,
+      17,
+      0
+     ],
+     "tamanho": [
+      4,
+      8,
+      60
+     ],
+     "raio_canto": 1.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "torre",
+   "camada": "casca",
+   "cor": "#3f4249",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0.0,
+      49.0,
+      -14.0
+     ],
+     "tamanho": [
+      50,
+      36,
+      44
+     ],
+     "raio_canto": 12
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      64.0,
+      -8
+     ],
+     "tamanho": [
+      44,
+      14,
+      34
+     ],
+     "raio_canto": 10,
+     "rot": [
+      -12.0,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 112
+  },
+  {
+   "nome": "torre_azul",
+   "camada": "casca",
+   "cor": "#3a8be0",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      40.0,
+      -14
+     ],
+     "tamanho": [
+      50.5,
+      1.4,
+      44.5
+     ],
+     "raio_canto": 12.2
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      40.0,
+      -14
+     ],
+     "tamanho": [
+      48.6,
+      3,
+      42.6
+     ],
+     "raio_canto": 11.2,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "disco_magnetico",
+   "camada": "casca",
+   "cor": "#33363c",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      0.0,
+      78.0,
+      -4.0
+     ],
+     "raio": 32.0,
+     "altura": 10.0,
+     "raio_canto": 3.0,
+     "rot": [
+      78.0,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "disco_aro",
+   "camada": "casca",
+   "cor": "#9aa0a8",
+   "passos": [
+    {
+     "forma": "toro",
+     "centro": [
+      0,
+      80.226,
+      -0.43000000000000016
+     ],
+     "raio_maior": 27.0,
+     "raio_menor": 0.7,
+     "rot": [
+      78.0,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "v05_produto",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0037.jpg",
+   "yaw": -40,
+   "pitch": 20,
+   "buscar_angulo": 30,
+   "caixa": [
+    30,
+    60,
+    280,
+    290
+   ]
+  }
+ ]
+}

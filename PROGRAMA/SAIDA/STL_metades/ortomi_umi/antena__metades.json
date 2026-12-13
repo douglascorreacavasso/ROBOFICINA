@@ -1,0 +1,12 @@
+{
+ "nome": "ortomi_umi_antena",
+ "oco_mm": null,
+ "tamanho_mm": [
+  6.0,
+  14.0,
+  6.0
+ ],
+ "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+ "robo": "ortomi_umi",
+ "s": 0.0
+}

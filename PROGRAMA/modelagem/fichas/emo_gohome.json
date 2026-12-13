@@ -1,0 +1,690 @@
+{
+ "robo": "emo_gohome",
+ "nome": "EMO Go Home",
+ "pecas": [
+  {
+   "nome": "cabeca_casca",
+   "camada": "casca",
+   "cor": "#eef1f4",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      76.25,
+      -2.1
+     ],
+     "tamanho": [
+      69.0,
+      65.1,
+      63.5
+     ],
+     "raio_canto": 15.0
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -12,
+      108.3,
+      -6
+     ],
+     "raio": 0.6,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      12,
+      108.3,
+      -6
+     ],
+     "raio": 0.6,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -34.0,
+      90.25,
+      -14
+     ],
+     "raio": 0.6,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      34.0,
+      90.25,
+      -14
+     ],
+     "raio": 0.6,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -34.0,
+      90.25,
+      8
+     ],
+     "raio": 0.6,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      34.0,
+      90.25,
+      8
+     ],
+     "raio": 0.6,
+     "altura": 4,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      44.7,
+      -2.1
+     ],
+     "raio": 9,
+     "altura": 6,
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.8
+   },
+   "res": 160
+  },
+  {
+   "nome": "aro_prateado",
+   "camada": "aro cromado",
+   "cor": "#c9cdd2",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\emo_aro.png",
+     "largura": 63.8,
+     "profundidade": 1.8,
+     "centro": [
+      0,
+      76.25,
+      29.95
+     ],
+     "plano": "frente",
+     "raio_borda": 0.4
+    }
+   ],
+   "imprimir": true,
+   "res": 160
+  },
+  {
+   "nome": "vidro_frontal",
+   "camada": "camada de plástico frontal",
+   "cor": "#0b0d10",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\emo_vidro.png",
+     "largura": 61.4,
+     "profundidade": 5.1,
+     "centro": [
+      0,
+      76.25,
+      31.2
+     ],
+     "plano": "frente",
+     "raio_borda": 1.4
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      0,
+      76.25,
+      -866.25
+     ],
+     "raio": 900.0,
+     "op": "intersecao"
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "camera_lente",
+   "camada": "câmera",
+   "cor": "#050608",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      94.3,
+      33.35
+     ],
+     "raio": 1.0,
+     "altura": 1.0,
+     "raio_canto": 0.3,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "fone_arco",
+   "camada": "casca",
+   "cor": "#e8ecf0",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\emo_fone_arco.png",
+     "largura": 110.0,
+     "profundidade": 11.0,
+     "centro": [
+      0,
+      76.25,
+      -1.1
+     ],
+     "plano": "frente",
+     "raio_borda": 1.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "fone_faixas_verdes",
+   "camada": "casca",
+   "cor": "#9ee6f0",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\emo_fone_verde_0.png",
+     "largura": 110.0,
+     "profundidade": 11.5,
+     "centro": [
+      0,
+      76.25,
+      -1.1
+     ],
+     "plano": "frente",
+     "raio_borda": 1.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "fone_faixas_verdes_2",
+   "camada": "casca",
+   "cor": "#9ee6f0",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\emo_fone_verde_1.png",
+     "largura": 110.0,
+     "profundidade": 11.5,
+     "centro": [
+      0,
+      76.25,
+      -1.1
+     ],
+     "plano": "frente",
+     "raio_borda": 1.0
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "fone_concha_e",
+   "camada": "casca",
+   "cor": "#e8ecf0",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -36.5,
+      80.5,
+      -1.1
+     ],
+     "raio": 15.8,
+     "altura": 4.0,
+     "raio_canto": 1.4,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -36.5,
+      80.5,
+      -1.1
+     ],
+     "raio": 10.8,
+     "escala": [
+      0.8611111111111112,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "fone_anel_led_e",
+   "camada": "luz",
+   "cor": "#5ee0d6",
+   "passos": [
+    {
+     "forma": "toro",
+     "centro": [
+      -44.6,
+      80.5,
+      -1.1
+     ],
+     "raio_maior": 8.4,
+     "raio_menor": 1.3,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "fone_miolo_e",
+   "camada": "casca",
+   "cor": "#dfe4ea",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -44.8,
+      80.5,
+      -1.1
+     ],
+     "raio": 6.0,
+     "altura": 1.2,
+     "raio_canto": 0.5,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "fone_concha_d",
+   "camada": "casca",
+   "cor": "#e8ecf0",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      36.5,
+      80.5,
+      -1.1
+     ],
+     "raio": 15.8,
+     "altura": 4.0,
+     "raio_canto": 1.4,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      36.5,
+      80.5,
+      -1.1
+     ],
+     "raio": 10.8,
+     "escala": [
+      0.8611111111111112,
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "fone_anel_led_d",
+   "camada": "luz",
+   "cor": "#5ee0d6",
+   "passos": [
+    {
+     "forma": "toro",
+     "centro": [
+      44.6,
+      80.5,
+      -1.1
+     ],
+     "raio_maior": 8.4,
+     "raio_menor": 1.3,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "fone_miolo_d",
+   "camada": "casca",
+   "cor": "#dfe4ea",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      44.8,
+      80.5,
+      -1.1
+     ],
+     "raio": 6.0,
+     "altura": 1.2,
+     "raio_canto": 0.5,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "perna_e",
+   "camada": "casca",
+   "cor": "#eef1f4",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      -13.8,
+      32.35,
+      -2.1
+     ],
+     "tamanho": [
+      13.8,
+      27.700000000000003,
+      35.0
+     ],
+     "raio_canto": 2.2
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -13.8,
+      30.15,
+      -2.1
+     ],
+     "tamanho": [
+      17.8,
+      15.299999999999997,
+      19.0
+     ],
+     "raio_canto": 1.2,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "pe_base_e",
+   "camada": "casca",
+   "cor": "#eef1f4",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      -20.5,
+      12.3,
+      -2.1
+     ],
+     "tamanho": [
+      31.3,
+      15.4,
+      35.0
+     ],
+     "raio_canto": 4.6
+    }
+   ],
+   "imprimir": {
+    "oco": 1.6
+   },
+   "res": 112
+  },
+  {
+   "nome": "pe_sola_e",
+   "camada": "casca",
+   "cor": "#bfe9f2",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      -23.0,
+      2.3,
+      -2.1
+     ],
+     "tamanho": [
+      36.8,
+      4.6,
+      39.1
+     ],
+     "raio_canto": 1.6
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "pe_led_e",
+   "camada": "luz",
+   "cor": "#5ee0d6",
+   "passos": [
+    {
+     "forma": "capsula",
+     "a": [
+      -20.5,
+      10.6,
+      15.200000000000001
+     ],
+     "b": [
+      -20.5,
+      12.6,
+      15.200000000000001
+     ],
+     "raio": 0.6
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "perna_d",
+   "camada": "casca",
+   "cor": "#eef1f4",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      13.8,
+      32.35,
+      -2.1
+     ],
+     "tamanho": [
+      13.8,
+      27.700000000000003,
+      35.0
+     ],
+     "raio_canto": 2.2
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      13.8,
+      30.15,
+      -2.1
+     ],
+     "tamanho": [
+      17.8,
+      15.299999999999997,
+      19.0
+     ],
+     "raio_canto": 1.2,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "pe_base_d",
+   "camada": "casca",
+   "cor": "#eef1f4",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      20.5,
+      12.3,
+      -2.1
+     ],
+     "tamanho": [
+      31.3,
+      15.4,
+      35.0
+     ],
+     "raio_canto": 4.6
+    }
+   ],
+   "imprimir": {
+    "oco": 1.6
+   },
+   "res": 112
+  },
+  {
+   "nome": "pe_sola_d",
+   "camada": "casca",
+   "cor": "#bfe9f2",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      23.0,
+      2.3,
+      -2.1
+     ],
+     "tamanho": [
+      36.8,
+      4.6,
+      39.1
+     ],
+     "raio_canto": 1.6
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "pe_led_d",
+   "camada": "luz",
+   "cor": "#5ee0d6",
+   "passos": [
+    {
+     "forma": "capsula",
+     "a": [
+      20.5,
+      10.6,
+      15.200000000000001
+     ],
+     "b": [
+      20.5,
+      12.6,
+      15.200000000000001
+     ],
+     "raio": 0.6
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "gohome_frente",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v02_emo_gohome/q_0111.jpg",
+   "yaw": 0,
+   "pitch": 12,
+   "buscar_angulo": 20
+  },
+  {
+   "nome": "gohome_34",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v02_emo_gohome/q_0126.jpg",
+   "yaw": -40,
+   "pitch": 15,
+   "buscar_angulo": 25
+  }
+ ]
+}

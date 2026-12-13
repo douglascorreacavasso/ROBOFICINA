@@ -1,0 +1,1147 @@
+{
+ "robo": "eilik_branco",
+ "nome": "Eilik branco",
+ "pecas": [
+  {
+   "nome": "base",
+   "camada": "casca",
+   "cor": "#f2f3f4",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      3.5,
+      0
+     ],
+     "raio": 54.5,
+     "altura": 7.0,
+     "raio_canto": 2.6
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      7.0,
+      0
+     ],
+     "raio": 30.0,
+     "altura": 1.2,
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.6
+   },
+   "res": 112
+  },
+  {
+   "nome": "corpo",
+   "camada": "casca",
+   "cor": "#f4f5f6",
+   "passos": [
+    {
+     "forma": "torno",
+     "perfil": [
+      [
+       0.0,
+       7.0
+      ],
+      [
+       16.0,
+       7.4
+      ],
+      [
+       22.5,
+       9.8
+      ],
+      [
+       26.6,
+       15.5
+      ],
+      [
+       28.2,
+       24.0
+      ],
+      [
+       28.0,
+       32.0
+      ],
+      [
+       26.4,
+       42.0
+      ],
+      [
+       23.2,
+       51.0
+      ],
+      [
+       18.6,
+       58.5
+      ],
+      [
+       12.5,
+       64.5
+      ],
+      [
+       6.0,
+       67.4
+      ],
+      [
+       0.0,
+       68.0
+      ]
+     ],
+     "centro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": {
+    "oco": 1.6
+   },
+   "res": 150
+  },
+  {
+   "nome": "gola",
+   "camada": "casca",
+   "cor": "#73d6c6",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      59.5,
+      0
+     ],
+     "tamanho": [
+      80,
+      11,
+      80
+     ],
+     "raio_canto": 0.0
+    },
+    {
+     "forma": "capsula",
+     "a": [
+      -12,
+      58.0,
+      22
+     ],
+     "b": [
+      -17,
+      41.0,
+      23.5
+     ],
+     "raio": 6.0,
+     "op": "juntar_suave",
+     "suave": 3.0
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -17.5,
+      39.5,
+      23.0
+     ],
+     "raio": 7.4,
+     "escala": [
+      1,
+      1,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.5
+    },
+    {
+     "forma": "torno",
+     "perfil": [
+      [
+       0.0,
+       6.0
+      ],
+      [
+       17.0,
+       6.4
+      ],
+      [
+       23.5,
+       9.8
+      ],
+      [
+       27.6,
+       15.5
+      ],
+      [
+       29.2,
+       24.0
+      ],
+      [
+       29.0,
+       32.0
+      ],
+      [
+       27.4,
+       42.0
+      ],
+      [
+       24.2,
+       51.0
+      ],
+      [
+       19.6,
+       58.5
+      ],
+      [
+       13.5,
+       64.5
+      ],
+      [
+       7.0,
+       68.4
+      ],
+      [
+       0.0,
+       69.0
+      ]
+     ],
+     "centro": [
+      0,
+      0,
+      0
+     ],
+     "op": "intersecao"
+    },
+    {
+     "forma": "torno",
+     "perfil": [
+      [
+       0.0,
+       7.0
+      ],
+      [
+       16.0,
+       7.4
+      ],
+      [
+       22.5,
+       9.8
+      ],
+      [
+       26.6,
+       15.5
+      ],
+      [
+       28.2,
+       24.0
+      ],
+      [
+       28.0,
+       32.0
+      ],
+      [
+       26.4,
+       42.0
+      ],
+      [
+       23.2,
+       51.0
+      ],
+      [
+       18.6,
+       58.5
+      ],
+      [
+       12.5,
+       64.5
+      ],
+      [
+       6.0,
+       67.4
+      ],
+      [
+       0.0,
+       68.0
+      ]
+     ],
+     "centro": [
+      0,
+      0,
+      0
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": false,
+   "res": 150
+  },
+  {
+   "nome": "cabeca",
+   "camada": "casca",
+   "cor": "#f4f5f6",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0.0,
+      92.0,
+      1.0
+     ],
+     "raio": 29.4,
+     "escala": [
+      1.0,
+      0.9,
+      0.94
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      65.5,
+      0
+     ],
+     "raio": 9.0,
+     "altura": 6,
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.6
+   },
+   "res": 150
+  },
+  {
+   "nome": "viseira",
+   "camada": "casca",
+   "cor": "#07090c",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0.0,
+      92.0,
+      1.0
+     ],
+     "raio": 30.0,
+     "escala": [
+      1.0,
+      0.9,
+      0.94
+     ]
+    },
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\eilik_viseira.png",
+     "largura": 50.0,
+     "profundidade": 40.0,
+     "centro": [
+      0,
+      90.0,
+      23.0
+     ],
+     "plano": "frente",
+     "op": "intersecao"
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      0.0,
+      92.0,
+      1.0
+     ],
+     "raio": 28.2,
+     "escala": [
+      1.0,
+      0.9,
+      0.94
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": false,
+   "res": 112
+  },
+  {
+   "nome": "topete",
+   "camada": "casca",
+   "cor": "#73d6c6",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      0.0,
+      92.0,
+      1.0
+     ],
+     "raio": 30.4,
+     "escala": [
+      1.0,
+      0.9,
+      0.94
+     ]
+    },
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\eilik_topete.png",
+     "largura": 26.0,
+     "profundidade": 40.0,
+     "centro": [
+      0,
+      114.0,
+      0.0
+     ],
+     "plano": "topo",
+     "op": "intersecao"
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      0.0,
+      92.0,
+      1.0
+     ],
+     "raio": 28.4,
+     "escala": [
+      1.0,
+      0.9,
+      0.94
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "orelha_e",
+   "camada": "casca",
+   "cor": "#c9ced3",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -27.9,
+      93.0,
+      -1.0
+     ],
+     "raio": 9.6,
+     "altura": 5.0,
+     "raio_canto": 1.8,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -30.299999999999997,
+      93.0,
+      -1.0
+     ],
+     "raio": 6.4,
+     "altura": 1.2,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "orelha_miolo_e",
+   "camada": "casca",
+   "cor": "#f4f5f6",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -29.9,
+      93.0,
+      -1.0
+     ],
+     "raio": 6.2,
+     "altura": 0.8,
+     "raio_canto": 0.3,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "orelha_d",
+   "camada": "casca",
+   "cor": "#c9ced3",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      27.9,
+      93.0,
+      -1.0
+     ],
+     "raio": 9.6,
+     "altura": 5.0,
+     "raio_canto": 1.8,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      30.299999999999997,
+      93.0,
+      -1.0
+     ],
+     "raio": 6.4,
+     "altura": 1.2,
+     "raio_canto": 0.0,
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "orelha_miolo_d",
+   "camada": "casca",
+   "cor": "#f4f5f6",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      29.9,
+      93.0,
+      -1.0
+     ],
+     "raio": 6.2,
+     "altura": 0.8,
+     "raio_canto": 0.3,
+     "rot": [
+      0,
+      0,
+      90
+     ]
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "braco_e",
+   "camada": "casca",
+   "cor": "#f4f5f6",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -19.5,
+      61.0,
+      5.0
+     ],
+     "raio": 3.4,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -22.429406613411906,
+      56.75,
+      5.375
+     ],
+     "raio": 4.418861941787272,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -25.126181347279463,
+      52.5,
+      5.75
+     ],
+     "raio": 5.344079064773881,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -27.376166231119825,
+      48.25,
+      6.125
+     ],
+     "raio": 6.090613557378244,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -29.000684050893206,
+      44.0,
+      6.5
+     ],
+     "raio": 6.589850542136446,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -29.870727576248946,
+      39.75,
+      6.875
+     ],
+     "raio": 6.7959045510975855,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -29.917204363802018,
+      35.5,
+      7.25
+     ],
+     "raio": 6.689836914024884,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -29.136423569681803,
+      31.25,
+      7.625
+     ],
+     "raio": 6.561240052020055,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -27.590389049145788,
+      27.0,
+      8.0
+     ],
+     "raio": 6.561240052020055,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "braco_lado_verde_e",
+   "camada": "casca",
+   "cor": "#73d6c6",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      -24.326181347279466,
+      52.5,
+      5.75
+     ],
+     "raio": 4.3153638806828365,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -26.576166231119824,
+      48.25,
+      6.125
+     ],
+     "raio": 4.974070785921981,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -28.200684050893205,
+      44.0,
+      6.5
+     ],
+     "raio": 5.4145740077674525,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -29.070727576248945,
+      39.75,
+      6.875
+     ],
+     "raio": 5.5963863686155175,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -29.117204363802017,
+      35.5,
+      7.25
+     ],
+     "raio": 5.50279727708078,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -28.336423569681802,
+      31.25,
+      7.625
+     ],
+     "raio": 5.389329457664754,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      -26.790389049145787,
+      27.0,
+      8.0
+     ],
+     "raio": 5.389329457664754,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -55.5,
+      37.0,
+      5
+     ],
+     "tamanho": [
+      50,
+      80,
+      40
+     ],
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "braco_d",
+   "camada": "casca",
+   "cor": "#f4f5f6",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      19.5,
+      61.0,
+      5.0
+     ],
+     "raio": 3.4,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      22.429406613411906,
+      56.75,
+      5.375
+     ],
+     "raio": 4.418861941787272,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      25.126181347279463,
+      52.5,
+      5.75
+     ],
+     "raio": 5.344079064773881,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      27.376166231119825,
+      48.25,
+      6.125
+     ],
+     "raio": 6.090613557378244,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      29.000684050893206,
+      44.0,
+      6.5
+     ],
+     "raio": 6.589850542136446,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      29.870727576248946,
+      39.75,
+      6.875
+     ],
+     "raio": 6.7959045510975855,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      29.917204363802018,
+      35.5,
+      7.25
+     ],
+     "raio": 6.689836914024884,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      29.136423569681803,
+      31.25,
+      7.625
+     ],
+     "raio": 6.561240052020055,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      27.590389049145788,
+      27.0,
+      8.0
+     ],
+     "raio": 6.561240052020055,
+     "escala": [
+      1.0,
+      1.0,
+      0.72
+     ],
+     "op": "juntar_suave",
+     "suave": 3.2
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  },
+  {
+   "nome": "braco_lado_verde_d",
+   "camada": "casca",
+   "cor": "#73d6c6",
+   "passos": [
+    {
+     "forma": "esfera",
+     "centro": [
+      24.326181347279466,
+      52.5,
+      5.75
+     ],
+     "raio": 4.3153638806828365,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ]
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      26.576166231119824,
+      48.25,
+      6.125
+     ],
+     "raio": 4.974070785921981,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      28.200684050893205,
+      44.0,
+      6.5
+     ],
+     "raio": 5.4145740077674525,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      29.070727576248945,
+      39.75,
+      6.875
+     ],
+     "raio": 5.5963863686155175,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      29.117204363802017,
+      35.5,
+      7.25
+     ],
+     "raio": 5.50279727708078,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      28.336423569681802,
+      31.25,
+      7.625
+     ],
+     "raio": 5.389329457664754,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "esfera",
+     "centro": [
+      26.790389049145787,
+      27.0,
+      8.0
+     ],
+     "raio": 5.389329457664754,
+     "escala": [
+      1.0,
+      1.0,
+      0.8
+     ],
+     "op": "juntar_suave",
+     "suave": 2.8
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      55.5,
+      37.0,
+      5
+     ],
+     "tamanho": [
+      50,
+      80,
+      40
+     ],
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": true,
+   "res": 112
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "foto_doug_frente",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/fotos_doug/eilik_branco.png",
+   "yaw": 0,
+   "pitch": 5,
+   "buscar_angulo": 15
+  },
+  {
+   "nome": "v05_34",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0161.jpg",
+   "yaw": 15,
+   "pitch": 5,
+   "buscar_angulo": 20,
+   "caixa": [
+    90,
+    70,
+    250,
+    285
+   ]
+  }
+ ]
+}

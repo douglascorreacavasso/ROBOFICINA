@@ -1,0 +1,12 @@
+{
+ "nome": "bmo_botao_triangulo",
+ "oco_mm": null,
+ "tamanho_mm": [
+  17.0,
+  17.0,
+  6.0
+ ],
+ "inteira": "peça maciça (sem oco na ficha): nada para encaixar",
+ "robo": "bmo",
+ "s": 0.1
+}

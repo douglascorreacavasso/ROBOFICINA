@@ -1,0 +1,12 @@
+{
+ "nome": "kata_base_rodas",
+ "oco_mm": 1.6,
+ "tamanho_mm": [
+  124.0,
+  12.0,
+  104.0
+ ],
+ "inteira": "menor lado 12.0 mm < 16 mm",
+ "robo": "kata",
+ "s": 0.0
+}

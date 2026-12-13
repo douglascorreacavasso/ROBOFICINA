@@ -1,0 +1,619 @@
+{
+ "robo": "loona",
+ "nome": "Loona",
+ "quando": "2026-11-17 05:53:31",
+ "pecas": [
+  {
+   "nome": "cabeca",
+   "camada": "casca",
+   "cor": [
+    231,
+    233,
+    236
+   ],
+   "segundos": 0.79,
+   "vertices": 51884,
+   "triangulos": 103764,
+   "area_mm2": 27274.7,
+   "volume_mm3": 410277.3,
+   "tamanho_mm": [
+    92.0,
+    76.85,
+    84.0
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\cabeca.stl",
+    "oco_mm": 2.0,
+    "vertices": 98920,
+    "triangulos": 197832,
+    "area_mm2": 52231.2,
+    "volume_mm3": 52230.9,
+    "tamanho_mm": [
+     92.0,
+     76.87,
+     84.0
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "rosto_vidro",
+   "camada": "casca",
+   "cor": [
+    6,
+    7,
+    10
+   ],
+   "segundos": 0.4,
+   "vertices": 6546,
+   "triangulos": 13088,
+   "area_mm2": 7340.4,
+   "volume_mm3": 7923.9,
+   "tamanho_mm": [
+    70.03,
+    58.08,
+    12.2
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "orelha_e",
+   "camada": "casca",
+   "cor": [
+    231,
+    233,
+    236
+   ],
+   "segundos": 0.14,
+   "vertices": 6810,
+   "triangulos": 13616,
+   "area_mm2": 1298.2,
+   "volume_mm3": 2393.1,
+   "tamanho_mm": [
+    18.29,
+    43.83,
+    10.24
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\orelha_e.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "orelha_base_e",
+   "camada": "casca",
+   "cor": [
+    169,
+    174,
+    181
+   ],
+   "segundos": 0.19,
+   "vertices": 23160,
+   "triangulos": 46316,
+   "area_mm2": 513.0,
+   "volume_mm3": 882.8,
+   "tamanho_mm": [
+    14.0,
+    6.0,
+    14.0
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\orelha_base_e.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "orelha_d",
+   "camada": "casca",
+   "cor": [
+    231,
+    233,
+    236
+   ],
+   "segundos": 0.12,
+   "vertices": 6800,
+   "triangulos": 13596,
+   "area_mm2": 1298.2,
+   "volume_mm3": 2392.7,
+   "tamanho_mm": [
+    18.24,
+    43.83,
+    10.24
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\orelha_d.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "orelha_base_d",
+   "camada": "casca",
+   "cor": [
+    169,
+    174,
+    181
+   ],
+   "segundos": 0.22,
+   "vertices": 23160,
+   "triangulos": 46316,
+   "area_mm2": 513.0,
+   "volume_mm3": 882.8,
+   "tamanho_mm": [
+    14.0,
+    6.0,
+    14.0
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\orelha_base_d.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "tronco",
+   "camada": "casca",
+   "cor": [
+    226,
+    228,
+    232
+   ],
+   "segundos": 0.62,
+   "vertices": 43216,
+   "triangulos": 86428,
+   "area_mm2": 16119.2,
+   "volume_mm3": 186755.0,
+   "tamanho_mm": [
+    64.47,
+    69.0,
+    61.46
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\tronco.stl",
+    "oco_mm": 2.0,
+    "vertices": 80996,
+    "triangulos": 161984,
+    "area_mm2": 30289.5,
+    "volume_mm3": 33193.6,
+    "tamanho_mm": [
+     64.47,
+     69.0,
+     61.46
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "sensor_frente",
+   "camada": "casca",
+   "cor": [
+    21,
+    23,
+    27
+   ],
+   "segundos": 0.15,
+   "vertices": 13240,
+   "triangulos": 26476,
+   "area_mm2": 428.7,
+   "volume_mm3": 671.7,
+   "tamanho_mm": [
+    18.19,
+    11.19,
+    6.3
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "sensor_lado_e",
+   "camada": "casca",
+   "cor": [
+    21,
+    23,
+    27
+   ],
+   "segundos": 0.19,
+   "vertices": 8952,
+   "triangulos": 17900,
+   "area_mm2": 137.4,
+   "volume_mm3": 96.6,
+   "tamanho_mm": [
+    2.0,
+    8.0,
+    8.0
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "braco_e",
+   "camada": "casca",
+   "cor": [
+    217,
+    220,
+    224
+   ],
+   "segundos": 0.21,
+   "vertices": 13968,
+   "triangulos": 27932,
+   "area_mm2": 3456.3,
+   "volume_mm3": 12952.6,
+   "tamanho_mm": [
+    29.34,
+    51.5,
+    39.49
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\braco_e.stl",
+    "oco_mm": 1.8,
+    "vertices": 23536,
+    "triangulos": 47060,
+    "area_mm2": 5820.7,
+    "volume_mm3": 5811.2,
+    "tamanho_mm": [
+     29.34,
+     51.5,
+     39.49
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "roda_frente_e",
+   "camada": "casca",
+   "cor": [
+    74,
+    77,
+    83
+   ],
+   "segundos": 0.35,
+   "vertices": 11416,
+   "triangulos": 22828,
+   "area_mm2": 7299.2,
+   "volume_mm3": 44821.0,
+   "tamanho_mm": [
+    21.04,
+    54.01,
+    54.01
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\roda_frente_e.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "cubo_frente_e",
+   "camada": "casca",
+   "cor": [
+    183,
+    188,
+    195
+   ],
+   "segundos": 0.18,
+   "vertices": 7544,
+   "triangulos": 15084,
+   "area_mm2": 1268.0,
+   "volume_mm3": 1857.5,
+   "tamanho_mm": [
+    3.62,
+    26.01,
+    26.01
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\cubo_frente_e.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "perna_e",
+   "camada": "casca",
+   "cor": [
+    217,
+    220,
+    224
+   ],
+   "segundos": 0.22,
+   "vertices": 19754,
+   "triangulos": 39504,
+   "area_mm2": 2475.2,
+   "volume_mm3": 10510.9,
+   "tamanho_mm": [
+    23.25,
+    36.5,
+    26.5
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\perna_e.stl",
+    "oco_mm": 1.8,
+    "vertices": 34142,
+    "triangulos": 68276,
+    "area_mm2": 4273.2,
+    "volume_mm3": 4274.9,
+    "tamanho_mm": [
+     23.25,
+     36.49,
+     26.49
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "roda_tras_e",
+   "camada": "casca",
+   "cor": [
+    74,
+    77,
+    83
+   ],
+   "segundos": 0.33,
+   "vertices": 11432,
+   "triangulos": 22860,
+   "area_mm2": 5341.2,
+   "volume_mm3": 27849.1,
+   "tamanho_mm": [
+    18.03,
+    46.01,
+    46.01
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\roda_tras_e.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "cubo_tras_e",
+   "camada": "casca",
+   "cor": [
+    183,
+    188,
+    195
+   ],
+   "segundos": 0.19,
+   "vertices": 7544,
+   "triangulos": 15084,
+   "area_mm2": 919.2,
+   "volume_mm3": 1184.5,
+   "tamanho_mm": [
+    3.22,
+    22.01,
+    22.01
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\cubo_tras_e.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "sensor_lado_d",
+   "camada": "casca",
+   "cor": [
+    21,
+    23,
+    27
+   ],
+   "segundos": 0.21,
+   "vertices": 8952,
+   "triangulos": 17900,
+   "area_mm2": 137.4,
+   "volume_mm3": 96.6,
+   "tamanho_mm": [
+    2.0,
+    8.0,
+    8.0
+   ],
+   "fechada": true
+  },
+  {
+   "nome": "braco_d",
+   "camada": "casca",
+   "cor": [
+    217,
+    220,
+    224
+   ],
+   "segundos": 0.19,
+   "vertices": 13958,
+   "triangulos": 27912,
+   "area_mm2": 3456.3,
+   "volume_mm3": 12953.1,
+   "tamanho_mm": [
+    29.34,
+    51.5,
+    39.49
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\braco_d.stl",
+    "oco_mm": 1.8,
+    "vertices": 23526,
+    "triangulos": 47040,
+    "area_mm2": 5820.7,
+    "volume_mm3": 5811.5,
+    "tamanho_mm": [
+     29.34,
+     51.5,
+     39.49
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "roda_frente_d",
+   "camada": "casca",
+   "cor": [
+    74,
+    77,
+    83
+   ],
+   "segundos": 0.3,
+   "vertices": 11416,
+   "triangulos": 22828,
+   "area_mm2": 7299.2,
+   "volume_mm3": 44821.0,
+   "tamanho_mm": [
+    21.04,
+    54.01,
+    54.01
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\roda_frente_d.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "cubo_frente_d",
+   "camada": "casca",
+   "cor": [
+    183,
+    188,
+    195
+   ],
+   "segundos": 0.18,
+   "vertices": 7544,
+   "triangulos": 15084,
+   "area_mm2": 1268.0,
+   "volume_mm3": 1857.5,
+   "tamanho_mm": [
+    3.62,
+    26.01,
+    26.01
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\cubo_frente_d.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "perna_d",
+   "camada": "casca",
+   "cor": [
+    217,
+    220,
+    224
+   ],
+   "segundos": 0.22,
+   "vertices": 19780,
+   "triangulos": 39556,
+   "area_mm2": 2475.2,
+   "volume_mm3": 10511.0,
+   "tamanho_mm": [
+    23.25,
+    36.5,
+    26.5
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\perna_d.stl",
+    "oco_mm": 1.8,
+    "vertices": 34168,
+    "triangulos": 68328,
+    "area_mm2": 4273.2,
+    "volume_mm3": 4274.9,
+    "tamanho_mm": [
+     23.25,
+     36.5,
+     26.5
+    ],
+    "fechada": true
+   }
+  },
+  {
+   "nome": "roda_tras_d",
+   "camada": "casca",
+   "cor": [
+    74,
+    77,
+    83
+   ],
+   "segundos": 0.35,
+   "vertices": 11432,
+   "triangulos": 22860,
+   "area_mm2": 5341.2,
+   "volume_mm3": 27849.1,
+   "tamanho_mm": [
+    18.03,
+    46.01,
+    46.01
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\roda_tras_d.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  },
+  {
+   "nome": "cubo_tras_d",
+   "camada": "casca",
+   "cor": [
+    183,
+    188,
+    195
+   ],
+   "segundos": 0.23,
+   "vertices": 7544,
+   "triangulos": 15084,
+   "area_mm2": 919.2,
+   "volume_mm3": 1184.5,
+   "tamanho_mm": [
+    3.22,
+    22.01,
+    22.01
+   ],
+   "fechada": true,
+   "stl": {
+    "arquivo": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/PROGRAMA/modelagem/saida_scan3d/loona\\cubo_tras_d.stl",
+    "oco_mm": 0,
+    "fechada": true
+   }
+  }
+ ],
+ "vistas": [
+  {
+   "nota_pct": 62.6,
+   "distancia_contorno_pct": 9.05,
+   "yaw": -41.0,
+   "pitch": 1.0,
+   "escala": 1.539,
+   "faltou_pct": 24.0,
+   "sobrou_pct": 21.3,
+   "nome": "v05_carregando",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0097.jpg",
+   "confianca_recorte": 0.936
+  },
+  {
+   "nota_pct": 36.3,
+   "distancia_contorno_pct": 6.61,
+   "yaw": -30.0,
+   "pitch": 12.0,
+   "escala": 0.848,
+   "faltou_pct": 28.0,
+   "sobrou_pct": 98.6,
+   "nome": "v05_sentada",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0069.jpg",
+   "confianca_recorte": 0.686
+  }
+ ],
+ "fidelidade_media_pct": 49.5,
+ "segundos": 67.1
+}

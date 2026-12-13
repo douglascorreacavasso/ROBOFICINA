@@ -1,0 +1,5 @@
+BMO oficial do Bren Poly (Printables 1582055) — arquivos convertidos para o programa em 01/12/2026 (Claude).
+- Modelos .visor.json: convertidos dos STL do Printables (https://www.printables.com/model/1582055), licença CC BY-NC (Creative Commons Atribuição-NãoComercial). README do GitHub diz BY-NC-SA 4.0: uso pessoal, sem fins comerciais, com crédito a "brenpoly".
+- faces/: PNG do repositório github.com/brenpoly/be-more-agent (licença MIT, copyright 2026 brenpoly; ver LICENSE_MIT_brenpoly.txt).
+- Personagem BMO (c) Cartoon Network / Warner Bros. Discovery. Projeto de fã, não comercial.
+- Autoria do programa/conversão: Claude (infraestrutura), não é aprendizado do Nerael.

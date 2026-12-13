@@ -1,0 +1,360 @@
+{
+ "robo": "aibi",
+ "nome": "AIBI Pocket",
+ "pecas": [
+  {
+   "nome": "dock",
+   "camada": "casca",
+   "cor": "#f3f4f6",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      4.75,
+      0
+     ],
+     "raio": 23.0,
+     "altura": 9.5,
+     "raio_canto": 3.6
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      9.5,
+      0
+     ],
+     "raio": 14.5,
+     "altura": 1.6,
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.6
+   },
+   "res": 128
+  },
+  {
+   "nome": "dock_faixa_azul",
+   "camada": "casca",
+   "cor": "#8fc7f0",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      5.2250000000000005,
+      0
+     ],
+     "raio": 23.25,
+     "altura": 1.1,
+     "raio_canto": 0.3
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      5.2250000000000005,
+      0
+     ],
+     "raio": 22.0,
+     "altura": 2.0,
+     "raio_canto": 0.0,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": false,
+   "res": 128
+  },
+  {
+   "nome": "corpo",
+   "camada": "casca",
+   "cor": "#f4f5f7",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      20.5,
+      0
+     ],
+     "tamanho": [
+      27.0,
+      24.0,
+      22.0
+     ],
+     "raio_canto": 7.5
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      -6.8,
+      21.5,
+      11.0
+     ],
+     "tamanho": [
+      9.4,
+      17.0,
+      3.4
+     ],
+     "raio_canto": 3.6,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      6.8,
+      21.5,
+      11.0
+     ],
+     "tamanho": [
+      9.4,
+      17.0,
+      3.4
+     ],
+     "raio_canto": 3.6,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      18.5,
+      11.0
+     ],
+     "tamanho": [
+      1.2,
+      18.0,
+      3.0
+     ],
+     "raio_canto": 0.4,
+     "op": "cortar"
+    },
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      11.7,
+      11.0
+     ],
+     "tamanho": [
+      6.0,
+      2.0,
+      3.0
+     ],
+     "raio_canto": 0.8,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.4
+   },
+   "res": 128
+  },
+  {
+   "nome": "aba_e",
+   "camada": "casca",
+   "cor": "#eceef1",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      -6.8,
+      21.5,
+      9.5
+     ],
+     "tamanho": [
+      7.6,
+      14.6,
+      1.6
+     ],
+     "raio_canto": 3.0
+    }
+   ],
+   "imprimir": true,
+   "res": 128
+  },
+  {
+   "nome": "aba_d",
+   "camada": "casca",
+   "cor": "#eceef1",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      6.8,
+      21.5,
+      9.5
+     ],
+     "tamanho": [
+      7.6,
+      14.6,
+      1.6
+     ],
+     "raio_canto": 3.0
+    }
+   ],
+   "imprimir": true,
+   "res": 128
+  },
+  {
+   "nome": "usb_c",
+   "camada": "casca",
+   "cor": "#1a1a1a",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0,
+      11.7,
+      10.4
+     ],
+     "tamanho": [
+      5.4,
+      1.6,
+      2.0
+     ],
+     "raio_canto": 0.6
+    }
+   ],
+   "imprimir": false,
+   "res": 128
+  },
+  {
+   "nome": "pescoco",
+   "camada": "casca",
+   "cor": "#dcdfe4",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      34.1,
+      -5.0
+     ],
+     "raio": 3.8,
+     "altura": 5.0,
+     "raio_canto": 1.0
+    }
+   ],
+   "imprimir": true,
+   "res": 128
+  },
+  {
+   "nome": "cabeca",
+   "camada": "casca",
+   "cor": "#f4f5f7",
+   "passos": [
+    {
+     "forma": "caixa",
+     "centro": [
+      0.0,
+      46.2,
+      2.0
+     ],
+     "tamanho": [
+      36.5,
+      21.0,
+      30.0
+     ],
+     "raio_canto": 8.0
+    },
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\aibi_vidro_rebaixo.png",
+     "largura": 40.5,
+     "profundidade": 1.6,
+     "centro": [
+      0,
+      45.800000000000004,
+      17.0
+     ],
+     "plano": "frente",
+     "raio_borda": 0.2,
+     "op": "cortar"
+    }
+   ],
+   "imprimir": {
+    "oco": 1.4
+   },
+   "res": 128
+  },
+  {
+   "nome": "vidro",
+   "camada": "casca",
+   "cor": "#07090c",
+   "passos": [
+    {
+     "forma": "extrudar",
+     "png": "E:\\PROJETOS\\ROBOFICINA\\PROGRAMA\\modelagem\\mascaras\\aibi_vidro.png",
+     "largura": 40.3,
+     "profundidade": 1.4,
+     "centro": [
+      0,
+      45.800000000000004,
+      16.5
+     ],
+     "plano": "frente",
+     "raio_borda": 0.4
+    }
+   ],
+   "imprimir": false,
+   "res": 128
+  },
+  {
+   "nome": "camera",
+   "camada": "casca",
+   "cor": "#050505",
+   "passos": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      0,
+      55.400000000000006,
+      16.7
+     ],
+     "raio": 0.9,
+     "altura": 1.0,
+     "raio_canto": 0.3,
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ],
+   "imprimir": false,
+   "res": 128
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "v05_fundo_branco",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v05_top5_pets/q_0065.jpg",
+   "yaw": -25,
+   "pitch": 8,
+   "buscar_angulo": 25,
+   "caixa": [
+    370,
+    40,
+    220,
+    300
+   ]
+  },
+  {
+   "nome": "v04_frente",
+   "imagem": "E:/PROJETOS NERAEL/33 - ROBOFICINA – clones 3D dos robozinhos/REFERENCIAS/quadros/v04_aibi_vs_emo_ru/q_0062.jpg",
+   "yaw": 0,
+   "pitch": 10,
+   "buscar_angulo": 20,
+   "caixa": [
+    180,
+    60,
+    280,
+    300
+   ]
+  }
+ ]
+}
