@@ -72,7 +72,7 @@ CIRCUITOS.emo_original = CIRCUITOS.emo; CIRCUITOS.eilik_dq = CIRCUITOS.eilik;
 
 // conferência: nenhum pino do MCU usado por duas peças (só o barramento I2C e as linhas SPI comuns podem ser divididos)
 export function conferirPinos(id) {
-  const C = CIRCUITOS[id]; if (!C) return [];
+  const C = Object.hasOwn(CIRCUITOS, id) ? CIRCUITOS[id] : undefined; if (!C) return [];
   const uso = {}, prob = [];
   for (const b of C.blocos) for (const [p, a] of b.fios) {
     const m = /^GPIO(\d+)/.exec(p); if (!m) continue;
@@ -87,7 +87,7 @@ export function conferirPinos(id) {
 
 // desenha o esquema: MCU à esquerda, peças à direita, um fio colorido por ligação
 export function svgCircuito(id) {
-  const C = CIRCUITOS[id]; if (!C) return '<p class="dica">Sem circuito para este robô.</p>';
+  const C = Object.hasOwn(CIRCUITOS, id) ? CIRCUITOS[id] : undefined; if (!C) return '<p class="dica">Sem circuito para este robô.</p>';
   const linhas = []; let y = 20;
   // fio reto: cada ligação tem a sua altura, então os nomes dos pinos nunca se encostam
   const blocos = C.blocos.map(b => { const n = b.fios.length + (b.saidas || []).length; const h = 30 + 18 * n; const r = { ...b, y, h }; y += h + 12; return r; });
@@ -108,7 +108,7 @@ export function svgCircuito(id) {
   return `<svg viewBox="0 0 700 ${H + 6}" width="100%" style="background:#171a20;border-radius:10px">${linhas.join('')}</svg>`;
 }
 export function textoCircuito(id) {
-  const C = CIRCUITOS[id]; if (!C) return '';
+  const C = Object.hasOwn(CIRCUITOS, id) ? CIRCUITOS[id] : undefined; if (!C) return '';
   let t = `MCU: ${C.mcu}\n\n`;
   for (const b of C.blocos) { t += `• ${b.peca}${b.end ? ' (endereço ' + b.end + ')' : ''} [${b.bus}]\n`; for (const [p, a] of b.fios) t += `    ${p}  →  ${a}\n`; for (const [p, a] of b.saidas || []) t += `    ${p}  →  ${a}\n`; }
   t += id === 'bmo' ? '\nAlimentação: X1203 dá 5 V/5 A ao Pi 5 pelos pinos de mola; os servos dos braços e pernas usam um regulador 5 V/3 A separado (UBEC) ligado na bateria, com terra comum ao Pi e capacitor de 1000 µF no PCA9685.\n'

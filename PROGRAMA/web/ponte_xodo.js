@@ -6,7 +6,8 @@
 // qual personalidade da ROBOFICINA combina com o que o doug mais fez com o bichinho
 export function personalidadeDaFicha(f) {
   const p = (f && f.personalidade) || {};
-  const carinho = +p.carinho || 0, treino = +p.treino || 0, conversa = +p.conversa || 0;
+  const contagem = v => { const n = typeof v === 'number' || typeof v === 'string' ? Number(v) : 0; return Number.isFinite(n) && n > 0 ? n : 0; };
+  const carinho = contagem(p.carinho), treino = contagem(p.treino), conversa = contagem(p.conversa);
   if (carinho + treino + conversa <= 0) return 'brincalhao';
   const maior = Math.max(carinho, treino, conversa);
   if (maior === carinho) return 'carinhoso';
@@ -17,8 +18,9 @@ export function personalidadeDaFicha(f) {
 // confere a ficha antes de usar (arquivo editado à mão ou corrompido não derruba o programa)
 export function conferirFicha(f, idsRobos) {
   if (!f || typeof f !== 'object' || f.ponte !== 'xodo_para_roboficina_v1') throw new Error('não é uma ficha do XODÓ');
-  const robo = idsRobos.includes(f.robo_base) ? f.robo_base : 'eilik';
-  const palavras = (Array.isArray(f.vocabulario) ? f.vocabulario : []).filter(p => typeof p === 'string' && /^[a-z]{3,20}$/.test(p)).slice(-300);
+  if (!Array.isArray(idsRobos) || !idsRobos.length) throw new Error('catálogo de robôs vazio');
+  const robo = idsRobos.includes(f.robo_base) ? f.robo_base : idsRobos.includes('eilik') ? 'eilik' : idsRobos[0];
+  const palavras = [...new Set((Array.isArray(f.vocabulario) ? f.vocabulario : []).filter(p => typeof p === 'string' && /^[a-z]{3,20}$/.test(p) && !Object.hasOwn(Object.prototype, p)))].slice(-300);
   return { nome: String(f.nome || 'Xodó').replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 24) || 'Xodó', robo, palavras,
     pers: personalidadeDaFicha(f), forma: String(f.forma_nome || f.forma || '').slice(0, 40), fase: f.fase_do_robo === 'infantil' ? 'infantil' : 'crescido' };
 }

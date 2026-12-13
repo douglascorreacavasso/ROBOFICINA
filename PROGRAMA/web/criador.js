@@ -137,6 +137,7 @@ export function aplicarPedido(p, texto) {
   seT(/\brodas?\b/, 'locomocao', 'rodas', 'rodas'); seT(/\bpernas?\b/, 'locomocao', 'pernas', 'pernas'); seT(/esteira/, 'locomocao', 'esteira', 'esteiras'); seT(/parado|fixo/, 'locomocao', 'fixo', 'parado'); seT(/base giratoria|base/, 'locomocao', 'base', 'base');
   seT(/sem bracos?/, 'bracos', false, 'sem braços'); if (/\bcom bracos?|\bbracos?\b/.test(t) && !/sem bracos?/.test(t)) { p.bracos = true; mud.push('com braços'); }
   seT(/orelha/, 'orelhas', 'orelhas', 'orelhas'); seT(/antena/, 'orelhas', 'antena', 'antena'); seT(/fone/, 'orelhas', 'fones', 'fones');
+  seT(/\bsem (orelhas?|antenas?|fones?)\b/, 'orelhas', 'nenhuma', 'sem acessórios na cabeça');
   seT(/cabeca (quadrada|caixa)/, 'cabeca', 'caixa', 'cabeça quadrada'); seT(/cabeca redonda|redond/, 'cabeca', 'redonda', 'cabeça redonda'); seT(/tela grande|televis/, 'cabeca', 'tv', 'tela grande');
   if (/(cabeca|tudo|ele) maior|maior/.test(t)) { p.largura = Math.min(300, p.largura * 1.2); p.alturaCabeca = Math.min(300, p.alturaCabeca * 1.2); mud.push('maior'); }
   if (/(cabeca|tudo|ele) menor|menor/.test(t)) { p.largura = Math.max(20, p.largura / 1.2); p.alturaCabeca = Math.max(20, p.alturaCabeca / 1.2); mud.push('menor'); }

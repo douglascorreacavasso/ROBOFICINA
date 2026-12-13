@@ -82,7 +82,7 @@ export function extrairJson(texto) {
 export function normalizarAcao(dados) {
   const bruta = String(dados?.action ?? '').toLowerCase().trim();
   const valor = dados?.value || dados?.query;
-  const acao = ALIASES[bruta] ?? bruta;
+  const acao = Object.hasOwn(ALIASES, bruta) ? ALIASES[bruta] : bruta;
   if (!FERRAMENTAS_VALIDAS.includes(acao)) {
     if (valor && typeof valor === 'string' && valor.split(/\s+/).filter(Boolean).length > 1) return { acao, valor, resultado: `CHAT_FALLBACK::${valor}` };
     return { acao, valor, resultado: 'INVALID_ACTION' };
@@ -100,7 +100,7 @@ export class DivisorSentencas {
     this.buf += pedaco;
     if (/[.!?\n]/.test(pedaco)) {
       const s = this.buf.trim(); this.buf = '';
-      return s && /[a-zA-Z0-9]/.test(s) ? [s] : [];
+      return s && /[\p{L}\p{N}]/u.test(s) ? [s] : [];
     }
     return [];
   }
@@ -121,9 +121,8 @@ export function detectarSilencio(volumes, cfg = CONFIG.silencio) {
 
 // reamostragem rápida por vizinho mais próximo usada no laço da palavra de despertar (evita estourar a CPU do Pi)
 export function indicesVizinhoMaisProximo(tamanhoEntrada, tamanhoAlvo) {
-  const passo = tamanhoEntrada / tamanhoAlvo, r = [];
-  for (let x = 0; x < tamanhoEntrada && r.length < tamanhoAlvo; x += passo) r.push(Math.floor(x));
-  return r;
+  if (!Number.isSafeInteger(tamanhoEntrada) || !Number.isSafeInteger(tamanhoAlvo) || tamanhoEntrada <= 0 || tamanhoAlvo <= 0 || tamanhoAlvo > 1000000) return [];
+  return Array.from({length: tamanhoAlvo}, (_, i) => Math.min(tamanhoEntrada - 1, Math.floor(i * (tamanhoEntrada / tamanhoAlvo))));
 }
 
 // handle_ptt_toggle: ignora toques em menos de 0,5 s; liga só quando está parado (idle)

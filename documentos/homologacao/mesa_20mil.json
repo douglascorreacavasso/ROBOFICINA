@@ -1,0 +1,74 @@
+{
+  "base": "f9f4ead66701113c7949559ba3bb35999f57476a",
+  "seed": "0xdec2026",
+  "casos_por_rodada": 20000,
+  "rodadas": 2,
+  "escopo": "Funções puras reais; importações de geometria removidas apenas no harness. Não simula DOM, hardware, física, firmware, instaladores ou agentes independentes.",
+  "before": {
+    "voz_reamostragem": {
+      "ok": 3000,
+      "falhas": 1000,
+      "exemplos": {
+        "sentença Unicode perdida": 1000
+      }
+    },
+    "agente_comandos": {
+      "ok": 3340,
+      "falhas": 660,
+      "exemplos": {
+        "alias herdado": 660
+      }
+    },
+    "ponte_xodo": {
+      "ok": 1000,
+      "falhas": 3000,
+      "exemplos": {
+        "fallback fora do catálogo": 1000,
+        "contagem negativa distorce personalidade": 1000,
+        "vocabulário reservado/duplicado": 1000
+      }
+    },
+    "circuitos": {
+      "ok": 3000,
+      "falhas": 1000,
+      "exemplos": {
+        "C.blocos is not iterable": 1000
+      }
+    },
+    "criador": {
+      "ok": 2000,
+      "falhas": 2000,
+      "exemplos": {
+        "negação orelhas": 1000,
+        "negação fones": 1000
+      }
+    }
+  },
+  "after": {
+    "voz_reamostragem": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    },
+    "agente_comandos": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    },
+    "ponte_xodo": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    },
+    "circuitos": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    },
+    "criador": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    }
+  }
+}
