@@ -619,8 +619,8 @@ function bmoOficial() {
   const teal = materialManchado(TEAL);
   const corpo = add(R, pecaModelo(M('corpo'), teal), R.corpo, 1, { nome: 'Corpo (Body_BMO.stl)', imprimivel: true, material: 'PLA oca; lixa, massa, primer, tinta verde-água e verniz fosco', explode: [0, 0, -50], spec: '140 × 178 × 60 mm, 5 ventilações, furos do alto-falante, furos dos pinos e dos 16 ímãs' });
   sensorToque(R, 'cabeca', [corpo]);
-  add(R, pecaModelo(M('letras_bmo'), plast(0x1a1c1e)), R.corpo, 1, { nome: 'Letras "BMO" em relevo (Text_BMO.stl, lateral direita)', imprimivel: true, material: 'PLA preto', explode: [20, 0, 0], spec: '4 × 98 × 32 mm' });
-  const frente = add(R, pecaModelo(M('placa_frente'), materialManchado(TEAL, true)), R.corpo, 5, { nome: 'Placa da frente (Faceplate_BMO.stl)', imprimivel: true, material: 'PLA verde-água; planos e arestas rígidos preservados', explode: [0, 0, 70], spec: '140 × 178 × 16,5 mm; janela 109 × 65 mm, fenda do cartucho, 2 USB, LED, 4 botões; presa por 16 ímãs' });
+  add(R, pecaModelo(M('letras_bmo'), plast(0x1a1c1e)), R.corpo, 1, { nome: 'Letras "BMO" em relevo (Text_BMO.stl, lateral direita)', imprimivel: true, auditoriaSTL: 'Pendente: 1 aresta aberta e 3 não manifold na malha do visor.', material: 'PLA preto', explode: [20, 0, 0], spec: '4 × 98 × 32 mm' });
+  const frente = add(R, pecaModelo(M('placa_frente'), materialManchado(TEAL, true)), R.corpo, 5, { nome: 'Placa da frente (Faceplate_BMO.stl)', imprimivel: true, auditoriaSTL: 'Pendente: 30 arestas abertas, 40 não manifold e 3 faces frontais invertidas na malha do visor.', material: 'PLA verde-água; planos e arestas rígidos preservados', explode: [0, 0, 70], spec: '140 × 178 × 16,5 mm; janela 109 × 65 mm, fenda do cartucho, 2 USB, LED, 4 botões; presa por 16 ímãs' });
   sensorToque(R, 'barriga', [frente]);
   add(R, pecaModelo(M('tampa_moldura'), teal), R.corpo, 7, { nome: 'Moldura da escotilha de trás (HatchFrame_BMO.stl)', imprimivel: true, material: 'PLA', explode: [0, 0, -60], spec: '112 × 72 × 7 mm' });
   add(R, pecaModelo(M('tampa_porta'), plast(0x42c2ad)), R.corpo, 7, { nome: 'Porta deslizante da escotilha (HatchDoor_BMO.stl)', imprimivel: true, material: 'PLA (dá para trocar por suporte de bateria)', explode: [0, 0, -75], spec: '106 × 66 × 3 mm' });
@@ -653,7 +653,7 @@ function bmoOficial() {
     add(R, pos(rot(servo(`Servo do ombro ${L}`, CORES.servo_preto, 'MG90S metálico (nesta versão com servo; o original é só encaixe)'), 0, 0, -lado * Math.PI / 2), -lado * 24, 0, 0), o, 2, null);
     const qd = [lado * 40, 12, 0];
     const q = junta(R, `perna_${L}`, R.corpo, ...qd, 'x', -40, 40, 160, `perna ${L} (servo do quadril)`);
-    add(R, pecaModelo(M('perna_' + L), plast(AZUL), null, qd), q, 8, { nome: `Perna ${L === 'e' ? 'esquerda' : 'direita'} (Legs_BMO.stl, com pino)`, imprimivel: true, material: 'PLA azul + sola de borracha', explode: [lado * 20, -15, 30], spec: '22 × 23 × 69 mm cada' });
+    add(R, pecaModelo(M('perna_' + L), plast(AZUL), null, qd), q, 8, { nome: `Perna ${L === 'e' ? 'esquerda' : 'direita'} (Legs_BMO.stl, com pino)`, imprimivel: true, auditoriaSTL: L === 'd' ? 'Pendente: 1 face duplicada e 1 aresta não manifold na malha do visor.' : undefined, material: 'PLA azul + sola de borracha', explode: [lado * 20, -15, 30], spec: '22 × 23 × 69 mm cada' });
     add(R, pos(servo(`Servo do quadril ${L}`, CORES.servo_preto, 'MG996R (aguenta o peso de 780 g)'), 0, 14, -8), q, 2, null).scale.setScalar(0.8);
   }
   // por dentro (lista de materiais do vídeo e do Printables): Pi 5, NVMe Base Duo, UPS X1203, bateria, câmera v2, Feather 32u4, PCB própria, 7 chaves, mic, alto-falante, 16 ímãs
