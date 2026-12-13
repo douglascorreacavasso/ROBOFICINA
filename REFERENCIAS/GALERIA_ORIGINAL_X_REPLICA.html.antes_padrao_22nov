@@ -1,0 +1,204 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>ROBOFICINA — original × réplica</title>
+<style>body{font-family:Segoe UI,sans-serif;background:#1b1e2a;color:#e9ebf2;margin:0;padding:24px;font-size:15px}h1{margin:0 0 6px}p{color:#b3b9c9}
+section{margin:26px 0;padding:16px;border:1px solid #3a3f50;border-radius:14px;background:#232736}h2{margin:0 0 6px;font-size:18px}
+.pedido{margin:0 0 10px;color:#e3b673}.nota{margin:8px 0 0}.par{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0}
+img{width:100%;border-radius:10px;background:#000;aspect-ratio:9/7;object-fit:contain}img.sob{aspect-ratio:auto;margin-top:8px}
+figcaption{font-size:13px;color:#b3b9c9;margin-top:6px}summary{cursor:pointer;color:#93c4cf;margin-top:6px}
+@media (max-width:700px){.par{grid-template-columns:1fr}}</style></head><body>
+<h1>ROBOFICINA — original ao lado da réplica (v2)</h1>
+<p>Gerado em 17/11/2026 21:40 pelo gerar_galeria.py. Esquerda: foto do doug ou quadro dos vídeos. Direita: a réplica 3D montada peça por peça.
+Embaixo de cada par: a nota medida pelo SCAN3D (quanto o contorno da réplica cobre o contorno do original, na melhor posição). Média das vistas medidas: <b>75.2%</b>.
+A nota cai quando a foto tem mão, mesa ou outro objeto colado no robô (o recorte pega junto); isso está dito em cada caso no relatório.</p>
+<section><h2>01. EMO Go Home (branco)</h2>
+<p class="pedido">Pedido do doug: fone com curva perfeita; tela embutida curva atrás do vidro; câmera na tela</p>
+<div class="par">
+<figure><img src="quadros/v02_emo_gohome/q_0111.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 2 (Edcriptotech) ~9:15</figcaption></figure>
+<figure><img src="replicas/01_emo_frente_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "emo", vista frente, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>83.1%</b> de contorno igual (vista "foto_skate_doug"; faltou 3.5%, sobrou 16.1%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/emo_original/vista_foto_skate_doug_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>02. EMO Go Home (branco) — lado</h2>
+<p class="pedido">Pedido do doug: pernas = base reta com estrutura, não pezinhos</p>
+<div class="par">
+<figure><img src="quadros/v02_emo_gohome/q_0126.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 2 ~10:30</figcaption></figure>
+<figure><img src="replicas/02_emo_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "emo", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>83.1%</b> de contorno igual (vista "foto_skate_doug"; faltou 3.5%, sobrou 16.1%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/emo_original/vista_foto_skate_doug_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>03. EMO original (com skate)</h2>
+<p class="pedido">Pedido do doug: pés presos por ímã no skate; skate feito</p>
+<div class="par">
+<figure><img src="fotos_doug/emo_original_skate.png" loading="lazy"><figcaption>ORIGINAL — foto enviada pelo doug</figcaption></figure>
+<figure><img src="replicas/03_emo_original_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "emo_original", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>83.1%</b> de contorno igual (vista "foto_skate_doug"; faltou 3.5%, sobrou 16.1%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/emo_original/vista_foto_skate_doug_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>04. EMO original — baleado</h2>
+<p class="pedido">Pedido do doug: triste, olhos para baixo, marca de tiro</p>
+<div class="par">
+<figure><img src="fotos_doug/emo_tiktok.png" loading="lazy"><figcaption>ORIGINAL — foto enviada pelo doug (TikTok)</figcaption></figure>
+<figure><img src="replicas/04_emo_original_perto_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "emo_original", vista perto, montado, expressão baleado</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>75.2%</b> de contorno igual (vista "tiktok_frente"; faltou 15.4%, sobrou 12.5%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/emo_original/vista_tiktok_frente_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>05. Eilik</h2>
+<p class="pedido">Pedido do doug: 2 braços curvos que só giram na base; corpo e rosto refeitos</p>
+<div class="par">
+<figure><img src="fotos_doug/eilik_branco.png" loading="lazy"><figcaption>ORIGINAL — foto enviada pelo doug</figcaption></figure>
+<figure><img src="replicas/05_eilik_frente_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "eilik", vista frente, montado, expressão feliz</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>84.8%</b> de contorno igual (vista "foto_doug_frente"; faltou 7.3%, sobrou 9.3%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/eilik_branco/vista_foto_doug_frente_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>06. Eilik — rindo</h2>
+<p class="pedido">Pedido do doug: boca aberta e olhos quase fechados</p>
+<div class="par">
+<figure><img src="fotos_doug/eilik_dupla_rindo.png" loading="lazy"><figcaption>ORIGINAL — foto enviada pelo doug</figcaption></figure>
+<figure><img src="replicas/06_eilik_perto_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "eilik", vista perto, montado, expressão rindo</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>84.8%</b> de contorno igual (vista "foto_doug_frente"; faltou 7.3%, sobrou 9.3%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/eilik_branco/vista_foto_doug_frente_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>07. Eilik DQ (laranja) — bravo</h2>
+<p class="pedido">Pedido do doug: bravo, furadeira numa mão e espátula na outra</p>
+<div class="par">
+<figure><img src="fotos_doug/eilik_dq_laranja.png" loading="lazy"><figcaption>ORIGINAL — foto enviada pelo doug</figcaption></figure>
+<figure><img src="replicas/07_eilik_dq_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "eilik_dq", vista tres4, montado, expressão bravo</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>79.5%</b> de contorno igual (vista "foto_doug_dq"; faltou 15.8%, sobrou 5.8%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/eilik_dq/vista_foto_doug_dq_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>08. AIBI Pocket</h2>
+<p class="pedido">Pedido do doug: design refeito</p>
+<div class="par">
+<figure><img src="quadros/v05_top5_pets/q_0065.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 5 (Tech 5) ~2:40</figcaption></figure>
+<figure><img src="replicas/08_aibi_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "aibi", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>76.4%</b> de contorno igual (vista "v05_fundo_branco"; faltou 7.8%, sobrou 20.6%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/aibi/vista_v05_fundo_branco_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>09. Loona — carregando</h2>
+<p class="pedido">Pedido do doug: orelhas giram; sensor da frente e dos lados; inclina para carregar; não é carrinho</p>
+<div class="par">
+<figure><img src="quadros/v05_top5_pets/q_0097.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 5 ~4:50</figcaption></figure>
+<figure><img src="replicas/09_loona_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "loona", vista tres4, montado, expressão rindo</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>62.6%</b> de contorno igual (vista "v05_carregando"; faltou 24.0%, sobrou 21.3%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/loona/vista_v05_carregando_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>10. Loona — em pé</h2>
+<p class="pedido">Pedido do doug: em pé; olhos de círculo fechado; orelhas giram</p>
+<div class="par">
+<figure><img src="quadros/v05_top5_pets/q_0073.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 5 ~3:35</figcaption></figure>
+<figure><img src="replicas/10_loona_frente_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "loona", vista frente, montado, expressão feliz</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>62.6%</b> de contorno igual (vista "v05_carregando"; faltou 24.0%, sobrou 21.3%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/loona/vista_v05_carregando_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>11. LOOI</h2>
+<p class="pedido">Pedido do doug: plataforma atrás onde o celular encaixa; não parecer TV</p>
+<div class="par">
+<figure><img src="quadros/v05_top5_pets/q_0013.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 5 ~0:39</figcaption></figure>
+<figure><img src="replicas/11_looi_frente_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "looi", vista frente, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>80.1%</b> de contorno igual (vista "v05_produto"; faltou 9.5%, sobrou 13.0%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/looi/vista_v05_produto_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>12. LOOI — base</h2>
+<p class="pedido">Pedido do doug: camada azul por baixo; esteiras modernas; suporte se mexe</p>
+<div class="par">
+<figure><img src="quadros/v05_top5_pets/q_0037.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 5 ~1:50</figcaption></figure>
+<figure><img src="replicas/12_looi_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "looi", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>80.1%</b> de contorno igual (vista "v05_produto"; faltou 9.5%, sobrou 13.0%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/looi/vista_v05_produto_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>13. BMO caseiro (Bren Poly)</h2>
+<p class="pedido">Pedido do doug: carcaça grande com tampa encaixada; olhos abertos</p>
+<div class="par">
+<figure><img src="quadros/v07_bmo_build/q_0253.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 7 ~16:50</figcaption></figure>
+<figure><img src="replicas/13_bmo_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "bmo", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>83.9%</b> de contorno igual (vista "v07_mesa"; faltou 10.3%, sobrou 6.8%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/bmo/vista_v07_mesa_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>14. BMO — peças por dentro</h2>
+<p class="pedido">Pedido do doug: letras BMO por fora; ver de longe e girar</p>
+<div class="par">
+<figure><img src="quadros/v07_bmo_build/q_0050.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 7 ~3:20 (Blender do autor)</figcaption></figure>
+<figure><img src="replicas/14_bmo_tres4_explodido.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "bmo", vista tres4, explodido, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>83.9%</b> de contorno igual (vista "v07_mesa"; faltou 10.3%, sobrou 6.8%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/bmo/vista_v07_mesa_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>15. Mini WALL-E (HVT Lab)</h2>
+<p class="pedido">Pedido do doug: ângulo da câmera; 1 pilha; rodas de corrente de bicicleta; texto no LCD</p>
+<div class="par">
+<figure><img src="quadros/v06_walle_diy/q_0206.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 6 ~13:40</figcaption></figure>
+<figure><img src="replicas/15_walle_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "walle", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: sem medição automática para esta vista</p>
+
+</section><section><h2>16. Mini WALL-E — de trás (placa e pilha)</h2>
+<p class="pedido">Pedido do doug: estrutura só de fio; placa e pilha à vista</p>
+<div class="par">
+<figure><img src="quadros/v06_walle_diy/q_0196.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 6 ~13:00</figcaption></figure>
+<figure><img src="replicas/16_walle_tras_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "walle", vista tras, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: sem medição automática para esta vista</p>
+
+</section><section><h2>17. BMO portátil do Brux (mini PC)</h2>
+<p class="pedido">Pedido do doug: novo: caixa funda e tela quase quadrada</p>
+<div class="par">
+<figure><img src="quadros/v09_bmo_handheld/q_0058.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 9 (Brux)</figcaption></figure>
+<figure><img src="replicas/17_bmo_brux_frente_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "bmo_brux", vista frente, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>73.4%</b> de contorno igual (vista "v09_frente"; faltou 10.1%, sobrou 22.5%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/bmo_brux/vista_v09_frente_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>18. BMO portátil do Brux — lado</h2>
+<p class="pedido">Pedido do doug: novo</p>
+<div class="par">
+<figure><img src="quadros/v09_bmo_handheld/q_0053.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 9 (Brux)</figcaption></figure>
+<figure><img src="replicas/18_bmo_brux_lado_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "bmo_brux", vista lado, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>79.7%</b> de contorno igual (vista "v09_lado"; faltou 4.6%, sobrou 19.6%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/bmo_brux/vista_v09_lado_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>19. Casio Moflin</h2>
+<p class="pedido">Pedido do doug: novo</p>
+<div class="par">
+<figure><img src="quadros/v10_top10_pets/q_0032.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 10 ~0:40</figcaption></figure>
+<figure><img src="replicas/19_moflin_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "moflin", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>44.6%</b> de contorno igual (vista "v10_moflin"; faltou 22.8%, sobrou 73.2%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/moflin/vista_v10_moflin_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>20. Ortomi Umi</h2>
+<p class="pedido">Pedido do doug: novo</p>
+<div class="par">
+<figure><img src="quadros/v10_top10_pets/q_0124.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 10 ~3:50</figcaption></figure>
+<figure><img src="replicas/20_ortomi_umi_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "ortomi_umi", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>71.3%</b> de contorno igual (vista "v10_umi"; faltou 4.9%, sobrou 33.3%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/ortomi_umi/vista_v10_umi_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>21. Linkiki</h2>
+<p class="pedido">Pedido do doug: novo</p>
+<div class="par">
+<figure><img src="quadros/v10_top10_pets/q_0156.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 10 ~5:10</figcaption></figure>
+<figure><img src="replicas/21_linkiki_frente_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "linkiki", vista frente, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>74.3%</b> de contorno igual (vista "v10_linkiki"; faltou 19.7%, sobrou 8.1%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/linkiki/vista_v10_linkiki_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>22. SwitchBot KATA Friends</h2>
+<p class="pedido">Pedido do doug: novo (ovo de pelo sobre rodas)</p>
+<div class="par">
+<figure><img src="quadros/v10_top10_pets/q_0184.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 10 ~5:55</figcaption></figure>
+<figure><img src="replicas/22_kata_tres4_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "kata", vista tres4, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>72.1%</b> de contorno igual (vista "v10_kata_chao"; faltou 15.9%, sobrou 16.6%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/kata/vista_v10_kata_chao_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>23. SwitchBot KATA Friends — rosto</h2>
+<p class="pedido">Pedido do doug: novo</p>
+<div class="par">
+<figure><img src="quadros/v10_top10_pets/q_0194.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 10 ~6:05</figcaption></figure>
+<figure><img src="replicas/23_kata_perto_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "kata", vista perto, montado, expressão neutro</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>72.1%</b> de contorno igual (vista "v10_kata_chao"; faltou 15.9%, sobrou 16.6%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/kata/vista_v10_kata_chao_sobreposicao.png" loading="lazy" class="sob"></details>
+</section><section><h2>24. Pophie</h2>
+<p class="pedido">Pedido do doug: novo</p>
+<div class="par">
+<figure><img src="quadros/v10_top10_pets/q_0220.jpg" loading="lazy"><figcaption>ORIGINAL — vídeo 10 ~7:15</figcaption></figure>
+<figure><img src="replicas/24_pophie_frente_montado.png" loading="lazy"><figcaption>RÉPLICA ROBOFICINA — robô "pophie", vista frente, montado, expressão feliz</figcaption></figure>
+</div>
+<p class="nota">Medição do SCAN3D: <b>87.1%</b> de contorno igual (vista "v10_pophie"; faltou 10.4%, sobrou 2.9%)</p>
+<details><summary>ver a sobreposição do contorno (cinza = igual, vermelho = sobrou na réplica, verde = faltou)</summary><img src="../PROGRAMA/modelagem/saida_scan3d/pophie/vista_v10_pophie_sobreposicao.png" loading="lazy" class="sob"></details>
+</section></body></html>
