@@ -197,7 +197,7 @@ export class Criador {
     painel.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { const R = criarRobo(b.dataset.rep); this.ctx.colocarRobo(R); });
     this._ligarAjustes(painel);
     const arq = painel.querySelector('#arqImg');
-    if (arq) arq.onchange = () => { const f = arq.files[0]; if (!f) return; const pedido = this._pedidoImagem = (this._pedidoImagem || 0) + 1; const url = URL.createObjectURL(f); const im = new Image(); im.onload = () => { if (pedido !== this._pedidoImagem || !arq.isConnected) { URL.revokeObjectURL(url); return; } try { this._clonar(im, url, f.name); } catch (e) { const msg = this.painel.querySelector('#medidasImg'); if (msg) msg.textContent = 'Não consegui analisar a imagem: ' + e.message; if (this.img?.url !== url) URL.revokeObjectURL(url); } }; im.onerror = () => { URL.revokeObjectURL(url); if (pedido === this._pedidoImagem && arq.isConnected) { const msg = this.painel.querySelector('#medidasImg'); if (msg) msg.textContent = 'Arquivo de imagem inválido ou não suportado.'; } }; im.src = url; };
+    if (arq) arq.onchange = () => { const f = arq.files[0]; if (!f) return; this._cancelarIA(); const pedido = this._pedidoImagem = (this._pedidoImagem || 0) + 1; const url = URL.createObjectURL(f); const im = new Image(); im.onload = () => { if (pedido !== this._pedidoImagem || !arq.isConnected) { URL.revokeObjectURL(url); return; } try { this._clonar(im, url, f.name); } catch (e) { const msg = this.painel.querySelector('#medidasImg'); if (msg) msg.textContent = 'Não consegui analisar a imagem: ' + e.message; if (this.img?.url !== url) URL.revokeObjectURL(url); } }; im.onerror = () => { URL.revokeObjectURL(url); if (pedido === this._pedidoImagem && arq.isConnected) { const msg = this.painel.querySelector('#medidasImg'); if (msg) msg.textContent = 'Arquivo de imagem inválido ou não suportado.'; } }; im.src = url; };
     if (this.img && painel.querySelector('#imgArea')) this._mostrarImg();
     const bIA = painel.querySelector('#bIA');
     if (bIA) bIA.onclick = () => this._formaIA(painel);
@@ -207,6 +207,8 @@ export class Criador {
   _cancelarIA() {
     this._controleIA?.abort();
     this._controleIA = null;
+    const botao = this.painel?.querySelector('#bIA');
+    if (botao) botao.disabled = false;
   }
   async _formaIA(painel) {
     const msg = painel.querySelector('#msgIA'), botao = painel.querySelector('#bIA');
