@@ -6,28 +6,25 @@
   "volumes": [
     {
       "parte": 1,
-      "bytes_lidos": 274219008,
-      "arquivos_ok": 1170
+      "bytes_lidos_observados_em_tentativa_parcial": 274219008
     },
     {
       "parte": 2,
-      "bytes_lidos": 288931840,
-      "arquivos_ok": 11333
+      "bytes_lidos_observados_em_tentativa_parcial": 288931840
     },
     {
       "parte": 3,
-      "bytes_lidos": 203985062,
-      "arquivos_ok": 2741
+      "bytes_lidos_observados_em_tentativa_parcial": 203985062
     }
   ],
-  "total_arquivos_ok": 14679,
-  "total_bytes_ok": 1083129226,
+  "total_arquivos_ok": 15244,
+  "total_bytes_ok": 1308467289,
   "arquivos_incompletos": 2,
-  "integridade": "SHA-256 por arquivo extraído; erros CRC/truncamento nos volumes 1 e 2; parte 3 chegou ao fim; não implica completude global",
+  "integridade": "Revisão final: 15.244 arquivos conferidos contra tamanho e CRC32 do cabeçalho RAR, com SHA-256 calculado; 2 incompletos. A leitura contínua dos volumes apresentou erro de CRC/truncamento; não certifica ausência de entradas não recuperadas.",
   "grupos": {
     "bmo_brenpoly": 61,
     "guias_web": 10,
-    "modelos_3d_reais": 559,
+    "modelos_3d_reais": 1124,
     "mundo_simulado_3d_cad": 5299,
     "oficina_arduino": 3763,
     "oficina_programacao_falas": 1966,
@@ -281,5 +278,10 @@
     "hpy666666/xiaozhi-esp32-pet mencionado no índice, não localizado na extração.",
     "Não executar código ou redistribuir mídia antes da revisão de segurança e licença.",
     "Nenhum código dos projetos de terceiros foi publicado nesta etapa."
+  ],
+  "total_registros": 15246,
+  "arquivos_incompletos_detalhes": [
+    "cyrcaleb_BMO/BMO-main/MP3 & MP4 Files/calcTrim.mp4",
+    "dorianborian__sesame-robot/.../hardware/pcb/distro-v3.1/assets/Schematic_Sesame-Distro-Board-V3_2026-05-30.png"
   ]
 }
