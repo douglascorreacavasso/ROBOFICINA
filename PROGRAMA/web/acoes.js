@@ -68,7 +68,8 @@ export const ACOES = {
     const casa = M.mostrarCasa(); casa.userData.luz.material.emissive.setHex(0x2aff6a);
     await a.falar(a.conversa.frase('casa'), 'carregando');
     a.expr('carregando', 30); const alvo = new THREE.Vector2(casa.position.x + 10, casa.position.z);
-    await a.andarPara(alvo.x, alvo.y); a.estado.carregando = true; a.ang = Math.PI / 2; a.expr('carregando', 6);
+    if (!await a.andarPara(alvo.x, alvo.y)) { a.estado.carregando = false; await a.falar('Não consegui chegar à base.', 'preocupado'); return; }
+    a.estado.carregando = true; a.ang = Math.PI / 2; a.expr('carregando', 6);
     await a.falar('Cheguei na base. Carregando a bateria!', 'carregando');
   },
   async baleado(a) {             // cena do tiro do EMO (TikTok): marca de bala na tela, olhos caem, cambaleia e "morre" de brincadeira
@@ -243,9 +244,9 @@ export const ACOES = {
     a.zerar(); },
   async voz_bmo(a) { await a.falar('Essa é a minha voz! Mais fininha e animada.', 'feliz', { tom: 1.9, vel: 1.15 }); },
   // ---------------- mini WALL-E
-  async vir(a, M) { await a.falar('Ok! Deixa eu ir até você.', 'feliz'); await a.andarPara(M.camera.position.x * 0.25, Math.min(220, M.camera.position.z * 0.45)).catch(e => { if (e instanceof Cancelado) throw e; }); a.ang = Math.atan2(M.camera.position.x - a.pos.x, M.camera.position.z - a.pos.y); await a.falar('Cheguei, parceiro de oficina!', 'muito_feliz'); },
+  async vir(a, M) { await a.falar('Ok! Deixa eu ir até você.', 'feliz'); if (!await a.andarPara(M.camera.position.x * 0.25, Math.min(220, M.camera.position.z * 0.45))) { await a.falar('Não consegui chegar até você.', 'preocupado'); return; } a.ang = Math.atan2(M.camera.position.x - a.pos.x, M.camera.position.z - a.pos.y); await a.falar('Cheguei, parceiro de oficina!', 'muito_feliz'); },
   async acenar(a) { await a.falar('Olá, pessoal! Estou acenando para todos vocês!', 'muito_feliz'); for (let i = 0; i < 6; i++) { a.ang += (i % 2 ? 0.25 : -0.25); a.giroEsteira = (a.giroEsteira || 0) + (i % 2 ? 8 : -8); a.voz.motor(0.15, 160); await a.esperar(220); } },
-  async frente_girar(a) { await a.falar('Acelerando para a frente e girando!', 'determinado'); const p = a.frente(120); await a.andarPara(p.x, p.y).catch(e => { if (e instanceof Cancelado) throw e; }); await a.girar(360); await a.falar('O que achou?', 'feliz'); },
+  async frente_girar(a) { await a.falar('Acelerando para a frente e girando!', 'determinado'); const p = a.frente(120); if (!await a.andarPara(p.x, p.y)) { await a.falar('Não consegui avançar.', 'preocupado'); return; } await a.girar(360); await a.falar('O que achou?', 'feliz'); },
   async olhar(a, M) { return ACOES.foto(a, M); },
   async idiomas(a) { await a.falar('Eu falo português com jeito brasileiro! E se você me ensinar palavras novas, eu aprendo.', 'feliz'); },
   async acordar_walle(a) { return ACOES.acordar(a); },
