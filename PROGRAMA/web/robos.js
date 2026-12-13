@@ -651,11 +651,12 @@ function bmoOficial() {
   for (const lado of [-1, 1]) {
     const L = lado < 0 ? 'e' : 'd';
     const om = [lado * 70, 48.1, -6.9];
-    const o = junta(R, `braco_${L}`, R.corpo, ...om, 'x', -70, 70, 160, `braço ${L} (servo no ombro)`);
+    // Limite experimental reduzido: auditoria do corpo em passos de 5° sem cruzamentos transversais em [-35,35].
+    const o = junta(R, `braco_${L}`, R.corpo, ...om, 'x', -35, 35, 160, `braço ${L} (servo no ombro; faixa experimental ±35°)`);
     add(R, pecaModelo(M('braco_' + L), plast(AZUL), null, om), o, 8, { nome: `Braço ${L === 'e' ? 'esquerdo' : 'direito'} (Arms_BMO.stl, com pino)`, imprimivel: true, material: 'PLA azul ou TPU', explode: [lado * 40, 0, 0], spec: '46 × 45 × 24 mm cada; pino Ø5 mm no furo do corpo' });
     add(R, pos(rot(servo(`Servo do ombro ${L}`, CORES.servo_preto, 'MG90S metálico (nesta versão com servo; o original é só encaixe)'), 0, 0, -lado * Math.PI / 2), -lado * 24, 0, 0), o, 2, null);
     const qd = [lado * 40, 12, 0];
-    const q = junta(R, `perna_${L}`, R.corpo, ...qd, 'x', -40, 40, 160, `perna ${L} (servo do quadril)`);
+    const q = junta(R, `perna_${L}`, R.corpo, ...qd, 'x', -40, 40, 160, `perna ${L} (servo do quadril; simulação experimental, interferências pendentes)`);
     add(R, pecaModelo(M('perna_' + L), plast(AZUL), null, qd), q, 8, { nome: `Perna ${L === 'e' ? 'esquerda' : 'direita'} (Legs_BMO.stl, com pino)`, imprimivel: true, auditoriaSTL: L === 'd' ? 'Pendente: 1 face duplicada e 1 aresta não manifold na malha do visor.' : undefined, material: 'PLA azul + sola de borracha', explode: [lado * 20, -15, 30], spec: '22 × 23 × 69 mm cada' });
     add(R, pos(servo(`Servo do quadril ${L}`, CORES.servo_preto, 'MG996R (aguenta o peso de 780 g)'), 0, 14, -8), q, 2, null).scale.setScalar(0.8);
   }
