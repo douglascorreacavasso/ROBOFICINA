@@ -56,3 +56,30 @@ Prioridade de curadoria: braços/mãos (79), pernas (88), robôs (67), braço em
 
 ## 6. Homologação / histórico
 13/12/2026: leitura integral e hash SHA-256 de 2.296 arquivos; 0 erros de leitura/tamanho, 0 hashes duplicados. Inventário agregado publicado. Revisão visual individual, identificação de licenças, implementação dos motores, compilação, instaladores, testes de UI, hardware e compatibilidade: NÃO TESTADOS. Sem liberação executável. A mídia original não foi publicada. Não há evidência de integração S3D nesta versão.
+
+## 7. Segunda importação — MATERIAL_BASE (13/12/2026)
+
+O acervo técnico é diferente do primeiro RAR visual. A tentativa de leitura contínua encontrou CRC/truncamento, mas a recuperação por volumes seguida de comparação de tamanho e CRC32 com os cabeçalhos identificou 15.246 registros, dos quais 15.244 íntegros e dois incompletos. Volume íntegro recuperado: 1.308.467.289 bytes. Não se certifica a completude global do RAR. Arquivos incompletos: calcTrim.mp4 (BMO) e Schematic_Sesame-Distro-Board-V3_2026-05-30.png (Sesame). Ver [manifesto técnico](../biblioteca/material_base/manifesto.json).
+A pasta contém snapshots de terceiros, não uma aplicação ROBOFICINA pronta. O índice original exige licença livre, isolamento de copyleft e ausência de modelos de IA incorporados. Manter essa regra; não executar scripts ou firmware importados antes de revisão. O catálogo registra 24 projetos upstream com SHA derivado do diretório, mais referências BMO/WALL-E, guias e modelos; hpy666666/xiaozhi-esp32-pet consta no índice, mas não foi localizado. Não publicar cópias integrais sem auditoria de licenças, dependências, segredos e binários. Referências comerciais não equivalem a projetos abertos.
+
+| Oficina | Material íntegro encontrado | Melhoria proposta |
+|---|---:|---|
+| Mundo simulado / CAD | 5.299 | Replicad para CAD dimensional, JSCAD para peças paramétricas, URDF loaders para importação e Rapier para interação; MuJoCo para validação física quando exigida |
+| Arduino | 3.763 | AVR8js + elementos Wokwi + adaptador de periféricos; Arduino CLI para compilação e seleção de placas; SimulIDE/simavr como referências separadas sujeitas à licença |
+| Robôs completos | 3.019 | Templates com BOM, montagem, firmware, vínculos de juntas, variantes e testes; Mimo, Desk Robot, Otto, WALL-E, Peeqo, Sesame |
+| Programação e fala | 1.966 | Máquina de estados, olhos, emoções, áudio, voz, sensores e comandos; Xiaozhi, Irisoled, RoboEyes, Pixel Pal |
+| Modelos 3D reais | 1.124 | Indexar STEP/STL/SLDPRT/3MF, normalizar unidades, criar pontos de encaixe e preservar origem |
+| BMO Brenpoly | 61 | Oficina de rosto/expressões, áudio, botões, carcaça e integração opcional com IA local; Be More Agent como referência MIT |
+| Guias e documentos | 12 | Modo aula, instruções e links de origem; revisar direitos antes de reproduzir conteúdo |
+
+### Prioridade de implementação
+1. Modelo canônico de projeto com peças, articulações, pinos, redes, sensores, firmware e estados; catálogo e proveniência. Separar dependências de terceiros, não copiar código copyleft para núcleo sem decisão de licença.
+2. Montagem 3D com encaixes, medidas em mm, limites de junta, importação de STL/STEP e visualização de URDF. Primeiro teste: chassi + servo + braço, gravação e recarga idênticas.
+3. Bancada eletrônica: Arduino Uno como primeiro alvo; AVR8js executa o código de máquina AVR, não todo circuito. Implementar modelos de GPIO, PWM, LED, botão, servo, sensor e alimentação. Wokwi-elements é visual. Suporte a outras placas via adaptadores, sem simulação fictícia.
+4. Co-simulação: firmware virtual controla servo mecânico; leituras do ambiente retornam ao pino/sensor; relógio virtual comum, eventos e logs, execução passo a passo. Validar com LED piscando e servo seguindo comando PWM.
+5. Oficina de personalidades: editor de olhos, face, sprites, animações e expressão; estados inativo, ouvindo, pensando, falando e erro. BMO e Mimo inspiram modelos; não copiar marcas ou personagens como ativos licenciados sem permissão. Voz local opcional, microfone/câmera opt-in; sem modelos de IA embutidos.
+6. Biblioteca de robôs completos: iniciar com mini robô de mesa e chassi de rodas; avançar a esteiras, bípede e quadrúpede, com validação de massa, torque, colisão, energia e estabilidade. Aplicar templates de origem livre somente após auditoria.
+7. Fabricação: BOM, medidas, exportação CAD/PCB, integração futura MESA 3D. Conexão USB/serial e hardware só após autorização explícita, parada segura e limites de movimento.
+
+Fontes externas de conferência: [AVR8js](https://github.com/wokwi/avr8js), [Replicad](https://replicad.pages.dev/docs/use-as-a-library/), [MuJoCo](https://mujoco.readthedocs.io/en/stable/modeling.html). Não houve compilação dos motores, análise de vulnerabilidades integral nem teste de hardware.
+Verificação local realizada: [scripts/verificar_material_base.py](../scripts/verificar_material_base.py) (Python 3.11+), conferência SHA-256 dos 15.246 registros do CSV final: 15.244 OK, 2 incompletos, zero ausentes, divergentes ou caminhos inseguros. Resultado de integridade do acervo, não homologação do software. O CSV individual e os arquivos originais não foram transferidos integralmente ao GitHub pelo conector; catálogo agregado e verificador publicados.
