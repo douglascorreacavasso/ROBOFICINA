@@ -2,3 +2,6 @@
 /biblioteca/local/
 *.rar
 __pycache__/
+
+# Perfis locais de navegador: podem conter dados privados
+/PROGRAMA/DADOS/webview/

@@ -70,5 +70,10 @@
       "falhas": 0,
       "exemplos": {}
     }
+  },
+  "regressao_bmo": {
+    "ok": 69,
+    "falhas": 0,
+    "ambiente": "V8 isolado, script existente com import e process adaptados; cérebro e ferramentas simulados conforme teste original"
   }
 }
