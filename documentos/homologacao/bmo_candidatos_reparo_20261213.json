@@ -1,0 +1,114 @@
+{
+  "candidatos": [
+    {
+      "nome": "placa_frente",
+      "modo": "duplicados",
+      "antes": {
+        "degenerados": 11,
+        "duplicados": 14,
+        "invertidos": 3,
+        "abertas": 30,
+        "naoManifold": 40,
+        "orientacao": 1
+      },
+      "depois": {
+        "degenerados": 11,
+        "duplicados": 0,
+        "invertidos": 3,
+        "abertas": 38,
+        "naoManifold": 24,
+        "orientacao": 0
+      },
+      "aceito": false,
+      "motivo": "Não homologado; exige malha fechada e comparação visual. Nenhum original modificado."
+    },
+    {
+      "nome": "placa_frente",
+      "modo": "inverter_frente",
+      "antes": {
+        "degenerados": 11,
+        "duplicados": 14,
+        "invertidos": 3,
+        "abertas": 30,
+        "naoManifold": 40,
+        "orientacao": 1
+      },
+      "depois": {
+        "degenerados": 11,
+        "duplicados": 14,
+        "invertidos": 0,
+        "abertas": 30,
+        "naoManifold": 40,
+        "orientacao": 10
+      },
+      "aceito": false,
+      "motivo": "Não homologado; exige malha fechada e comparação visual. Nenhum original modificado."
+    },
+    {
+      "nome": "placa_frente",
+      "modo": "ambos",
+      "antes": {
+        "degenerados": 11,
+        "duplicados": 14,
+        "invertidos": 3,
+        "abertas": 30,
+        "naoManifold": 40,
+        "orientacao": 1
+      },
+      "depois": {
+        "degenerados": 11,
+        "duplicados": 0,
+        "invertidos": 0,
+        "abertas": 38,
+        "naoManifold": 24,
+        "orientacao": 9
+      },
+      "aceito": false,
+      "motivo": "Não homologado; exige malha fechada e comparação visual. Nenhum original modificado."
+    },
+    {
+      "nome": "perna_d",
+      "modo": "duplicados",
+      "antes": {
+        "degenerados": 0,
+        "duplicados": 1,
+        "invertidos": 0,
+        "abertas": 0,
+        "naoManifold": 1,
+        "orientacao": 0
+      },
+      "depois": {
+        "degenerados": 0,
+        "duplicados": 0,
+        "invertidos": 0,
+        "abertas": 2,
+        "naoManifold": 1,
+        "orientacao": 0
+      },
+      "aceito": false,
+      "motivo": "Não homologado; exige malha fechada e comparação visual. Nenhum original modificado."
+    },
+    {
+      "nome": "perna_d",
+      "modo": "ambos",
+      "antes": {
+        "degenerados": 0,
+        "duplicados": 1,
+        "invertidos": 0,
+        "abertas": 0,
+        "naoManifold": 1,
+        "orientacao": 0
+      },
+      "depois": {
+        "degenerados": 0,
+        "duplicados": 0,
+        "invertidos": 0,
+        "abertas": 2,
+        "naoManifold": 1,
+        "orientacao": 0
+      },
+      "aceito": false,
+      "motivo": "Não homologado; exige malha fechada e comparação visual. Nenhum original modificado."
+    }
+  ]
+}
