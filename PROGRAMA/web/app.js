@@ -118,8 +118,15 @@ function escolherRobo(id) {
 }
 
 // ------------------------------------------------------------ câmera
+// Dimensões nominais são da carcaça; o envelope neutro inclui membros quando disponível.
+function dimensoesEnquadramento(R) {
+  const m=R.medidas, e=R.envelope;
+  const dim=k=>Math.max(Number.isFinite(m[k])&&m[k]>0?m[k]:0,Number.isFinite(e?.[k])&&e[k]>0?e[k]:0,60);
+  const a=dim('a'),d=Math.max(a,dim('l'),dim('p'))*2.3+40;
+  return {a,d};
+}
 function enquadrar(vista) {
-  const R = ator.R, a = Math.max(R.medidas.a, 60), d = Math.max(R.medidas.a, R.medidas.l) * 2.3 + 40;
+  const R = ator.R, {a,d} = dimensoesEnquadramento(R);
   const alvo = new THREE.Vector3(ator.pos.x, a * 0.5, ator.pos.y);
   const pos = { frente: [0, a * 0.55, d], lado: [d, a * 0.55, 0], tres4: [d * 0.62, a * 0.95, d * 0.78], cima: [0, d * 1.1, d * 0.25], perto: [d * 0.28, a * 0.62, d * 0.48], tras: [-d * 0.4, a * 0.9, -d * 0.7] }[vista] || [d * 0.62, a * 0.95, d * 0.78];
   M.camera.position.set(alvo.x + pos[0], pos[1], alvo.z + pos[2]);
@@ -453,7 +460,7 @@ function renderPainel() {
   const R = ator.R;
   if (abaAtual !== 'criar' && criador) criador.sair();
   if (abaAtual === 'capacidades') {
-    p.innerHTML = `<h3>${esc(R.nome)} — o que ele faz</h3><div class="texto"><p>${esc(R.resumo)}</p><p class="dica">Fabricante: ${esc(R.fabricante)} · ${R.tipo === 'caseiro' ? 'projeto caseiro aberto' : 'produto comercial'} · ${R.medidas.l}×${R.medidas.p}×${R.medidas.a} mm, ${R.medidas.peso} g (${esc(R.medidas.fonte)})</p></div>
+    p.innerHTML = `<h3>${esc(R.nome)} — o que ele faz</h3><div class="texto"><p>${esc(R.resumo)}</p><p class="dica">Fabricante: ${esc(R.fabricante)} · ${R.tipo === 'caseiro' ? 'projeto caseiro aberto' : 'produto comercial'} · ${R.medidas.l}×${R.medidas.p}×${R.medidas.a} mm, ${R.medidas.peso} g (${esc(R.medidas.fonte)})</p>${R.envelope ? `<p class="dica">Envelope neutro das peças oficiais: ${R.envelope.l} × ${R.envelope.p} × ${R.envelope.a} mm. ${esc(R.envelope.fonte)}.</p>` : ''} </div>
       <div class="grade">${R.capacidades.map(([id, nome, fonte]) => `<button class="cap" data-acao="${id}">${esc(nome)}<small>fonte: ${esc(fonte)}</small></button>`).join('')}</div>
       <div id="extraAcao" style="margin-top:8px"></div>
       <h3>Testar tudo</h3><button class="btn s" id="bTodas">▶ Fazer todas em sequência (simulação própria)</button><div class="dica">Cada capacidade vira um episódio no grafo com a origem "simulação própria".</div>
@@ -654,7 +661,7 @@ function renderPainel() {
 }
 function gerarManual(R) {
   const { lista, total } = contarPecas(R);
-  return `# Manual de construção — ${R.nome}\n\nGerado pela ROBOFICINA em ${new Date().toLocaleString('pt-BR')}.\n\n${R.resumo}\n\n- Medidas: ${R.medidas.l} × ${R.medidas.p} × ${R.medidas.a} mm, ${R.medidas.peso} g (${R.medidas.fonte})\n- Fabricante/origem: ${R.fabricante}${R.licenca ? `\n- Licença do original: ${R.licenca}` : ''}\n\n## Lista de materiais (${total} peças)\n\n| Qtd | Peça | Categoria | Especificação | Impressa |\n|---|---|---|---|---|\n` +
+  return `# Manual de construção — ${R.nome}\n\nGerado pela ROBOFICINA em ${new Date().toLocaleString('pt-BR')}.\n\n${R.resumo}\n\n- Medidas: ${R.medidas.l} × ${R.medidas.p} × ${R.medidas.a} mm, ${R.medidas.peso} g (${R.medidas.fonte})${R.envelope ? `\n- Envelope neutro: ${R.envelope.l} × ${R.envelope.p} × ${R.envelope.a} mm (${R.envelope.fonte})` : ''}\n- Fabricante/origem: ${R.fabricante}${R.licenca ? `\n- Licença do original: ${R.licenca}` : ''}\n\n## Lista de materiais (${total} peças)\n\n| Qtd | Peça | Categoria | Especificação | Impressa |\n|---|---|---|---|---|\n` +
     lista.map(x => `| ${x.qtd} | ${x.nome} | ${x.categoria} | ${x.spec || ''} | ${x.imprimivel ? 'sim' : ''} |`).join('\n') +
     `\n\nItens com "proposta" são peças que o fabricante não divulga; a ROBOFICINA indica como construir igual.\n\n## Passo a passo\n\n` + R.passos.map(([t, d], i) => `${i + 1}. **${t}.** ${d}`).join('\n') +
     (CIRCUITOS[R.id] ? '\n\n## Circuito pino a pino e lógica de estados\n\n```\n' + textoCircuito(R.id) + '\n```' : '') +
