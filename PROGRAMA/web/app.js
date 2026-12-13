@@ -699,7 +699,7 @@ tela3d.addEventListener('click', ev => {
   // ?pose=braco_e:105,braco_d:12 — põe as juntas já na posição (galeria original × réplica: a pose tem de ser igual à da foto)
   if (PARAM.get('pose')) for (const par of PARAM.get('pose').split(',')) {
     const [nome, graus] = par.split(':'), J = ator.R.juntas[nome];
-    if (J) { J.alvo = THREE.MathUtils.clamp(THREE.MathUtils.degToRad(+graus), J.min, J.max); J.valor = J.alvo; }
+    if (ator.j(nome, +graus)) J.valor = J.alvo; // usa a mesma validação dos controles de juntas
   }
   setTimeout(() => { $('#stVoz').textContent = ator.voz.temVoz() ? `voz: ${ator.voz.vozPt.name}` : 'voz: bipes (sem voz pt-BR)'; }, 1500);
   redimensionar(); requestAnimationFrame(laco);

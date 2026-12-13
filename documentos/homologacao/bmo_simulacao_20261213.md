@@ -18,3 +18,5 @@ node PROGRAMA/testes/mesa_clonagem.mjs
 node PROGRAMA/testes/bmo_100mil_cenarios.mjs
 ```
 Núcleo compartilhado _COMUM/_NUCLEO_ROBOS continua ausente da árvore; testes de interface, física completa, fabricação, voz real e instaladores pendentes. Evidências numéricas no JSON correspondente.
+
+Varredura adicional: sete tolerâncias de 0,0001 a 0,05 mm para soldagem/remoção de faces. Nenhuma fechou a malha; a maior abertura medida por aresta permaneceu em 9,427 mm. A tolerância de 0,05 mm colapsou 4.687 faces. Não aplicar reparo cego. Adicionado `node PROGRAMA/testes/auditar_bmo_superficie.mjs` (retorna código diferente de zero se houver defeitos geométricos segundo o critério; não repara). Entrada de pose pela URL também passa pela validação de juntas.

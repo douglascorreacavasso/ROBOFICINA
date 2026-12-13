@@ -122,7 +122,57 @@
         "criterio": "coordenadas exatas; remoção de 25 faces, inversão de 3",
         "aceito": false
       },
-      "alteracao": "acabamento ancorado às coordenadas da peça; preserva flat shading e callbacks em raio-X/destaque. Geometria original mantida."
+      "alteracao": "acabamento ancorado às coordenadas da peça; preserva flat shading e callbacks em raio-X/destaque. Geometria original mantida.",
+      "reparo_varredura": {
+        "criterio": "arredondamento por célula, remoção de degenerados e duplicados; não aplicado",
+        "casos": [
+          {
+            "tolerancia_mm": 0.0001,
+            "abertas": 38,
+            "nao_manifold": 24,
+            "orientacao": 0
+          },
+          {
+            "tolerancia_mm": 0.001,
+            "abertas": 38,
+            "nao_manifold": 24,
+            "orientacao": 0
+          },
+          {
+            "tolerancia_mm": 0.002,
+            "abertas": 38,
+            "nao_manifold": 24,
+            "orientacao": 0
+          },
+          {
+            "tolerancia_mm": 0.005,
+            "abertas": 35,
+            "nao_manifold": 24,
+            "orientacao": 0
+          },
+          {
+            "tolerancia_mm": 0.01,
+            "abertas": 30,
+            "nao_manifold": 21,
+            "orientacao": 0
+          },
+          {
+            "tolerancia_mm": 0.02,
+            "abertas": 29,
+            "nao_manifold": 22,
+            "orientacao": 0
+          },
+          {
+            "tolerancia_mm": 0.05,
+            "abertas": 27,
+            "nao_manifold": 17,
+            "orientacao": 0,
+            "degenerados": 4687
+          }
+        ],
+        "maior_aresta_aberta_mm": 9.427,
+        "aceito": false
+      }
     }
   },
   "pendencias": [
