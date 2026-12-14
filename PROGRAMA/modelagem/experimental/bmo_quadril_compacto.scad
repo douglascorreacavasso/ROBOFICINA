@@ -6,7 +6,7 @@ diametro_furo = 3.2; // hipótese de protótipo, não especificação do eixo
 $fn = 64;
 assert(lado == "d" || lado == "e" || lado == "par", "Lado inválido");
 assert(diametro_furo >= 2 && diametro_furo <= 4.2, "Furo experimental de 2 a 4,2 mm");
-module suporte_d() {
+module suporte_d(df=diametro_furo) {
     difference() {
         union() {
             // Orelha lateral: espessura 4 mm no eixo X.
@@ -16,7 +16,7 @@ module suporte_d() {
                 polygon([[54,6],[62,6],[62,14.064],[60,12.526],[58,11.301],[56,10.334],[54,9.591]]);
         }
         // Alojamento transversal do eixo: cilindro atravessa toda a orelha.
-        translate([53,0,16]) rotate([0,90,0]) cylinder(h=6,d=diametro_furo);
+        translate([53,0,16]) rotate([0,90,0]) cylinder(h=6,d=df);
     }
 }
 if (lado == "d" || lado == "par") suporte_d();
