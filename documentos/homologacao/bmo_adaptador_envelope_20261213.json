@@ -1,0 +1,128 @@
+{
+  "criterio": "Separação de planos apenas; deslocamento aplicado matematicamente, não à cena. Plano y=9 mm da carcaça; folga experimental 0,5 mm.",
+  "testesSinteticos": 10000,
+  "poses": 512,
+  "violacoes": 0,
+  "casos": [
+    {
+      "nome": "perna_e",
+      "sha": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+      "amplitude": 0,
+      "poses": 1,
+      "deslocamento": 14.142000198364258,
+      "min": -14.125000197440386,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_e",
+      "sha": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+      "amplitude": 10,
+      "poses": 21,
+      "deslocamento": 21.91928694926647,
+      "min": -29.31819279379378,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_e",
+      "sha": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+      "amplitude": 20,
+      "poses": 41,
+      "deslocamento": 29.255159412993265,
+      "min": -43.58998945238079,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_e",
+      "sha": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+      "amplitude": 25,
+      "poses": 51,
+      "deslocamento": 32.67340173984985,
+      "min": -50.228780577809005,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_e",
+      "sha": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+      "amplitude": 30,
+      "poses": 61,
+      "deslocamento": 35.87133394997538,
+      "min": -56.42937612205077,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_e",
+      "sha": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+      "amplitude": 40,
+      "poses": 81,
+      "deslocamento": 41.54280007971653,
+      "min": -67.39641482354187,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_d",
+      "sha": "a564c37077807459aecf6fbd82c5de7e753463bd",
+      "amplitude": 0,
+      "poses": 1,
+      "deslocamento": 14.142000198364258,
+      "min": -14.125000197440386,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_d",
+      "sha": "a564c37077807459aecf6fbd82c5de7e753463bd",
+      "amplitude": 10,
+      "poses": 21,
+      "deslocamento": 21.91928694926647,
+      "min": -29.31819279379378,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_d",
+      "sha": "a564c37077807459aecf6fbd82c5de7e753463bd",
+      "amplitude": 20,
+      "poses": 41,
+      "deslocamento": 29.255159412993265,
+      "min": -43.58998945238079,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_d",
+      "sha": "a564c37077807459aecf6fbd82c5de7e753463bd",
+      "amplitude": 25,
+      "poses": 51,
+      "deslocamento": 32.67340173984985,
+      "min": -50.228780577809005,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_d",
+      "sha": "a564c37077807459aecf6fbd82c5de7e753463bd",
+      "amplitude": 30,
+      "poses": 61,
+      "deslocamento": 35.87133394997538,
+      "min": -56.42937612205077,
+      "max": 8.5,
+      "folgaMin": 0.5
+    },
+    {
+      "nome": "perna_d",
+      "sha": "a564c37077807459aecf6fbd82c5de7e753463bd",
+      "amplitude": 40,
+      "poses": 81,
+      "deslocamento": 41.54280007971653,
+      "min": -67.39641482354187,
+      "max": 8.5,
+      "folgaMin": 0.5
+    }
+  ]
+}
