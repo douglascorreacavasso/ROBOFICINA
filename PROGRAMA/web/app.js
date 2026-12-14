@@ -1,6 +1,6 @@
 // app.js — tela principal da ROBOFICINA. Escrito pelo Claude em 16/11/2026 (infraestrutura).
 import * as THREE from 'three';
-import { calcularAdaptador } from './bmo_adaptador.js';
+import { calcularAdaptador, perfilQuadril, QUADRIL_COMPACTO } from './bmo_adaptador.js';
 import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 import { CATALOGO, criarRobo } from './robos.js';
 import { criarMundo, criarBola, criarCasaEmo, criarBolo, criarLuminaria, criarEstrela, Ator, Cancelado, MESA } from './mundo.js';
@@ -537,7 +537,7 @@ function renderPainel() {
     const js = Object.entries(R.juntas);
     const encaixe = resumoEncaixeQuadril(R);
     p.innerHTML = `<h3>Juntas (servos e motores) — ${js.length}</h3>${js.length ? js.map(([n, J]) => `<div class="linha"><label title="${esc(n)}">${esc(J.rotulo)}</label><input type="range" data-j="${n}" min="${Math.round(THREE.MathUtils.radToDeg(J.min))}" max="${Math.round(THREE.MathUtils.radToDeg(J.max))}" value="${Math.round(THREE.MathUtils.radToDeg(J.alvo))}"><span class="dica" id="v_${n}"></span></div>`).join('') : '<div class="dica">Este robô não tem juntas motorizadas.</div>'}
-      <button class="btn s" id="bZerar">Zerar (posição de calibração)</button>${encaixe ? `<div class="aviso">${esc(encaixe)}</div>` : ''}<div class="dica">${R.quadrisExperimentais ? 'BMO oficial: os braços usam faixa reduzida; quadris manuais são experimentais e podem cruzar a carcaça. Não envie estes ângulos diretamente a servos reais.' : 'Limites da simulação; valide servo, encaixe e calibração antes de usar em hardware real.'}</div>${R.encaixeQuadril ? `<details><summary>Estudo de adaptador dos quadris (experimental)</summary><p class="dica">Calcula um afastamento rígido conservador para separar as pernas da parte inferior da carcaça, sem modificar o robô. Não é uma peça pronta para fabricação.</p><div class="linha"><label for="bmoAmp">Amplitude ± (°)</label><input id="bmoAmp" type="number" min="0" max="40" step="1" value="25"></div><div class="linha"><label for="bmoFolga">Folga vertical (mm)</label><input id="bmoFolga" type="number" min="0" max="5" step="0.1" value="0.5"></div><div id="bmoAdaptResultado" role="status" aria-live="polite" class="dica"></div></details>` : ''}`;
+      <button class="btn s" id="bZerar">Zerar (posição de calibração)</button>${encaixe ? `<div class="aviso">${esc(encaixe)}</div>` : ''}<div class="dica">${R.quadrisExperimentais ? 'BMO oficial: os braços usam faixa reduzida; quadris manuais são experimentais e podem cruzar a carcaça. Não envie estes ângulos diretamente a servos reais.' : 'Limites da simulação; valide servo, encaixe e calibração antes de usar em hardware real.'}</div>${R.encaixeQuadril ? `<details><summary>Estudo de adaptador dos quadris (experimental)</summary><p class="dica">Calcula um afastamento rígido conservador para separar as pernas da parte inferior da carcaça, sem modificar o robô. Não é uma peça pronta para fabricação.</p><div class="linha"><label for="bmoAmp">Amplitude ± (°)</label><input id="bmoAmp" type="number" min="0" max="40" step="1" value="25"></div><div class="linha"><label for="bmoFolga">Folga vertical (mm)</label><input id="bmoFolga" type="number" min="0" max="5" step="0.1" value="0.5"></div><div id="bmoAdaptResultado" role="status" aria-live="polite" class="dica"></div><hr><h4>Comparação de perfil YZ — candidato compacto</h4><p class="dica">Pivô experimental Y=12, Z=16 mm antes do afastamento de 12 mm. Amostras de -15° a +15° sem cruzamentos transversais detectados contra corpo e placa frontal. O desenho é uma projeção convexa, não a malha completa nem uma peça fabricável.</p><div class="linha"><label for="bmoPerfilAng">Ângulo (°)</label><input type="range" id="bmoPerfilAng" min="-15" max="15" step="1" value="0"><output id="bmoPerfilValor">0°</output></div><div id="bmoPerfilDesenho"></div></details>` : ''}`;
     const amp = p.querySelector('#bmoAmp'), folga = p.querySelector('#bmoFolga'), resultado = p.querySelector('#bmoAdaptResultado');
     if (amp && folga && resultado) {
       const atualizarAdaptador = () => {
@@ -548,6 +548,17 @@ function renderPainel() {
         } catch (e) { resultado.textContent = e.message; }
       };
       amp.addEventListener('input', atualizarAdaptador); folga.addEventListener('input', atualizarAdaptador); atualizarAdaptador();
+    }
+    const perfilAng = p.querySelector('#bmoPerfilAng'), perfilValor = p.querySelector('#bmoPerfilValor'), perfilDesenho = p.querySelector('#bmoPerfilDesenho');
+    if (perfilAng && perfilValor && perfilDesenho) {
+      const atualizarPerfil = () => {
+        try {
+          const a = Math.max(-QUADRIL_COMPACTO.amplitude, Math.min(QUADRIL_COMPACTO.amplitude, Number(perfilAng.value)));
+          perfilValor.textContent = a + '°';
+          perfilDesenho.innerHTML = desenhoPerfilQuadril(a);
+        } catch(e) { perfilDesenho.textContent = e.message; }
+      };
+      perfilAng.addEventListener('input', atualizarPerfil); atualizarPerfil();
     }
     p.querySelectorAll('[data-j]').forEach(s => s.oninput = () => { ator.cancelar(); ator.j(s.dataset.j, +s.value); $('#v_' + s.dataset.j).textContent = s.value + '°'; ator.voz.motor(0.12, 150); });
     $('#bZerar').onclick = () => { ator.zerar(); renderPainel(); };
@@ -673,6 +684,25 @@ function renderPainel() {
   }
 }
 // Texto compartilhado pela mesa de juntas e manual; a folga é nominal, não tolerância de fabricação.
+
+// Projeção lateral comparativa, isolada da cena e dos arquivos de fabricação.
+function desenhoPerfilQuadril(angulo) {
+  const original=perfilQuadril('perna_e',angulo),compacto=perfilQuadril('perna_e',angulo,true);
+  const escala=2.25, X=(z,off)=>off+55+z*escala,Y=y=>135-y*escala;
+  const painel=(p,off,cor,titulo)=>{
+    const pontos=p.pontos.map(([y,z])=>X(z,off).toFixed(2)+','+Y(y).toFixed(2)).join(' ');
+    return '<text x="'+(off+110)+'" y="16" text-anchor="middle" fill="currentColor" font-size="12">'+titulo+'</text>'+
+      '<rect x="'+X(-37,off)+'" y="25" width="'+(64*escala)+'" height="'+(Y(9)-25)+'" fill="#2fb09b" opacity=".14"/>'+
+      '<line x1="'+X(-37,off)+'" x2="'+X(27,off)+'" y1="'+Y(9)+'" y2="'+Y(9)+'" stroke="#2fb09b" stroke-dasharray="4 3"/>'+
+      '<polygon points="'+pontos+'" fill="'+cor+'" fill-opacity=".35" stroke="'+cor+'" stroke-width="1.3"/>'+
+      '<circle cx="'+X(p.pivot[1],off)+'" cy="'+Y(p.pivot[0])+'" r="3" fill="#f59e0b"/>'+
+      '<text x="'+(off+110)+'" y="198" text-anchor="middle" fill="currentColor" font-size="11">Y mínimo '+p.minY.toFixed(1)+' mm</text>';
+  };
+  // Offsets include negative Z bounds; each panel uses the same scale.
+  return '<svg viewBox="0 0 500 215" role="img" aria-label="Comparação lateral do quadril original e candidato" style="width:100%;height:auto;max-width:600px;display:block">'+
+    painel(original,48,'#60a5fa','Original')+painel(compacto,295,'#a78bfa','Candidato: -12 mm')+
+    '<text x="250" y="212" text-anchor="middle" fill="currentColor" font-size="10">Tracejado: base da carcaça · ponto laranja: pivô · projeção YZ</text></svg>';
+}
 function resumoEncaixeQuadril(R) {
   const e=R.encaixeQuadril;
   if(!e)return '';
