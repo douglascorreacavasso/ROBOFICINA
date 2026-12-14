@@ -1,0 +1,428 @@
+{
+  "corpo": "189bb330a5bf3b329e0ba3f93fafc3873b2efa2c",
+  "placa_frente": "07fee620b319d86b1330899aa9d3ac6452ff91b7",
+  "perna_e": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+  "criterio": "Triagem com duas superfícies fixas. Desloca o conjunto perna/pivô para baixo. Cruzamentos transversais apenas; sem prova de folga, encaixe ou segurança.",
+  "rows": [
+    {
+      "pivot": [
+        12,
+        0
+      ],
+      "offset": 0,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 859,
+          "frente": 573,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 4,
+          "frente": 216,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 636,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 2288
+    },
+    {
+      "pivot": [
+        12,
+        0
+      ],
+      "offset": 4,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 263,
+          "frente": 466,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 485,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 1214
+    },
+    {
+      "pivot": [
+        12,
+        0
+      ],
+      "offset": 8,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 229,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 229
+    },
+    {
+      "pivot": [
+        12,
+        0
+      ],
+      "offset": 12,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 256,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 256
+    },
+    {
+      "pivot": [
+        12,
+        0
+      ],
+      "offset": 16,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 0
+    },
+    {
+      "pivot": [
+        12,
+        16
+      ],
+      "offset": 0,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 335,
+          "frente": 491,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 4,
+          "frente": 216,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 314,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 1360
+    },
+    {
+      "pivot": [
+        12,
+        16
+      ],
+      "offset": 4,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 140,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 579,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 719
+    },
+    {
+      "pivot": [
+        12,
+        16
+      ],
+      "offset": 8,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 200,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 516,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 716
+    },
+    {
+      "pivot": [
+        12,
+        16
+      ],
+      "offset": 12,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 0
+    },
+    {
+      "pivot": [
+        12,
+        16
+      ],
+      "offset": 16,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 0
+    },
+    {
+      "pivot": [
+        12,
+        27
+      ],
+      "offset": 0,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 61,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 4,
+          "frente": 216,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 159,
+          "frente": 473,
+          "completo": true
+        }
+      ],
+      "total": 913
+    },
+    {
+      "pivot": [
+        12,
+        27
+      ],
+      "offset": 4,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 158,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 485,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 643
+    },
+    {
+      "pivot": [
+        12,
+        27
+      ],
+      "offset": 8,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 986,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 986
+    },
+    {
+      "pivot": [
+        12,
+        27
+      ],
+      "offset": 12,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 449,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 449
+    },
+    {
+      "pivot": [
+        12,
+        27
+      ],
+      "offset": 16,
+      "poses": [
+        {
+          "ang": -15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 0,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        },
+        {
+          "ang": 15,
+          "corpo": 0,
+          "frente": 0,
+          "completo": true
+        }
+      ],
+      "total": 0
+    }
+  ]
+}
