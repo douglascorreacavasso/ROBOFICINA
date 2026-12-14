@@ -1,0 +1,56 @@
+{
+  "data": "2026-12-14",
+  "execucao": "OpenSCAD e trimesh locais",
+  "modelo": "PROGRAMA/modelagem/experimental/bmo_quadril_bucha.scad",
+  "teste": "PROGRAMA/testes/mesa_bucha_bmo.py",
+  "resultados": {
+    "conjuntos": {
+      "avaliados": 18,
+      "aprovados": 18,
+      "falhas": 0,
+      "lados": [
+        "d",
+        "e"
+      ],
+      "folgasExternas_mm": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "folgasInternas_mm": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "componentesPorConjunto": 3,
+      "criterios": [
+        "Componentes separados",
+        "Malhas fechadas",
+        "Orientação consistente",
+        "Volumes positivos",
+        "Extremos e diâmetros externos testados"
+      ]
+    },
+    "regressaoSuporte": {
+      "avaliados": 9,
+      "aprovados": 9,
+      "falhas": 0
+    }
+  },
+  "padrao": {
+    "furoSuporte_mm": 4.2,
+    "diametroExternoBucha_mm": 4,
+    "diametroInternoBucha_mm": 2.5,
+    "diametroEixo_mm": 2.3,
+    "flange_mm": 6.2,
+    "folgaDiametral_mm": 0.2,
+    "paredeRadial_mm": 0.75,
+    "facesConjunto": 1312,
+    "volumes_mm3": [
+      33.18524305920005,
+      51.07997755172831,
+      1000.3956731744001
+    ]
+  },
+  "limites": "Modelo de bancada não instalado. Eixo de teste termina em |X|=52 mm, fora das pernas oficiais (|X| máximo 51,589 mm). Sem transmissão, fixação, resistência ou tolerâncias de impressão certificadas. Primeiro render revelou fusão entre suporte e bucha por escopo de variável OpenSCAD; corrigido com parâmetro explícito antes da bateria."
+}
