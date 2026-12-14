@@ -30,3 +30,15 @@ export function calcularAdaptador(amplitude=25,folga=.5){
   const deslocamento=Math.max(0,superior-plano+folga);
   return {amplitude,folga,plano,membros,deslocamento,menorY:inferior-deslocamento,maiorY:superior-deslocamento,escopo:'Somente separação vertical das pernas em relação ao plano inferior da carcaça. Não é comprimento final de adaptador nem montagem validada.'};
 }
+
+// Configuração candidata auditada contra corpo e frente em passos de 1°.
+// Não certifica folga, contenção, tangências, percurso contínuo ou montagem física.
+export const QUADRIL_COMPACTO = Object.freeze({pivot:Object.freeze([12,16]),deslocamento:12,amplitude:15});
+export function perfilQuadril(nome,angulo,compacto=false){
+  if(nome!=='perna_e'&&nome!=='perna_d')throw Error('Perna inválida');
+  if(!Number.isFinite(angulo)||Math.abs(angulo)>(compacto?QUADRIL_COMPACTO.amplitude:40))throw Error('Ângulo fora da faixa do estudo');
+  const p=PERFIS[nome], [y0,z0]=compacto?QUADRIL_COMPACTO.pivot:p.pivot;
+  const off=compacto?QUADRIL_COMPACTO.deslocamento:0,t=angulo*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+  const pontos=p.h.map(([y,z])=>[y0+(y-y0)*c-(z-z0)*s-off,z0+(y-y0)*s+(z-z0)*c]);
+  return {pontos,pivot:[y0-off,z0],minY:Math.min(...pontos.map(p=>p[0])),maxY:Math.max(...pontos.map(p=>p[0]))};
+}
