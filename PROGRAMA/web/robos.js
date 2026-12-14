@@ -611,6 +611,7 @@ function bmoOficial() {
     resumo: 'BMO de Hora de Aventura como agente de IA que roda 100% local num Raspberry Pi 5: caixa impressa em 3D com frente presa por 16 ímãs, tela 5", câmera, microfone e alto-falante USB, botões de videogame numa placa própria com Feather 32u4. Palavra de despertar, Whisper, Gemma 3 e Moondream (Ollama), voz Piper. Nesta versão: braços e pernas com servo.',
     licenca: 'código do agente: MIT (brenpoly). Caixa, STL e PCB: CC BY-NC (Printables; o README do GitHub diz BY-NC-SA 4.0): só uso não comercial e com crédito. Personagem BMO © Cartoon Network / Warner Bros. Discovery (projeto de fã).',
   });
+  R.quadrisExperimentais = true;
   R.apoioMesa = () => apoioBMO(R.juntas);
   const M = n => `/modelos/bmo_oficial/${n}.visor.json`;
   const plast = c => mat(c, { rugosidade: 0.72 });
@@ -687,7 +688,8 @@ function bmoOficial() {
     ['botoes', 'Botões funcionam como controle de videogame (Feather 32u4 manda teclas)', 'v07 19:00'],
     ['jogar', 'Joga videogame', 'v07 19:09; v09'],
     ['poses', 'Braços e pernas (com servo nesta versão; no original encaixam por pino e trocam de pose)', 'v07 3:46'],
-    ['andar_bmo', 'Andar mexendo pernas e braços (versão do doug)', 'pedido do doug 17/11'],
+    ['andar_bmo', 'Demonstração de marcha com braços; pernas em posição neutra', 'auditoria geométrica 13/12'],
+    ['andar_bmo_experimental', 'Teste experimental da marcha com pernas e braços — interferências conhecidas nos quadris', 'pedido do doug 17/11; auditoria 13/12'],
     ['voz_bmo', 'Voz própria afinada (Piper treinado com 500 frases)', 'v08 1:22'],
   ];
   R.stlFicha = 'SAIDA\\STL_impressao\\bmo_oficial';
