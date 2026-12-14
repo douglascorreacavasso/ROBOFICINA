@@ -63,5 +63,34 @@
         }
       }
     }
+  },
+  "CAD": {
+    "arquivo": "PROGRAMA/modelagem/experimental/bmo_quadril_compacto.scad",
+    "teste": "PROGRAMA/testes/mesa_suporte_compacto.py",
+    "execucao": "OpenSCAD local + trimesh, 9 variantes",
+    "aprovadas": 9,
+    "falhas": 0,
+    "diametros": [
+      2,
+      3.2,
+      4.2
+    ],
+    "lados": [
+      "d",
+      "e",
+      "par"
+    ],
+    "triangulosPorSuporte": 292,
+    "volumes_mm3": {
+      "2": 1043.1776,
+      "3.2": 1023.6055,
+      "4.2": 1000.3957
+    },
+    "criterio": "Malha fechada, orientação consistente, volume positivo, número de componentes e limites esperados. Não é homologação mecânica."
+  },
+  "separacaoLateral": {
+    "pernas_mm": 2.410999298095703,
+    "bracos_mm": 2.4520034790039062,
+    "criterio": "Eixo X invariável nas rotações X das quatro malhas oficiais; não inclui acessórios, eixo, servo ou fixação."
   }
 }
