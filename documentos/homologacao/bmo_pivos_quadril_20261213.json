@@ -1,0 +1,235 @@
+{
+  "criterio": "Triagem de pivôs candidatos em perna esquerda, corpo oficial, poses ±25°, não certifica encaixe ou colisão contínua.",
+  "corpo": "189bb330a5bf3b329e0ba3f93fafc3873b2efa2c",
+  "perna_e": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+  "rows": [
+    {
+      "pivot": [
+        12,
+        16
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 59,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 264,
+          "completo": true
+        }
+      ],
+      "total": 323
+    },
+    {
+      "pivot": [
+        15,
+        16
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 57,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 281,
+          "completo": true
+        }
+      ],
+      "total": 338
+    },
+    {
+      "pivot": [
+        9,
+        16
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 103,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 242,
+          "completo": true
+        }
+      ],
+      "total": 345
+    },
+    {
+      "pivot": [
+        9,
+        8
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 293,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 435,
+          "completo": true
+        }
+      ],
+      "total": 728
+    },
+    {
+      "pivot": [
+        12,
+        8
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 598,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 463,
+          "completo": true
+        }
+      ],
+      "total": 1061
+    },
+    {
+      "pivot": [
+        15,
+        8
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 595,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 478,
+          "completo": true
+        }
+      ],
+      "total": 1073
+    },
+    {
+      "pivot": [
+        15,
+        -8
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 445,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 727,
+          "completo": true
+        }
+      ],
+      "total": 1172
+    },
+    {
+      "pivot": [
+        12,
+        -8
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 477,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 728,
+          "completo": true
+        }
+      ],
+      "total": 1205
+    },
+    {
+      "pivot": [
+        15,
+        0
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 899,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 567,
+          "completo": true
+        }
+      ],
+      "total": 1466
+    },
+    {
+      "pivot": [
+        9,
+        -8
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 651,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 866,
+          "completo": true
+        }
+      ],
+      "total": 1517
+    },
+    {
+      "pivot": [
+        9,
+        0
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 899,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 641,
+          "completo": true
+        }
+      ],
+      "total": 1540
+    },
+    {
+      "pivot": [
+        12,
+        0
+      ],
+      "a": [
+        {
+          "ang": -25,
+          "cruzamentos": 1082,
+          "completo": true
+        },
+        {
+          "ang": 25,
+          "cruzamentos": 604,
+          "completo": true
+        }
+      ],
+      "total": 1686
+    }
+  ]
+}
