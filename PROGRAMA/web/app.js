@@ -534,8 +534,9 @@ function renderPainel() {
     atualizar();
   } else if (abaAtual === 'juntas') {
     const js = Object.entries(R.juntas);
+    const encaixe = resumoEncaixeQuadril(R);
     p.innerHTML = `<h3>Juntas (servos e motores) — ${js.length}</h3>${js.length ? js.map(([n, J]) => `<div class="linha"><label title="${esc(n)}">${esc(J.rotulo)}</label><input type="range" data-j="${n}" min="${Math.round(THREE.MathUtils.radToDeg(J.min))}" max="${Math.round(THREE.MathUtils.radToDeg(J.max))}" value="${Math.round(THREE.MathUtils.radToDeg(J.alvo))}"><span class="dica" id="v_${n}"></span></div>`).join('') : '<div class="dica">Este robô não tem juntas motorizadas.</div>'}
-      <button class="btn s" id="bZerar">Zerar (posição de calibração)</button><div class="dica">${R.quadrisExperimentais ? 'BMO oficial: os braços usam faixa reduzida; quadris manuais são experimentais e podem cruzar a carcaça. Não envie estes ângulos diretamente a servos reais.' : 'Limites da simulação; valide servo, encaixe e calibração antes de usar em hardware real.'}</div>`;
+      <button class="btn s" id="bZerar">Zerar (posição de calibração)</button>${encaixe ? `<div class="aviso">${esc(encaixe)}</div>` : ''}<div class="dica">${R.quadrisExperimentais ? 'BMO oficial: os braços usam faixa reduzida; quadris manuais são experimentais e podem cruzar a carcaça. Não envie estes ângulos diretamente a servos reais.' : 'Limites da simulação; valide servo, encaixe e calibração antes de usar em hardware real.'}</div>`;
     p.querySelectorAll('[data-j]').forEach(s => s.oninput = () => { ator.cancelar(); ator.j(s.dataset.j, +s.value); $('#v_' + s.dataset.j).textContent = s.value + '°'; ator.voz.motor(0.12, 150); });
     $('#bZerar').onclick = () => { ator.zerar(); renderPainel(); };
   } else if (abaAtual === 'mesa') {
@@ -659,9 +660,15 @@ function renderPainel() {
       <div class="aviso">EMO, AIBI, Eilik, Loona, LOOI, BMO e WALL-E são marcas dos seus donos. Estas réplicas são para estudo pessoal. O BMO do Bren Poly tem código MIT e caixa CC BY-NC-SA (não comercial).</div></div>`;
   }
 }
+// Texto compartilhado pela mesa de juntas e manual; a folga é nominal, não tolerância de fabricação.
+function resumoEncaixeQuadril(R) {
+  const e=R.encaixeQuadril;
+  if(!e)return '';
+  return `Pinos e furos originais: Ø${e.diametroPino} / Ø${e.diametroFuro} mm, folga diametral nominal ${e.folgaDiametral} mm. Eixo original ${e.eixoOriginal.toUpperCase()}; eixo simulado ${e.eixoSimulado.toUpperCase()}. ${e.nota}`;
+}
 function gerarManual(R) {
   const { lista, total } = contarPecas(R);
-  return `# Manual de construção — ${R.nome}\n\nGerado pela ROBOFICINA em ${new Date().toLocaleString('pt-BR')}.\n\n${R.resumo}\n\n- Medidas: ${R.medidas.l} × ${R.medidas.p} × ${R.medidas.a} mm, ${R.medidas.peso} g (${R.medidas.fonte})${R.envelope ? `\n- Envelope neutro: ${R.envelope.l} × ${R.envelope.p} × ${R.envelope.a} mm (${R.envelope.fonte})` : ''}\n- Fabricante/origem: ${R.fabricante}${R.licenca ? `\n- Licença do original: ${R.licenca}` : ''}\n\n## Lista de materiais (${total} peças)\n\n| Qtd | Peça | Categoria | Especificação | Impressa |\n|---|---|---|---|---|\n` +
+  return `# Manual de construção — ${R.nome}\n\nGerado pela ROBOFICINA em ${new Date().toLocaleString('pt-BR')}.\n\n${R.resumo}\n\n- Medidas: ${R.medidas.l} × ${R.medidas.p} × ${R.medidas.a} mm, ${R.medidas.peso} g (${R.medidas.fonte})${R.envelope ? `\n- Envelope neutro: ${R.envelope.l} × ${R.envelope.p} × ${R.envelope.a} mm (${R.envelope.fonte})` : ''}\n- Fabricante/origem: ${R.fabricante}${R.licenca ? `\n- Licença do original: ${R.licenca}` : ''}${resumoEncaixeQuadril(R) ? '\n- Encaixe dos quadris: ' + resumoEncaixeQuadril(R) : ''}\n\n## Lista de materiais (${total} peças)\n\n| Qtd | Peça | Categoria | Especificação | Impressa |\n|---|---|---|---|---|\n` +
     lista.map(x => `| ${x.qtd} | ${x.nome} | ${x.categoria} | ${x.spec || ''} | ${x.imprimivel ? 'sim' : ''} |`).join('\n') +
     `\n\nItens com "proposta" são peças que o fabricante não divulga; a ROBOFICINA indica como construir igual.\n\n## Passo a passo\n\n` + R.passos.map(([t, d], i) => `${i + 1}. **${t}.** ${d}`).join('\n') +
     (CIRCUITOS[R.id] ? '\n\n## Circuito pino a pino e lógica de estados\n\n```\n' + textoCircuito(R.id) + '\n```' : '') +
