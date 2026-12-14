@@ -612,6 +612,8 @@ function bmoOficial() {
     licenca: 'código do agente: MIT (brenpoly). Caixa, STL e PCB: CC BY-NC (Printables; o README do GitHub diz BY-NC-SA 4.0): só uso não comercial e com crédito. Personagem BMO © Cartoon Network / Warner Bros. Discovery (projeto de fã).',
   });
   R.quadrisExperimentais = true;
+  // Medidas dos anéis reais: pino e furo coincidem nominalmente; não há folga de giro certificada.
+  R.encaixeQuadril = { eixoOriginal: 'y', centroE: [-35, -5.577], centroD: [35, -5.577], diametroPino: 5, diametroFuro: 5, folgaDiametral: 0, eixoSimulado: 'x', nota: 'Pino vertical original; articulação horizontal é uma proposta experimental. Não é encaixe motorizado homologado.' };
   R.apoioMesa = () => apoioBMO(R.juntas);
   const M = n => `/modelos/bmo_oficial/${n}.visor.json`;
   const plast = c => mat(c, { rugosidade: 0.72 });
@@ -659,7 +661,7 @@ function bmoOficial() {
     const qd = [lado * 40, 12, 0];
     const q = junta(R, `perna_${L}`, R.corpo, ...qd, 'x', -40, 40, 160, `perna ${L} (servo do quadril; simulação experimental, interferências pendentes)`);
     add(R, pecaModelo(M('perna_' + L), plast(AZUL), null, qd), q, 8, { nome: `Perna ${L === 'e' ? 'esquerda' : 'direita'} (Legs_BMO.stl, com pino)`, imprimivel: true, auditoriaSTL: L === 'd' ? 'Pendente: 1 face duplicada e 1 aresta não manifold na malha do visor.' : undefined, material: 'PLA azul + sola de borracha', explode: [lado * 20, -15, 30], spec: '22 × 23 × 69 mm cada' });
-    add(R, pos(servo(`Servo do quadril ${L}`, CORES.servo_preto, 'MG996R (aguenta o peso de 780 g)'), 0, 14, -8), q, 2, null).scale.setScalar(0.8);
+    add(R, pos(servo(`Servo do quadril ${L}`, CORES.servo_preto, 'MG996R (proposta; torque, suporte e folga precisam de validação)'), 0, 14, -8), q, 2, null).scale.setScalar(0.8);
   }
   // por dentro (lista de materiais do vídeo e do Printables): Pi 5, NVMe Base Duo, UPS X1203, bateria, câmera v2, Feather 32u4, PCB própria, 7 chaves, mic, alto-falante, 16 ímãs
   const pi = add(R, pos(placa(85, 56, 'Raspberry Pi 5 (16 GB) com cooler ativo', CORES.pcb_verde, [[-8, 0, 15, 15, 1.6], [20, -10, 10, 8], [25, 18, 18, 12, 7, 0x777b80], [-30, 0, 20, 16, 9, 0xb0b4b9]], 'BCM2712 4×A76 2,4 GHz, 16 GB; presa nos furos da tela'), 0, 128, 0), R.corpo, 2, { explode: [0, 0, -30] });
