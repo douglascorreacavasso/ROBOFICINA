@@ -1,0 +1,124 @@
+{
+  "data": "2026-12-14",
+  "arquivo": "PROGRAMA/modelagem/experimental/bmo_quadril_servo.scad",
+  "teste": "PROGRAMA/testes/mesa_servo_bmo.py",
+  "execucao": "OpenSCAD e trimesh no ambiente local",
+  "variantes": [
+    {
+      "lado": "d",
+      "folga": 0.1,
+      "passo": 8,
+      "faces": 3892,
+      "componentes": 5,
+      "ok": true
+    },
+    {
+      "lado": "d",
+      "folga": 0.2,
+      "passo": 9,
+      "faces": 3892,
+      "componentes": 5,
+      "ok": true
+    },
+    {
+      "lado": "d",
+      "folga": 0.4,
+      "passo": 10,
+      "faces": 3908,
+      "componentes": 5,
+      "ok": true
+    },
+    {
+      "lado": "e",
+      "folga": 0.1,
+      "passo": 8,
+      "faces": 3892,
+      "componentes": 5,
+      "ok": true
+    },
+    {
+      "lado": "e",
+      "folga": 0.2,
+      "passo": 9,
+      "faces": 3892,
+      "componentes": 5,
+      "ok": true
+    },
+    {
+      "lado": "e",
+      "folga": 0.4,
+      "passo": 10,
+      "faces": 3908,
+      "componentes": 5,
+      "ok": true
+    }
+  ],
+  "exportacoes": [
+    {
+      "lado": "d",
+      "parte": "placa",
+      "faces": 1640,
+      "componentes": 1,
+      "ok": true
+    },
+    {
+      "lado": "d",
+      "parte": "gabarito",
+      "faces": 12,
+      "componentes": 1,
+      "ok": true
+    },
+    {
+      "lado": "d",
+      "parte": "conjunto",
+      "faces": 3908,
+      "componentes": 5,
+      "ok": true
+    },
+    {
+      "lado": "e",
+      "parte": "placa",
+      "faces": 1640,
+      "componentes": 1,
+      "ok": true
+    },
+    {
+      "lado": "e",
+      "parte": "gabarito",
+      "faces": 12,
+      "componentes": 1,
+      "ok": true
+    },
+    {
+      "lado": "e",
+      "parte": "conjunto",
+      "faces": 3908,
+      "componentes": 5,
+      "ok": true
+    }
+  ],
+  "folgasAdicoes": {
+    "escopo": "Somente ponte, placa e gabarito adicionados; não revalida suporte antigo nem acessórios.",
+    "corpoVertical_mm": 2,
+    "frenteVertical_mm": 2,
+    "bracosVertical_mm": 0.572623432298677,
+    "pernasLateral_mm": 9.910999298095703,
+    "mesaPoseOposta_mm": 1.482999999076128,
+    "criterioMesa": "No candidato ±15° com pernas em ângulos opostos e sem tremor/inversão, ao menos uma perna tem ângulo não negativo. Vértice [Y,Z]=[0.017000000923871994,43.428001403808594] de cada perna tem derivada vertical negativa no intervalo [0,15°] (limite superior -23.39198630220715 mm/rad); portanto plano de apoio não sobe acima de -11.982999999076128 mm. Novas peças têm Y mínimo -10.5 mm. Apoio teórico, não prova equilíbrio."
+  },
+  "hipoteses": {
+    "gabarito_mm": [
+      10,
+      14,
+      14
+    ],
+    "furoCentral_mm": 5,
+    "furoMontagem_mm": 2.2,
+    "passo_mm": [
+      8,
+      10
+    ],
+    "distanciaEixoPlaca_mm": 1
+  },
+  "limites": "Gabarito hipotético, nenhum servo comercial escolhido. Não certifica fixação, torque, resistência, montagem, tolerância física, eletrônica, transmissão, colisões com acessórios ou navegador. Não instalado no robô."
+}
