@@ -1,0 +1,114 @@
+{
+  "corpo": "189bb330a5bf3b329e0ba3f93fafc3873b2efa2c",
+  "rows": {
+    "e": {
+      "sha": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+      "pino": {
+        "n": 512,
+        "centro": [
+          -35,
+          -5.57699978351593
+        ],
+        "diametros": [
+          5,
+          4.999999761581421
+        ]
+      },
+      "topo": {
+        "n": 256,
+        "centro": [
+          -35,
+          -5.577000260353088
+        ],
+        "diametros": [
+          4.900001525878906,
+          4.900000333786011
+        ]
+      },
+      "furo": {
+        "n": 256,
+        "centro": [
+          -35,
+          -5.57699978351593
+        ],
+        "diametros": [
+          5,
+          4.999999761581421
+        ]
+      },
+      "furoInterno": {
+        "n": 256,
+        "centro": [
+          -35,
+          -5.57699978351593
+        ],
+        "diametros": [
+          5,
+          4.999999761581421
+        ]
+      },
+      "folgaDiametral": [
+        0,
+        0
+      ],
+      "desalinhamento": 0
+    },
+    "d": {
+      "sha": "a564c37077807459aecf6fbd82c5de7e753463bd",
+      "pino": {
+        "n": 512,
+        "centro": [
+          35,
+          -5.57699978351593
+        ],
+        "diametros": [
+          5,
+          4.999999761581421
+        ]
+      },
+      "topo": {
+        "n": 256,
+        "centro": [
+          35,
+          -5.577000260353088
+        ],
+        "diametros": [
+          4.900001525878906,
+          4.900000333786011
+        ]
+      },
+      "furo": {
+        "n": 256,
+        "centro": [
+          35,
+          -5.57699978351593
+        ],
+        "diametros": [
+          5,
+          4.999999761581421
+        ]
+      },
+      "furoInterno": {
+        "n": 256,
+        "centro": [
+          35,
+          -5.57699978351593
+        ],
+        "diametros": [
+          5,
+          4.999999761581421
+        ]
+      },
+      "folgaDiametral": [
+        0,
+        0
+      ],
+      "desalinhamento": 0
+    }
+  },
+  "testes": {
+    "ok": 4000,
+    "fail": 0
+  },
+  "criterio": "Extremos de vértices dos anéis em XZ; não certifica tolerâncias de fabricação."
+}
