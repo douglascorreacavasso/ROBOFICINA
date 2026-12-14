@@ -239,9 +239,31 @@ export const ACOES = {
   async botoes(a, M) { M.abrirJogoBmo(a); await a.falar('Use o direcional do painel ou as setas do teclado!', 'determinado'); },
   async jogar(a, M) { return ACOES.botoes(a, M); },
   async poses(a) { const p = sorteio([[60, -40], [-40, 60], [90, 90], [-30, -30], [0, 0]]); a.j('braco_e', p[0]); a.j('braco_d', p[1]); await a.falar('Pose nova!', 'orgulhoso'); },
-  async andar_bmo(a) { await a.falar('Olha eu andando! Esquerda, direita!', 'feliz');
-    for (let i = 0; i < 8; i++) { const s = i % 2 ? 1 : -1; a.j('perna_e', 25 * s); a.j('perna_d', -25 * s); a.j('braco_e', -30 * s); a.j('braco_d', 30 * s); a.voz.motor(0.15, 120); await a.esperar(350); }
-    a.zerar(); },
+  async andar_bmo(a) {
+    if (!a.R?.quadrisExperimentais) return ACOES.andar_bmo_experimental(a);
+    const token = a.token;
+    await a.falar('Vou demonstrar a marcha com os braços. Os encaixes das pernas ainda estão em teste.', 'feliz');
+    if (token !== a.token) throw new Cancelado();
+    a.j('perna_e', 0); a.j('perna_d', 0);
+    for (let i = 0; i < 8; i++) {
+      if (token !== a.token) throw new Cancelado();
+      const s = i % 2 ? 1 : -1;
+      a.j('braco_e', -30 * s); a.j('braco_d', 30 * s); a.voz.motor(0.15, 120); await a.esperar(350, token);
+    }
+    if (token !== a.token) throw new Cancelado();
+    a.zerar();
+  },
+  async andar_bmo_experimental(a) {
+    const token = a.token;
+    await a.falar(a.R?.quadrisExperimentais ? 'Teste experimental dos quadris: ainda existem interferências nos encaixes.' : 'Olha eu andando! Esquerda, direita!', 'feliz');
+    for (let i = 0; i < 8; i++) {
+      if (token !== a.token) throw new Cancelado();
+      const s = i % 2 ? 1 : -1;
+      a.j('perna_e', 25 * s); a.j('perna_d', -25 * s); a.j('braco_e', -30 * s); a.j('braco_d', 30 * s); a.voz.motor(0.15, 120); await a.esperar(350, token);
+    }
+    if (token !== a.token) throw new Cancelado();
+    a.zerar();
+  },
   async voz_bmo(a) { await a.falar('Essa é a minha voz! Mais fininha e animada.', 'feliz', { tom: 1.9, vel: 1.15 }); },
   // ---------------- mini WALL-E
   async vir(a, M) { await a.falar('Ok! Deixa eu ir até você.', 'feliz'); if (!await a.andarPara(M.camera.position.x * 0.25, Math.min(220, M.camera.position.z * 0.45))) { await a.falar('Não consegui chegar até você.', 'preocupado'); return; } a.ang = Math.atan2(M.camera.position.x - a.pos.x, M.camera.position.z - a.pos.y); await a.falar('Cheguei, parceiro de oficina!', 'muito_feliz'); },
