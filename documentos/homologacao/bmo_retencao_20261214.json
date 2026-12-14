@@ -1,0 +1,44 @@
+{
+  "data": "2026-12-14",
+  "execucao": "OpenSCAD + trimesh + numpy, local",
+  "arquivo": "PROGRAMA/modelagem/experimental/bmo_quadril_retencao.scad",
+  "teste": "PROGRAMA/testes/mesa_retencao_bmo.py",
+  "resultados": {
+    "conjuntos": 18,
+    "aprovados": 18,
+    "falhas": 0,
+    "componentesPorConjunto": 4,
+    "lados": [
+      "d",
+      "e"
+    ],
+    "folgasExternas_mm": [
+      0.1,
+      0.2,
+      0.4
+    ],
+    "folgasInternas_mm": [
+      0.1,
+      0.2,
+      0.4
+    ],
+    "pecasIndividuaisComparadas": 8
+  },
+  "padrao": {
+    "faces": 2548,
+    "volumes_mm3": {
+      "anel": 4.781863404317846,
+      "bucha": 51.079977551728085,
+      "suporte": 1000.3956731744001,
+      "eixo": 47.490838418200006
+    },
+    "diametroEixo": 2.3,
+    "diametroCanal": 1.6,
+    "diametroInternoAnel": 1.8,
+    "diametroExternoAnel": 3.8,
+    "espessuraAnel": 0.6,
+    "folgaDiametralCanal": 0.2,
+    "folgaAxialCanal": 0.4
+  },
+  "limites": "O teste confirma componentes separados, volumes positivos, malhas fechadas, orientação e dimensões axiais. Primeira bateria de 90 renderizações excedeu timeout; bateria final executou 18 conjuntos e 8 peças individuais para a configuração padrão. Nenhuma prova de instalação elástica do anel, resistência, desgaste, tolerância física, retenção sob carga ou transmissão à perna. Não instalado no robô."
+}
