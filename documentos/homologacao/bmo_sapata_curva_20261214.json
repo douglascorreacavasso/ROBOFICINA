@@ -1,0 +1,67 @@
+{
+  "perfil": [
+    [
+      54,
+      9.591
+    ],
+    [
+      56,
+      10.334
+    ],
+    [
+      58,
+      11.301
+    ],
+    [
+      60,
+      12.526
+    ],
+    [
+      62,
+      14.064
+    ]
+  ],
+  "footprint": {
+    "x": [
+      54,
+      62
+    ],
+    "z": [
+      10,
+      22
+    ]
+  },
+  "limite": "Separação vertical entre superfícies oficiais corpo/frente e sapata, dentro da projeção XZ. Sem fixação estrutural, sem teste de outros acessórios.",
+  "malhas": {
+    "corpo": {
+      "sha": "189bb330a5bf3b329e0ba3f93fafc3873b2efa2c",
+      "results": {
+        "e": {
+          "gapMin": 0.4571385307312017,
+          "pontosRecortados": 8889,
+          "triangulos": 1956
+        },
+        "d": {
+          "gapMin": 0.4571385307312017,
+          "pontosRecortados": 9175,
+          "triangulos": 1959
+        }
+      }
+    },
+    "placa_frente": {
+      "sha": "07fee620b319d86b1330899aa9d3ac6452ff91b7",
+      "results": {
+        "e": {
+          "gapMin": 3.140874769210816,
+          "pontosRecortados": 5786,
+          "triangulos": 800
+        },
+        "d": {
+          "gapMin": 3.140874769210816,
+          "pontosRecortados": 10202,
+          "triangulos": 1086
+        }
+      }
+    }
+  }
+}
