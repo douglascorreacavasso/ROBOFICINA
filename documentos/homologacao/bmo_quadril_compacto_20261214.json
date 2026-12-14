@@ -424,5 +424,79 @@
       ],
       "total": 0
     }
-  ]
+  ],
+  "validacao": {
+    "perna_e": {
+      "sha": "a1d95545ccc73a519c9f52a07a32b510fcb206a5",
+      "pivot": [
+        12,
+        16
+      ],
+      "rows": [
+        {
+          "offset": 12,
+          "poses": 31,
+          "sum": 0,
+          "violacoes": 0,
+          "max": 0,
+          "completo": true,
+          "falhas": []
+        },
+        {
+          "offset": 14,
+          "poses": 31,
+          "sum": 0,
+          "violacoes": 0,
+          "max": 0,
+          "completo": true,
+          "falhas": []
+        },
+        {
+          "offset": 16,
+          "poses": 31,
+          "sum": 0,
+          "violacoes": 0,
+          "max": 0,
+          "completo": true,
+          "falhas": []
+        }
+      ]
+    },
+    "perna_d": {
+      "sha": "a564c37077807459aecf6fbd82c5de7e753463bd",
+      "pivot": [
+        12,
+        16
+      ],
+      "rows": [
+        {
+          "offset": 12,
+          "poses": 31,
+          "sum": 0,
+          "violacoes": 0,
+          "max": 0,
+          "completo": true,
+          "falhas": []
+        },
+        {
+          "offset": 14,
+          "poses": 31,
+          "sum": 0,
+          "violacoes": 0,
+          "max": 0,
+          "completo": true,
+          "falhas": []
+        },
+        {
+          "offset": 16,
+          "poses": 31,
+          "sum": 0,
+          "violacoes": 0,
+          "max": 0,
+          "completo": true,
+          "falhas": []
+        }
+      ]
+    }
+  }
 }
