@@ -1,5 +1,6 @@
 // app.js — tela principal da ROBOFICINA. Escrito pelo Claude em 16/11/2026 (infraestrutura).
 import * as THREE from 'three';
+import { calcularAdaptador } from './bmo_adaptador.js';
 import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 import { CATALOGO, criarRobo } from './robos.js';
 import { criarMundo, criarBola, criarCasaEmo, criarBolo, criarLuminaria, criarEstrela, Ator, Cancelado, MESA } from './mundo.js';
@@ -536,7 +537,18 @@ function renderPainel() {
     const js = Object.entries(R.juntas);
     const encaixe = resumoEncaixeQuadril(R);
     p.innerHTML = `<h3>Juntas (servos e motores) — ${js.length}</h3>${js.length ? js.map(([n, J]) => `<div class="linha"><label title="${esc(n)}">${esc(J.rotulo)}</label><input type="range" data-j="${n}" min="${Math.round(THREE.MathUtils.radToDeg(J.min))}" max="${Math.round(THREE.MathUtils.radToDeg(J.max))}" value="${Math.round(THREE.MathUtils.radToDeg(J.alvo))}"><span class="dica" id="v_${n}"></span></div>`).join('') : '<div class="dica">Este robô não tem juntas motorizadas.</div>'}
-      <button class="btn s" id="bZerar">Zerar (posição de calibração)</button>${encaixe ? `<div class="aviso">${esc(encaixe)}</div>` : ''}<div class="dica">${R.quadrisExperimentais ? 'BMO oficial: os braços usam faixa reduzida; quadris manuais são experimentais e podem cruzar a carcaça. Não envie estes ângulos diretamente a servos reais.' : 'Limites da simulação; valide servo, encaixe e calibração antes de usar em hardware real.'}</div>`;
+      <button class="btn s" id="bZerar">Zerar (posição de calibração)</button>${encaixe ? `<div class="aviso">${esc(encaixe)}</div>` : ''}<div class="dica">${R.quadrisExperimentais ? 'BMO oficial: os braços usam faixa reduzida; quadris manuais são experimentais e podem cruzar a carcaça. Não envie estes ângulos diretamente a servos reais.' : 'Limites da simulação; valide servo, encaixe e calibração antes de usar em hardware real.'}</div>${R.encaixeQuadril ? `<details><summary>Estudo de adaptador dos quadris (experimental)</summary><p class="dica">Calcula um afastamento rígido conservador para separar as pernas da parte inferior da carcaça, sem modificar o robô. Não é uma peça pronta para fabricação.</p><div class="linha"><label for="bmoAmp">Amplitude ± (°)</label><input id="bmoAmp" type="number" min="0" max="40" step="1" value="25"></div><div class="linha"><label for="bmoFolga">Folga vertical (mm)</label><input id="bmoFolga" type="number" min="0" max="5" step="0.1" value="0.5"></div><div id="bmoAdaptResultado" role="status" aria-live="polite" class="dica"></div></details>` : ''}`;
+    const amp = p.querySelector('#bmoAmp'), folga = p.querySelector('#bmoFolga'), resultado = p.querySelector('#bmoAdaptResultado');
+    if (amp && folga && resultado) {
+      const atualizarAdaptador = () => {
+        try {
+          if (!amp.value.trim() || !folga.value.trim()) throw Error('Informe amplitude e folga.');
+          const q = calcularAdaptador(Number(amp.value), Number(folga.value));
+          resultado.textContent = `Afastamento vertical conservador: ${q.deslocamento.toFixed(2)} mm. Menor Y previsto: ${q.menorY.toFixed(2)} mm. A carcaça precisa de apoio adicional; a fixação, o torque e o encaixe do adaptador ainda não foram validados.`;
+        } catch (e) { resultado.textContent = e.message; }
+      };
+      amp.addEventListener('input', atualizarAdaptador); folga.addEventListener('input', atualizarAdaptador); atualizarAdaptador();
+    }
     p.querySelectorAll('[data-j]').forEach(s => s.oninput = () => { ator.cancelar(); ator.j(s.dataset.j, +s.value); $('#v_' + s.dataset.j).textContent = s.value + '°'; ator.voz.motor(0.12, 150); });
     $('#bZerar').onclick = () => { ator.zerar(); renderPainel(); };
   } else if (abaAtual === 'mesa') {
