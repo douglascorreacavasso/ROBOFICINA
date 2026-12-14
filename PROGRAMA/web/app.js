@@ -535,7 +535,7 @@ function renderPainel() {
   } else if (abaAtual === 'juntas') {
     const js = Object.entries(R.juntas);
     p.innerHTML = `<h3>Juntas (servos e motores) — ${js.length}</h3>${js.length ? js.map(([n, J]) => `<div class="linha"><label title="${esc(n)}">${esc(J.rotulo)}</label><input type="range" data-j="${n}" min="${Math.round(THREE.MathUtils.radToDeg(J.min))}" max="${Math.round(THREE.MathUtils.radToDeg(J.max))}" value="${Math.round(THREE.MathUtils.radToDeg(J.alvo))}"><span class="dica" id="v_${n}"></span></div>`).join('') : '<div class="dica">Este robô não tem juntas motorizadas.</div>'}
-      <button class="btn s" id="bZerar">Zerar (posição de calibração)</button><div class="dica">Os limites são os do servo/encaixe. A mesma posição iria para a placa real pelo protocolo da placa.</div>`;
+      <button class="btn s" id="bZerar">Zerar (posição de calibração)</button><div class="dica">${R.quadrisExperimentais ? 'BMO oficial: os braços usam faixa reduzida; quadris manuais são experimentais e podem cruzar a carcaça. Não envie estes ângulos diretamente a servos reais.' : 'Limites da simulação; valide servo, encaixe e calibração antes de usar em hardware real.'}</div>`;
     p.querySelectorAll('[data-j]').forEach(s => s.oninput = () => { ator.cancelar(); ator.j(s.dataset.j, +s.value); $('#v_' + s.dataset.j).textContent = s.value + '°'; ator.voz.motor(0.12, 150); });
     $('#bZerar').onclick = () => { ator.zerar(); renderPainel(); };
   } else if (abaAtual === 'mesa') {
