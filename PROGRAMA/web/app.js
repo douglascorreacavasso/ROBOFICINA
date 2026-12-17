@@ -13,7 +13,7 @@ import { listarFichas, lerFicha, conferirFicha, aplicarFicha, nosDaGraduacao } f
 import { pendentes } from '/nucleo/pecas.js';
 import { CIRCUITOS, svgCircuito, textoCircuito, auditarCircuito } from './circuitos.js';
 import { Oficinas } from './oficinas.js';
-import { guardarAtor, lerAtor, importarEstados, gravadorSerial } from './estado_robos.js';
+import { guardarAtor, lerAtor, importarEstados, gravadorSerial, novoRegistro, exportarRegistro, identidadeXodo, vincularIdentidade, capturarIdentidade, restaurarIdentidade } from './estado_robos.js';
 import { AgenteBMO, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
 // Confere estrutura e números do STL ASCII antes de gravar; não certifica topologia.
 function conferirSTLAscii(stl, esperado) {
@@ -74,7 +74,7 @@ $('#cena').prepend(M.renderer.domElement);
 $('#stMotor').textContent = placa.software ? `3D: processador (modo leve) — ${placa.nome}` : `3D: placa de vídeo — ${String(placa.nome).replace(/ANGLE \(|\)$/g, '').slice(0, 60)}`;
 
 const aprendiz = new Aprendiz('roboficina');
-let ator = null, ator2 = null, estadoSalvo = Object.create(null), ultimaAcaoEp = null, modoVista = 'montado', fatorExplode = 1, abaAtual = 'capacidades';
+let ator = null, ator2 = null, estadoSalvo = Object.create(null), identidades = novoRegistro(), ultimaAcaoEp = null, modoVista = 'montado', fatorExplode = 1, abaAtual = 'capacidades';
 // as 3 oficinas (Montagem, Programação, Bancada com Arduino simulado e física): oficinas.js
 const oficinas = new Oficinas({ M, api, log: (m) => log(m), aprendiz, registrar: (ctx, acao, txt) => { try { ultimaAcaoEp = { ator, ep: aprendiz.episodio(ctx, acao, txt, 'uso_programa') }; } catch (e) { /* grafo fora do ar */ } }, obterAtor: () => ator });
 const extras = { bola: null, casa: null, bolo: null, luminaria: criarLuminaria(), estrela: null, luzLigada: false };
@@ -99,16 +99,17 @@ function montarAtor(id, opcoes = {}) {
   a.aoBorda = at => executar(at, 'borda', { semEpisodio: true });
   M.cena.add(R.grupo);
   a.lugarPersistente = opcoes.lugarPersistente || 'principal';
-  const salvo = lerAtor(estadoSalvo,R.id,a.lugarPersistente);
-  if (salvo) { a.emocao.importar(salvo.emocao); a.conversa.importar(salvo.conversa); Object.assign(a.estado, salvo.estado || {}); a.estado.dormindo = false; }
+  const v = vincularIdentidade(identidades,R.id,a.lugarPersistente,lerAtor(estadoSalvo,R.id,a.lugarPersistente),opcoes.identidadeId??null);
+  restaurarIdentidade(a,v,PERSONALIDADES);
   a.voz.ligada = vozLigada;
   return a;
 }
 function removerAtor(a) { if (!a) return; a.cancelar(); a.voz.calar(); M.cena.remove(a.R.grupo); a.R.grupo.traverse(o => { if (o.isMesh) { o.geometry.dispose(); } }); }
-function escolherRobo(id) {
+function escolherRobo(id, identidadeId = null) {
   oficinas.resetar();
   if (ator) { guardarEstadoAtor(ator); removerAtor(ator); }
-  ator = montarAtor(id, { x: 0, z: 40 });
+  if (ator2 && identidadeId && ator2.identidadeId === identidadeId) tirarSegundo();
+  ator = montarAtor(id, { x: 0, z: 40, identidadeId });
   aplicarVista();
   const montado = ator;
   esperarModelos().then(ok => { if (ator !== montado) return; aplicarVista(); $('#stPecas').textContent = ok ? `${contarPecas(montado.R).total} peças · ${montado.R.medidas.l}×${montado.R.medidas.p}×${montado.R.medidas.a} mm` : 'Modelos 3D ainda não carregados'; });
@@ -472,11 +473,12 @@ function renderPainel() {
     $('#bTodas').onclick = async () => { const alvo = ator, botao = $('#bTodas'); botao.disabled = true; try { for (const [id] of R.capacidades) { if (ator !== alvo || abaAtual !== 'capacidades' || !botao.isConnected) return; if (['velha', 'jogos', 'botoes', 'jogar', 'gesto', 'moedas', 'conversa'].includes(id)) continue; await executar(alvo, id, { origem: 'simulacao_propria' }); await new Promise(r => setTimeout(r, 400)); } log('sequência completa'); } finally { botao.disabled = false; } };
     log('');
   } else if (abaAtual === 'conversa') {
-    p.innerHTML = `<h3>Conversa com ${esc(R.nome)}</h3><div class="chat" id="chatLog"></div>
+    p.innerHTML = `<h3>Conversa com ${esc(ator.conversa.nome || R.nome)}</h3><div class="dica">Identidade: ${esc(ator.identidadeId || 'não atribuída')}</div><div class="linha"><label>Nome</label><input id="nomeIdentidade" maxlength="64" value="${esc(ator.conversa.nome)}"><button class="btn s" id="bNomeIdentidade">Salvar nome</button></div><div class="chat" id="chatLog"></div>
       <div class="linha"><input type="text" id="txt" placeholder="Escreva e aperte Enter (ex.: me conta uma piada, raiz quadrada de 75, que horas são)"></div>
       <div class="chips" id="atalhos">${['oi', 'tudo bem?', 'qual seu nome?', 'me conta uma piada', 'dança!', 'faz uma mágica', 'imita um pato', 'quanto é a raiz quadrada de 75', 'que horas são', 'vai chover?', 'timer de 5 segundos', 'quando eu disser bom dia, responda bom dia, flor do dia!'].map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
       <div class="dica">Voz: ${ator.voz.temVoz() ? 'voz em português do Windows' : 'sem voz pt-BR no Windows: o robô usa bipes e o balão'}. Não usa modelo de fora nem internet: as respostas saem das intenções, do que você ensinou e dos pesos aprendidos.</div>
       <h3>O que ele aprendeu com você</h3><div class="log" id="ensinado"></div>`;
+    $('#bNomeIdentidade').onclick = async () => { const nome=$('#nomeIdentidade').value.trim().slice(0,64); if(nome){ator.conversa.nome=nome;await guardarTudo();renderPainel();} };
     const mostrarEnsinado = () => { $('#ensinado').textContent = Object.entries(ator.conversa.ensinado).map(([x, y]) => `"${x}" → "${y}"`).join('\n') || '(nada ainda)'; };
     mostrarEnsinado();
     const enviar = async texto => {
@@ -574,7 +576,7 @@ function renderPainel() {
     $('#bDanca2').onclick = () => { executar(ator, 'dancar'); executar(ator2, 'dancar', { semEpisodio: true }); };
     $('#bTirar2').onclick = () => { tirarSegundo(); renderPainel(); };
   } else if (abaAtual === 'criar') {
-    criador = criador || new Criador({ M, api, aprendiz, log, colocarRobo: (R) => { if (ator) { guardarEstadoAtor(ator); removerAtor(ator); } ator = new Ator(R, M, aprendiz, { x: 0, z: 40 }); ator.aoFalar = (at, t) => balao(at, t); ator.aoBorda = at => executar(at, 'borda', { semEpisodio: true }); M.cena.add(R.grupo); $('#hudRobo').textContent = R.nome; aplicarVista(); enquadrar('tres4'); return ator; } });
+    criador = criador || new Criador({ M, api, aprendiz, log, colocarRobo: (R) => { if (ator) { guardarEstadoAtor(ator); removerAtor(ator); } ator = new Ator(R, M, aprendiz, { x: 0, z: 40 }); ator.lugarPersistente='principal'; restaurarIdentidade(ator,vincularIdentidade(identidades,R.id,'principal'),PERSONALIDADES); ator.aoFalar = (at, t) => balao(at, t); ator.aoBorda = at => executar(at, 'borda', { semEpisodio: true }); M.cena.add(R.grupo); $('#hudRobo').textContent = R.nome; aplicarVista(); enquadrar('tres4'); return ator; } });
     criador.render(p);
   } else if (abaAtual === 'imprimir') {
     const imp = R.pecas.filter(x => x.userData.peca.imprimivel);
@@ -655,7 +657,9 @@ function renderPainel() {
       el.querySelectorAll('[data-ficha]').forEach(b => b.onclick = async () => {
         try {
           const dados = conferirFicha(await lerFicha(api, b.dataset.ficha), CATALOGO.map(c => c.id));
-          escolherRobo(dados.robo); const r = aplicarFicha(ator, dados, PERSONALIDADES);
+          const v = identidadeXodo(identidades,dados,b.dataset.ficha);
+          escolherRobo(dados.robo,v.id); const r = aplicarFicha(ator, dados, PERSONALIDADES, !!v.snapshot);
+          await guardarTudo();
           aprendiz.episodio('graduacao_xodo', `corpo_${dados.robo}`, `o XODÓ ${dados.nome} (${dados.forma}) ganhou o corpo ${dados.robo}`, 'uso_programa', nosDaGraduacao(dados));
           await ator.falar(`Oi! Eu sou ${dados.nome}, vim do XODÓ. Já sei ${r.palavras} palavras!`, 'feliz');
           $('#msgXodo').textContent = `Pronto: ${dados.nome} agora está no corpo ${dados.robo}, personalidade ${dados.pers}, com ${r.palavras} palavras.`; guardarTudo();
@@ -749,7 +753,7 @@ $('#bGostei').onclick = () => notaUltima(1); $('#bNaoGostei').onclick = () => no
 // ------------------------------------------------------------ guardar estado
 let cargaEstadoOK = false;
 const statusEstado = msg => { const el = $('#stEstado'); if (el) el.textContent = msg; };
-function guardarEstadoAtor(a) { try { guardarAtor(estadoSalvo,a); } catch (e) { statusEstado('estado: erro ao capturar'); log('erro de estado: '+e.message); } }
+function guardarEstadoAtor(a) { try { if (!a.identidadeId) restaurarIdentidade(a,vincularIdentidade(identidades,a.R.id,a.lugarPersistente||'principal'),PERSONALIDADES); capturarIdentidade(identidades,a,PERSONALIDADES); guardarAtor(estadoSalvo,a); } catch (e) { statusEstado('estado: erro ao capturar'); log('erro de estado: '+e.message); } }
 const gravarEstadoSerial = gravadorSerial(async estado => {
   const r = await api('/api/estado/gravar', { slot:'estado', estado });
   if (r?.erro || r?.ok === false) throw Error(r.erro || 'gravação recusada');
@@ -759,7 +763,7 @@ async function guardarTudo() {
   for (const a of [ator, ator2]) if (a) guardarEstadoAtor(a);
   try {
     statusEstado('estado: salvando…');
-    await gravarEstadoSerial({versao:1,robos:estadoSalvo,ultimo:ator?.R.id,quando:new Date().toISOString()});
+    await gravarEstadoSerial({versao:1,robos:estadoSalvo,identidades:exportarRegistro(identidades),ultimo:ator?.R.id,quando:new Date().toISOString()});
     statusEstado('estado: salvo');
   } catch (e) { statusEstado('estado: falha ao salvar'); log('erro ao salvar estado: '+e.message); }
 }
@@ -820,7 +824,7 @@ tela3d.addEventListener('click', ev => {
 
 // ------------------------------------------------------------ início
 (async function iniciar() {
-  try { const r = await api('/api/estado/ler', { slot: 'estado' }); if (!r || r.erro || r.ok === false) throw Error(r?.erro || 'leitura recusada'); estadoSalvo = importarEstados(r.estado?.robos); if (!PARAM.get('robo') && CATALOGO.some(c => c.id === r.estado?.ultimo)) PARAM.set('robo', r.estado.ultimo); cargaEstadoOK = true; statusEstado('estado: carregado'); } catch (e) { statusEstado('estado: leitura falhou; gravação bloqueada'); log('erro ao ler estado: '+e.message); }
+  try { const r = await api('/api/estado/ler', { slot: 'estado' }); if (!r || r.erro || r.ok === false) throw Error(r?.erro || 'leitura recusada'); estadoSalvo = importarEstados(r.estado?.robos); identidades = novoRegistro(r.estado?.identidades); if (!PARAM.get('robo') && CATALOGO.some(c => c.id === r.estado?.ultimo)) PARAM.set('robo', r.estado.ultimo); cargaEstadoOK = true; statusEstado('estado: carregado'); } catch (e) { statusEstado('estado: leitura falhou; gravação bloqueada'); log('erro ao ler estado: '+e.message); }
   const ok = await aprendiz.carregar();
   $('#pillAprende').textContent = ok ? 'aprendizado: grafo ligado' : 'aprendizado: só na memória';
   $('#stGep').textContent = ok ? 'grafo: E:\\NERAEL_GEP\\roboficina.gep.sqlite' : 'grafo: fora do ar';

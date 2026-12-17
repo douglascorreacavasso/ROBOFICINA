@@ -1,0 +1,31 @@
+import * as m from '../web/estado_robos.js';
+import * as x from '../web/ponte_xodo.js';
+function testar(m,x){
+ let n=0,ok=0,fail=0;const detalhes=[],gerar=()=> 'uuid_'+(++n),t=(nome,v)=>{v?ok++:fail++;detalhes.push({nome,ok:!!v});};
+ const P={carinhoso:{repouso:[1,2]},brincalhao:{repouso:[0,0]}};
+ const actor=id=>({R:{id},conversa:{nome:'Original',palavrasNovas:{},ensinado:{},exportar(){return {nome:this.nome,palavrasNovas:this.palavrasNovas,ensinado:this.ensinado}},importar(s){Object.assign(this,s)}},emocao:{p:P.brincalhao,ponto:[0,0],exportar(){return {ponto:this.ponto}},importar(s){this.ponto=s.ponto}},estado:{dormindo:false}});
+ let r=m.novoRegistro(),a=actor('eilik'),b=actor('eilik');
+ const av=m.vincularIdentidade(r,'eilik','principal',null,null,gerar),bv=m.vincularIdentidade(r,'eilik','secundario',null,null,gerar);
+ m.restaurarIdentidade(a,av,P);m.restaurarIdentidade(b,bv,P);
+ t('mesmo modelo, indivíduos distintos',a.identidadeId!==b.identidadeId);
+ a.conversa.nome='Ana';a.conversa.ensinado.oi='olá';a.emocao.p=P.carinhoso;a.emocao.ponto=[3,4];a.bmoMemoria=[{role:'assistant',content:'olá'}];m.capturarIdentidade(r,a,P);
+ b.conversa.nome='Beto';m.capturarIdentidade(r,b,P);
+ r=m.novoRegistro(JSON.parse(JSON.stringify(m.exportarRegistro(r))));
+ const rec=actor('eilik');m.restaurarIdentidade(rec,m.vincularIdentidade(r,'eilik','principal',null,null,gerar),P);
+ t('UUID e nome após serialização',rec.identidadeId===av.id&&rec.conversa.nome==='Ana');
+ t('personalidade e ponto após serialização',rec.emocao.p===P.carinhoso&&rec.emocao.ponto[0]===3);
+ t('memórias após serialização',rec.conversa.ensinado.oi==='olá'&&rec.bmoMemoria[0].content==='olá');
+ const dados=x.conferirFicha({ponte:'xodo_para_roboficina_v1',id_xodo:'x1',nome:'Xodó',robo_base:'eilik',personalidade:{carinho:2},vocabulario:['olá']},['eilik','bmo']);
+ const xv=m.identidadeXodo(r,dados,'antigo.json',gerar),xa=actor('eilik');
+ m.restaurarIdentidade(xa,m.vincularIdentidade(r,'eilik','principal',null,xv.id,gerar),P);x.aplicarFicha(xa,dados,P);xa.conversa.ensinado.tchau='até logo';m.capturarIdentidade(r,xa,P);
+ t('XODÓ não herda memória de terceiro',!xa.conversa.ensinado.oi&&xa.conversa.palavrasNovas['olá']===1);
+ const xv2=m.identidadeXodo(r,dados,'renomeado.json',gerar),xb=actor('bmo');m.restaurarIdentidade(xb,m.vincularIdentidade(r,'bmo','principal',null,xv2.id,gerar),P);
+ t('troca de corpo mantém UUID e aprendizado',xb.identidadeId===xv.id&&xb.conversa.ensinado.tchau==='até logo');
+ t('slot antigo liberado',!r.slots.eilik);
+ t('identidade antiga preservada',r.individuos[av.id].snapshot.nome==='Ana');
+ t('fichas sem id não mescladas por nome',m.identidadeXodo(r,{nome:'X'},'a.json',gerar).id!==m.identidadeXodo(r,{nome:'X'},'b.json',gerar).id);
+ const legado=m.vincularIdentidade(r,'emo','principal',{conversa:{nome:'Legado'}},null,gerar);
+ t('migração V1',legado.snapshot.conversa.nome==='Legado');
+ return {ok,fail,detalhes};
+}
+const r=testar(m,x);console.log(JSON.stringify(r,null,2));if(r.fail)process.exitCode=1;

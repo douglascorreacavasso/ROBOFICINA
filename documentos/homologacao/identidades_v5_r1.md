@@ -1,0 +1,3 @@
+# Identidade V5 R1
+
+10/10 testes isolados: UUID, nome, personalidade, conversação, histórico BMO no snapshot, separação de indivíduos, migração V1, XODÓ e troca de corpo. A UI utiliza a mesma API de estado já existente com campo adicional identidades V2. Em fichas V1 sem id_xodo, o nome do arquivo é a chave; renomeação cria outra identidade, não mescla por nome. Registro preserva identidades anteriores; gerenciamento de várias identidades por UI e recuperação de perfis arquivados ainda pendentes. Persistência real entre reinícios depende do backend externo e não foi testada. GEP compartilhado não é memória isolada; snapshot individual usa conversa/emocao. Testes: node PROGRAMA/testes/identidades_v5.mjs.

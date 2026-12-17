@@ -24,15 +24,15 @@ export function conferirFicha(f, idsRobos) {
     .filter(p => typeof p === 'string' && p.length <= 80)
     .map(p => p.trim().normalize('NFC').toLocaleLowerCase('pt-BR'))
     .filter(p => /^[\p{L}]{3,20}$/u.test(p) && !Object.hasOwn(Object.prototype, p)))].slice(-300);
-  return { nome: String(f.nome || 'Xodó').replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 24) || 'Xodó', robo, palavras,
+  return { idXodo: typeof f.id_xodo==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(f.id_xodo)?f.id_xodo:null, nome: String(f.nome || 'Xodó').replace(/[^\p{L}\p{N} _-]/gu, '').slice(0, 24) || 'Xodó', robo, palavras,
     pers: personalidadeDaFicha(f), forma: String(f.forma_nome || f.forma || '').slice(0, 40), fase: f.fase_do_robo === 'infantil' ? 'infantil' : 'crescido' };
 }
 
 // aplica no ator (já montado com o robô base): nome, personalidade emocional e palavras que ele já conhece
-export function aplicarFicha(ator, dados, PERSONALIDADES) {
+export function aplicarFicha(ator, dados, PERSONALIDADES, preservarEmocao=false) {
   ator.conversa.nome = dados.nome;
   ator.emocao.p = PERSONALIDADES[dados.pers] || PERSONALIDADES.brincalhao;
-  ator.emocao.ponto = [...ator.emocao.p.repouso];
+  if (!preservarEmocao) ator.emocao.ponto = [...ator.emocao.p.repouso];
   for (const p of dados.palavras) ator.conversa.palavrasNovas[p] = Math.max(1, ator.conversa.palavrasNovas[p] || 0);
   return { palavras: dados.palavras.length };
 }
