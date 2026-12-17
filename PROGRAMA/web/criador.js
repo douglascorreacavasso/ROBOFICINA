@@ -166,18 +166,55 @@ export function analisarImagem(img) {
 
 // pedidos em português ("quero rodas", "cabeça maior", "cor laranja", "sem braços")
 export function aplicarPedido(p, texto) {
-  const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const mud = [];
-  const seT = (re, k, v, desc) => { if (re.test(t)) { p[k] = v; mud.push(desc); } };
-  seT(/\brodas?\b/, 'locomocao', 'rodas', 'rodas'); seT(/\bpernas?\b/, 'locomocao', 'pernas', 'pernas'); seT(/esteira/, 'locomocao', 'esteira', 'esteiras'); seT(/parado|fixo/, 'locomocao', 'fixo', 'parado'); seT(/base giratoria|base/, 'locomocao', 'base', 'base');
-  seT(/sem bracos?/, 'bracos', false, 'sem braços'); if (/\bcom bracos?|\bbracos?\b/.test(t) && !/sem bracos?/.test(t)) { p.bracos = true; mud.push('com braços'); }
-  seT(/orelha/, 'orelhas', 'orelhas', 'orelhas'); seT(/antena/, 'orelhas', 'antena', 'antena'); seT(/fone/, 'orelhas', 'fones', 'fones');
-  seT(/\bsem (orelhas?|antenas?|fones?)\b/, 'orelhas', 'nenhuma', 'sem acessórios na cabeça');
-  seT(/cabeca (quadrada|caixa)/, 'cabeca', 'caixa', 'cabeça quadrada'); seT(/cabeca redonda|redond/, 'cabeca', 'redonda', 'cabeça redonda'); seT(/tela grande|televis/, 'cabeca', 'tv', 'tela grande');
-  if (/(cabeca|tudo|ele) maior|maior/.test(t)) { p.largura = Math.min(300, p.largura * 1.2); p.alturaCabeca = Math.min(300, p.alturaCabeca * 1.2); mud.push('maior'); }
-  if (/(cabeca|tudo|ele) menor|menor/.test(t)) { p.largura = Math.max(20, p.largura / 1.2); p.alturaCabeca = Math.max(20, p.alturaCabeca / 1.2); mud.push('menor'); }
-  if (/sem corpo|so cabeca/.test(t)) { p.corpo = 'nenhum'; mud.push('só cabeça'); } else if (/corpo grande/.test(t)) { p.corpo = 'grande'; mud.push('corpo grande'); }
-  for (const [nome, hex] of Object.entries(NOMES_COR)) if (new RegExp(`\\b${nome.replace('-', '.?')}\\b`).test(t)) { if (/detalhe|segunda|luz/.test(t)) p.cor2 = hex; else p.cor = hex; mud.push('cor ' + nome); break; }
+  const t=String(texto||'').slice(0,2000).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+  const mud=[];
+  // Operações em cláusulas. Não aplica tamanho de um componente a outro.
+  // O modelo atual ainda usa largura global para várias proporções.
+  const set=(k,v,d)=>{if(p[k]!==v){p[k]=v;mud.push(d);}};
+  const loc={roda:'rodas',rodas:'rodas',perna:'pernas',pernas:'pernas',esteira:'esteira',esteiras:'esteira',base:'base'};
+  const acess={orelha:'orelhas',orelhas:'orelhas',antena:'antena',antenas:'antena',fone:'fones',fones:'fones'};
+  const formas={quadrada:'caixa',quadrado:'caixa',caixa:'caixa',redonda:'redonda',redondo:'redonda',ovo:'ovo'};
+  const partes=t.split(/[,;.!?\n]+|\s+e\s+|\s+(?=(?:sem|nao)\s+)/).filter(Boolean);
+  for(let c of partes){
+    c=c.trim().replace(/^(?:eu\s+)?(?:quero|coloque|adicione|ponha|deixe|faca)\s+/,'').trim();
+    if(!c)continue;
+    let m;
+    if((m=/^(?:sem|nao(?: quero| use| coloque| tenha)?|remova|retire)\s+(?:as?\s+|os?\s+)?(rodas?|pernas?|esteiras?|base|bracos?|orelhas?|antenas?|fones?|corpo)$/.exec(c))){
+      const k=m[1];
+      if(Object.hasOwn(loc,k)){if(p.locomocao===loc[k])set('locomocao','fixo','sem '+k+' (fixo)');}
+      else if(Object.hasOwn(acess,k)){if(p.orelhas===acess[k])set('orelhas','nenhuma','sem '+k);}
+      else if(/^braco/.test(k))set('bracos',false,'sem braços');
+      else if(k==='corpo')set('corpo','nenhum','só cabeça');
+      continue;
+    }
+    if((m=/^cabeca\s+(?:nao|sem)\s+(redonda|quadrada|ovo)$/.exec(c))){
+      // Negação não escolhe automaticamente uma forma alternativa.
+      continue;
+    }
+    if(/^(?:nao|sem|remova|retire)\b/.test(c))continue;
+    if((m=/^(?:com\s+)?(rodas?|pernas?|esteiras?|base)(?: giratoria)?$/.exec(c))){set('locomocao',loc[m[1]],loc[m[1]]);continue;}
+    if(/^(?:parado|fixo|sem locomocao)$/.test(c)){set('locomocao','fixo','parado');continue;}
+    if(/^(?:com\s+)?bracos?$/.test(c)){set('bracos',true,'com braços');continue;}
+    if((m=/^(?:com\s+)?(orelhas?|antenas?|fones?)(?: de ouvido)?$/.exec(c))){set('orelhas',acess[m[1]],acess[m[1]]);continue;}
+    if((m=/^cabeca\s+(quadrada|quadrado|caixa|redonda|redondo|ovo)$/.exec(c))){set('cabeca',formas[m[1]],'cabeça '+m[1]);continue;}
+    if(/^(?:tela grande|televisao)$/.test(c)){set('cabeca','tv','tela grande');continue;}
+    if((m=/^(?:(cabeca|tudo|ele|robo)\s+)?(maior|menor)$/.exec(c))){
+      const fator=m[2]==='maior'?1.2:1/1.2;
+      const dim=(v,padrao)=>Math.max(20,Math.min(300,(Number.isFinite(+v)&&+v>0?+v:padrao)*fator));
+      set('largura',dim(p.largura,70),'escala de largura '+m[2]);
+      set('alturaCabeca',dim(p.alturaCabeca,60),'altura da cabeça '+m[2]);
+      continue;
+    }
+    if(/^(?:so cabeca|sem corpo)$/.test(c)){set('corpo','nenhum','só cabeça');continue;}
+    if((m=/^corpo (grande|pequeno)$/.exec(c))){set('corpo',m[1],'corpo '+m[1]);continue;}
+    const cores=Object.entries(NOMES_COR).sort((a,b)=>b[0].length-a[0].length);
+    for(const [nome,hex] of cores){
+      const palavra=nome.replace('-','[- ]?');
+      if(new RegExp('^(?:(?:cor|detalhes?|segunda cor|luz)\\s+(?:de\\s+)?)?'+palavra+'$').test(c)){
+        set(/^(?:detalhe|segunda|luz)/.test(c)?'cor2':'cor',hex,'cor '+nome);break;
+      }
+    }
+  }
   return mud;
 }
 
@@ -194,8 +231,17 @@ export function validarVisorIA(visor, decodificar = atob) {
   const posicoes = ler(visor.posicoes, Float32Array, 32000000);
   const indices = ler(visor.indices, Uint32Array, 48000000);
   if (posicoes.length < 9 || posicoes.length % 3 || indices.length < 3 || indices.length % 3) throw Error('Malha incompleta');
-  for (const v of posicoes) if (!Number.isFinite(v)) throw Error('Coordenada inválida');
+  // Limite de segurança do visor em mm; não certifica escala de fabricação.
+  for (const v of posicoes) if (!Number.isFinite(v) || Math.abs(v)>1e6) throw Error('Coordenada inválida ou excessiva');
   for (const i of indices) if (i >= posicoes.length / 3) throw Error('Índice fora da malha');
+  for(let i=0;i<indices.length;i+=3){
+    const a=indices[i],b=indices[i+1],c=indices[i+2];
+    if(a===b||a===c||b===c)throw Error('Triângulo com índices repetidos');
+    const ax=posicoes[3*b]-posicoes[3*a],ay=posicoes[3*b+1]-posicoes[3*a+1],az=posicoes[3*b+2]-posicoes[3*a+2];
+    const bx=posicoes[3*c]-posicoes[3*a],by=posicoes[3*c+1]-posicoes[3*a+1],bz=posicoes[3*c+2]-posicoes[3*a+2];
+    const nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;
+    if(nx===0&&ny===0&&nz===0)throw Error('Triângulo de área zero');
+  }
   const cores = visor.cores == null ? null : ler(visor.cores, Uint8Array, 8000000);
   if (cores && cores.length !== posicoes.length) throw Error('Cores incompatíveis com os vértices');
   return { posicoes, indices, cores };
