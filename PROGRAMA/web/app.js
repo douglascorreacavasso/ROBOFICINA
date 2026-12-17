@@ -13,6 +13,7 @@ import { listarFichas, lerFicha, conferirFicha, aplicarFicha, nosDaGraduacao } f
 import { pendentes } from '/nucleo/pecas.js';
 import { CIRCUITOS, svgCircuito, textoCircuito, auditarCircuito } from './circuitos.js';
 import { Oficinas } from './oficinas.js';
+import { guardarAtor, lerAtor, importarEstados, gravadorSerial } from './estado_robos.js';
 import { AgenteBMO, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
 // Confere estrutura e números do STL ASCII antes de gravar; não certifica topologia.
 function conferirSTLAscii(stl, esperado) {
@@ -73,7 +74,7 @@ $('#cena').prepend(M.renderer.domElement);
 $('#stMotor').textContent = placa.software ? `3D: processador (modo leve) — ${placa.nome}` : `3D: placa de vídeo — ${String(placa.nome).replace(/ANGLE \(|\)$/g, '').slice(0, 60)}`;
 
 const aprendiz = new Aprendiz('roboficina');
-let ator = null, ator2 = null, estadoSalvo = {}, ultimaAcaoEp = null, modoVista = 'montado', fatorExplode = 1, abaAtual = 'capacidades';
+let ator = null, ator2 = null, estadoSalvo = Object.create(null), ultimaAcaoEp = null, modoVista = 'montado', fatorExplode = 1, abaAtual = 'capacidades';
 // as 3 oficinas (Montagem, Programação, Bancada com Arduino simulado e física): oficinas.js
 const oficinas = new Oficinas({ M, api, log: (m) => log(m), aprendiz, registrar: (ctx, acao, txt) => { try { ultimaAcaoEp = { ator, ep: aprendiz.episodio(ctx, acao, txt, 'uso_programa') }; } catch (e) { /* grafo fora do ar */ } }, obterAtor: () => ator });
 const extras = { bola: null, casa: null, bolo: null, luminaria: criarLuminaria(), estrela: null, luzLigada: false };
@@ -97,7 +98,8 @@ function montarAtor(id, opcoes = {}) {
   a.aoFalar = (at, texto) => balao(at, texto);
   a.aoBorda = at => executar(at, 'borda', { semEpisodio: true });
   M.cena.add(R.grupo);
-  const salvo = estadoSalvo[id];
+  a.lugarPersistente = opcoes.lugarPersistente || 'principal';
+  const salvo = lerAtor(estadoSalvo,R.id,a.lugarPersistente);
   if (salvo) { a.emocao.importar(salvo.emocao); a.conversa.importar(salvo.conversa); Object.assign(a.estado, salvo.estado || {}); a.estado.dormindo = false; }
   a.voz.ligada = vozLigada;
   return a;
@@ -386,8 +388,8 @@ window.addEventListener('keydown', e => {
 
 // ------------------------------------------------------------ segundo robô (mesa com vários)
 function colocarSegundo(id) {
-  if (ator2) removerAtor(ator2);
-  ator2 = montarAtor(id, { x: ator.pos.x + 170, z: ator.pos.y, ang: -Math.PI / 2 });
+  if (ator2) { guardarEstadoAtor(ator2); removerAtor(ator2); }
+  ator2 = montarAtor(id, { x: ator.pos.x + 170, z: ator.pos.y, ang: -Math.PI / 2, lugarPersistente: 'secundario' });
   ator.ang = Math.PI / 2; aplicarVista();
   ator2.R.pecas.forEach(p => p.visible = true);
   log(`segundo robô na mesa: ${ator2.R.nome}`);
@@ -745,13 +747,24 @@ function notaUltima(n) {
 $('#bGostei').onclick = () => notaUltima(1); $('#bNaoGostei').onclick = () => notaUltima(0);
 
 // ------------------------------------------------------------ guardar estado
-function guardarEstadoAtor(a) { estadoSalvo[a.R.id] = { emocao: a.emocao.exportar(), conversa: a.conversa.exportar(), estado: a.estado }; }
+let cargaEstadoOK = false;
+const statusEstado = msg => { const el = $('#stEstado'); if (el) el.textContent = msg; };
+function guardarEstadoAtor(a) { try { guardarAtor(estadoSalvo,a); } catch (e) { statusEstado('estado: erro ao capturar'); log('erro de estado: '+e.message); } }
+const gravarEstadoSerial = gravadorSerial(async estado => {
+  const r = await api('/api/estado/gravar', { slot:'estado', estado });
+  if (r?.erro || r?.ok === false) throw Error(r.erro || 'gravação recusada');
+});
 async function guardarTudo() {
+  if (!cargaEstadoOK) return;
   for (const a of [ator, ator2]) if (a) guardarEstadoAtor(a);
-  try { await api('/api/estado/gravar', { slot: 'estado', estado: { versao: 1, robos: estadoSalvo, ultimo: ator?.R.id, quando: new Date().toISOString() } }); } catch (e) {}
+  try {
+    statusEstado('estado: salvando…');
+    await gravarEstadoSerial({versao:1,robos:estadoSalvo,ultimo:ator?.R.id,quando:new Date().toISOString()});
+    statusEstado('estado: salvo');
+  } catch (e) { statusEstado('estado: falha ao salvar'); log('erro ao salvar estado: '+e.message); }
 }
-setInterval(guardarTudo, 15000);
-window.addEventListener('beforeunload', guardarTudo);
+setInterval(guardarTudo,15000);
+window.addEventListener('beforeunload',guardarTudo);
 
 // ------------------------------------------------------------ laço principal
 let ultimo = performance.now(), quadros = 0, tFps = performance.now();
@@ -807,7 +820,7 @@ tela3d.addEventListener('click', ev => {
 
 // ------------------------------------------------------------ início
 (async function iniciar() {
-  try { const r = await api('/api/estado/ler', { slot: 'estado' }); if (r.estado && r.estado.robos) estadoSalvo = r.estado.robos; if (!PARAM.get('robo') && r.estado?.ultimo) PARAM.set('robo', r.estado.ultimo); } catch (e) {}
+  try { const r = await api('/api/estado/ler', { slot: 'estado' }); if (!r || r.erro || r.ok === false) throw Error(r?.erro || 'leitura recusada'); estadoSalvo = importarEstados(r.estado?.robos); if (!PARAM.get('robo') && CATALOGO.some(c => c.id === r.estado?.ultimo)) PARAM.set('robo', r.estado.ultimo); cargaEstadoOK = true; statusEstado('estado: carregado'); } catch (e) { statusEstado('estado: leitura falhou; gravação bloqueada'); log('erro ao ler estado: '+e.message); }
   const ok = await aprendiz.carregar();
   $('#pillAprende').textContent = ok ? 'aprendizado: grafo ligado' : 'aprendizado: só na memória';
   $('#stGep').textContent = ok ? 'grafo: E:\\NERAEL_GEP\\roboficina.gep.sqlite' : 'grafo: fora do ar';
