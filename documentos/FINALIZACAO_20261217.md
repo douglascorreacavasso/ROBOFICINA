@@ -57,3 +57,13 @@ Perfil WebView rastreado no repositório público contém nomes de bancos de log
 | 12 P0 | Distribuição | instalador único, atualização/rollback, CI e relatório final |
 ## 12. Evidências e limitações
 Resultados históricos: 69 testes agente, 100.000 cenários BMO, 20.000 mesa adversarial, 20.000 simulação numérica, 600 contornos, 24 clonagem e 6 Arduino; não somar como independentes. Sem nova execução integral de Windows/WebGL, firmware físico, impressão, voz real ou hardware nesta auditoria. Rodadas futuras devem registrar versões, semente, antes/depois, falhas, regressão, logs e imagens reais; aprovação de software distinta de fabricação. Referências: ESTADO.md, DESENHO.md, documentos/PROJETO.md, documentos/IMPORTACAO.md e documentos/homologacao/ no repositório oficial.
+
+## 13. Progresso efetivo — segunda rodada de 17/12/2026
+| Frente | Resultado verificado | Commit |
+|---|---|---|
+| Circuitos | 3/11 antes; 11/11 depois; catálogo com 15 entradas sem conflito de sinal detectado no escopo estático | 5b5da405 |
+| Criador e visor 3D | 9/20 antes; 20/20 depois; regressão lógica de 20.000 casos, zero falhas | 73a13557 |
+| Persistência | 8/8 testes isolados; slots principal/secundário separados, cópias e gravação serial | 8a3748e6 |
+| Preflight | 4/4 testes Python com arquivos de presença; caminho configurável e diagnóstico | 49f5e248 |
+
+Relatórios em documentos/homologacao: circuitos_20261217.md, criador_20261217.md, estado_robos_20261217.md, preflight_20261217.md. O núcleo real continua ausente do GitHub e não foi recuperado nos repositórios S3D e Studio-XODO. Para prosseguir à execução integral é indispensável o núcleo original autorizado, incluindo seus módulos, dependências, licenças e backend. O preflight não substitui o núcleo, nem certifica sua versão. A reparação CAD do BMO, testes WebView, eletrônica e firmware integrados, impressão, hardware, dados WebView já versionados, licenças, instalador, atualização e rollback continuam pendentes. A persistência por slots não equivale a identidade global. Não há release final.
