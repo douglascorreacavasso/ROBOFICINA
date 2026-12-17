@@ -43,7 +43,7 @@ export const CIRCUITOS = {
     { peca: 'Hub/extensão → 2 portas USB da frente', bus: 'usb', fios: [['USB3 porta 1', 'hub']] },
     { peca: 'Feather 32u4 na placa de botões (teclado USB; pinos sugeridos)', bus: 'usb', fios: [['USB3 porta 2', 'micro-USB do Feather']], saidas: [['D5', 'cima'], ['D6', 'baixo'], ['D9', 'esquerda'], ['D10', 'direita'], ['D11', 'triângulo azul'], ['D12', 'verde'], ['D13', 'vermelho (gravar voz / Enter)']] },
     { peca: 'Pimoroni NVMe Base Duo (SSD + acelerador)', bus: 'usb', fios: [['PCIe FPC', 'cabo PCIe']] },
-    { peca: 'Geekworm X1203 (UPS 5 V)', bus: 'pot', fios: [['pogo pins 5V/GND', 'alimenta o Pi'], ['GPIO2 (SDA)', 'SDA — nível da bateria (I2C 0x36)'], ['GPIO3 (SCL)', 'SCL — nível da bateria']] },
+    { peca: 'Geekworm X1203 (UPS 5 V)', bus: 'pot', i2c: true, end: '0x36', fios: [['pogo pins 5V/GND', 'alimenta o Pi'], ['GPIO2 (SDA)', 'SDA — nível da bateria (I2C 0x36)'], ['GPIO3 (SCL)', 'SCL — nível da bateria']] },
     { peca: 'Servos dos braços e pernas (versão do doug) via PCA9685', bus: 'i2c', fios: [['GPIO2 (SDA)', 'SDA'], ['GPIO3 (SCL)', 'SCL']], end: '0x40', saidas: [['CH0', 'ombro E'], ['CH1', 'ombro D'], ['CH2', 'quadril E (MG996R)'], ['CH3', 'quadril D (MG996R)']] }],
     logica: [['aquecer', 'carrega os modelos na memória (warmup)'], ['esperando', 'Open Wake Word ouve "Ei, BMO" ou botão vermelho'], ['ouvindo', 'grava e transcreve (Whisper)'], ['pensando', 'modelo decide: responder ou usar ferramenta (foto/pesquisa); frases de espera'], ['falando', 'voz Piper (BMO afinado) + rosto falando'], ['erro', 'rosto de erro + som de erro']] },
   bmo_brux: { mcu: 'Placa de notebook Intel i7-1280P + Iris Xe, 32 GB DDR4 (projeto do Brux)', blocos: [
@@ -71,19 +71,58 @@ export const CIRCUITOS = {
 CIRCUITOS.emo_original = CIRCUITOS.emo; CIRCUITOS.eilik_dq = CIRCUITOS.eilik;
 
 // conferência: nenhum pino do MCU usado por duas peças (só o barramento I2C e as linhas SPI comuns podem ser divididos)
-export function conferirPinos(id) {
-  const C = Object.hasOwn(CIRCUITOS, id) ? CIRCUITOS[id] : undefined; if (!C) return [];
-  const uso = {}, prob = [];
-  for (const b of C.blocos) for (const [p, a] of b.fios) {
-    const m = /^GPIO(\d+)/.exec(p); if (!m) continue;
-    const comp = b.bus === 'i2c' || /SDA|SCL|I2C/.test(a) || (id === 'pophie' && b.bus === 'spi' && !/CS/.test(a));
-    const k = m[1]; if (uso[k] && !(uso[k].comp && comp)) prob.push(`GPIO${k}: ${uso[k].peca} × ${b.peca}`);
-    uso[k] = uso[k] || { peca: b.peca, comp };
+// Auditoria estática de sinais declarados; não é homologação elétrica.
+export function auditarCircuito(id) {
+  const C=Object.hasOwn(CIRCUITOS,id)?CIRCUITOS[id]:null;
+  if(!C)return {estado:'ausente',erros:[],avisos:[]};
+  const erros=[],avisos=[],uso=new Map(),enderecos=new Map();
+  const s3=/ESP32-S3/.test(C.mcu),c3=/ESP32-C3/.test(C.mcu);
+  const sinal=(b,a)=>{
+    const n=a.trim().toUpperCase();
+    const m=/^(SDA|SCL)(?:\s|$|[(:—-])/.exec(n);
+    if(m&&(b.bus==='i2c'||b.end||b.i2c===true))return 'i2c:'+m[1];
+    if(b.bus==='spi'){
+      if(/^(SCL|SCK|CLK|SCLK)(?:\s|$|\()/.test(n))return 'spi:SCK';
+      if(/^(SDA|MOSI|DIN)(?:\s|$|\()/.test(n))return 'spi:MOSI';
+      if(/^(MISO|SDO)(?:\s|$|\()/.test(n))return 'spi:MISO';
+    }
+    return null;
+  };
+  for(const b of C.blocos){
+    const par={};
+    for(const [p,a] of b.fios){
+      const m=/(?:^|\()GPIO(\d+)(?=$|[\s)])/i.exec(p);
+      if(!m)continue;
+      const k=Number(m[1]),papel=sinal(b,a),anterior=uso.get(k)||[];
+      if(s3&&(k>48||(k>=22&&k<=25)))erros.push('GPIO'+k+' não existe no S3');
+      if(c3&&k>21)erros.push('GPIO'+k+' não existe no C3');
+      if(s3&&!/XIAO/.test(C.mcu)&&((k>=26&&k<=37)||k===19||k===20))erros.push('GPIO'+k+' reservado (memória/USB)');
+      for(const x of anterior)if(!papel||x.papel!==papel)erros.push('GPIO'+k+': '+x.peca+' × '+b.peca+' (sinais incompatíveis)');
+      anterior.push({peca:b.peca,papel});uso.set(k,anterior);
+      if(papel?.startsWith('i2c:')){
+        if(Object.hasOwn(par,papel)&&par[papel]!==k)erros.push(b.peca+': sinal '+papel+' ligado a múltiplos pinos');
+        par[papel]=k;
+      }
+    }
+    if(b.end!=null){
+      const m=/^0x([0-9a-f]{1,2})(?:\s*→\s*0x([0-9a-f]{1,2}))?$/i.exec(String(b.end).trim());
+      if(!m){avisos.push(b.peca+': endereço I2C não interpretado');continue;}
+      const endereco=parseInt(m[2]||m[1],16);
+      if(endereco<8||endereco>119)erros.push(b.peca+': endereço I2C reservado ou inválido');
+      if(m[2])avisos.push(b.peca+': confirmar configuração física do endereço alternativo '+b.end);
+      if(!Object.hasOwn(par,'i2c:SDA')||!Object.hasOwn(par,'i2c:SCL')){
+        avisos.push(b.peca+': barramento I2C incompleto para conferência');continue;
+      }
+      const chave=[par['i2c:SDA'],par['i2c:SCL'],endereco].join('/');
+      if(enderecos.has(chave))erros.push('Endereço I2C 0x'+endereco.toString(16)+' duplicado: '+enderecos.get(chave)+' × '+b.peca);
+      else enderecos.set(chave,b.peca);
+    }
   }
-  if (/ESP32-S3/.test(C.mcu) && !/XIAO/.test(C.mcu)) for (const k of Object.keys(uso)) if ((+k >= 26 && +k <= 37) || +k === 19 || +k === 20) prob.push(`GPIO${k} reservado (memória/USB)`);
-  if (/ESP32-C3/.test(C.mcu)) for (const k of Object.keys(uso)) if (+k > 21) prob.push(`GPIO${k} não existe no C3`);
-  return prob;
+  avisos.push('Conferência estática parcial: validar placa, alimentação, corrente, níveis lógicos e firmware antes de ligar.');
+  return {estado:erros.length?'conflito':'sem_conflito_detectado',erros:[...new Set(erros)],avisos:[...new Set(avisos)]};
 }
+// API legada; ausência é explícita em auditarCircuito.
+export function conferirPinos(id){return auditarCircuito(id).erros;}
 
 // desenha o esquema: MCU à esquerda, peças à direita, um fio colorido por ligação
 export function svgCircuito(id) {

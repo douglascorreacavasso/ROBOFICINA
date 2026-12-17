@@ -11,7 +11,7 @@ import { PERSONALIDADES } from '/nucleo/emocao.js';
 import { Criador } from './criador.js';
 import { listarFichas, lerFicha, conferirFicha, aplicarFicha, nosDaGraduacao } from './ponte_xodo.js';
 import { pendentes } from '/nucleo/pecas.js';
-import { CIRCUITOS, svgCircuito, textoCircuito, conferirPinos } from './circuitos.js';
+import { CIRCUITOS, svgCircuito, textoCircuito, auditarCircuito } from './circuitos.js';
 import { Oficinas } from './oficinas.js';
 import { AgenteBMO, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
 // Confere estrutura e números do STL ASCII antes de gravar; não certifica topologia.
@@ -637,7 +637,7 @@ function renderPainel() {
     p.innerHTML = C ? `<h3>Circuito pino a pino — ${esc(R.nome)}</h3>
       <div class="dica">Cada cor é um tipo de ligação: laranja SPI (tela), azul I2C, roxo I2S (som), verde câmera, vermelho PWM/motor, amarelo DSI/CSI, ciano USB.</div>
       ${svgCircuito(R.id)}
-      ${(() => { const pr = conferirPinos(R.id); return pr.length ? `<div class="aviso">Conferência de pinos: ${pr.map(esc).join('; ')}</div>` : '<div class="dica">Conferência automática: nenhum pino da placa usado por duas peças (o I2C é dividido de propósito, cada peça com seu endereço).</div>'; })()}
+      ${(() => { const r = auditarCircuito(R.id); return `<div class="${r.erros.length ? 'aviso' : 'dica'}">${r.estado === 'ausente' ? 'Circuito não cadastrado.' : r.erros.length ? 'Conflitos: ' + r.erros.map(esc).join('; ') : 'Nenhum conflito de sinal detectado no escopo estático.'} ${r.avisos.map(esc).join(' · ')}</div>`; })()}
       <h3>Ligações e lógica (texto)</h3><pre class="texto" style="white-space:pre-wrap;font-size:12.5px">${esc(textoCircuito(R.id))}</pre>
       <div class="linha"><button class="btn s" id="bCircAmp">Ampliar esquema</button><button class="btn s" id="bCircMd">Salvar no manual</button></div><div class="log" id="logCirc"></div>`
       : `<h3>Circuito</h3><div class="dica">Este robô foi criado aqui; o circuito sai da lista de peças dele (aba Peças).</div>`;
