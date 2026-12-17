@@ -350,3 +350,22 @@ Escopo: metadados Git do perfil WebView; nenhum conteúdo de cookies, bancos de 
 
 ## Limites e próximos passos
 Auditoria por conteúdo deve ocorrer em clone isolado autorizado com ferramenta de detecção de segredos em todo o histórico, saída redigida, sem publicar valores. Também revisar forks e caches. Nenhuma reescrita será realizada sem aprovação específica do proprietário. Se for aprovada, recalcular alcance com HEAD e refs atuais; preservar backup privado, coordenar colaboradores e revogar segredos.
+
+## Complemento — revisão de conteúdo
+Foi publicado scripts/auditar_segredos_historico.py, somente leitura: busca assinaturas em blobs de texto únicos dos refs locais, relata apenas caminho representativo, blob, detector e linha. Testado com repositório temporário sintético: detectou token fictício removido no commit seguinte, ignorou binário e arquivo acima do limite, sem revelar o valor (3 assertions). A execução sobre o histórico real não foi possível: git ls-remote no ambiente local falhou por resolução DNS de github.com. Não lê bancos WebView, arquivos compactados, blobs acima do limite nem garante detecção de todos os formatos; falsos positivos/negativos são possíveis. Executar em clone privado: `python scripts/auditar_segredos_historico.py . > ../roboficina-auditoria-privada.json`. Não versionar a saída.
+
+Descendentes do commit de retirada (inclusive ele) até a base deste complemento, também teriam hashes alterados em eventual reescrita:
+- `4fdda2b084119cda4a092cfa7a15c2cc20098824`
+- `65e69304ebc957d888477e0864de03af805fa4a9`
+- `d0fe82efde84ad7eaf52ebf8a0ae0a82a6485f64`
+- `a40abcdc46e37fc98ff3e7ada2d05e19233075ff`
+- `0987c52a9e9b8dd8701224e256423645496c70aa`
+- `2bd579377b859d3a3af7b452584121cd31e46700`
+- `c6d3b1f837f570ef54c6712e211369f015d73bb1`
+- `2c5fd50ad8de33ca3bf956c3bbac71d61539cef7`
+- `0b9302c76220107003b1974ed2b6262dc7b2a5f5`
+- `c614603bfb736e9d639dd6bd6ddc142d7912362c`
+- `19041e64221453b72f2821fbd0bc80c51615fa28`
+- `378ea3447d1d7fa61a775b6926cb2f092466ac1e`
+- `d50a4952bd3a4ffade6722e09652fa18485ab825`
+Os commits que publicam este complemento e a documentação final, e quaisquer descendentes futuros, também mudariam. Recalcular antes de qualquer ação. Nenhuma autorização solicitada para reescrever agora.
