@@ -1,0 +1,352 @@
+# Relatório de segurança — ROBOFICINA V5, rodada 1/5
+
+Escopo: metadados Git do perfil WebView; nenhum conteúdo de cookies, bancos de login, credenciais ou sessões foi lido ou reproduzido. Não é varredura integral de segredos. Não houve force-push, filter-repo, exclusão de branches ou reescrita. A retirada do índice (equivalente a git rm --cached no Git remoto) foi publicada em d50a4952bd3a4ffade6722e09652fa18485ab825, preservando 3.486 blobs fora do escopo e a regra /PROGRAMA/DADOS/webview/ no .gitignore. O clone local do usuário não foi tocado; fazer backup privado do perfil antes de atualizar um clone que ainda rastreia esses arquivos.
+
+## Histórico
+- Inclusão: eeed37962c5fad7dbd72b283f7e41e45044195d1 (13/12/2026).
+- Pai anterior sem perfil: 3364af059978223cd19c3c9d565d31fa660c53b8.
+- Retirada: d50a4952bd3a4ffade6722e09652fa18485ab825.
+- 1 branch observado (main), nenhum ref de tag retornado; não inclui forks, caches, clones ou refs privados.
+- Consulta de commits por caminho retornou inclusão e retirada. Cadeia linear de 121 commits entre a inclusão e o último commit pré-retirada; 211 blobs idênticos nos dois extremos. 15631147 bytes no perfil.
+- Uma eventual reescrita mudaria os hashes dos 121 commits que continham o perfil, e também dos descendentes posteriores (inclusive retirada e novas rodadas). Lista abaixo é o recorte anterior à retirada, não autorização ou comando de reescrita.
+- Categorias potencialmente sensíveis: Cookies, Login Data, History, Local Storage, Session Storage, preferências, dados de autofill. Presença por nomes não comprova credenciais utilizáveis. Revisar e revogar sessões/rotacionar credenciais potencialmente expostas; não aguardar limpeza histórica.
+- Busca heurística de nomes de outros segredos na árvore pré-retirada: 0 correspondências. Não prova ausência de segredos em código, arquivos compactados, blobs binários ou histórico anterior.
+
+## Lista exata dos arquivos retirados (caminho e blob)
+- `PROGRAMA/DADOS/webview/EBWebView/BrowserMetrics/BrowserMetrics-6AFBBA9A-BB38.pma` — `e606ba25a816a0627e74ec1647e30cbec3cd7271`
+- `PROGRAMA/DADOS/webview/EBWebView/Crashpad/metadata` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Crashpad/settings.dat` — `7566684aa4b7bb2974513df659f281cd67048e03`
+- `PROGRAMA/DADOS/webview/EBWebView/Crashpad/throttle_store.dat` — `9639e1b009557078e91c7a7a1f0c07a4082496ef`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/AutofillAiModelCache/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/AutofillAiModelCache/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/AutofillAiModelCache/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/AutofillStrikeDatabase/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/AutofillStrikeDatabase/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/AutofillStrikeDatabase/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/BookmarkMergedSurfaceOrdering` — `2c63c0851048d8f7bff41ecf0f8cee05f52fd120`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/BudgetDatabase/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/BudgetDatabase/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/BudgetDatabase/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Cache/Cache_Data/data_0` — `4fe7a2e8dec0ae4dc68c6bba2276f9b3b7193b46`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Cache/Cache_Data/data_1` — `a8b93d732bfe3f3a138244cfe75d6b7a48b70292`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Cache/Cache_Data/data_2` — `c7e2eb9adcfb2d3313ec85f5c28cedda950a3f9b`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Cache/Cache_Data/data_3` — `5eec97358cf550862fd343fc9a73c159d4c0ab10`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Cache/Cache_Data/index` — `829425394e42026403cb0caa04040792dc5ea8ba`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Cache/No_Vary_Search/journal.baj` — `54fe66eb5b1e10ab864415337fc572163e66724e`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Cache/No_Vary_Search/snapshot.baf` — `8912405f361089375a773ff93370d55411ac14de`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/ClientCertificates/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/ClientCertificates/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/ClientCertificates/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/00a7f0c566f9db2e_0` — `b1b88774d1714759eee85db54fd7af888ee8f28d`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/112292c3e70c1aa4_0` — `6a84dc3ad30af437b8aa2b5230d1355b19d514f2`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/12eff7cd51d8eff7_0` — `31391ccd9f41b61a2c215a6dcb1e33a0fd605551`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/4351b716687e1b8d_0` — `c16192241c98243ea123df4162197231d5b0d379`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/54d69ffd9c44c513_0` — `cf85dcb46a0842d965391c37344cf3302e2a14f6`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/5b975ac4ca8405eb_0` — `b5da99256363b4f5a3c0c867f1dad6eba56fc594`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/68a7601cb3883f6e_0` — `715ebe7b6288eeebeac9a3b6ce0371ea80c542ec`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/9f75197ba6d14d66_0` — `c519879c09ab9a40443932099e7747aa7e3d8183`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/b73142db9e494cf0_0` — `22bd833f34e75453d1dbce37581fe8c47689e56d`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/ce26e9d39b177ddd_0` — `e2e06d1455730d32957fe767d264f0a16ac38d52`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/cf49bb0df4ae9e60_0` — `d72a38ae9f6c35884cd36cc0fe1c9819941dc3ac`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/e27f270b7756ce42_0` — `f440962b60cf15b9a3b5841c9600cd1c2be17a11`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/e54293b495101371_0` — `805cdd2fc6c749e9d821341d13b424ca5b4138b1`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/ea86bbc64b290cc0_0` — `88140d287419124f19ea4af7dc2a8308d6adc798`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/f0ca4b68037c216d_0` — `722da2cf20ada9dcd64501657fce875bf3818410`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/fb4f52a940d5f817_0` — `44cf1dfaa18fafe4148907c4bf7f0e715a17c63a`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/index` — `79bd403ac665228853dd8fa54b8f4427af1721c0`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/js/index-dir/the-real-index` — `decf2ed11a759afa55c26cdcfd8a18f8d8568c02`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/wasm/index` — `79bd403ac665228853dd8fa54b8f4427af1721c0`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Code Cache/wasm/index-dir/the-real-index` — `a31f28750aaf0c852e65ed2a22d2325015aa98f2`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DIPS` — `f3781a5d641fa6c8c2d5ffb1d60e09596e4691e3`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DIPS-wal` — `20421c2acbdfed7e05a0fa893a5deff63d2b7d93`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnGraphiteCache/data_0` — `d76fb77e93ac8a536b5dbade616d63abd00626c5`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnGraphiteCache/data_1` — `555d0c594aec6c3ff08cbbc1c9f1f443a7184a9b`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnGraphiteCache/data_2` — `c7e2eb9adcfb2d3313ec85f5c28cedda950a3f9b`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnGraphiteCache/data_3` — `5eec97358cf550862fd343fc9a73c159d4c0ab10`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnGraphiteCache/index` — `b4d04f2a79161903e116b158f0383ef0b3955eec`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnWebGPUCache/data_0` — `d76fb77e93ac8a536b5dbade616d63abd00626c5`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnWebGPUCache/data_1` — `c33859af6b69b26817275a1532139d6f887420aa`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnWebGPUCache/data_2` — `c7e2eb9adcfb2d3313ec85f5c28cedda950a3f9b`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnWebGPUCache/data_3` — `5eec97358cf550862fd343fc9a73c159d4c0ab10`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/DawnWebGPUCache/index` — `420c43d645efb7f0a448226c99497cd243292e2b`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/EdgeSessions/SessionRestoreLog` — `f20f8a87df10aedc3fb22f96885b9155c94b2d3c`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Rules/000003.log` — `4acb4c8d5c47996e9884098a6890c39122102268`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Rules/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Rules/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Rules/LOG` — `4326a8ba79de5e55cfe45bed9ceccdb709eb5e29`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Rules/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Scripts/000003.log` — `4acb4c8d5c47996e9884098a6890c39122102268`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Scripts/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Scripts/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Scripts/LOG` — `cbc88dee204309526d192754830c64dee288ad57`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension Scripts/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension State/000003.log` — `b248f536d50cd60354f13016aec845359b4f986d`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension State/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension State/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension State/LOG` — `cadfe7c6ee99434129dfb3f3a1e554240cb6d6aa`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension State/LOG.old` — `76eedfddaa132d19e17b8019a6ec15ac243bf614`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Extension State/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/ExtensionActivityEdge` — `f073c79f54d0b042fdc6fc08dc90c3f18703e7a8`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/ExtensionActivityEdge-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Favicons` — `56e14d600389e4756be4ef6cb988f8136191e2dc`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Favicons-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Feature Engagement Tracker/EventDB/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Feature Engagement Tracker/EventDB/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Feature Engagement Tracker/EventDB/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/GPUCache/data_0` — `128d37175f71c20eccce4a1d1b321bc9738e93a1`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/GPUCache/data_1` — `b5b09bddab0094d4ba87ab0d1e6aa192d757e173`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/GPUCache/data_2` — `5cbf1172392a8c529ffe5e74a0e18fa60a9411f7`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/GPUCache/data_3` — `5100242b40e4be4e22f00facc8498c36195c73b7`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/GPUCache/f_000001` — `6d05de11843ab4dd6f898fc57ef5bdbde2f984ab`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/GPUCache/index` — `280ac2c503178e05e1830b20a88f688522cfbcbd`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/History` — `3ac79d43b79deb92929a7d2fb0f2d8403f07ecdb`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/History-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Local Storage/leveldb/000003.log` — `988af4977dd715e21e5842a55da64d286b7c1c5c`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Local Storage/leveldb/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Local Storage/leveldb/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Local Storage/leveldb/LOG` — `1f5d69d860b2907458a2878f09a247c3140edec0`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Local Storage/leveldb/LOG.old` — `830059324109169ceebf970dd3cd1f8eb86c1897`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Local Storage/leveldb/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Login Data` — `011f39eb058d9d7daca919071fefd52e6fa3fc9f`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Login Data For Account` — `011f39eb058d9d7daca919071fefd52e6fa3fc9f`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Login Data For Account-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Login Data-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network Action Predictor` — `54f4fdc801faa2c649d34960f0892943b3e39328`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network Action Predictor-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Cookies` — `ae50c91ac6bf43a29795e77ac8b32b9d47c99bd7`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Cookies-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Device Bound Sessions` — `fbc96d784a5f3e361b0a09d46d5d30c7ca603ef5`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Device Bound Sessions-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Network Persistent State` — `2590bec5fd2b2b3057e735e81b734f9ca666fb1a`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/NetworkDataMigrated` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Reporting and NEL` — `a24d6edbd90d99f586402275577bd40b784cb1bf`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Reporting and NEL-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/SCT Auditing Pending Reports` — `0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Sdch Dictionaries` — `8bca1008c3a8ab066cf59681e33f626ad83b86d6`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Trust Tokens` — `8d527ef9da45ba2c2d983219145c81ee19d5c422`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Network/Trust Tokens-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/PersistentOriginTrials/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/PersistentOriginTrials/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/PersistentOriginTrials/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Preferences` — `8ba742db39b6cf1346999ebe631574b1e312d33d`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/README` — `4a3440270673d4519b73ee4385d02ae5a3d6f403`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Secure Preferences` — `f3517449a41454480a2cc9557d47e5539bfbaf4a`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/ServerCertificate` — `86cb163ee2adf13a1b5e20e7f9644e093eda7a70`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/ServerCertificate-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Session Storage/000003.log` — `59560f5f22c8659a2b5fa85319a8053751b23e43`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Session Storage/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Session Storage/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Session Storage/LOG` — `f464831c872cd35fa05171b6a2336a97520e532c`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Session Storage/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Shared Dictionary/cache/index` — `79bd403ac665228853dd8fa54b8f4427af1721c0`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Shared Dictionary/cache/index-dir/the-real-index` — `2ee874314a6d77d07c66ce57fdec6be3b71e6a91`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Shared Dictionary/db` — `85bff9e6fdecc32a6c4c758f73ee5bf411ae69d7`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Shared Dictionary/db-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Site Characteristics Database/000003.log` — `7de069474007ceb09160f89f16d1323cd7061d06`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Site Characteristics Database/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Site Characteristics Database/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Site Characteristics Database/LOG` — `0c1eb00119000a05843536f4a4389d89acb7d7bf`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Site Characteristics Database/LOG.old` — `456b23434b4df87a6eca4198afab5c1a66eb42d2`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Site Characteristics Database/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Sync Data/LevelDB/000003.log` — `fcf31e33e21cb9d3168e95174b1b9e210ff90e84`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Sync Data/LevelDB/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Sync Data/LevelDB/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Sync Data/LevelDB/LOG` — `449d4098d0d4a43729d14aab5531503b810e3725`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Sync Data/LevelDB/LOG.old` — `674ebbf73efc17926591e0d0d58a52b66db855d5`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Sync Data/LevelDB/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Top Sites` — `37c0abd1c7f4605d49b5021e24ba8b27c86f1c3a`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Top Sites-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Vpn Tokens` — `cffda0cc79d016f439580b4ea2518be227e4cc05`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Vpn Tokens-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Web Data` — `d67fedf816641cfcc0181817ff89eb521965c83b`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/Web Data-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/commerce_subscription_db/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/commerce_subscription_db/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/commerce_subscription_db/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/declarative_performance_observer.db` — `8ab056e341f8710293960742ee31589e19aadd0e`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/declarative_performance_observer.db-journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/discount_infos_db/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/discount_infos_db/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/discount_infos_db/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/discounts_db/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/discounts_db/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/discounts_db/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/favorites_diagnostic.log` — `e62676c7a04b8f69db0abe3065af7336dd6c7972`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/optimization_guide_hint_cache_store/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/optimization_guide_hint_cache_store/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/optimization_guide_hint_cache_store/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/parcel_tracking_db/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/parcel_tracking_db/LOG` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/parcel_tracking_db/LOG.old` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/settings_diagnostic.log` — `2b3b7a842dfb9b306f78e7a28acb6f4fd84ebe94`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/000003.log` — `d3aa2e27a5a520e171e67e6d816d9e4a3d8d9213`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/LOG` — `bb3632d992fba0efa5694b6b85fd42ac2f7f403b`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/LOG.old` — `e5ea69d73a3e5bc26640caf0a070868b0cb067b7`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/metadata/000003.log` — `d1ab06afb4061c6bca4a25191c55f792653c7af5`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/metadata/CURRENT` — `7ed683d17118b70e46011ddc3562b455d0a4f866`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/metadata/LOCK` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/metadata/LOG` — `da07082a32eafddf9b5120461350e8a59b0e1182`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/metadata/LOG.old` — `a7049b710d74b3fd843936ae7bba0e8072587a5a`
+- `PROGRAMA/DADOS/webview/EBWebView/Default/shared_proto_db/metadata/MANIFEST-000001` — `18e5cab72c1550d8dc398e3413eea91bee24db77`
+- `PROGRAMA/DADOS/webview/EBWebView/GPUPersistentCache/DawnGraphiteCache/OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM/cache.db` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/GPUPersistentCache/DawnGraphiteCache/OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM/cache.db-wal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/GPUPersistentCache/DawnGraphiteCache/OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM/cache.journal` — `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/data_0` — `e42a10028ba4b966d3299f45df073e9c66fb643e`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/data_1` — `2b1e4faa3224b63b783dceab9ae7ded480feb677`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/data_2` — `c7e2eb9adcfb2d3313ec85f5c28cedda950a3f9b`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/data_3` — `819bc10add9f1ca2f634f0350f7cc6a687ec4c9a`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/f_000001` — `7049b3deda6d527473baea2333497d57dd696257`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/f_000002` — `d78636f8b086f765b75be8ac9b244444f601b690`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/f_000003` — `863e3cda2914c680650446e96d5026c0d7916972`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/f_000004` — `faa6512354faae772a7a5887f37c42b45d53157a`
+- `PROGRAMA/DADOS/webview/EBWebView/GrShaderCache/index` — `35a0afda913a8d2e55b1cd11eeeacd7801ad93e7`
+- `PROGRAMA/DADOS/webview/EBWebView/Last Version` — `13a4ddee3f8e3e1ddba3fc4cccabdf18b7ad9db4`
+- `PROGRAMA/DADOS/webview/EBWebView/Local State` — `56d836bdfaa867975ab65776d65b3773ea8653fb`
+- `PROGRAMA/DADOS/webview/EBWebView/ShaderCache/data_0` — `d76fb77e93ac8a536b5dbade616d63abd00626c5`
+- `PROGRAMA/DADOS/webview/EBWebView/ShaderCache/data_1` — `c9d189153b036134d065c9bb8c1abb59f20ce1b3`
+- `PROGRAMA/DADOS/webview/EBWebView/ShaderCache/data_2` — `c7e2eb9adcfb2d3313ec85f5c28cedda950a3f9b`
+- `PROGRAMA/DADOS/webview/EBWebView/ShaderCache/data_3` — `5eec97358cf550862fd343fc9a73c159d4c0ab10`
+- `PROGRAMA/DADOS/webview/EBWebView/ShaderCache/index` — `ec8dfb1b52d003be85862964e2ebeff3c80a5ef2`
+- `PROGRAMA/DADOS/webview/EBWebView/SmartScreen/RemoteData/edgeSettings` — `a89ca1f47721e4361a9943750aad6d1d90b9fb1c`
+- `PROGRAMA/DADOS/webview/EBWebView/SmartScreen/RemoteData/edgeSettings_2.0-0` — `3db8ccb5e18b54449b9731501516e2e3abec62e1`
+- `PROGRAMA/DADOS/webview/EBWebView/Variations` — `18056c3f888528a5eb59263fb91d5e31b1013b77`
+- `PROGRAMA/DADOS/webview/EBWebView/VariationsRuntimeSeedV2` — `2149a51adb9c577785d25e695fa361cec8e54ce4`
+- `PROGRAMA/DADOS/webview/EBWebView/VariationsSafeSeedV2` — `1c4695373991c25d43edddb69367ad5d200fa28c`
+- `PROGRAMA/DADOS/webview/EBWebView/VariationsSeedV2` — `9ac108ebbe0f21551c4f5d54f67397bbd5668c36`
+- `PROGRAMA/DADOS/webview/EBWebView/component_crx_cache/metadata.json` — `4d156105a87916787d203ecc5a711c7cdd3fa5d9`
+- `PROGRAMA/DADOS/webview/EBWebView/extensions_crx_cache/metadata.json` — `4d156105a87916787d203ecc5a711c7cdd3fa5d9`
+
+## Lista exata de commits com perfil, do mais recente ao mais antigo
+- `080613bd6135393348cc15270566ce95ab8c3adf` — 2026-12-17T17:33:29Z
+- `49f5e248ee13bde60528cb858804c3676ec403c6` — 2026-12-17T17:32:59Z
+- `8a3748e6dc7d63db0321202e90b4c35b306e7daf` — 2026-12-17T17:31:13Z
+- `73a13557e666e9b2a68992a2b912bd1b48c4bad8` — 2026-12-17T17:29:05Z
+- `5b5da405744f039c306fea5a2c19f260fec164db` — 2026-12-17T17:27:58Z
+- `bcc63b0d32f225a606ea2b648d871a5001bceee3` — 2026-12-17T15:35:50Z
+- `7b53d25749dbab050e77d741d80ebbeaee6c7047` — 2026-12-17T15:34:44Z
+- `bef920b2d8e6823e9da6e3d3e4cf0629fce1518f` — 2026-12-17T15:32:34Z
+- `75bf523101515659337e21320014549a56f1e6a1` — 2026-12-15T05:36:49Z
+- `0bdbef907f2903c333b181518a349581be9e4f34` — 2026-12-14T06:45:56Z
+- `fdc4e244efd73379cda6bfdc8b8bce57ab700e7a` — 2026-12-14T06:45:53Z
+- `82d6c899ae6d372c46abb8ce5363de2641557bb0` — 2026-12-14T06:45:51Z
+- `c092146f3b272675d00d24de1c1ceaf4c22ae551` — 2026-12-14T06:44:56Z
+- `a954e0efe2ea0dfa2419736b96e866a90228e94e` — 2026-12-14T06:44:54Z
+- `95530fd661fc73346de1a8009ba7c4ba58cbf00f` — 2026-12-14T04:47:27Z
+- `41f6f49f81ca46337e453d2e889cb5d09cf003b6` — 2026-12-14T04:47:23Z
+- `cd19ba05811f903d2fcf04063e47d932ce4f409d` — 2026-12-14T04:47:21Z
+- `044e9d5428a2c84c58bcab745e912fc7d59dd084` — 2026-12-14T04:47:00Z
+- `eee10fac5f94fb4c02673014d67361cb33b04f8f` — 2026-12-14T04:46:58Z
+- `3bef31214a44462d03486e35aae0d08272c62d12` — 2026-12-14T04:28:09Z
+- `80b60db9da9ebe25e20a1cb9b30ebb47901873bc` — 2026-12-14T04:28:06Z
+- `67f16d31e2aaf88021330cee071d29aac6fa8731` — 2026-12-14T04:28:03Z
+- `54ff6c638381458d83a7bc82cfacbacb166d93aa` — 2026-12-14T04:27:40Z
+- `8d45ac44205fe36a1427c405736efe35ffe06ec1` — 2026-12-14T04:27:38Z
+- `d065f36f7ea3da20d97aaa85f4502d7657f53a88` — 2026-12-14T04:27:35Z
+- `4dcb7f11f8e44b5b6b6d0817097fac2e8c46782d` — 2026-12-14T04:12:20Z
+- `9c5fd25230069d52197a6fea275be452f1a83ad4` — 2026-12-14T04:12:07Z
+- `010b0aed7c45be31694415c4b3106eedd559a062` — 2026-12-14T04:12:05Z
+- `99a5bbcf5a82ebdea66e61fcd2fa60570e85f1c4` — 2026-12-14T04:11:48Z
+- `043d18e9583fba39a0a660980ff08310e116a952` — 2026-12-14T04:11:46Z
+- `e3a44752ce0e18e41a869f348bc003690fddaa50` — 2026-12-14T04:10:54Z
+- `498ac0d2763559d2abea8289ff4b1925f50d6edf` — 2026-12-14T03:11:04Z
+- `dfe78668400c52a05d89bdb89b382045db4939ee` — 2026-12-14T03:11:01Z
+- `367ebdfabe6dd3fa5db0d1fb720063432855b261` — 2026-12-14T03:10:37Z
+- `1d8e1e4ea574b3cda1ff8acb41093023905b255a` — 2026-12-14T03:10:16Z
+- `572a27e6796de3c9b477ff115161ec0ea63da029` — 2026-12-14T03:09:48Z
+- `2f1b2fc787b0378d71cafd09e73bbbbfa3767614` — 2026-12-14T03:09:22Z
+- `5dbf9c1f9f2d22b781b24822b84c90b72248ab67` — 2026-12-14T01:34:41Z
+- `d529bdd2b90c5d7dc90838abe4c5bacac3ac6e7a` — 2026-12-14T01:34:38Z
+- `40c56b5a82f3af7e8b95b339167e152e1c9851d6` — 2026-12-14T01:34:22Z
+- `c1110553bcff008528863b479e4823b1782edcdd` — 2026-12-14T01:34:05Z
+- `04d6c19c1dfe2baefc0858310f367ec0b9f812f3` — 2026-12-14T01:33:51Z
+- `e9a065406737bd80d52ea558c096cfa486e6f479` — 2026-12-14T01:23:01Z
+- `d3dae4af2846e1cbe526741c85afda72584a0f31` — 2026-12-14T01:22:59Z
+- `c241eb4b71a72adea9927cdd1c93dc1f0cc7e182` — 2026-12-14T01:22:41Z
+- `e5fb6b2b3bfb8f3b40e09aa2cc575d9894347784` — 2026-12-14T01:22:29Z
+- `9d0352b0206f36ef25579be80ae851bd4d16fc69` — 2026-12-14T01:22:19Z
+- `6ce91d3be677983b903fd3f1f54fb3e4df02ba09` — 2026-12-14T01:22:17Z
+- `da34bd3d74ca72f5fee98da8a01bb9aecee191ca` — 2026-12-14T01:21:35Z
+- `ba7255eb649ed7dc3cff04a0d12725d79dabb2c4` — 2026-12-14T00:04:23Z
+- `516b68500737fcecdefd74ceb869975ce6ae7e17` — 2026-12-14T00:04:21Z
+- `7b9844aa8ff885e8dde748b22a32a1518d3e3dc5` — 2026-12-14T00:04:07Z
+- `9f9d3ccadc4d32756114acdd6ad8afadee890319` — 2026-12-14T00:04:04Z
+- `61986f824b5d9d6bedbc3df600eb1ed0c36f1569` — 2026-12-14T00:03:53Z
+- `7a2cf48efaa9a372c3fa438c27de4fb1b9318afe` — 2026-12-14T00:03:30Z
+- `88b1964c8b6da88996c5834df20b4b08f15a610b` — 2026-12-14T00:03:08Z
+- `0b4eeb4a2d419e45c5e04a472c806d3e74fc4689` — 2026-12-13T22:33:23Z
+- `9240c7f663630db0015677eac07c1a610dc4540f` — 2026-12-13T22:33:20Z
+- `6acce28d6989b893f45aa8c384f7cd086af98de2` — 2026-12-13T22:33:02Z
+- `3507562714c900252d8c3ac80c1bdeda3273e3d8` — 2026-12-13T22:32:40Z
+- `491af980e86373f306c595de6e801540ca1fe314` — 2026-12-13T22:32:17Z
+- `bd2dbce898ca458d7a1e91cf4bb1e9c1c9da8f85` — 2026-12-13T22:32:01Z
+- `70ade3870d36772b2c45a07d27bccd28370250d8` — 2026-12-13T22:31:44Z
+- `823d3643559e4862e39a1a010fa695e9425cd1b6` — 2026-12-13T20:42:36Z
+- `e132ae5c6392da07325e0b676c6ac9def39ad4c0` — 2026-12-13T20:42:34Z
+- `21557208e09d6def4177e385e2a0f09072b40bf8` — 2026-12-13T20:42:18Z
+- `ed35a8aead6f05bdb961f9d344a15d20750bba81` — 2026-12-13T20:42:08Z
+- `34c3672b221d85642cef140e3420a8d6d978a047` — 2026-12-13T20:41:59Z
+- `0dde1cf26af88f9e39f54926068406aadd928c13` — 2026-12-13T20:27:02Z
+- `b1b4b65c5e4fbbe62b9ae55a7604186e7bc111df` — 2026-12-13T20:26:59Z
+- `c7b387445a73e792dcde257122d49e75a9862f01` — 2026-12-13T20:26:47Z
+- `16ac7aed8aafe540dedb5d98770ad70161915920` — 2026-12-13T20:26:33Z
+- `2ab1699fd39f1368a357be8a6190776aed0c8e45` — 2026-12-13T20:15:39Z
+- `8fc507cbf5a6ca088d06c08a2abe573ae77b9a52` — 2026-12-13T20:15:30Z
+- `334459f9a467338eb28900ebbc66f47ed650c06f` — 2026-12-13T20:15:16Z
+- `68f9e1d124f4e1af35579f9280e43794f37e2fb2` — 2026-12-13T19:36:48Z
+- `d8e9dbcbe738d93521dd0403687d842cbde76fc5` — 2026-12-13T19:36:45Z
+- `5039c6b4fa99b0bf424d6e5e8b6ace683d44cd1b` — 2026-12-13T19:36:35Z
+- `1b56022eb3d97c99147f26506a98a60c96c9fefe` — 2026-12-13T19:36:02Z
+- `877425e862fc7bbaf6ddfd82aee8bef0d61cd799` — 2026-12-13T19:30:01Z
+- `76acd955079fb5791620a41dc07d4884abbcbca0` — 2026-12-13T19:29:58Z
+- `c62931c9c069b028421ae868692e94309619ee23` — 2026-12-13T19:29:45Z
+- `da3c9209606793c7604a6fce0dbcd6f0e9874209` — 2026-12-13T19:29:29Z
+- `cdf2e1c4cf78babab303887d27ca82a6d902c80b` — 2026-12-13T19:29:27Z
+- `f19da22084121b20c51013657053461c0864a343` — 2026-12-13T19:15:04Z
+- `b1e0732fbc8e3ce1978eebe9f37947129ae20243` — 2026-12-13T19:14:54Z
+- `b31d5afae185dcb8baa2397bc50d33aabecb6d1d` — 2026-12-13T19:14:51Z
+- `5855d71e01ed0c0d4a47c29f226f1fe966b9202e` — 2026-12-13T19:12:05Z
+- `43cd1266a9743b07072b09baf4ec6f59a8f3e3f4` — 2026-12-13T19:12:02Z
+- `e506897bdb815ad27b55c798969822bbfb5f0240` — 2026-12-13T19:11:50Z
+- `e8458667d2b1fd970dd2ea2ec56b99637e462281` — 2026-12-13T19:11:37Z
+- `fab4eb45d5bc42ea7d53410b3c02071709e8c41a` — 2026-12-13T19:11:34Z
+- `c5c81a924563969622d6fe4eada53642b385f547` — 2026-12-13T19:10:18Z
+- `505af62cbb2f7e0111fa8d88667e7afc3dc9c0e6` — 2026-12-13T19:10:08Z
+- `c45f7b1eeafad873c388b36f203dfab0a914da88` — 2026-12-13T19:10:05Z
+- `170f9324a2b91afcd82c7ac748215ccf43cab400` — 2026-12-13T19:09:52Z
+- `7faeaa96eac23c9bb6cc7d3252d589642f13fbf3` — 2026-12-13T14:14:30Z
+- `de32fcafb9711466e46d0ea2d063bb98586b575a` — 2026-12-13T13:26:10Z
+- `54e1b4f55b582b5d091bd3d53d4524b36f7a6e68` — 2026-12-13T13:13:31Z
+- `69cbb9155ae5106c6eccc63ca75b36db889f1015` — 2026-12-13T13:12:34Z
+- `9262e0832d1e1d06e15654660d8c8b7f618a61a9` — 2026-12-13T13:11:24Z
+- `43009e3cd8fa94ea267a0d8ed9472eb7833e29bb` — 2026-12-13T12:50:25Z
+- `5ff9401525e75ed8c74c0b12ab87dfd4206ed98d` — 2026-12-13T12:50:00Z
+- `f9f4ead66701113c7949559ba3bb35999f57476a` — 2026-12-13T12:45:51Z
+- `142fe12c2821e21d094b8c909cd25f12f0371991` — 2026-12-13T12:45:16Z
+- `4a4ad72bfdfc41c329c5c666197d41d4bf6d5bf4` — 2026-12-13T12:43:53Z
+- `603b5d46de3c4e09bd7d285fb204ff56d49fc5ce` — 2026-12-13T12:43:38Z
+- `c0251e390d670efc0e818085d41d60de2aa80d6b` — 2026-12-13T12:43:23Z
+- `8fad8ee96a7eb887169173b753af34cf01fa1ca3` — 2026-12-13T12:43:09Z
+- `02781c45461622a8c2c0b0bb457819dbb1612cae` — 2026-12-13T12:28:51Z
+- `18332738bde8e6e2c3834a6bb9ca85ca95656b37` — 2026-12-13T12:28:48Z
+- `5ee1098d3231b36b13c8c0eea99dad2a40200114` — 2026-12-13T12:28:19Z
+- `6816d960384997907422f499e3fe284093828ba3` — 2026-12-13T12:28:09Z
+- `6f2d1f6bd04214a736a4611df841e2ff572118e9` — 2026-12-13T12:26:44Z
+- `dad4e3bca37b854dceeee0586c220c285c24f10f` — 2026-12-13T12:19:02Z
+- `660f622a1469ff006f1face5417f8f33c4040cac` — 2026-12-13T12:18:59Z
+- `c82fe3c4b6470b474b006f8ad66d9d9a7369efd6` — 2026-12-13T12:18:57Z
+- `671e502aa976949c35ba369404ba06a19c9e5989` — 2026-12-13T12:17:56Z
+- `7b80ec24140dd5eb35069cdc4ada1ac7fd8daf8e` — 2026-12-13T12:17:54Z
+- `2800687ab460c7c029defdc55a25553435fda188` — 2026-12-13T12:17:31Z
+- `eeed37962c5fad7dbd72b283f7e41e45044195d1` — 2026-12-13T12:09:58Z
+
+## Limites e próximos passos
+Auditoria por conteúdo deve ocorrer em clone isolado autorizado com ferramenta de detecção de segredos em todo o histórico, saída redigida, sem publicar valores. Também revisar forks e caches. Nenhuma reescrita será realizada sem aprovação específica do proprietário. Se for aprovada, recalcular alcance com HEAD e refs atuais; preservar backup privado, coordenar colaboradores e revogar segredos.
