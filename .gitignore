@@ -20,3 +20,6 @@ archives/
 Thumbs.db
 desktop.ini
 # --- fim do bloco ---
+
+# Perfil WebView local: não remove arquivos já rastreados
+/PROGRAMA/DADOS/webview/
