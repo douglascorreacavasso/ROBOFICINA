@@ -97,12 +97,20 @@ export function limparParaFala(texto) { return String(texto).replace(/[^\p{L}\p{
 export class DivisorSentencas {
   constructor() { this.buf = ''; }
   empurrar(pedaco) {
-    this.buf += pedaco;
-    if (/[.!?\n]/.test(pedaco)) {
-      const s = this.buf.trim(); this.buf = '';
-      return s && /[\p{L}\p{N}]/u.test(s) ? [s] : [];
+    this.buf += String(pedaco);
+    const prontas = [];
+    let m;
+    while ((m = /[.!?…\n]+/.exec(this.buf))) {
+      const fim = m.index + m[0].length;
+      const s = this.buf.slice(0, fim).trim();
+      this.buf = this.buf.slice(fim);
+      if (/[\p{L}\p{N}]/u.test(s)) prontas.push(s);
     }
-    return [];
+    return prontas;
+  }
+  finalizar() {
+    const s = this.buf.trim(); this.buf = '';
+    return /[\p{L}\p{N}]/u.test(s) ? [s] : [];
   }
 }
 
@@ -141,7 +149,7 @@ export class BotaoPTT {
 export class Memoria {
   constructor(prompt = PROMPT_BASE, extras = '') { this.sistema = { role: 'system', content: prompt + '\n\n' + extras }; this.permanente = [this.sistema]; this.sessao = []; }
   todas() { return [...this.permanente, ...this.sessao]; }
-  adicionar(role, content) { this.sessao.push({ role, content }); }
+  adicionar(role, content) { this.sessao.push({ role, content }); if (this.sessao.length > CONFIG.memoriaMax) this.sessao.splice(0, this.sessao.length - CONFIG.memoriaMax); }
   apagar() { this.sessao = []; this.permanente = [this.sistema]; }
   salvar() { const todas = this.todas(), conv = todas.slice(1).slice(-CONFIG.memoriaMax); return [todas[0], ...conv]; }
 }
@@ -162,60 +170,109 @@ export class AgenteBMO {
 
   async aquecer() { this._estado(Estados.WARMUP, 'Warming up brains...'); }
 
+  // Uma sessão por agente, classificação após receber o texto completo.
+  // Não tenta abortar ferramentas externas já iniciadas; bloqueia etapas posteriores.
   async conversar(texto, imagem = null) {
-    if (/forget everything|reset memory/i.test(texto)) {
-      this.memoria.apagar(); this._fala(this.textos.memoria_apagada); await this._esvaziarFila(); this._estado(Estados.IDLE, 'Memory Wiped');
-      return { tipo: 'memoria_apagada' };
-    }
-    const modelo = imagem ? CONFIG.modeloVisao : CONFIG.modeloTexto;
-    this._estado(Estados.THINKING, 'Thinking...');
-    const mensagens = imagem ? [{ role: 'user', content: texto, images: [imagem] }] : [...this.memoria.todas(), { role: 'user', content: texto }];
-    let completo = '', modoAcao = false; const div = new DivisorSentencas();
-    if (this.memoriaGravaUsuario && !imagem) this.memoria.adicionar('user', texto);
-    try {
-      for await (const pedaco of this.cerebro(mensagens, { modelo, imagens: imagem ? [imagem] : [], opcoes: CONFIG.ollama })) {
-        if (this.interrompido()) break;
-        completo += pedaco;
-        if (pedaco.includes('{"') || /action:/i.test(pedaco)) { modoAcao = true; continue; }
-        if (modoAcao) continue;
-        if (this.estado !== Estados.SPEAKING) this._estado(Estados.SPEAKING, 'Speaking...');
-        this.aoTexto(pedaco);
-        for (const s of div.empurrar(pedaco)) this._fala(s);
+    if (this._emSessao) return { tipo: 'ocupado' };
+    this._emSessao = true;
+    this.fila.length = 0;
+    const CANCELADO = Symbol('cancelado');
+    const checar = () => { if (this.interrompido()) throw CANCELADO; };
+    const coletar = async (mensagens, op) => {
+      checar();
+      let resposta = '';
+      for await (const pedaco of this.cerebro(mensagens, op)) {
+        checar();
+        resposta += String(pedaco);
+        if (resposta.length > 65536) throw Error('Resposta excessiva');
       }
-      if (modoAcao) {
-        const dados = extrairJson(completo);
-        if (dados) {
-          let r = normalizarAcao(dados);
-          let resultado = r.resultado;
-          if (resultado == null) resultado = await this._executar(r.acao, r.valor);
-          if (resultado.startsWith('CHAT_FALLBACK::')) {
-            const t = resultado.split('::').slice(1).join('::');
-            await this._dizer(t); this.memoria.adicionar('assistant', t); await this._esvaziarFila(); this._estado(Estados.IDLE, 'Ready');
-            return { tipo: 'conversa_por_acao', texto: t };
-          }
-          if (resultado === 'IMAGE_CAPTURE_TRIGGERED') {
-            this._estado(Estados.CAPTURING, 'Watching...');
-            const caminho = await this.ferramentas.capture_image?.();
-            if (caminho) return await this.conversar(texto, caminho);
-          } else if (resultado === 'INVALID_ACTION') await this._dizer(this.textos.acao_invalida);
-          else if (resultado === 'SEARCH_EMPTY') await this._dizer(this.textos.busca_vazia);
-          else if (resultado === 'SEARCH_ERROR') await this._dizer(this.textos.busca_erro);
-          else if (resultado) {
-            this._estado(Estados.THINKING, 'Reading...');
-            let resumo = '';
-            for await (const p of this.cerebro([{ role: 'system', content: this.textos.resumir }, { role: 'user', content: `RESULT: ${resultado}\nUser Question: ${texto}` }], { modelo, imagens: [], opcoes: CONFIG.ollama })) resumo += p;
-            await this._dizer(resumo); this.memoria.adicionar('assistant', resumo);
-          }
-        }
-      } else {
-        this.memoria.adicionar('assistant', completo);
-      }
+      checar();
+      return resposta;
+    };
+    const dizer = async (t, dividir = false) => {
+      checar();
+      if (dividir) {
+        this._estado(Estados.SPEAKING, 'Speaking...');
+        this.aoTexto(t);
+        const div = new DivisorSentencas();
+        for (const frase of [...div.empurrar(t), ...div.finalizar()]) this._fala(frase);
+      } else await this._dizer(t);
       await this._esvaziarFila();
-      this._estado(Estados.IDLE, 'Ready');
-      return { tipo: modoAcao ? 'acao' : 'conversa', texto: completo };
+      checar();
+    };
+    const processar = async foto => {
+      const modelo = foto ? CONFIG.modeloVisao : CONFIG.modeloTexto;
+      this._estado(Estados.THINKING, 'Thinking...');
+      const mensagens = foto ? [{role:'user',content:texto,images:[foto]}] : [...this.memoria.todas(),{role:'user',content:texto}];
+      const completo = await coletar(mensagens,{modelo,imagens:foto?[foto]:[],opcoes:CONFIG.ollama});
+      const candidato = completo.trim();
+      // O contrato exige objeto JSON isolado. Não executa JSON citado em prosa.
+      if (!candidato.startsWith('{')) {
+        await dizer(completo,true);
+        return {tipo:'conversa',texto:completo,memoria:completo};
+      }
+      let dados;
+      try { dados=JSON.parse(candidato); } catch {}
+      if (!dados || typeof dados.action !== 'string') {
+        await dizer(this.textos.acao_invalida);
+        return {tipo:'acao',texto:completo};
+      }
+      const r=normalizarAcao(dados);
+      if (foto && r.acao==='capture_image') {
+        await dizer(this.textos.acao_invalida);
+        return {tipo:'acao',texto:completo};
+      }
+      checar();
+      const resultado=r.resultado ?? await this._executar(r.acao,r.valor);
+      checar();
+      if (resultado.startsWith('CHAT_FALLBACK::')) {
+        const t=resultado.slice('CHAT_FALLBACK::'.length);
+        await dizer(t);
+        return {tipo:'conversa_por_acao',texto:t,memoria:t};
+      }
+      if (resultado==='IMAGE_CAPTURE_TRIGGERED') {
+        this._estado(Estados.CAPTURING,'Watching...');
+        checar();
+        const caminho=await this.ferramentas.capture_image?.();
+        checar();
+        if (caminho) return processar(caminho);
+      } else if (resultado==='INVALID_ACTION') await dizer(this.textos.acao_invalida);
+      else if (resultado==='SEARCH_EMPTY') await dizer(this.textos.busca_vazia);
+      else if (resultado==='SEARCH_ERROR') await dizer(this.textos.busca_erro);
+      else if (resultado) {
+        this._estado(Estados.THINKING,'Reading...');
+        const resumo=await coletar([{role:'system',content:this.textos.resumir},{role:'user',content:'RESULT: '+resultado+'\nUser Question: '+texto}],{modelo,imagens:[],opcoes:CONFIG.ollama});
+        await dizer(resumo);
+        return {tipo:'acao',texto:completo,memoria:resumo};
+      }
+      return {tipo:'acao',texto:completo};
+    };
+    try {
+      checar();
+      if (/forget everything|reset memory/i.test(texto)) {
+        this.memoria.apagar();
+        this._fala(this.textos.memoria_apagada);
+        await this._esvaziarFila();
+        checar();
+        this._estado(Estados.IDLE,'Memory Wiped');
+        return {tipo:'memoria_apagada'};
+      }
+      const r=await processar(imagem);
+      checar();
+      if (this.memoriaGravaUsuario && !imagem) this.memoria.adicionar('user',texto);
+      if (typeof r.memoria==='string') this.memoria.adicionar('assistant',r.memoria);
+      this._estado(Estados.IDLE,'Ready');
+      return {tipo:r.tipo,texto:r.texto};
     } catch (e) {
-      this._estado(Estados.ERROR, 'Brain Freeze!');
-      return { tipo: 'erro', erro: String(e?.message || e) };
+      if (e===CANCELADO || this.interrompido()) {
+        this._estado(Estados.IDLE,'Cancelled');
+        return {tipo:'cancelado'};
+      }
+      this._estado(Estados.ERROR,'Brain Freeze!');
+      return {tipo:'erro',erro:String(e?.message||e)};
+    } finally {
+      this.fila.length=0;
+      this._emSessao=false;
     }
   }
 

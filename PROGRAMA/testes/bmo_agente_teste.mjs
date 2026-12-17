@@ -86,8 +86,8 @@ const ordem = (lista, x) => lista.filter((e, i, a) => i === 0 || a[i - 1] !== e)
 { // conversa normal, sentenças separadas
   const { ag, chamadas, falas, estados } = mkAgente([['Hi!', ' I am', ' ready', ' to help!', ' Ask me anything']]);
   const r = await ag.conversar('Hello!');
-  igual('conversa: falas por sentença', falas, ['Hi!', 'I am ready to help!']);
-  t('conversa: o último pedaço sem pontuação não entra na fila (como no original)', !falas.includes('Ask me anything'));
+  igual('conversa: falas por sentença', falas, ['Hi!', 'I am ready to help!', 'Ask me anything']);
+  t('conversa: o último pedaço sem pontuação é vocalizado', falas.includes('Ask me anything'));
   igual('conversa: estados', ordem(estados, 0), ['thinking', 'speaking', 'idle']);
   t('conversa: modelo de texto', chamadas[0].modelo === 'gemma3:1b' && chamadas[0].n === 2);
   t('conversa: resposta na memória', ag.memoria.sessao.at(-1).content.startsWith('Hi! I am ready'));
@@ -150,6 +150,46 @@ const ordem = (lista, x) => lista.filter((e, i, a) => i === 0 || a[i - 1] !== e)
 }
 t('prompt de sistema tem os 3 exemplos', ['get_time', 'search_web', 'capture_image'].every(x => new Memoria().sistema.content.includes(`"action": "${x}"`)));
 t('apelidos do original (7)', Object.keys(ALIASES).length === 7);
+
+
+// Regressões 17/12: transporte fragmentado, cancelamento e isolamento.
+{
+  for (const partes of [['{','"action"',':"get_time"}'],['{\n  "action": "get_time"\n}']]) {
+    let n=0;
+    const {ag,falas}=mkAgente([partes,['São dez horas']],{get_time:()=>{n++;return '10:00'}});
+    const r=await ag.conversar('hora');
+    t('JSON fragmentado ou indentado',r.tipo==='acao'&&n===1&&falas.join('')==='São dez horas');
+  }
+}
+{
+  let parar=false,n=0;
+  const ag=new AgenteBMO({cerebro:async function*(){yield '{"action":"get_time"}';parar=true;yield ' ';},interrompido:()=>parar,ferramentas:{get_time:()=>++n}});
+  t('cancelamento impede ferramenta',(await ag.conversar('hora')).tipo==='cancelado'&&n===0);
+}
+{
+  let n=0;
+  const ag=new AgenteBMO({cerebro:async function*(){yield '{"action":"capture_image"}';},ferramentas:{capture_image:()=>{n++;return 'virtual';}}});
+  await ag.conversar('foto');t('captura limitada',n===1);
+}
+{
+  let falha=true;const falas=[];
+  const ag=new AgenteBMO({cerebro:async function*(){if(falha){yield 'Anterior.';throw Error('falha');}yield 'Nova';},falar:async s=>falas.push(s)});
+  await ag.conversar('a');falha=false;await ag.conversar('b');
+  igual('fila após erro',falas,['Nova']);
+}
+{
+  const mem=new Memoria();for(let i=0;i<1000;i++)mem.adicionar('assistant',String(i));
+  t('memória em execução limitada',mem.todas().length===11);
+}
+{
+  const div=new DivisorSentencas();
+  igual('preserva sentença incompleta',div.empurrar('Uma frase. Outra'),['Uma frase.']);
+  igual('fala restante',div.finalizar(),['Outra']);
+}
+{
+  let n=0;const {ag}=mkAgente([['Exemplo: {"action":"get_time"}']],{get_time:()=>++n});
+  await ag.conversar('exemplo');t('JSON citado não executa',n===0);
+}
 
 console.log(`bmo_agente: ${ok} passaram, ${falha} falharam`);
 process.exit(falha ? 1 : 0);
