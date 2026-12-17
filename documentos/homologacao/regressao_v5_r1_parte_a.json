@@ -1,0 +1,150 @@
+{
+  "identidade": {
+    "ok": 12,
+    "fail": 0,
+    "detalhes": [
+      {
+        "nome": "mesmo modelo, indivíduos distintos",
+        "ok": true
+      },
+      {
+        "nome": "UUID e nome após serialização",
+        "ok": true
+      },
+      {
+        "nome": "personalidade e ponto após serialização",
+        "ok": true
+      },
+      {
+        "nome": "memórias após serialização",
+        "ok": true
+      },
+      {
+        "nome": "XODÓ não herda memória de terceiro",
+        "ok": true
+      },
+      {
+        "nome": "troca de corpo mantém UUID e aprendizado",
+        "ok": true
+      },
+      {
+        "nome": "slot antigo liberado",
+        "ok": true
+      },
+      {
+        "nome": "slot liberado não ressuscita memória legada",
+        "ok": true
+      },
+      {
+        "nome": "identidade antiga preservada",
+        "ok": true
+      },
+      {
+        "nome": "fichas sem id não mescladas por nome",
+        "ok": true
+      },
+      {
+        "nome": "migração V1",
+        "ok": true
+      },
+      {
+        "nome": "criação explícita não herda estado anterior",
+        "ok": true
+      }
+    ]
+  },
+  "estadoLegado": {
+    "ok": 8,
+    "fail": 0,
+    "casos": [
+      {
+        "n": "estado legado",
+        "ok": true
+      },
+      {
+        "n": "mesmo modelo separado",
+        "ok": true
+      },
+      {
+        "n": "snapshot independente",
+        "ok": true
+      },
+      {
+        "n": "leitura não altera salvo",
+        "ok": true
+      },
+      {
+        "n": "chaves reservadas ignoradas",
+        "ok": true
+      },
+      {
+        "n": "chave inválida",
+        "ok": true
+      },
+      {
+        "n": "ordem e coalescência",
+        "ok": true
+      },
+      {
+        "n": "nova tentativa após falha",
+        "ok": true
+      }
+    ]
+  },
+  "movimento": {
+    "chegada": {
+      "ok": 2500,
+      "fail": 0
+    },
+    "substituicao": {
+      "ok": 2500,
+      "fail": 0
+    },
+    "interrupcao": {
+      "ok": 2500,
+      "fail": 0
+    },
+    "token": {
+      "ok": 2500,
+      "fail": 0
+    },
+    "limite": {
+      "ok": 2500,
+      "fail": 0
+    },
+    "giro_invalido": {
+      "ok": 2500,
+      "fail": 0
+    },
+    "giro_cancelado": {
+      "ok": 2500,
+      "fail": 0
+    },
+    "borda": {
+      "ok": 2500,
+      "fail": 0
+    }
+  },
+  "simulacao": {
+    "juntas": {
+      "ok": 4000,
+      "fail": 0
+    },
+    "entradas": {
+      "ok": 4000,
+      "fail": 0
+    },
+    "calibracao": {
+      "ok": 4000,
+      "fail": 0
+    },
+    "passo": {
+      "ok": 4000,
+      "fail": 0
+    },
+    "cancelamento": {
+      "ok": 4000,
+      "fail": 0
+    }
+  }
+}

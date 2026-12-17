@@ -204,7 +204,7 @@ export class Ator {
           this.alvo = null; this.andando = 0; this._chegou = false;
           if (this.aoBorda) this.aoBorda(this);
         } else {
-          const c = this.mundo.validarMovimento?.(this,prox);
+          const c = this.mundo?.validarMovimento?.(this,prox);
           if(c && !c.ok){
             const percorrido=Math.hypot(c.x-this.pos.x,c.z-this.pos.y);
             if(Number.isFinite(percorrido)){this.pos.set(c.x,c.z);this.odometro=(this.odometro||0)+percorrido;}

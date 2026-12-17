@@ -28,6 +28,9 @@ function testar(m,x){
  t('fichas sem id não mescladas por nome',m.identidadeXodo(r,{nome:'X'},'a.json',gerar).id!==m.identidadeXodo(r,{nome:'X'},'b.json',gerar).id);
  const legado=m.vincularIdentidade(r,'emo','principal',{conversa:{nome:'Legado'}},null,gerar);
  t('migração V1',legado.snapshot.conversa.nome==='Legado');
+ const outro=m.criarIndividuo(r,gerar),novoCorpo=actor('emo');
+ m.restaurarIdentidade(novoCorpo,m.vincularIdentidade(r,'emo','principal',null,outro.id,gerar),P);
+ t('criação explícita não herda estado anterior',novoCorpo.identidadeId===outro.id&&novoCorpo.conversa.nome==='Original'&&r.individuos[legado.id].snapshot.conversa.nome==='Legado');
  return {ok,fail,detalhes};
 }
 const r=testar(m,x);console.log(JSON.stringify(r,null,2));if(r.fail)process.exitCode=1;

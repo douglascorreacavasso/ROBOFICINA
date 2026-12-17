@@ -73,6 +73,7 @@ function criar(r,gerar){
   if(!idOK(id)||Object.hasOwn(r.individuos,id))throw Error('UUID inválido ou duplicado');
   return r.individuos[id]={id,corpo:null,snapshot:null,origem:null};
 }
+export function criarIndividuo(r,gerar=novoId){return criar(r,gerar);}
 export function identidadeXodo(r,dados,arquivo,gerar=novoId){
   // Se a ficha não oferece id estável, usa o nome exato do arquivo da ponte.
   // Renomear uma ficha antiga sem id cria outra identidade, não mescla por nome.
