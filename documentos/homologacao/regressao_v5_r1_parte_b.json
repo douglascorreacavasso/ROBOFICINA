@@ -1,0 +1,53 @@
+{
+  "mesaAdversarial": {
+    "voz_reamostragem": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    },
+    "agente_comandos": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    },
+    "ponte_xodo": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    },
+    "circuitos": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    },
+    "criador": {
+      "ok": 4000,
+      "falhas": 0,
+      "exemplos": {}
+    }
+  },
+  "visorIA": {
+    "ok": 20000,
+    "fail": 0
+  },
+  "atorComFisica": {
+    "ok": 2,
+    "fail": 0,
+    "detalhes": [
+      {
+        "blocked": true,
+        "chegou": false,
+        "contact": 1,
+        "z": -78.35534905932738,
+        "pass": true
+      },
+      {
+        "blocked": false,
+        "chegou": true,
+        "contact": 0,
+        "z": 100,
+        "pass": true
+      }
+    ]
+  }
+}
