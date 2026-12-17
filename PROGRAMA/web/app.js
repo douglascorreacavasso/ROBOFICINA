@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { calcularAdaptador, perfilQuadril, QUADRIL_COMPACTO } from './bmo_adaptador.js';
 import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 import { CATALOGO, criarRobo } from './robos.js';
+import { raioRobo, limitarMovimento, encontrarLugar, passoBola } from './fisica_mesa_v5.js';
 import { criarMundo, criarBola, criarCasaEmo, criarBolo, criarLuminaria, criarEstrela, Ator, Cancelado, MESA } from './mundo.js';
 import { ACOES } from './acoes.js';
 import { Aprendiz, api } from '/nucleo/aprendizado.js';
@@ -80,6 +81,21 @@ const oficinas = new Oficinas({ M, api, log: (m) => log(m), aprendiz, registrar:
 const extras = { bola: null, casa: null, bolo: null, luminaria: criarLuminaria(), estrela: null, luzLigada: false };
 M.cena.add(extras.luminaria);
 M.objetos.luminaria = { nome: 'uma luminária de mesa', obj: extras.luminaria };
+function obstaculosMesa(a){
+  const obs=[ator,ator2].filter(o=>o&&o!==a).map(o=>({id:'robô '+o.R.nome,x:o.pos.x,z:o.pos.y,r:raioRobo(o.R)}));
+  const v=M.objetos.vaso?.obj;if(v?.visible!==false&&v?.position)obs.push({id:'vaso',x:v.position.x,z:v.position.z,r:34});
+  return obs;
+}
+M.validarMovimento=(a,prox)=>{
+  if(oficinas.ativo && oficinas.bancada)return null; // bancada AVR mantém seu mundo próprio
+  return limitarMovimento({x:a.pos.x,z:a.pos.y},{x:prox.x,z:prox.y},raioRobo(a.R),MESA,obstaculosMesa(a));
+};
+function posicionarNaMesa(a){
+  if(oficinas.ativo&&oficinas.bancada)return true;
+  const p=encontrarLugar({x:a.pos.x,z:a.pos.y},raioRobo(a.R),MESA,obstaculosMesa(a));
+  if(!p)return false;a.pos.set(p.x,p.z);a.aplicarPosicao();return true;
+}
+
 
 // ------------------------------------------------------------ registro / balão
 const linhasLog = [];
@@ -97,6 +113,7 @@ function montarAtor(id, opcoes = {}) {
   const a = new Ator(R, M, aprendiz, opcoes);
   a.aoFalar = (at, texto) => balao(at, texto);
   a.aoBorda = at => executar(at, 'borda', { semEpisodio: true });
+  a.aoColisao = (at,motivo) => log(at.R.nome+': movimento limitado por '+motivo);
   M.cena.add(R.grupo);
   a.lugarPersistente = opcoes.lugarPersistente || 'principal';
   const v = vincularIdentidade(identidades,R.id,a.lugarPersistente,lerAtor(estadoSalvo,R.id,a.lugarPersistente),opcoes.identidadeId??null);
@@ -110,6 +127,7 @@ function escolherRobo(id, identidadeId = null) {
   if (ator) { guardarEstadoAtor(ator); removerAtor(ator); }
   if (ator2 && identidadeId && ator2.identidadeId === identidadeId) tirarSegundo();
   ator = montarAtor(id, { x: 0, z: 40, identidadeId });
+  if (!posicionarNaMesa(ator) && ator2) { tirarSegundo(); posicionarNaMesa(ator); log('mesa sem espaço para dois robôs'); }
   aplicarVista();
   const montado = ator;
   esperarModelos().then(ok => { if (ator !== montado) return; aplicarVista(); $('#stPecas').textContent = ok ? `${contarPecas(montado.R).total} peças · ${montado.R.medidas.l}×${montado.R.medidas.p}×${montado.R.medidas.a} mm` : 'Modelos 3D ainda não carregados'; });
@@ -267,7 +285,7 @@ const API = {
   },
   async interacaoDupla(a, tipo) {
     if (!ator2) { const outro = a.R.id.startsWith('emo') ? 'aibi' : a.R.id === 'aibi' ? 'emo_original' : a.R.id; colocarSegundo(outro); }
-    const b = ator2;
+    const b = ator2; if(!b)return;
     const roteiro = tipo === 'briga'
       ? [[a, 'Oi! Quem é você?', 'curioso'], [b, `Eu sou o ${b.conversa.nome}. E você?`, 'feliz'], [a, `Eu sou o ${a.conversa.nome}. Vamos ser amigos?`, 'feliz'], [b, 'Claro! Só que aqui quem manda sou eu.', 'orgulhoso'],
          [a, 'E por quê?', 'desconfiado'], [b, 'Porque eu cheguei primeiro!', 'orgulhoso'], [a, 'E daí? Isso não quer dizer nada!', 'bravo'], [b, 'Quer dizer sim, baixinho!', 'bravo'],
@@ -399,6 +417,7 @@ window.addEventListener('keydown', e => {
 function colocarSegundo(id) {
   if (ator2) { guardarEstadoAtor(ator2); removerAtor(ator2); }
   ator2 = montarAtor(id, { x: ator.pos.x + 170, z: ator.pos.y, ang: -Math.PI / 2, lugarPersistente: 'secundario' });
+  if(!posicionarNaMesa(ator2)){tirarSegundo();log('mesa sem espaço livre para o segundo robô');return;}
   ator.ang = Math.PI / 2; aplicarVista();
   ator2.R.pecas.forEach(p => p.visible = true);
   log(`segundo robô na mesa: ${ator2.R.nome}`);
@@ -445,7 +464,8 @@ window.addEventListener('pointermove', ev => {
   if (Math.sign(ev.movementX) && Math.sign(ev.movementX) !== Math.sign(arrasto.ultDx) && Math.abs(ev.movementX) > 8) { arrasto.inversoes++; arrasto.ultDx = ev.movementX; }
   if (arrasto.moveu && mouseMesa) {
     const a = arrasto.a; const lim = 30;
-    a.pos.set(THREE.MathUtils.clamp(mouseMesa.x, -MESA.l / 2 + lim, MESA.l / 2 - lim), THREE.MathUtils.clamp(mouseMesa.z, -MESA.p / 2 + lim, MESA.p / 2 - lim));
+    const prox = new THREE.Vector2(THREE.MathUtils.clamp(mouseMesa.x, -MESA.l / 2 + lim, MESA.l / 2 - lim), THREE.MathUtils.clamp(mouseMesa.z, -MESA.p / 2 + lim, MESA.p / 2 - lim));
+    const colisao=M.validarMovimento(a,prox); a.pos.set(colisao?.x??prox.x,colisao?.z??prox.y);
     a.alturaAlvo = 25; a.alvo = null;
     if (arrasto.inversoes >= 6 && !arrasto.sacudiu) { arrasto.sacudiu = true; executar(a, 'sacudido', { reacao: true }); }
   }
@@ -796,8 +816,9 @@ function laco(agora) {
   if (ator && !ator.ocupado && !FOTO && agora - ator.ultimaInteracao > 40000 && !ator.estado.dormindo) { ator.ultimaInteracao = agora; executar(ator, ator.R.capacidades.some(c => c[0] === 'tedio') ? 'tedio' : 'som', { semEpisodio: true, origem: 'simulacao_propria' }); }
   // bola rola com atrito e quica nas bordas
   if (extras.bola && extras.bola.visible) {
-    const b = extras.bola, v = b.userData.vel; b.position.addScaledVector(v, dt); v.multiplyScalar(Math.pow(0.35, dt));
-    for (const [eixo, lim] of [['x', MESA.l / 2 - 20], ['z', MESA.p / 2 - 20]]) if (Math.abs(b.position[eixo]) > lim) { b.position[eixo] = Math.sign(b.position[eixo]) * lim; v[eixo] *= -0.6; }
+    const b = extras.bola, v = b.userData.vel;
+    const prox = passoBola({x:b.position.x,z:b.position.z,vx:v.x,vz:v.z},dt,MESA);
+    b.position.x=prox.x;b.position.z=prox.z;v.x=prox.vx;v.z=prox.vz;
     b.rotation.x += v.z * dt / 16; b.rotation.z -= v.x * dt / 16;
   }
   if (extras.bolo && extras.bolo.userData.apagada) { extras.bolo.userData.chama.visible = false; extras.bolo.userData.luz.intensity = 0; }

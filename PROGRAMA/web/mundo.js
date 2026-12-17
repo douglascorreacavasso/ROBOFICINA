@@ -203,7 +203,16 @@ export class Ator {
         if (Math.abs(prox.x) > MESA.l / 2 - margem || Math.abs(prox.y) > MESA.p / 2 - margem) {   // sensor de borda
           this.alvo = null; this.andando = 0; this._chegou = false;
           if (this.aoBorda) this.aoBorda(this);
-        } else { this.pos.copy(prox); this.andando = 1; this.odometro = (this.odometro || 0) + passo; }
+        } else {
+          const c = this.mundo.validarMovimento?.(this,prox);
+          if(c && !c.ok){
+            const percorrido=Math.hypot(c.x-this.pos.x,c.z-this.pos.y);
+            if(Number.isFinite(percorrido)){this.pos.set(c.x,c.z);this.odometro=(this.odometro||0)+percorrido;}
+            this.alvo=null;this.andando=0;this._chegou=false;
+            if(c.motivo==='borda'&&this.aoBorda)this.aoBorda(this);
+            if(this.aoColisao)this.aoColisao(this,c.motivo);
+          } else {this.pos.copy(prox);this.andando=1;this.odometro=(this.odometro||0)+passo;}
+        }
       }
     }
     // marcha / rodas / esteiras
