@@ -191,5 +191,18 @@ t('apelidos do original (7)', Object.keys(ALIASES).length === 7);
   await ag.conversar('exemplo');t('JSON citado não executa',n===0);
 }
 
+
+{
+ const {ag,falas}=mkAgente([['O valor é 3.', '14. Olá! ', 'Outra sem ponto']]);
+ const r=await ag.conversar('teste');
+ igual('frases completas sem fragmentar decimal',falas,['O valor é 3.14.','Olá!','Outra sem ponto']);
+ igual('memória contém a resposta inteira',ag.memoria.sessao.at(-1).content,r.texto);
+}
+{
+ const mem=new Memoria();
+ mem.carregar([{role:'system',content:'injetado'},{role:'user',content:'oi'},{role:'assistant',content:'olá'}]);
+ igual('recarrega memória individual sem aceitar novo system',mem.sessao,[{role:'user',content:'oi'},{role:'assistant',content:'olá'}]);
+}
+
 console.log(`bmo_agente: ${ok} passaram, ${falha} falharam`);
 process.exit(falha ? 1 : 0);

@@ -21,7 +21,9 @@ function testar(m,x){
  t('XODÓ não herda memória de terceiro',!xa.conversa.ensinado.oi&&xa.conversa.palavrasNovas['olá']===1);
  const xv2=m.identidadeXodo(r,dados,'renomeado.json',gerar),xb=actor('bmo');m.restaurarIdentidade(xb,m.vincularIdentidade(r,'bmo','principal',null,xv2.id,gerar),P);
  t('troca de corpo mantém UUID e aprendizado',xb.identidadeId===xv.id&&xb.conversa.ensinado.tchau==='até logo');
- t('slot antigo liberado',!r.slots.eilik);
+ t('slot antigo liberado',r.slots.eilik===null);
+ const novo=m.vincularIdentidade(r,'eilik','principal',{conversa:{nome:'Xodó antigo'}},null,gerar);
+ t('slot liberado não ressuscita memória legada',novo.snapshot===null);
  t('identidade antiga preservada',r.individuos[av.id].snapshot.nome==='Ana');
  t('fichas sem id não mescladas por nome',m.identidadeXodo(r,{nome:'X'},'a.json',gerar).id!==m.identidadeXodo(r,{nome:'X'},'b.json',gerar).id);
  const legado=m.vincularIdentidade(r,'emo','principal',{conversa:{nome:'Legado'}},null,gerar);

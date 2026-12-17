@@ -146,10 +146,20 @@ export class BotaoPTT {
 }
 
 // Memória (load/save_chat_history): [sistema] + últimas 10 mensagens; apagar volta só ao prompt de sistema
+// A classificação continua sendo feita apenas após receber a resposta inteira.
+// Segmentador linguístico preserva decimais; fallback evita cortar no meio de um número.
+const segmentador = typeof Intl.Segmenter==='function'?new Intl.Segmenter('pt-BR',{granularity:'sentence'}):null;
+export function frasesCompletas(texto){
+  const t=String(texto);
+  const partes=segmentador?[...segmentador.segment(t)].map(x=>x.segment):t.split(/(?<=[!?…])\s+|(?<=\.)\s+|\n+/);
+  return partes.map(s=>s.trim()).filter(s=>/[\p{L}\p{N}]/u.test(s));
+}
+
 export class Memoria {
   constructor(prompt = PROMPT_BASE, extras = '') { this.sistema = { role: 'system', content: prompt + '\n\n' + extras }; this.permanente = [this.sistema]; this.sessao = []; }
   todas() { return [...this.permanente, ...this.sessao]; }
   adicionar(role, content) { this.sessao.push({ role, content }); if (this.sessao.length > CONFIG.memoriaMax) this.sessao.splice(0, this.sessao.length - CONFIG.memoriaMax); }
+  carregar(historico) { this.sessao = []; for (const m of (Array.isArray(historico)?historico:[]).slice(-CONFIG.memoriaMax)) if (m && ['user','assistant'].includes(m.role) && typeof m.content==='string' && m.content.length<=65536) this.adicionar(m.role,m.content); }
   apagar() { this.sessao = []; this.permanente = [this.sistema]; }
   salvar() { const todas = this.todas(), conv = todas.slice(1).slice(-CONFIG.memoriaMax); return [todas[0], ...conv]; }
 }
@@ -194,8 +204,7 @@ export class AgenteBMO {
       if (dividir) {
         this._estado(Estados.SPEAKING, 'Speaking...');
         this.aoTexto(t);
-        const div = new DivisorSentencas();
-        for (const frase of [...div.empurrar(t), ...div.finalizar()]) this._fala(frase);
+        for (const frase of frasesCompletas(t)) this._fala(frase);
       } else await this._dizer(t);
       await this._esvaziarFila();
       checar();

@@ -58,7 +58,7 @@ export function novoRegistro(entrada=null){
     r.individuos[id]=copiarEstado(v);
   }
   for(const [s,id] of Object.entries(entrada.slots||{})){
-    if(!/^(?:secundario:)?[a-z0-9_]{1,80}$/.test(s)||!Object.hasOwn(r.individuos,id))throw Error('Slot inválido');
+    if(!/^(?:secundario:)?[a-z0-9_]{1,80}$/.test(s)||(id!==null&&!Object.hasOwn(r.individuos,id)))throw Error('Slot inválido');
     r.slots[s]=id;
   }
   for(const [f,id] of Object.entries(entrada.fontes||{})){
@@ -87,10 +87,10 @@ export function vincularIdentidade(r,modelo,lugar,legado=null,preferida=null,ger
   let v;
   if(preferida!==null){
     v=r.individuos[preferida];if(!v)throw Error('Identidade desconhecida');
-    for(const [s,id] of Object.entries(r.slots))if(id===v.id&&s!==slot)delete r.slots[s];
+    for(const [s,id] of Object.entries(r.slots))if(id===v.id&&s!==slot)r.slots[s]=null;
   }else{
     v=r.individuos[r.slots[slot]];
-    if(!v){v=criar(r,gerar);if(legado)v.snapshot=copiarEstado(legado);}
+    if(!v){v=criar(r,gerar);if(legado&&!Object.hasOwn(r.slots,slot))v.snapshot=copiarEstado(legado);}
   }
   v.corpo=modelo;r.slots[slot]=v.id;return v;
 }

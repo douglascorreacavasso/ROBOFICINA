@@ -14,7 +14,7 @@ import { pendentes } from '/nucleo/pecas.js';
 import { CIRCUITOS, svgCircuito, textoCircuito, auditarCircuito } from './circuitos.js';
 import { Oficinas } from './oficinas.js';
 import { guardarAtor, lerAtor, importarEstados, gravadorSerial, novoRegistro, exportarRegistro, identidadeXodo, vincularIdentidade, capturarIdentidade, restaurarIdentidade } from './estado_robos.js';
-import { AgenteBMO, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
+import { AgenteBMO, Memoria, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
 // Confere estrutura e números do STL ASCII antes de gravar; não certifica topologia.
 function conferirSTLAscii(stl, esperado) {
   if (typeof stl !== 'string' || !Number.isSafeInteger(esperado) || esperado <= 0) throw Error('STL ou quantidade de faces inválida');
@@ -317,14 +317,20 @@ const API = {
   // 01/12: o ciclo do BMO agora passa pela máquina de estados do agente do Bren Poly (bmo_agente.js): escuta -> pensa -> (ferramenta: hora, pesquisa, câmera) -> fala -> espera.
   // O "cérebro" aqui é o do programa (a resposta de texto já vem da Conversa); as ferramentas são as 3 do original, com a pesquisa sempre sem internet.
   async cicloBmo(a, texto, pergunta = '') {
-    a.expr('ouvindo', 2); a.voz.bipes('curioso'); await a.esperar(900);
-    a.expr('pensando', 2); await a.falar(['Já vou!', 'Deixa eu ver…', 'Calculando…'][Math.floor(Math.random() * 3)], 'pensando'); await a.esperar(500);
+    if (a.bmoEmCurso) return [];
+    a.bmoEmCurso = true;
+    const token = a.token;
+    const memoria = new Memoria(); memoria.carregar(a.bmoMemoria);
+    try {
+    a.expr('ouvindo', 2); a.voz.bipes('curioso');
+    a.expr('pensando', 2);
     const q = String(pergunta || '');
     const intencao = /que horas|hora é|what time/i.test(q) ? { action: 'get_time', value: 'now' }
       : /pesquis|not[ií]cias|search|news/i.test(q) ? { action: 'search_web', value: q.replace(/^(pesquis\w*|procur\w*|search)( por| sobre| for)?/i, '').trim() || 'news' }
       : /o que (você )?(v[êe]|enxerga)|what do you see|olha/i.test(q) ? { action: 'capture_image', value: 'environment' } : null;
     const comPonto = t => (/[.!?…]$/.test(String(t).trim()) ? String(t) : String(t) + '.');
     const agente = new AgenteBMO({
+      memoria, memoriaGravaUsuario: true, interrompido: () => token !== a.token,
       cerebro: async function* (msgs, op) {
         if (op.imagens.length) { yield 'Eu vejo a mesa, a plantinha e você.'; return; }
         if (msgs[0]?.content === TEXTOS_BMO.resumir) { const h = /current time is (.*?)\.?$/m.exec(msgs[1].content); yield h ? `Agora são ${h[1]}.` : 'Pronto.'; return; }
@@ -338,9 +344,11 @@ const API = {
       aoEstado: e => { if (e !== 'speaking') a.expr(EXPRESSAO_DO_ESTADO[e] || 'neutro', 2); },
       falar: async s => { await a.falar(s, 'falando'); },
     });
-    await agente.conversar(q || 'Hello');
-    a.expr('neutro', 1);
+    const resultado = await agente.conversar(q || 'Hello');
+    if (token === a.token && !['erro','cancelado','ocupado'].includes(resultado.tipo)) { a.bmoMemoria = memoria.salvar().slice(1); if (a === ator || a === ator2) guardarTudo(); }
+    if (token === a.token) a.expr('neutro', 1);
     return agente.eventos;
+    } finally { a.bmoEmCurso = false; }
   },
   abrirJogoBmo(a) { jogoBmo = { a, x: 2, y: 2, mx: Math.floor(Math.random() * 5), my: Math.floor(Math.random() * 3), pontos: 0 }; desenharJogoBmo(); irPara('capacidades'); },
 };
@@ -473,12 +481,13 @@ function renderPainel() {
     $('#bTodas').onclick = async () => { const alvo = ator, botao = $('#bTodas'); botao.disabled = true; try { for (const [id] of R.capacidades) { if (ator !== alvo || abaAtual !== 'capacidades' || !botao.isConnected) return; if (['velha', 'jogos', 'botoes', 'jogar', 'gesto', 'moedas', 'conversa'].includes(id)) continue; await executar(alvo, id, { origem: 'simulacao_propria' }); await new Promise(r => setTimeout(r, 400)); } log('sequência completa'); } finally { botao.disabled = false; } };
     log('');
   } else if (abaAtual === 'conversa') {
-    p.innerHTML = `<h3>Conversa com ${esc(ator.conversa.nome || R.nome)}</h3><div class="dica">Identidade: ${esc(ator.identidadeId || 'não atribuída')}</div><div class="linha"><label>Nome</label><input id="nomeIdentidade" maxlength="64" value="${esc(ator.conversa.nome)}"><button class="btn s" id="bNomeIdentidade">Salvar nome</button></div><div class="chat" id="chatLog"></div>
+    p.innerHTML = `<h3>Conversa com ${esc(ator.conversa.nome || R.nome)}</h3><div class="dica">Identidade: ${esc(ator.identidadeId || 'não atribuída')}</div><div class="linha"><label>Nome</label><input id="nomeIdentidade" maxlength="64" value="${esc(ator.conversa.nome)}"><button class="btn s" id="bNomeIdentidade">Salvar nome</button></div><div class="linha"><label>Identidades do corpo</label><select id="selIdentidade">${Object.values(identidades.individuos).filter(v=>v.corpo===R.id).map(v=>`<option value="${esc(v.id)}" ${v.id===ator.identidadeId?'selected':''}>${esc(v.snapshot?.nome|| (v.id===ator.identidadeId?ator.conversa.nome:R.nome))} · ${esc(v.id.slice(0,8))}</option>`).join('')}</select><button class="btn s" id="bTrocaIdentidade">Carregar</button></div><div class="chat" id="chatLog"></div>
       <div class="linha"><input type="text" id="txt" placeholder="Escreva e aperte Enter (ex.: me conta uma piada, raiz quadrada de 75, que horas são)"></div>
       <div class="chips" id="atalhos">${['oi', 'tudo bem?', 'qual seu nome?', 'me conta uma piada', 'dança!', 'faz uma mágica', 'imita um pato', 'quanto é a raiz quadrada de 75', 'que horas são', 'vai chover?', 'timer de 5 segundos', 'quando eu disser bom dia, responda bom dia, flor do dia!'].map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
       <div class="dica">Voz: ${ator.voz.temVoz() ? 'voz em português do Windows' : 'sem voz pt-BR no Windows: o robô usa bipes e o balão'}. Não usa modelo de fora nem internet: as respostas saem das intenções, do que você ensinou e dos pesos aprendidos.</div>
       <h3>O que ele aprendeu com você</h3><div class="log" id="ensinado"></div>`;
     $('#bNomeIdentidade').onclick = async () => { const nome=$('#nomeIdentidade').value.trim().slice(0,64); if(nome){ator.conversa.nome=nome;await guardarTudo();renderPainel();} };
+    $('#bTrocaIdentidade').onclick = () => { const id=$('#selIdentidade').value; if(id && id!==ator.identidadeId && CATALOGO.some(c=>c.id===R.id)) escolherRobo(R.id,id); };
     const mostrarEnsinado = () => { $('#ensinado').textContent = Object.entries(ator.conversa.ensinado).map(([x, y]) => `"${x}" → "${y}"`).join('\n') || '(nada ainda)'; };
     mostrarEnsinado();
     const enviar = async texto => {
