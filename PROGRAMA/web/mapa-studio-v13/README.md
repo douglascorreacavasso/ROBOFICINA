@@ -1,0 +1,3 @@
+# Mapa de ferramentas V1.3
+
+14 abas do index.html original e dois grupos de controles, cotejados com a candidata. A ponte lista 6 parciais, 5 de demonstração por fixture e 5 somente no clássico. Pontes Studio dependem da variante do projeto, sem destino para IDs inválidos. A saída separada não fornece parâmetros nem inicia o original: o acesso fica atrás de ação explícita. Não tratamos o clássico como somente leitura: app.js registra setInterval(guardarTudo,15000), lê estado nativo e pode gravar. Não há iframe, POST, cópia de dados, execução do clássico durante testes ou homologação de suas ferramentas. O Studio preserva a entrada clássica sem mudar seus bytes.
