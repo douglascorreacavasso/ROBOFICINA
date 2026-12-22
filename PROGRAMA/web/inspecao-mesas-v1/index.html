@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06202a"><title>ROBOFICINA · Inspeção das mesas</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#work">Ir para a bancada</a>
+<header><div class="brand"><span class="logo" aria-hidden="true">◈</span><div>ROBOFICINA<small>STUDIO · INSPEÇÃO</small></div></div><nav id="steps" aria-label="Etapas de inspeção"></nav><div class="header-tags"><span class="tag">SOMENTE LEITURA</span><a id="return" href="../inspecao-v1/">Visão geral</a></div></header>
+<main id="work"><div class="heading"><section><div id="overline" class="overline">MESAS DE ENGENHARIA</div><h1 id="title">Inspeção</h1><p id="subtitle"></p></section><div class="project-tag"><small>PROJETO ATIVO</small><b id="project">Carregando…</b><span id="revision">—</span></div></div>
+<div class="cols">
+<aside class="panel tools"><h2 id="tool-title">Ferramentas</h2><div id="tools"></div><div id="legend" class="legend"></div></aside>
+<section class="panel stage" aria-labelledby="stage-title"><div class="panel-head"><h2 id="stage-title">Palco de inspeção</h2><div id="views" class="actions"></div></div><div class="viewport"><canvas id="canvas" width="1100" height="700" aria-label="Projeção geométrica virtual, não representa ensaio físico"></canvas><div id="overlay" hidden></div><div class="cube" aria-label="Orientação da vista" id="cube"></div><div id="canvas-tag" class="canvas-tag"></div></div><div class="stage-foot"><span id="stage-note"></span><button id="zoom-out" type="button" aria-label="Reduzir zoom">−</button><button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button><button id="fit" type="button">Enquadrar</button></div></section>
+<aside class="panel inspector"><h2 id="inspector-title">Inspetor</h2><div id="inspector"></div><p id="message" role="status" hidden></p></aside>
+</div></main>
+<footer><span id="status">Modo inspeção · nenhum arquivo é modificado</span><span>Sem firmware, hardware ou teste físico</span></footer>
+<script type="module" src="mesas.mjs"></script></body></html>
