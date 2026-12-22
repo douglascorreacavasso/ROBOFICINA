@@ -1,0 +1,182 @@
+{
+  "runs": [
+    {
+      "checks": 10,
+      "virtual_world_reused": true,
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "draw_calls": 38,
+      "lcd_colors": 111,
+      "observation": {
+        "schema": "hip.bmo.observation.v1",
+        "scenario_id": "bmo-native-webgl",
+        "seed": 71,
+        "status": "completed",
+        "ticks": 8,
+        "observations": [
+          {
+            "tick": 0,
+            "avatar": "bmo",
+            "op": "set_visual_expression",
+            "expression": "curioso",
+            "rendered": true
+          },
+          {
+            "tick": 2,
+            "avatar": "bmo",
+            "op": "show_scripted_caption",
+            "expression": "curioso",
+            "rendered": true
+          },
+          {
+            "tick": 3,
+            "avatar": "bmo",
+            "op": "look_at_decor",
+            "expression": "curioso",
+            "rendered": true
+          },
+          {
+            "tick": 4,
+            "avatar": "bmo",
+            "op": "observe_visual_state",
+            "expression": "curioso",
+            "rendered": true
+          },
+          {
+            "tick": 6,
+            "avatar": "bmo",
+            "op": "set_visual_expression",
+            "expression": "feliz",
+            "rendered": true
+          },
+          {
+            "tick": 7,
+            "avatar": "bmo",
+            "op": "observe_visual_state",
+            "expression": "feliz",
+            "rendered": true
+          }
+        ],
+        "metrics": {
+          "steps": 6,
+          "elapsed_ms": 458
+        },
+        "provenance": {
+          "world_commit": "0b708874da616b63367a359574e5dc11ab1af4ec",
+          "world_blob": "799681f23c7f3c996b17f05514a85cffe88fdc59",
+          "arena_commit": "0e7d8ce80e01b7c7712547c259eaecaa926394c6",
+          "adapter_version": "virtual-bmo/1",
+          "fixture_kind": "virtual-world-browser"
+        }
+      },
+      "arenaJudgment": {
+        "ok": true,
+        "total": 4,
+        "certas": 4,
+        "falhas": [],
+        "erros": [],
+        "outros": [],
+        "motivo": ""
+      },
+      "unavailable_walk": "unsupported",
+      "full_bmo_mesh": false,
+      "voice_calls": 0,
+      "hardware": false,
+      "dungeon_runner": false,
+      "blockedNonLoopbackRequests": 0,
+      "observedRequests": 15
+    },
+    {
+      "checks": 10,
+      "virtual_world_reused": true,
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "draw_calls": 38,
+      "lcd_colors": 111,
+      "observation": {
+        "schema": "hip.bmo.observation.v1",
+        "scenario_id": "bmo-native-webgl",
+        "seed": 71,
+        "status": "completed",
+        "ticks": 8,
+        "observations": [
+          {
+            "tick": 0,
+            "avatar": "bmo",
+            "op": "set_visual_expression",
+            "expression": "curioso",
+            "rendered": true
+          },
+          {
+            "tick": 2,
+            "avatar": "bmo",
+            "op": "show_scripted_caption",
+            "expression": "curioso",
+            "rendered": true
+          },
+          {
+            "tick": 3,
+            "avatar": "bmo",
+            "op": "look_at_decor",
+            "expression": "curioso",
+            "rendered": true
+          },
+          {
+            "tick": 4,
+            "avatar": "bmo",
+            "op": "observe_visual_state",
+            "expression": "curioso",
+            "rendered": true
+          },
+          {
+            "tick": 6,
+            "avatar": "bmo",
+            "op": "set_visual_expression",
+            "expression": "feliz",
+            "rendered": true
+          },
+          {
+            "tick": 7,
+            "avatar": "bmo",
+            "op": "observe_visual_state",
+            "expression": "feliz",
+            "rendered": true
+          }
+        ],
+        "metrics": {
+          "steps": 6,
+          "elapsed_ms": 287
+        },
+        "provenance": {
+          "world_commit": "0b708874da616b63367a359574e5dc11ab1af4ec",
+          "world_blob": "799681f23c7f3c996b17f05514a85cffe88fdc59",
+          "arena_commit": "0e7d8ce80e01b7c7712547c259eaecaa926394c6",
+          "adapter_version": "virtual-bmo/1",
+          "fixture_kind": "virtual-world-browser"
+        }
+      },
+      "arenaJudgment": {
+        "ok": true,
+        "total": 4,
+        "certas": 4,
+        "falhas": [],
+        "erros": [],
+        "outros": [],
+        "motivo": ""
+      },
+      "unavailable_walk": "unsupported",
+      "full_bmo_mesh": false,
+      "voice_calls": 0,
+      "hardware": false,
+      "dungeon_runner": false,
+      "blockedNonLoopbackRequests": 0,
+      "observedRequests": 15
+    }
+  ],
+  "browser": "Chrome Headless Shell 151.0.7922.34 / software WebGL",
+  "passes": true,
+  "repeat_trace_equal": true,
+  "trace_sha256": "dfe885f9a7d6a386abce1f6e119194ad58363a22ff805b1a2eca219ee4356884",
+  "observation_source": "ROBOFICINA native WebGL world + native Ator/Rosto on isolated display carrier",
+  "full_native_application": false,
+  "hip_dungeon_runner": false,
+  "browser_binary_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f"
+}
