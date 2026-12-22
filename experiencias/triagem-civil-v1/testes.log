@@ -1,0 +1,13 @@
+test_amostras_separadas (__main__.Teste.test_amostras_separadas) ... ok
+test_cli_reais (__main__.Teste.test_cli_reais) ... ok
+test_extrapolacao (__main__.Teste.test_extrapolacao) ... ok
+test_limites (__main__.Teste.test_limites) ... ok
+test_modelo_corrompido (__main__.Teste.test_modelo_corrompido) ... ok
+test_nominal_preservada (__main__.Teste.test_nominal_preservada) ... ok
+test_pacote_minimo (__main__.Teste.test_pacote_minimo) ... ok
+test_rotulo_ausente (__main__.Teste.test_rotulo_ausente) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.131s
+
+OK

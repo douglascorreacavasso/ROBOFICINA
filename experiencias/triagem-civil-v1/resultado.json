@@ -1,0 +1,88 @@
+{
+  "treino": 600,
+  "grupos_treino": [
+    [
+      "porta-lapis",
+      "pla"
+    ],
+    [
+      "organizador",
+      "madeira"
+    ],
+    [
+      "bandeja",
+      "papel-cartao"
+    ]
+  ],
+  "grupos_reserva": [
+    [
+      "brinquedo-de-encaixe",
+      "cortica"
+    ],
+    [
+      "caixa-de-pecas",
+      "petg"
+    ],
+    [
+      "porta-cartoes",
+      "cortica"
+    ],
+    [
+      "suporte-de-livro",
+      "petg"
+    ]
+  ],
+  "modelo": {
+    "versao": 1,
+    "coeficientes": [
+      0.18028580441739286,
+      1.6138019861413524,
+      -0.6210479344116296
+    ],
+    "intervalos": [
+      [
+        -0.11940354111848973,
+        0.8489643304568893
+      ],
+      [
+        0.05004366935070798,
+        0.21984168338169263
+      ],
+      [
+        0.00026693784382077814,
+        0.2598697985360161
+      ]
+    ],
+    "n": 600
+  },
+  "desvio": {
+    "n": 400,
+    "positivos": 86,
+    "abstencoes": 40,
+    "resultados": {
+      "deterministico": {
+        "brier": 0.07218425665784035,
+        "recall_25pct": 0.8255813953488372
+      },
+      "experimental_com_abstencao": {
+        "brier": 0.06794947301053558,
+        "recall_25pct": 0.8488372093023255
+      }
+    }
+  },
+  "nominal": {
+    "n": 400,
+    "positivos": 114,
+    "abstencoes": 56,
+    "resultados": {
+      "deterministico": {
+        "brier": 0.06889599076215694,
+        "recall_25pct": 0.7719298245614035
+      },
+      "experimental_com_abstencao": {
+        "brier": 0.0745204781665168,
+        "recall_25pct": 0.7719298245614035
+      }
+    }
+  }
+}
