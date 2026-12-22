@@ -1,0 +1,15 @@
+fixture_observation_sha256=c1782334ac1d1ce8bb29348189f2a04dddf24a4743da95c439eaa15bdf169e8e
+✔ camera only; mounted Brux identity survives capture (7.065172ms)
+✔ wrong expected variant refuses before camera/render (0.517498ms)
+✔ actor_gaze unsupported with or without synthetic obstruction (0.975047ms)
+✔ actor_visibility unsupported with or without synthetic obstruction (0.280767ms)
+✔ legacy op is rejected rather than relabeled (0.34374ms)
+✔ forged gaze and observation avatar rejected (0.465241ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.09959

@@ -1,0 +1,3 @@
+# Arena BMO virtual V1.1
+
+Contrato explícito hip.bmo.scenario.v1.1 / hip.bmo.observation.v1.1. spectator_camera muda somente o alvo da câmera do espectador. actor_gaze e actor_visibility requerem capacidades não comprovadas: a sessão inteira se abstém sem renderizar ou alterar a câmera. Não calculamos oclusão nem emitimos observação sobre percepção do ator. avatar é a variante montada, expected_avatar a pedida; divergência não executa. A prova V1 de WebGL permanece histórica e byte-idêntica, demonstrando LCD e não olhar. O log V1.1 é de host instrumentado Node, não WebGL novo/EMOTION, nem corpo completo. O importador anterior não é afrouxado. Teste: node --test PROGRAMA/testes/bmo-hip-virtual/v11.test.mjs.
