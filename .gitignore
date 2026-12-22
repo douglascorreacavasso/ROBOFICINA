@@ -23,3 +23,6 @@ desktop.ini
 
 # Perfil WebView local: não remove arquivos já rastreados
 /PROGRAMA/DADOS/webview/
+
+instalador_gerado/
+_build_instalador/

@@ -1,0 +1,21 @@
+{
+  "entrada": "PROGRAMA/main.py",
+  "janela": true,
+  "pacotes": [
+    "pywebview>=5,<7",
+    "numpy",
+    "onnxruntime"
+  ],
+  "incluir": [
+    "PROGRAMA"
+  ],
+  "excluir": [
+    "testes",
+    "__pycache__"
+  ],
+  "importar": [
+    "webview",
+    "numpy"
+  ],
+  "nome_dados": "ROBOFICINA"
+}
