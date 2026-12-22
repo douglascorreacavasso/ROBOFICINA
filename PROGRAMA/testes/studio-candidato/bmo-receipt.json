@@ -1,0 +1,73 @@
+{
+  "schema": "roboficina.studio.arena.receipt.v1",
+  "scope": "native-world-and-lcd-only",
+  "scenario": {
+    "schema": "hip.bmo.scenario.v1.1",
+    "scenario_id": "studio-m6-3",
+    "seed": 0,
+    "budget": {
+      "ticks": 1,
+      "wall_ms": 3000
+    },
+    "stop": "completed_or_budget",
+    "avatar": "bmo",
+    "world_ref": {
+      "repo": "douglascorreacavasso/ROBOFICINA",
+      "commit": "0b708874da616b63367a359574e5dc11ab1af4ec",
+      "path": "PROGRAMA/web/mundo.js"
+    },
+    "steps": [
+      {
+        "at_tick": 0,
+        "op": "spectator_camera",
+        "arg": "vaso"
+      }
+    ]
+  },
+  "observation": {
+    "schema": "hip.bmo.observation.v1.1",
+    "scenario_id": "studio-m6-3",
+    "seed": 0,
+    "expected_avatar": "bmo",
+    "avatar": "bmo",
+    "capabilities": {
+      "actor_gaze": "unsupported",
+      "actor_visibility": "unsupported"
+    },
+    "status": "completed",
+    "ticks": 1,
+    "observations": [
+      {
+        "tick": 0,
+        "avatar": "bmo",
+        "op": "spectator_camera",
+        "expression": "feliz",
+        "rendered": true
+      }
+    ],
+    "metrics": {
+      "steps": 1,
+      "elapsed_ms": 1
+    },
+    "provenance": {
+      "world_commit": "0b708874da616b63367a359574e5dc11ab1af4ec",
+      "world_blob": "799681f23c7f3c996b17f05514a85cffe88fdc59",
+      "arena_commit": "0e7d8ce80e01b7c7712547c259eaecaa926394c6",
+      "adapter_version": "virtual-bmo/1.1",
+      "fixture_kind": "virtual-world-browser"
+    }
+  },
+  "spectator_camera": {
+    "before": [
+      0,
+      55,
+      0
+    ],
+    "after": [
+      -330,
+      0,
+      -150
+    ]
+  },
+  "webgl_draw_calls": 38
+}

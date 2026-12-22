@@ -12,7 +12,7 @@ function hub(){
 function inspection(m){
  const hero=tag('section','',app,'hero');link(hero,'← Hub de Projetos','./');tag('h1',m.nome,hero);tag('p','Modo Inspeção · catálogo protegido · revisão '+m.revision.slice(0,8),hero);
  const nav=tag('nav','',app,'steps');const names=['Corpo','Mecânica','Visão','Circuitos','Programação','Arena 3D','Fabricação'];
- for(const [i,name] of names.entries()){const path=i<3?'../inspecao-mesas-v1/index.html':(i===3||i===4)?'../elab-v1/index.html':null; if(path)link(nav,`${i+1} ${name}`,path+'?id='+encodeURIComponent(m.id)+'&mesa='+(i+1));else tag('span',`${i+1} ${name} · pendente`,nav,'disabled')}
+ for(const [i,name] of names.entries()){const path=i<3?'../inspecao-mesas-v1/index.html':(i===3||i===4)?'../elab-v1/index.html':i===5?'../arena-studio-v11/index.html':i===6?'../fabricacao-v11/index.html':null; if(path)link(nav,`${i+1} ${name}`,path+'?id='+encodeURIComponent(m.id)+'&mesa='+(i+1));else tag('span',`${i+1} ${name} · pendente`,nav,'disabled')}
  const w=tag('section','',app,'workspace'),stage=tag('article','',w,'stage'),side=tag('aside','',w,'panel');tag('h2','Palco do projeto',stage);
  tag('p','Vista montada completa, Raio-X, Explodido e Comparar foto não homologados nesta candidata.',stage);
  if(m.mesh){const canvas=tag('canvas','',stage);canvas.width=600;canvas.height=450;canvas.setAttribute('aria-label','Prévia rotativa somente da casca existente do BMO');const label=tag('p','Carregando prévia somente da casca…',stage);import('./preview.mjs').then(x=>x.preview(canvas,m.mesh,label)).catch(()=>{label.textContent='Prévia indisponível.'})}else tag('p','Prévia da malha ainda não ligada para esta variante.',stage);

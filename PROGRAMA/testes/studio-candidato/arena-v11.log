@@ -1,0 +1,4 @@
+bmo draw calls 38 SHA256 0b2254756521d985cf7c79e2ccfe6829dfd9a2a03f3beaf1c947eed660c24696
+bmo_brux draw calls 38 SHA256 327d7029dd3daae8af5ceaf5d6e5f1080f07de38d020ed44b1f51e353f8cb242
+PASS: variants, expressions, spectator camera, unsupported gaze/occlusion, stop, unknown variant, no external requests or API.
+PASS: Visão Geral navega para Arena e Fabricação preservando id=bmo.

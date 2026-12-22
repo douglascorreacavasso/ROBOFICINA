@@ -1,0 +1,13 @@
+{
+  "browser": "151.0.7922.34",
+  "fixture_parts": 3,
+  "stl_facets": 36,
+  "stl_sha256": "3f7ace28e6e88a1167b10ff1f865cf1e2ff8a4593f94036f78a7d58732157ee7",
+  "reject_outside_bed": true,
+  "reject_intersecting": true,
+  "edit_revalidates": true,
+  "original_catalog_exported": false,
+  "external_or_write_requests": 0,
+  "page_errors": 0,
+  "mobile_width": 390
+}
