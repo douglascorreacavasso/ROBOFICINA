@@ -1,0 +1,11 @@
+✔ source scopes do not imply manufacturing (2.249168ms)
+✔ deep isolated editing, diff and append-only rollback (6.733966ms)
+✔ bad existing storage and payload are not overwritten (0.8756ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 364.865422
