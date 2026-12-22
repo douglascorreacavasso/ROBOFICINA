@@ -1,0 +1,200 @@
+{
+ "emo": [
+  {
+   "foto": "estudio/fotos/emo_1.webp",
+   "nome": "EMO Go Home (branco)",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "vídeo 2 (Edcriptotech) ~9:15"
+  },
+  {
+   "foto": "estudio/fotos/emo_2.webp",
+   "nome": "EMO Go Home (branco) — lado",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 2 ~10:30"
+  }
+ ],
+ "emo_original": [
+  {
+   "foto": "estudio/fotos/emo_original_1.webp",
+   "nome": "EMO original (com skate)",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  },
+  {
+   "foto": "estudio/fotos/emo_original_2.webp",
+   "nome": "EMO original — baleado",
+   "vista": "perto",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug (TikTok)"
+  }
+ ],
+ "eilik": [
+  {
+   "foto": "estudio/fotos/eilik_1.webp",
+   "nome": "Eilik",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  },
+  {
+   "foto": "estudio/fotos/eilik_2.webp",
+   "nome": "Eilik — rindo",
+   "vista": "perto",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  }
+ ],
+ "eilik_dq": [
+  {
+   "foto": "estudio/fotos/eilik_dq_1.webp",
+   "nome": "Eilik DQ (laranja) — bravo",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  }
+ ],
+ "aibi": [
+  {
+   "foto": "estudio/fotos/aibi_1.webp",
+   "nome": "AIBI Pocket",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 5 (Tech 5) ~2:40"
+  }
+ ],
+ "loona": [
+  {
+   "foto": "estudio/fotos/loona_1.webp",
+   "nome": "Loona — carregando",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 5 ~4:50"
+  },
+  {
+   "foto": "estudio/fotos/loona_2.webp",
+   "nome": "Loona — em pé",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "vídeo 5 ~3:35"
+  }
+ ],
+ "looi": [
+  {
+   "foto": "estudio/fotos/looi_1.webp",
+   "nome": "LOOI",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "vídeo 5 ~0:39"
+  },
+  {
+   "foto": "estudio/fotos/looi_2.webp",
+   "nome": "LOOI — base",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 5 ~1:50"
+  }
+ ],
+ "bmo": [
+  {
+   "foto": "estudio/fotos/bmo_1.webp",
+   "nome": "BMO caseiro (Bren Poly)",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 7 ~16:50"
+  },
+  {
+   "foto": "estudio/fotos/bmo_2.webp",
+   "nome": "BMO — peças por dentro",
+   "vista": "tres4",
+   "modo": "explodido",
+   "fonte": "vídeo 7 ~3:20 (Blender do autor)"
+  }
+ ],
+ "walle": [
+  {
+   "foto": "estudio/fotos/walle_1.webp",
+   "nome": "Mini WALL-E (HVT Lab)",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 6 ~13:40"
+  },
+  {
+   "foto": "estudio/fotos/walle_2.webp",
+   "nome": "Mini WALL-E — de trás (placa e pilha)",
+   "vista": "tras",
+   "modo": "montado",
+   "fonte": "vídeo 6 ~13:00"
+  }
+ ],
+ "bmo_brux": [
+  {
+   "foto": "estudio/fotos/bmo_brux_1.webp",
+   "nome": "BMO portátil do Brux (mini PC)",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "vídeo 9 (Brux)"
+  },
+  {
+   "foto": "estudio/fotos/bmo_brux_2.webp",
+   "nome": "BMO portátil do Brux — lado",
+   "vista": "lado",
+   "modo": "montado",
+   "fonte": "vídeo 9 (Brux)"
+  }
+ ],
+ "moflin": [
+  {
+   "foto": "estudio/fotos/moflin_1.webp",
+   "nome": "Casio Moflin",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 10 ~0:40"
+  }
+ ],
+ "ortomi_umi": [
+  {
+   "foto": "estudio/fotos/ortomi_umi_1.webp",
+   "nome": "Ortomi Umi",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 10 ~3:50"
+  }
+ ],
+ "linkiki": [
+  {
+   "foto": "estudio/fotos/linkiki_1.webp",
+   "nome": "Linkiki",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "vídeo 10 ~5:10"
+  }
+ ],
+ "kata": [
+  {
+   "foto": "estudio/fotos/kata_1.webp",
+   "nome": "SwitchBot KATA Friends",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "vídeo 10 ~5:55"
+  },
+  {
+   "foto": "estudio/fotos/kata_2.webp",
+   "nome": "SwitchBot KATA Friends — rosto",
+   "vista": "perto",
+   "modo": "montado",
+   "fonte": "vídeo 10 ~6:05"
+  }
+ ],
+ "pophie": [
+  {
+   "foto": "estudio/fotos/pophie_1.webp",
+   "nome": "Pophie",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "vídeo 10 ~7:15"
+  }
+ ]
+}

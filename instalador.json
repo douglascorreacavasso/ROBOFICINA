@@ -1,7 +1,7 @@
 {
   "app_id": "DouglasCorreaCavasso.ROBOFICINA",
   "nome": "ROBOFICINA",
-  "versao": "0.1.0",
+  "versao": "0.2.0",
   "modo": "pronto",
   "executavel": "ROBOFICINA.exe",
   "pronto": {

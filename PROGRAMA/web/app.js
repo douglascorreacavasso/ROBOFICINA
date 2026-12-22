@@ -15,6 +15,7 @@ import { pendentes } from '/nucleo/pecas.js';
 import { CIRCUITOS, svgCircuito, textoCircuito, auditarCircuito } from './circuitos.js';
 import { Oficinas } from './oficinas.js';
 import { guardarAtor, lerAtor, importarEstados, gravadorSerial, novoRegistro, exportarRegistro, criarIndividuo, identidadeXodo, vincularIdentidade, capturarIdentidade, restaurarIdentidade } from './estado_robos.js';
+import { ponte } from './estudio/ponte.js';   // 22/12: telas novas (Hub, Visão Geral, mesas, Fabricação, E-Lab)
 import { AgenteBMO, Memoria, EXPRESSAO_DO_ESTADO, TEXTOS as TEXTOS_BMO } from './bmo_agente.js';   // 01/12: lógica do agente do BMO (agent.py do Bren Poly, MIT)
 // Confere estrutura e números do STL ASCII antes de gravar; não certifica topologia.
 function conferirSTLAscii(stl, esperado) {
@@ -54,7 +55,7 @@ const esperarModelos = async () => { for (let i = 0; i < 600 && pendentes.n > 0;
 
 const PARAM = new URLSearchParams(location.search);
 const FOTO = PARAM.has('foto');
-if (FOTO) document.body.classList.add('foto-mode');
+if (FOTO) { document.body.classList.add('foto-mode'); const pl = document.createElement('section'); pl.className = 'palco'; document.getElementById('tela').append(pl); pl.append(document.getElementById('cena')); }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -102,6 +103,7 @@ const linhasLog = [];
 function log(msg) { linhasLog.push(`${new Date().toLocaleTimeString('pt-BR')} ${msg}`); if (linhasLog.length > 200) linhasLog.shift(); const el = $('#logEventos'); if (el) { el.textContent = linhasLog.slice(-60).join('\n'); el.scrollTop = 1e9; } }
 let balaoTimer = 0;
 function balao(a, texto) {
+  for (const f of ponte.aoFalar) f(a, texto);
   const b = $('#balao'); b.innerHTML = `${esc(texto)}<small>${esc(a.R.nome)} · ${esc(NOMES_PT[a.exprAtual] || a.exprAtual || '')}</small>`;
   b.style.display = 'block'; clearTimeout(balaoTimer); balaoTimer = setTimeout(() => { b.style.display = 'none'; }, Math.max(3500, texto.length * 70));
   const chat = $('#chatLog'); if (chat && a === ator) { chat.insertAdjacentHTML('beforeend', `<div class="m ele">${esc(texto)}</div>`); chat.scrollTop = 1e9; }
@@ -121,7 +123,7 @@ function montarAtor(id, opcoes = {}) {
   a.voz.ligada = vozLigada;
   return a;
 }
-function removerAtor(a) { if (!a) return; a.cancelar(); a.voz.calar(); M.cena.remove(a.R.grupo); a.R.grupo.traverse(o => { if (o.isMesh) { o.geometry.dispose(); } }); }
+function removerAtor(a) { if (!a) return; a.cancelar(); a.removido = true; a.voz.calar(); M.cena.remove(a.R.grupo); a.R.grupo.traverse(o => { if (o.isMesh) { o.geometry.dispose(); } }); }
 function escolherRobo(id, identidadeId = null) {
   oficinas.resetar();
   if (ator) { guardarEstadoAtor(ator); removerAtor(ator); }
@@ -135,7 +137,8 @@ function escolherRobo(id, identidadeId = null) {
   document.querySelectorAll('.robo-item').forEach(el => el.classList.toggle('on', el.dataset.id === id));
   $('#hudRobo').textContent = ator.R.nome;
   $('#stPecas').textContent = `${contarPecas(ator.R).total} peças · ${ator.R.medidas.l}×${ator.R.medidas.p}×${ator.R.medidas.a} mm`;
-  if (!FOTO) setTimeout(() => { if (ator === montado) montado.falar(montado.conversa.frase('oi'), 'feliz'); }, 400);
+  for (const f of ponte.aoTrocarRobo) f(ator);
+  if (!FOTO && ponte.visivel) setTimeout(() => { if (ator === montado && ponte.visivel) montado.falar(montado.conversa.frase('oi'), 'feliz'); }, 400);
   renderPainel();
 }
 
@@ -171,7 +174,7 @@ function aplicarVista() {
     const d = p.userData.peca, base = p.userData.posMontada;
     const e = modoVista === 'explodido' ? fatorExplode : 0;
     p.position.set(base.x + d.explode[0] * e * 1.4, base.y + d.explode[1] * e * 1.4, base.z + d.explode[2] * e * 1.4);
-    p.visible = d.passo <= passoMontagem || (d.passo === 0);
+    p.visible = (d.passo <= passoMontagem || (d.passo === 0)) && !p.userData.oculta && (!ponte.filtroPeca || ponte.filtroPeca(p, d) !== false);
     p.traverse(o => {
       if (!o.isMesh || o.userData.textura) return;
       if (!o.userData.matOriginal) o.userData.matOriginal = o.material;
@@ -180,6 +183,7 @@ function aplicarVista() {
       const apagado = destaque && destaque !== p;
       if (transparente || apagado) {
         m = clonarMaterialVista(m); m.transparent = true; m.opacity = apagado ? 0.12 : 0.18; m.depthWrite = false;
+        if (transparente && ponte.raioXEstudio && m.color) { m.color = new THREE.Color(0x7fe0d3); if (m.emissive) { m.emissive = new THREE.Color(0x1f9c8c); m.emissiveIntensity = 0.35; } m.opacity = apagado ? 0.1 : 0.2; }
       }
       if (destaque === p) { m = clonarMaterialVista(m); m.emissive = new THREE.Color(0xf59e0b); m.emissiveIntensity = 0.35; }
       o.material = m;
@@ -245,7 +249,7 @@ const API = {
     }
     a.extras.fantasia = prox; return prox;
   },
-  oferecerRemedio(a) { irPara('capacidades'); const el = $('#extraAcao'); if (el) el.innerHTML = `<button class="btn ok" id="bRemedio">💊 Dar remédio</button>`; $('#bRemedio')?.addEventListener('click', () => executar(a, 'remedio')); },
+  oferecerRemedio(a) { irPara('capacidades', true); const el = $('#extraAcao'); if (el) el.innerHTML = `<button class="btn ok" id="bRemedio">💊 Dar remédio</button>`; $('#bRemedio')?.addEventListener('click', () => executar(a, 'remedio')); },
   async fotoDoRobo(a) {
     const cam = camRobo(a); const w = 640, h = 400;
     const rt = new THREE.WebGLRenderTarget(w, h); M.renderer.setRenderTarget(rt); M.renderer.render(M.cena, cam); M.renderer.setRenderTarget(null);
@@ -272,7 +276,7 @@ const API = {
     vistos.push(`você, me olhando de ${Math.round(M.camera.position.distanceTo(meu) / 10)} cm`);
     return 'Estou vendo ' + vistos.join(', ') + '.';
   },
-  abrirVelha(a) { velha = { a, casas: Array(9).fill(''), fim: false }; a.expr('neutro', 600, { tipo: 'velha', casas: velha.casas }); irPara('capacidades'); desenharVelha(); },
+  abrirVelha(a) { velha = { a, casas: Array(9).fill(''), fim: false }; a.expr('neutro', 600, { tipo: 'velha', casas: velha.casas }); irPara('capacidades', true); desenharVelha(); },
   pedraPapel(a, meu) {
     const el = $('#extraAcao'); if (!el) return;
     el.innerHTML = `<div class="dica">Sua jogada:</div><div class="chips">${['pedra', 'papel', 'tesoura'].map(x => `<span class="chip" data-pp="${x}">${x}</span>`).join('')}</div>`;
@@ -327,7 +331,7 @@ const API = {
   },
   ligarVisaoRobo(a, s) { visaoRobo = { a, ate: performance.now() + s * 1000 }; },
   seguirMouse(a, s, andar = false) { seguir = { a, ate: performance.now() + s * 1000, andar }; },
-  irPara(aba) { irPara(aba); },
+  irPara(aba) { irPara(aba, true); },
   resumoRotina(a) {
     const c = aprendiz.contagem; const melhores = Object.entries(aprendiz.pesos).flatMap(([ctx, m]) => Object.entries(m).map(([ac, p]) => [ac, p])).filter(([ac]) => ac.startsWith(a.R.id)).sort((x, y) => y[1] - x[1]).slice(0, 2);
     return `Hoje registrei ${c.episodios} momentos e recebi ${c.notas} notas suas.` + (melhores.length ? ` O que você mais gosta que eu faça: ${melhores.map(m => m[0].replace(a.R.id + '_', '').replace(/_/g, ' ')).join(' e ')}.` : ' Ainda estou aprendendo do que você gosta.');
@@ -368,7 +372,7 @@ const API = {
     return agente.eventos;
     } finally { a.bmoEmCurso = false; }
   },
-  abrirJogoBmo(a) { jogoBmo = { a, x: 2, y: 2, mx: Math.floor(Math.random() * 5), my: Math.floor(Math.random() * 3), pontos: 0 }; desenharJogoBmo(); irPara('capacidades'); },
+  abrirJogoBmo(a) { jogoBmo = { a, x: 2, y: 2, mx: Math.floor(Math.random() * 5), my: Math.floor(Math.random() * 3), pontos: 0 }; irPara('capacidades', true); desenharJogoBmo(); },
 };
 
 // ------------------------------------------------------------ jogo da velha (EMO/LOOI) e joguinho do BMO
@@ -451,11 +455,12 @@ function acharSensor(ev) {
 }
 const tela3d = M.renderer.domElement;
 tela3d.addEventListener('pointerdown', ev => {
-  if (ev.button !== 0) return; const s = acharSensor(ev); if (!s || !s.a) return;
+  if (ev.button !== 0 || !ponte.toque || ponte.alternativa) return; const s = acharSensor(ev); if (!s || !s.a) return;
   arrasto = { ...s, x0: ev.clientX, y0: ev.clientY, moveu: false, t0: performance.now(), inversoes: 0, ultDx: 0 };
   M.controles.enabled = false;
 });
 window.addEventListener('pointermove', ev => {
+  if (!ponte.visivel) return;
   const r = M.renderer.domElement.getBoundingClientRect();
   ponteiro.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ponteiro, M.camera); ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), mouseMesa);
@@ -483,10 +488,43 @@ window.addEventListener('pointerup', () => {
   }
 });
 
+// ------------------------------------------------------------ conversa (usada pelo painel e pela barra da Visão Geral)
+async function conversarCom(texto, mostrarEnsinado = () => {}) {
+  const R = ator.R;
+  if (!texto.trim()) return; $('#chatLog')?.insertAdjacentHTML('beforeend', `<div class="m eu">${esc(texto)}</div>`);
+  ator.emocao.evento('conversa'); ator.ultimaInteracao = performance.now();
+  if (/ei,? ?bmo|hey,? ?bmo/i.test(texto) && R.id === 'bmo') return executar(ator, 'acordar_bmo');
+  const r = ator.conversa.responder(texto);
+  ultimaAcaoEp = { ator, ep: aprendiz.episodio(`conversa_${r.intencao}`, `${R.id}_${r.intencao}`, texto, 'uso_programa') };
+  if (r.aprendido) { mostrarEnsinado(); api('/api/gep', { acao: 'episodio', entrada: texto, origem: 'douglas_feedback', nos: [{ nome: 'frase_' + r.aprendido.x, texto: r.aprendido.x, tipo: 'palavra', camada: 'conversa' }, { nome: 'resposta_' + r.aprendido.y, texto: r.aprendido.y, tipo: 'palavra', camada: 'conversa' }], arestas: [{ de: 0, para: 1, tipo: 'gera', peso: 0.8 }] }).catch(() => {}); guardarTudo(); }
+  const comAcao = { danca: 'dancar', magica: 'magica', pato: 'pato', foto: ator.R.id === 'walle' ? 'olhar' : 'foto', casa: 'voltar_casa', dormir: 'dormir', aniversario: 'aniversario', velha: 'velha', tempo_sol: 'tempo', tempo_chuva: 'tempo' }[r.acao || r.intencao];
+  if (r.acao === 'timer') return executar(ator, 'timer', { args: [r.segundos] });
+  if (comAcao && ACOES[comAcao]) return executar(ator, comAcao);
+  if (R.id === 'bmo') return API.cicloBmo(ator, r.texto, texto);
+  await ator.falar(r.texto, r.emocao);
+}
+
 // ------------------------------------------------------------ painéis
-function irPara(aba) { abaAtual = aba; oficinas.ativo = aba === 'oficinas'; if (aba !== 'oficinas') oficinas.rodando = false; document.querySelectorAll('#fita .b').forEach(b => b.classList.toggle('on', b.dataset.aba === aba)); renderPainel(); }
+function irPara(aba, daAcao = false) { if (daAcao && ponte.aoIrPara) ponte.aoIrPara(aba); abaAtual = aba; oficinas.ativo = aba === 'oficinas'; if (aba !== 'oficinas') oficinas.rodando = false; document.querySelectorAll('#fita .b').forEach(b => b.classList.toggle('on', b.dataset.aba === aba)); renderPainel(); }
 document.querySelectorAll('#fita .b[data-aba]').forEach(b => b.onclick = () => irPara(b.dataset.aba));
 let criador = null;
+// Põe na mesa um robô já construído (do zero, clone por imagem ou importado) no lugar do atual.
+function colocarRoboPronto(R) {
+  oficinas.resetar();
+  if (ator) { guardarEstadoAtor(ator); removerAtor(ator); }
+  ator = new Ator(R, M, aprendiz, { x: 0, z: 40 });
+  ator.lugarPersistente = 'principal';
+  restaurarIdentidade(ator, vincularIdentidade(identidades, R.id, 'principal'), PERSONALIDADES);
+  ator.voz.ligada = vozLigada;
+  ator.aoFalar = (at, t) => balao(at, t);
+  ator.aoBorda = at => executar(at, 'borda', { semEpisodio: true });
+  M.cena.add(R.grupo);
+  $('#hudRobo').textContent = R.nome;
+  aplicarVista();
+  enquadrar('tres4');
+  for (const f of ponte.aoTrocarRobo) f(ator);
+  return ator;
+}
 function renderPainel() {
   const p = $('#painel'); if (!ator) return;
   const R = ator.R;
@@ -511,19 +549,7 @@ function renderPainel() {
     $('#bNovaIdentidade').onclick = async () => { if (!CATALOGO.some(c=>c.id===R.id)) { log('salve a receita do corpo criado antes de criar outro indivíduo'); return; } const v=criarIndividuo(identidades); escolherRobo(R.id,v.id); await guardarTudo(); };
     const mostrarEnsinado = () => { $('#ensinado').textContent = Object.entries(ator.conversa.ensinado).map(([x, y]) => `"${x}" → "${y}"`).join('\n') || '(nada ainda)'; };
     mostrarEnsinado();
-    const enviar = async texto => {
-      if (!texto.trim()) return; $('#chatLog').insertAdjacentHTML('beforeend', `<div class="m eu">${esc(texto)}</div>`);
-      ator.emocao.evento('conversa'); ator.ultimaInteracao = performance.now();
-      if (/ei,? ?bmo|hey,? ?bmo/i.test(texto) && R.id === 'bmo') return executar(ator, 'acordar_bmo');
-      const r = ator.conversa.responder(texto);
-      ultimaAcaoEp = { ator, ep: aprendiz.episodio(`conversa_${r.intencao}`, `${R.id}_${r.intencao}`, texto, 'uso_programa') };
-      if (r.aprendido) { mostrarEnsinado(); api('/api/gep', { acao: 'episodio', entrada: texto, origem: 'douglas_feedback', nos: [{ nome: 'frase_' + r.aprendido.x, texto: r.aprendido.x, tipo: 'palavra', camada: 'conversa' }, { nome: 'resposta_' + r.aprendido.y, texto: r.aprendido.y, tipo: 'palavra', camada: 'conversa' }], arestas: [{ de: 0, para: 1, tipo: 'gera', peso: 0.8 }] }).catch(() => {}); guardarTudo(); }
-      const comAcao = { danca: 'dancar', magica: 'magica', pato: 'pato', foto: ator.R.id === 'walle' ? 'olhar' : 'foto', casa: 'voltar_casa', dormir: 'dormir', aniversario: 'aniversario', velha: 'velha', tempo_sol: 'tempo', tempo_chuva: 'tempo' }[r.acao || r.intencao];
-      if (r.acao === 'timer') return executar(ator, 'timer', { args: [r.segundos] });
-      if (comAcao && ACOES[comAcao]) return executar(ator, comAcao);
-      if (R.id === 'bmo') return API.cicloBmo(ator, r.texto, texto);
-      await ator.falar(r.texto, r.emocao);
-    };
+    const enviar = texto => conversarCom(texto, mostrarEnsinado);
     const txt = $('#txt'); txt.addEventListener('keydown', e => { if (e.key === 'Enter') { enviar(txt.value); txt.value = ''; } }); txt.focus();
     p.querySelectorAll('#atalhos .chip').forEach(c => c.onclick = () => enviar(c.textContent));
   } else if (abaAtual === 'emocoes') {
@@ -606,7 +632,7 @@ function renderPainel() {
     $('#bDanca2').onclick = () => { executar(ator, 'dancar'); executar(ator2, 'dancar', { semEpisodio: true }); };
     $('#bTirar2').onclick = () => { tirarSegundo(); renderPainel(); };
   } else if (abaAtual === 'criar') {
-    criador = criador || new Criador({ M, api, aprendiz, log, colocarRobo: (R) => { if (ator) { guardarEstadoAtor(ator); removerAtor(ator); } ator = new Ator(R, M, aprendiz, { x: 0, z: 40 }); ator.lugarPersistente='principal'; restaurarIdentidade(ator,vincularIdentidade(identidades,R.id,'principal'),PERSONALIDADES); ator.aoFalar = (at, t) => balao(at, t); ator.aoBorda = at => executar(at, 'borda', { semEpisodio: true }); M.cena.add(R.grupo); $('#hudRobo').textContent = R.nome; aplicarVista(); enquadrar('tres4'); return ator; } });
+    criador = criador || new Criador({ M, api, aprendiz, log, colocarRobo: colocarRoboPronto });
     criador.render(p);
   } else if (abaAtual === 'imprimir') {
     const imp = R.pecas.filter(x => x.userData.peca.imprimivel);
@@ -805,16 +831,24 @@ let ultimo = performance.now(), quadros = 0, tFps = performance.now();
 function redimensionar() {
   const el = $('#cena'); const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
   M.renderer.setSize(w, h, false); M.camera.aspect = w / h; M.camera.updateProjectionMatrix();
+  for (const f of ponte.aoRedimensionar) f(w, h);
+  if (ponte.visivel) desenharCena();
 }
 new ResizeObserver(redimensionar).observe($('#cena'));
+function desenharCena() {
+  const alt = ponte.alternativa;
+  if (alt && alt.camera.isPerspectiveCamera) { const a = M.camera.aspect; if (alt.camera.aspect !== a) { alt.camera.aspect = a; alt.camera.updateProjectionMatrix(); } }
+  M.renderer.render(alt ? alt.cena : M.cena, alt ? alt.camera : M.camera);
+}
 function laco(agora) {
   requestAnimationFrame(laco);
   const dt = Math.max(0, Math.min(0.1, (agora - ultimo) / 1000)); ultimo = agora;
+  if (!ponte.visivel && !FOTO) { if (agora - tFps > 1000) { quadros = 0; tFps = agora; $('#stFps').textContent = 'cena parada'; } return; }
   if (velha && ator.R !== velha.a.R) velha = null;
   if (oficinas.ativo) oficinas.tick(dt, agora); else oficinas.ocultar();
   for (const a of [ator, ator2]) if (a) a.tick(dt, agora);
   // ociosidade: depois de 40 s sem nada, ele se entretém (proatividade)
-  if (ator && !ator.ocupado && !FOTO && agora - ator.ultimaInteracao > 40000 && !ator.estado.dormindo) { ator.ultimaInteracao = agora; executar(ator, ator.R.capacidades.some(c => c[0] === 'tedio') ? 'tedio' : 'som', { semEpisodio: true, origem: 'simulacao_propria' }); }
+  if (ator && ponte.proativo && !ponte.alternativa && !ator.ocupado && !FOTO && agora - ator.ultimaInteracao > 40000 && !ator.estado.dormindo) { ator.ultimaInteracao = agora; executar(ator, ator.R.capacidades.some(c => c[0] === 'tedio') ? 'tedio' : 'som', { semEpisodio: true, origem: 'simulacao_propria' }); }
   // bola rola com atrito e quica nas bordas
   if (extras.bola && extras.bola.visible) {
     const b = extras.bola, v = b.userData.vel;
@@ -829,10 +863,11 @@ function laco(agora) {
     a.j('cabeca_giro', THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(Math.atan2(dx, dz) - a.ang), -45, 45)); a.j('pescoco_giro', THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(Math.atan2(dx, dz) - a.ang), -90, 90));
     if (seguir.andar && Math.hypot(dx, dz) > 120 && !a.alvo) a.alvo = new THREE.Vector2(mouseMesa.x, mouseMesa.z);
   } else if (seguir) { seguir = null; }
-  M.controles.update();
+  for (const f of ponte.aoQuadro) f(dt, agora);
+  if (ponte.alternativa) ponte.alternativa.controles?.update(); else M.controles.update();
   M.renderer.setScissorTest(false); M.renderer.setViewport(0, 0, M.renderer.domElement.width / M.renderer.getPixelRatio(), M.renderer.domElement.height / M.renderer.getPixelRatio());
-  M.renderer.render(M.cena, M.camera);
-  if (visaoRobo && agora < visaoRobo.ate) {   // janelinha com a visão do robô
+  desenharCena();
+  if (!ponte.alternativa && visaoRobo && agora < visaoRobo.ate) {   // janelinha com a visão do robô
     const W = M.renderer.domElement.width / M.renderer.getPixelRatio(), H = M.renderer.domElement.height / M.renderer.getPixelRatio();
     const w = Math.round(W * 0.34), h = Math.round(w * 0.62);
     M.renderer.setScissorTest(true); M.renderer.setScissor(W - w - 14, H - h - 60, w, h); M.renderer.setViewport(W - w - 14, H - h - 60, w, h);
@@ -858,7 +893,7 @@ tela3d.addEventListener('click', ev => {
   try { const r = await api('/api/estado/ler', { slot: 'estado' }); if (!r || r.erro || r.ok === false) throw Error(r?.erro || 'leitura recusada'); estadoSalvo = importarEstados(r.estado?.robos); identidades = novoRegistro(r.estado?.identidades); if (!PARAM.get('robo') && CATALOGO.some(c => c.id === r.estado?.ultimo)) PARAM.set('robo', r.estado.ultimo); cargaEstadoOK = true; statusEstado('estado: carregado'); } catch (e) { statusEstado('estado: leitura falhou; gravação bloqueada'); log('erro ao ler estado: '+e.message); }
   const ok = await aprendiz.carregar();
   $('#pillAprende').textContent = ok ? 'aprendizado: grafo ligado' : 'aprendizado: só na memória';
-  $('#stGep').textContent = ok ? 'grafo: E:\\NERAEL_GEP\\roboficina.gep.sqlite' : 'grafo: fora do ar';
+  $('#stGep').textContent = ok ? 'aprendizado: ligado' : 'aprendizado: fora do ar';
   escolherRobo(PARAM.get('robo') || 'emo');
   if (PARAM.get('modo')) { modoVista = PARAM.get('modo'); fatorExplode = 1; marcarVista(); aplicarVista(); }
   if (PARAM.get('expr')) ator.expr(PARAM.get('expr'), 3600);
@@ -867,10 +902,14 @@ tela3d.addEventListener('click', ev => {
     const [nome, graus] = par.split(':'), J = ator.R.juntas[nome];
     if (ator.j(nome, +graus)) J.valor = J.alvo; // usa a mesma validação dos controles de juntas
   }
-  setTimeout(() => { $('#stVoz').textContent = ator.voz.temVoz() ? `voz: ${ator.voz.vozPt.name}` : 'voz: bipes (sem voz pt-BR)'; }, 1500);
+  setTimeout(() => { if (ator) $('#stVoz').textContent = ator.voz.temVoz() ? `voz: ${ator.voz.vozPt.name}` : 'voz: bipes (sem voz pt-BR)'; }, 1500);
   redimensionar(); requestAnimationFrame(laco);
   esperarModelos().then(ok => setTimeout(() => { if (PARAM.get('modo')) aplicarVista(); window.__pronto = ok; window.__erroModelos = ok ? null : 'Tempo limite no carregamento de modelos'; }, FOTO ? 1500 : 0));
-  window.__app = { oficinas, get ator() { return ator; }, get ator2() { return ator2; }, executar, escolherRobo, irPara, API, aprendiz, contarPecas, M, colocarSegundo, tirarSegundo };
+  window.__app = { oficinas, conversarCom, colocarRoboPronto, enquadrar, aplicarVista, log, balao, guardarTudo, api, gerarManual, esperarModelos, renderPainel, conferirSTLAscii, dimensoesEnquadramento, extras, PERSONALIDADES,
+    get modoVista() { return modoVista; }, set modoVista(v) { modoVista = v; marcarVista(); }, get fatorExplode() { return fatorExplode; }, set fatorExplode(v) { fatorExplode = v; },
+    get passoMontagem() { return passoMontagem; }, set passoMontagem(v) { passoMontagem = v; }, get destaque() { return destaque; }, set destaque(v) { destaque = v; }, get aba() { return abaAtual; }, get criador() { return criador; }, get vozLigada() { return vozLigada; }, get placa() { return placa; },
+    get ator() { return ator; }, get ator2() { return ator2; }, executar, escolherRobo, irPara, API, aprendiz, contarPecas, M, colocarSegundo, tirarSegundo, estadoCarregado: cargaEstadoOK };
+  if (!FOTO) import('./estudio/estudio.js').then(m => m.iniciar(window.__app, PARAM)).catch(e => { console.error(e); (window.__erros ||= []).push('estudio: ' + e.message); });
   // ?teste=capacidades: roda todas as capacidades dos robôs e salva SAIDA\testes\capacidades.json.
   // Não grava nada no grafo (os pedidos /api/gep do teste são descartados) para não sujar o aprendizado do doug.
   if (PARAM.get('teste') === 'capacidades') {

@@ -28,6 +28,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+if AQUI not in sys.path:
+    sys.path.insert(0, AQUI)
+from aprendizado_local import AprendizadoLocal  # noqa: E402
 WEB_NUCLEO = os.path.join(AQUI, 'web')
 GEP_PASTA = r'C:\Users\Douglas\Downloads\ARCH-NEURAL 3D-MNLS v3\FORJA\CONTRATO_GRAFO_PROGRAMAS'
 GEP_DESTINO = os.environ.get('NUCLEO_GEP_DIR', r'E:\NERAEL_GEP')
@@ -37,13 +40,30 @@ TIPOS = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=u
          '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png',
          '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
          '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.stl': 'model/stl', '.txt': 'text/plain; charset=utf-8',
-         '.md': 'text/markdown; charset=utf-8', '.woff2': 'font/woff2'}
+         '.md': 'text/markdown; charset=utf-8', '.woff2': 'font/woff2', '.webp': 'image/webp', '.wasm': 'application/wasm', '.pdf': 'application/pdf'}
 
 RESERVADOS = {'CON', 'PRN', 'AUX', 'NUL', *(f'COM{i}' for i in range(1, 10)), *(f'LPT{i}' for i in range(1, 10))}
 LIMITE_CORPO = 40 * 1024 * 1024          # nenhum pedido maior que 40 MB (bancada de ataque)
 STUDIO_XODO = os.environ.get('STUDIO_XODO', r'C:\Users\Douglas\Documents\GitHub\Studio XODO')
 PONTE_XODO = r'E:\PROJETOS NERAEL\32 - XODÓ – bichinho virtual que evolui\PROGRAMA\SAIDA\ponte_roboficina'
 NOME_SEGURO = re.compile(r'^[A-Za-z0-9_\-. ÀÁÂÃÇÉÊÍÓÔÕÚàáâãçéêíóôõú/]{1,180}$')
+
+
+MOTORES = ('kirchhoff', 'testpilot', 'scanpcb')
+_TRAVA_MOTOR = threading.Lock()
+
+
+def motor(nome):
+    """Carrega um motor de cálculo só na primeira vez que ele é usado (o numpy demora para abrir)."""
+    import importlib
+    with _TRAVA_MOTOR:
+        pasta = os.path.join(AQUI, 'motores')
+        if pasta not in sys.path:
+            sys.path.insert(0, pasta)
+        try:
+            return importlib.import_module(nome)
+        except ImportError as e:
+            raise RuntimeError(f'o motor {nome} não abriu ({e}). Reinstale o programa.')
 
 
 def gravar_seguro(caminho, dados_bytes):
@@ -164,6 +184,7 @@ class Programa:
         self.saida = os.path.join(pasta_programa, 'SAIDA')
         os.makedirs(self.dados, exist_ok=True)
         os.makedirs(self.saida, exist_ok=True)
+        self.local = AprendizadoLocal(os.path.join(self.dados, 'grafo-aprendizado.sqlite'), nome)
         self.gep = FioGEP(nome, versao)
         self.gep.start()
         self.servidor = None
@@ -197,7 +218,7 @@ class Programa:
                     caminho = unquote(urlparse(self.path).path)
                     if caminho == '/api/ping':
                         return self._responder(200, {'ok': True, 'app': prog.nome, 'versao': prog.versao,
-                                                     'aprende': prog.gep.ok, 'erro_gep': prog.gep.erro})
+                                                     'aprende': True, 'gep': prog.gep.ok, 'erro_gep': prog.gep.erro})
                     if caminho.startswith('/api/'):
                         return self._responder(405, {'erro': 'use POST'})
                     if caminho in ('', '/'):
@@ -256,6 +277,18 @@ class Programa:
         return self.servidor
 
     # ------------------------------------------------------------------ API
+    def aprender(self, d):
+        """GEP quando existe; senão o grafo local. As notas vão sempre para o local também."""
+        acao, ep = d.get('acao'), str(d.get('episodio'))
+        if not self.gep.ok or acao == 'exportar_mnemos' or (acao == 'feedback' and ep.startswith('local-')):
+            return self.local.pedir(d)
+        r = self.gep.pedir(d)
+        if acao == 'episodio':
+            self.local.lembrar(r['episodio'], d)
+        elif acao == 'feedback':
+            self.local.nota(ep, d['nota'])
+        return r
+
     def api(self, rota, d):
         if rota == '/api/estado/ler':
             return {'estado': ler_json(os.path.join(self.dados, self._nome_estado(d)), None)}
@@ -283,8 +316,19 @@ class Programa:
                 return {'ok': True}
             wav, taxa, fon, faltou = mod.sintetizar(str(d.get('texto', '')), float(d.get('velocidade', 1.0) or 1.0))
             return {'wav_base64': base64.b64encode(wav).decode('ascii'), 'taxa': taxa, 'fonemas': fon}
+        if rota == '/api/motor':       # motores de cálculo da Bancada E-Lab (nucleo/motores, vindos do MOTRIZ)
+            nome = str(d.get('nome', ''))
+            if nome not in MOTORES:
+                raise ValueError('motor desconhecido: ' + nome[:40])
+            return motor(nome).executar(d.get('entrada'), d.get('parametros') or {})
+        if rota == '/api/mostrar':
+            if not getattr(self, 'janela', None):
+                return {'mostrou': False}
+            self.janela.restore()
+            self.janela.show()
+            return {'mostrou': True}
         if rota == '/api/gep':
-            return self.gep.pedir(d)
+            return self.aprender(d)
         if rota == '/api/salvar':
             rel = str(d.get('caminho', '')).replace('\\', '/').strip('/')
             if not NOME_SEGURO.match(rel) or '..' in rel.split('/'):
@@ -374,33 +418,35 @@ class Programa:
         try:
             import webview
             icone = os.path.join(self.web, 'icone.ico')
-            webview.create_window(self.titulo, url, width=1440, height=920, min_size=(1024, 680),
-                                  background_color='#0d0a14', text_select=False)
+            self.janela = webview.create_window(self.titulo, url, width=1440, height=920, min_size=(1024, 680),
+                                                background_color='#101a24', text_select=False)
             webview.start(private_mode=False, storage_path=os.path.join(self.dados, 'webview'),
                           icon=icone if os.path.exists(icone) else None)
         except Exception as e:
-            print('pywebview indisponível, abrindo janela de aplicativo do Edge:', e, flush=True)
-            janela_edge(url, self.nome)
-            try:
-                while True:
-                    time.sleep(3600)
-            except KeyboardInterrupt:
-                pass
+            print('A janela do programa não abriu:', e, flush=True)
+            avisar_sem_janela(self.titulo, e)
         finally:
             self.gep.fila.put((None, None))
 
 
-def janela_edge(url, nome):
-    import subprocess
-    perfil = os.path.join(os.environ.get('LOCALAPPDATA', os.path.expanduser('~')), 'NucleoRobos', nome, 'perfil_edge')
-    for exe in (r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe', r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
-                r'C:\Program Files\Google\Chrome\Application\chrome.exe'):
-        if os.path.exists(exe):
-            subprocess.Popen([exe, f'--app={url}', f'--user-data-dir={perfil}', '--window-size=1440,920', '--no-first-run',
-                              '--autoplay-policy=no-user-gesture-required'])
-            return
-    import webbrowser
-    webbrowser.open(url)
+def avisar_sem_janela(titulo, erro):
+    """O programa só abre em janela própria. Se ela falhar, explica em vez de abrir um navegador."""
+    if os.name != 'nt':
+        return
+    import ctypes
+    ctypes.windll.user32.MessageBoxW(None, 'Não consegui abrir a janela do programa.\n\nConfira se o "Microsoft Edge WebView2 Runtime" está '
+                                     f'instalado neste Windows e abra de novo.\n\nDetalhe: {erro}', titulo, 0x10)
+
+
+def mostrar_janela_aberta(porta):
+    """Segundo clique no ícone: traz para a frente a janela que já existe. Devolve False se não há janela."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(f'http://127.0.0.1:{porta}/api/mostrar', b'{}', {'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=3) as r:
+            return bool(json.loads(r.read().decode()).get('mostrou'))
+    except Exception:
+        return False
 
 
 def preparar_saida_sem_console(nome):

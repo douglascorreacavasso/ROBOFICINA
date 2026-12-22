@@ -10,7 +10,7 @@ ARQUIVOS = ('nucleo_app.py',) + tuple('web/' + p for p in (
     'vendor/three/addons/controls/OrbitControls.js',
     'vendor/three/addons/environments/RoomEnvironment.js',
     'vendor/three/addons/exporters/STLExporter.js',
-))
+)) + tuple('motores/' + p for p in ('p_util.py', 'p_img.py', 'p_kirchhoff.py', 'kirchhoff.py', 'testpilot.py', 'scanpcb.py'))
 
 def diagnosticar(base, ambiente=None):
     ambiente = os.environ if ambiente is None else ambiente

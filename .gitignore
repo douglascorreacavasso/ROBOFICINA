@@ -26,3 +26,10 @@ desktop.ini
 
 instalador_gerado/
 _build_instalador/
+
+# Projetos, aprendizado e saídas de quem usa o programa
+/PROGRAMA/DADOS/*.json
+/PROGRAMA/DADOS/*.bak
+/PROGRAMA/DADOS/*.sqlite*
+/PROGRAMA/SAIDA/*
+!/PROGRAMA/SAIDA/STL/

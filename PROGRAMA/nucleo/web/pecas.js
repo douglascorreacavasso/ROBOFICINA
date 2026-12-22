@@ -233,8 +233,9 @@ export function rodaDentada(r, w, cor = CORES.latao, dentes = 12) {
 // ---------------------------------------------------------------- peças modeladas no SCAN3D (.visor.json -> malha)
 // O SCAN3D (projeto 34) gera cada peça como malha fechada em mm, no mesmo sistema do robô (Y para cima, Z para a frente).
 const cacheVisor = new Map();
-export const pendentes = { n: 0 };
+export const pendentes = { n: 0, soDados: false };
 export function carregarVisor(url) {
+  if (pendentes.soDados) return new Promise(() => {});   // o Hub só precisa dos dados do robô, sem baixar as malhas
   if (!cacheVisor.has(url)) {
     pendentes.n++;
     cacheVisor.set(url, fetch(url).then(r => { if (!r.ok) throw new Error('sem modelo ' + url); return r.json(); }).then(d => {
