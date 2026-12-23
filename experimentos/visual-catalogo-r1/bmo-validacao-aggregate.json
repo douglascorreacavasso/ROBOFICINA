@@ -1,0 +1,56 @@
+{
+  "parts": 10,
+  "sameTopology": true,
+  "sums": {
+    "vertices": [
+      238694,
+      238694
+    ],
+    "faces": [
+      477348,
+      477348
+    ],
+    "degeneradas": [
+      0,
+      0
+    ],
+    "duplicadas": [
+      0,
+      0
+    ],
+    "arestasAbertas": [
+      0,
+      0
+    ],
+    "arestasNaoManifold": [
+      0,
+      0
+    ],
+    "verticesNaoManifold": [
+      0,
+      0
+    ],
+    "orientacao": [
+      0,
+      0
+    ],
+    "loopsAbertos": [
+      0,
+      0
+    ],
+    "bordasComplexas": [
+      0,
+      0
+    ],
+    "componentes": [
+      13,
+      13
+    ],
+    "contradicoes": [
+      0,
+      0
+    ]
+  },
+  "joints": "indeterminado_sem_medidas_de_furos_e_pinos",
+  "approvedPhysical": false
+}
