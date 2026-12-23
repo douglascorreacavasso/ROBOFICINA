@@ -1,0 +1,78 @@
+{
+  "engine_sha256": {
+    "ota": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+    "ocrota": "dcbdb8669559dfac599d3516b88119df6136cb2560f5b3c277139912ea927fcf",
+    "votra": "f3ef1fefdb0e472b656f46afb26289148ba3ca61ae3fbd5134453790f4255304",
+    "scan_contorno": "987937ca316ff881bfd84ada2b357ba268fc5afb46323f99ef7f45bff1a25d32",
+    "scan_render": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+    "scan_modelagem": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "scan_ficha": "588f3d56b6b9e06389bd8f7e1a97074983b9aafd39dc919a9de27c8f7302cf93",
+    "player": "2dd12b82a073929555fcabd86c1c7a3ea71c57561c9f57b78a920c96741d1ff9"
+  },
+  "cases": [
+    {
+      "robot": "moflin",
+      "source": "https://support.casio.com/global/en/moflin/manual/PE-M10_en/JEAWSYzhcohyhc.html",
+      "target_xyz_mm": [
+        130,
+        90,
+        180
+      ],
+      "baseline_xyz_mm": [
+        129.57699584960938,
+        87.03199768066406,
+        193.11599731445312
+      ],
+      "candidate_xyz_mm": [
+        130,
+        90,
+        180
+      ],
+      "baseline_error_mm": [
+        0.423004150390625,
+        2.9680023193359375,
+        13.115997314453125
+      ],
+      "candidate_error_mm": [
+        0,
+        0,
+        0
+      ],
+      "holdout": false,
+      "promoted": false,
+      "limitations": "Caixa dimensional externa sem dock; pel�cia flex�vel e orienta��o n�o calibradas, n�o comprova contorno/juntas."
+    },
+    {
+      "robot": "pophie",
+      "source": "https://pophie.com/support/faq",
+      "target_xyz_mm": [
+        145,
+        155,
+        130
+      ],
+      "baseline_xyz_mm": [
+        126.00299835205078,
+        155.0679931640625,
+        129.0279998779297
+      ],
+      "candidate_xyz_mm": [
+        145,
+        155,
+        130
+      ],
+      "baseline_error_mm": [
+        18.99700164794922,
+        0.0679931640625,
+        0.9720001220703125
+      ],
+      "candidate_error_mm": [
+        0,
+        0,
+        0
+      ],
+      "holdout": false,
+      "promoted": false,
+      "limitations": "Caixa dimensional externa sem dock; pel�cia flex�vel e orienta��o n�o calibradas, n�o comprova contorno/juntas."
+    }
+  ]
+}
