@@ -1,0 +1,83 @@
+{
+  "schema": "roboficina.component-proof.v1",
+  "base": "ee941f725705e60b80f2eb3ae8e0e214b8a69cba",
+  "passed": 22,
+  "legacy_count": 31,
+  "new_count": 19,
+  "assembly_report": {
+    "schema": "roboficina.audit.v1",
+    "known_mass_g": 15.5,
+    "unknown_mass_count": 0,
+    "total_mass_g": 15.5,
+    "unknown_envelopes": 0,
+    "overlaps": [
+      {
+        "a": "motor",
+        "b": "gear",
+        "penetration_mm": [
+          14,
+          14,
+          2
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "a": "motor",
+        "pa": "shaft",
+        "b": "gear",
+        "pb": "bore",
+        "status": "virtual_match",
+        "clearance_mm": 0.20000000000000018,
+        "offset_mm": 0,
+        "reason": "compatibilidade nominal CAD; tolerância física não certificada"
+      }
+    ],
+    "bom": [
+      {
+        "id": "sim-dc",
+        "name": "Motor DC pequeno",
+        "mass_g": 10,
+        "count": 1,
+        "confidence": "synthetic",
+        "source": {
+          "kind": "author",
+          "url": null,
+          "note": "Geometria e valores sintéticos de bancada; não são peça comprável nem projeto fabricável."
+        }
+      },
+      {
+        "id": "sim-gear",
+        "name": "Engrenagem didática 20 dentes",
+        "mass_g": 4,
+        "count": 1,
+        "confidence": "synthetic",
+        "source": {
+          "kind": "author",
+          "url": null,
+          "note": "Geometria e valores sintéticos de bancada; não são peça comprável nem projeto fabricável."
+        }
+      },
+      {
+        "id": "sim-bearing",
+        "name": "Rolamento didático",
+        "mass_g": 1.5,
+        "count": 1,
+        "confidence": "synthetic",
+        "source": {
+          "kind": "author",
+          "url": null,
+          "note": "Geometria e valores sintéticos de bancada; não são peça comprável nem projeto fabricável."
+        }
+      }
+    ],
+    "status": "virtual_only",
+    "limits": "AABB candidato conservador, não calcula malha, cargas, forças ou fabricação."
+  },
+  "limits": [
+    "dados sintéticos ou fabricante parcial",
+    "sem teste físico",
+    "BINO referência contratual, modelo não verificado",
+    "nenhuma função de voo"
+  ]
+}

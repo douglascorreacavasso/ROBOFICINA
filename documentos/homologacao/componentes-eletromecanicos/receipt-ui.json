@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "checks": [
+    "catalogo real carregado",
+    "laudo inicial",
+    "busca filtrada",
+    "variante criada",
+    "instancia adicionada",
+    "massa atualizada",
+    "porta desalinhada rejeitada",
+    "viewport canvas real"
+  ]
+}
