@@ -1,0 +1,172 @@
+{
+  "engine_sha256": {
+    "ota": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+    "ocrota": "dcbdb8669559dfac599d3516b88119df6136cb2560f5b3c277139912ea927fcf",
+    "votra": "f3ef1fefdb0e472b656f46afb26289148ba3ca61ae3fbd5134453790f4255304",
+    "scan_contorno": "987937ca316ff881bfd84ada2b357ba268fc5afb46323f99ef7f45bff1a25d32",
+    "scan_render": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+    "scan_modelagem": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "scan_ficha": "588f3d56b6b9e06389bd8f7e1a97074983b9aafd39dc919a9de27c8f7302cf93",
+    "player": "2dd12b82a073929555fcabd86c1c7a3ea71c57561c9f57b78a920c96741d1ff9"
+  },
+  "cases": [
+    {
+      "role": "fit",
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.529"
+        },
+        "agreements": {
+          "ota-votra": 0.906,
+          "ota-scan3d": 0.9575,
+          "votra-scan3d": 0.9435,
+          "basis-ota": 0.8826,
+          "basis-votra": 0.8647,
+          "basis-scan3d": 0.9086
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.79173,
+        "iou_eroded": 0.74651,
+        "iou_dilated": 0.83319,
+        "contour_pct": 4.472,
+        "missing_pct": 0,
+        "extra_pct": 26.305,
+        "ratio_ref": 0.7959,
+        "ratio_model": 0.8061
+      },
+      "candidate": {
+        "iou": 0.85039,
+        "iou_eroded": 0.83005,
+        "iou_dilated": 0.861,
+        "contour_pct": 2.856,
+        "missing_pct": 4.81,
+        "extra_pct": 11.937,
+        "ratio_ref": 0.7959,
+        "ratio_model": 0.6837
+      }
+    },
+    {
+      "role": "holdout",
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.602"
+        },
+        "agreements": {
+          "ota-votra": 0.9805,
+          "ota-scan3d": 0.9425,
+          "votra-scan3d": 0.9259,
+          "basis-ota": 0.9165,
+          "basis-votra": 0.9279,
+          "basis-scan3d": 0.8655
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.81063,
+        "iou_eroded": 0.79134,
+        "iou_dilated": 0.82663,
+        "contour_pct": 4.457,
+        "missing_pct": 3.531,
+        "extra_pct": 19.005,
+        "ratio_ref": 0.8813,
+        "ratio_model": 0.9132
+      },
+      "candidate": {
+        "iou": 0.85245,
+        "iou_eroded": 0.83889,
+        "iou_dilated": 0.8569,
+        "contour_pct": 3.303,
+        "missing_pct": 4.612,
+        "extra_pct": 11.898,
+        "ratio_ref": 0.8813,
+        "ratio_model": 0.8657
+      }
+    }
+  ],
+  "trials": [
+    [
+      0.85,
+      0.85039
+    ],
+    [
+      0.9,
+      0.84803
+    ],
+    [
+      0.95,
+      0.82698
+    ],
+    [
+      1.05,
+      0.75361
+    ],
+    [
+      1.1,
+      0.719
+    ],
+    [
+      1.15,
+      0.68748
+    ]
+  ],
+  "width_factor": 0.85,
+  "parts": [
+    "botao_dpad",
+    "botao_triangulo",
+    "botao_verde",
+    "botao_vermelho",
+    "caixa",
+    "led_verde",
+    "letras_bmo",
+    "portas_usb",
+    "tampa_frente",
+    "tampa_traseira"
+  ],
+  "delta_iou": [
+    0.05866,
+    0.04182
+  ],
+  "gate": true,
+  "promoted": false,
+  "visual": {
+    "changed": 10,
+    "glb": {
+      "meshes": 10,
+      "nodes": 10,
+      "meter_convention": true,
+      "transformed_nodes": 0
+    },
+    "sha256": "07a7c4971179947ed366e3e3349e566116f922d1687305d11f0f6d30f54b9b7c",
+    "bounds": {
+      "min": [
+        -63.79100036621094,
+        -0.014999999664723873,
+        -102.41999816894531
+      ],
+      "max": [
+        65.58799743652344,
+        180.01499938964844,
+        38.20399856567383
+      ],
+      "extent_mm": [
+        129.37899780273438,
+        180.02999877929688,
+        140.62399291992188
+      ]
+    },
+    "visual_only": true
+  },
+  "notes": [
+    "Carcaça rígida própria, exclui braços/pernas e mãos do contorno manual. BMO oficial terceiro não alterado. O gate de IoU passa, mas candidato visual não promove sem verificação de dimensões e articulações. Polígono manual e yaw/pitch aproximados, oclusão não medida."
+  ]
+}
