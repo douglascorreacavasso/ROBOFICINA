@@ -1,0 +1,152 @@
+[
+  {
+    "id": "emo",
+    "declared_views": 2,
+    "available": 2,
+    "distinct_hashes": 2,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "emo_original",
+    "declared_views": 4,
+    "available": 4,
+    "distinct_hashes": 4,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "eilik",
+    "declared_views": 2,
+    "available": 2,
+    "distinct_hashes": 2,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "eilik_dq",
+    "declared_views": 1,
+    "available": 1,
+    "distinct_hashes": 1,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "aibi",
+    "declared_views": 2,
+    "available": 2,
+    "distinct_hashes": 2,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "loona",
+    "declared_views": 2,
+    "available": 2,
+    "distinct_hashes": 2,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "looi",
+    "declared_views": 1,
+    "available": 1,
+    "distinct_hashes": 1,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "bmo",
+    "declared_views": 1,
+    "available": 1,
+    "distinct_hashes": 1,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "walle",
+    "declared_views": 0,
+    "available": 0,
+    "distinct_hashes": 0,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "bmo_brux",
+    "declared_views": 2,
+    "available": 2,
+    "distinct_hashes": 2,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "moflin",
+    "declared_views": 1,
+    "available": 1,
+    "distinct_hashes": 1,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "ortomi_umi",
+    "declared_views": 1,
+    "available": 1,
+    "distinct_hashes": 1,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "linkiki",
+    "declared_views": 1,
+    "available": 1,
+    "distinct_hashes": 1,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "kata",
+    "declared_views": 1,
+    "available": 1,
+    "distinct_hashes": 1,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  },
+  {
+    "id": "pophie",
+    "declared_views": 1,
+    "available": 1,
+    "distinct_hashes": 1,
+    "optical_exif_count": 0,
+    "complete_calibration_records": 0,
+    "eligible": false,
+    "reason": "legacy_fichas_not_calibrated"
+  }
+]
