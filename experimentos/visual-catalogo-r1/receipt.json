@@ -1,0 +1,580 @@
+{
+  "schema": "roboficina.visual-audit/1",
+  "engine_sha256": {
+    "ota": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+    "ocrota": "dcbdb8669559dfac599d3516b88119df6136cb2560f5b3c277139912ea927fcf",
+    "votra": "f3ef1fefdb0e472b656f46afb26289148ba3ca61ae3fbd5134453790f4255304",
+    "scan_contorno": "987937ca316ff881bfd84ada2b357ba268fc5afb46323f99ef7f45bff1a25d32",
+    "scan_render": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+    "scan_modelagem": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "scan_ficha": "588f3d56b6b9e06389bd8f7e1a97074983b9aafd39dc919a9de27c8f7302cf93",
+    "player": "2dd12b82a073929555fcabd86c1c7a3ea71c57561c9f57b78a920c96741d1ff9"
+  },
+  "cases": [
+    {
+      "robot": "emo_original",
+      "view": "referencia-1",
+      "role": "fit",
+      "parts": "neutral-viewer-exterior",
+      "yaw": 25,
+      "pitch": 15,
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/1.0"
+        },
+        "agreements": {
+          "ota-votra": 0.9992,
+          "ota-scan3d": 0.8617,
+          "votra-scan3d": 0.861,
+          "basis-ota": 1,
+          "basis-votra": 0.9992,
+          "basis-scan3d": 0.8617
+        },
+        "basis": "appearance-consensus-not-truth",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.7379,
+        "iou_eroded": 0.73454,
+        "iou_dilated": 0.73704,
+        "contour_pct": 4.08,
+        "missing_pct": 19.686,
+        "extra_pct": 8.841,
+        "ratio_ref": 0.9519,
+        "ratio_model": 1.0865
+      },
+      "candidate": {
+        "iou": 0.74329,
+        "iou_eroded": 0.73546,
+        "iou_dilated": 0.7464,
+        "contour_pct": 4.119,
+        "missing_pct": 17.698,
+        "extra_pct": 10.726,
+        "ratio_ref": 0.9519,
+        "ratio_model": 1.0865
+      },
+      "head_width_factor": 1.1
+    },
+    {
+      "robot": "emo_original",
+      "view": "referencia-2",
+      "role": "holdout",
+      "parts": "neutral-viewer-exterior",
+      "yaw": 110,
+      "pitch": 30,
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.804"
+        },
+        "agreements": {
+          "ota-votra": 0.9548,
+          "ota-scan3d": 0.987,
+          "votra-scan3d": 0.9561,
+          "basis-ota": 0.9928,
+          "basis-votra": 0.9617,
+          "basis-scan3d": 0.9942
+        },
+        "basis": "appearance-consensus-not-truth",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.87253,
+        "iou_eroded": 0.87595,
+        "iou_dilated": 0.85745,
+        "contour_pct": 1.847,
+        "missing_pct": 9.475,
+        "extra_pct": 3.75,
+        "ratio_ref": 0.5825,
+        "ratio_model": 0.5631
+      },
+      "candidate": {
+        "iou": 0.87636,
+        "iou_eroded": 0.86999,
+        "iou_dilated": 0.87096,
+        "contour_pct": 1.761,
+        "missing_pct": 7.505,
+        "extra_pct": 5.545,
+        "ratio_ref": 0.5825,
+        "ratio_model": 0.5669
+      },
+      "head_width_factor": 1.1
+    },
+    {
+      "robot": "aibi",
+      "view": "referencia-1",
+      "role": "fit",
+      "parts": "external head only",
+      "yaw": -25,
+      "pitch": 8,
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.963"
+        },
+        "agreements": {
+          "ota-votra": 0.8544,
+          "ota-scan3d": 0.8631,
+          "votra-scan3d": 0.9832,
+          "basis-ota": 0.4549,
+          "basis-votra": 0.3932,
+          "basis-scan3d": 0.3926
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.78847,
+        "iou_eroded": 0.73269,
+        "iou_dilated": 0.8297,
+        "contour_pct": 6.514,
+        "missing_pct": 1.686,
+        "extra_pct": 24.69,
+        "ratio_ref": 1.5181,
+        "ratio_model": 1.7229
+      },
+      "candidate": {
+        "iou": 0.88651,
+        "iou_eroded": 0.82681,
+        "iou_dilated": 0.89931,
+        "contour_pct": 2.946,
+        "missing_pct": 1.791,
+        "extra_pct": 10.782,
+        "ratio_ref": 1.5181,
+        "ratio_model": 1.5301
+      },
+      "head_width_factor": 0.85
+    },
+    {
+      "robot": "aibi",
+      "view": "referencia-2",
+      "role": "holdout",
+      "parts": "external head only",
+      "yaw": 0,
+      "pitch": 10,
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.854"
+        },
+        "agreements": {
+          "ota-votra": 0.8739,
+          "ota-scan3d": 0.5561,
+          "votra-scan3d": 0.6314,
+          "basis-ota": 0.9677,
+          "basis-votra": 0.8482,
+          "basis-scan3d": 0.5463
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.86356,
+        "iou_eroded": 0.80609,
+        "iou_dilated": 0.90791,
+        "contour_pct": 4.097,
+        "missing_pct": 0,
+        "extra_pct": 15.799,
+        "ratio_ref": 1.5339,
+        "ratio_model": 1.5678
+      },
+      "candidate": {
+        "iou": 0.85221,
+        "iou_eroded": 0.83401,
+        "iou_dilated": 0.84984,
+        "contour_pct": 4.094,
+        "missing_pct": 8.673,
+        "extra_pct": 7.166,
+        "ratio_ref": 1.5339,
+        "ratio_model": 1.3305
+      },
+      "head_width_factor": 0.85
+    }
+  ],
+  "limitations": [
+    "Perspectiva fraca; câmera e escala não calibradas; profundidade desconhecida 100%.",
+    "Máscaras de aparência e polígonos manuais, não ground truth pericial. AIBI apenas cabeça: anotação de referência aproximada.",
+    "Candidato não promovido; comparação exterior neutra, não juntas, interiores ou fabricação."
+  ],
+  "emo_head_trials": [
+    {
+      "factor": 0.9,
+      "iou": 0.72147
+    },
+    {
+      "factor": 0.95,
+      "iou": 0.72968
+    },
+    {
+      "factor": 1.05,
+      "iou": 0.7404
+    },
+    {
+      "factor": 1.1,
+      "iou": 0.74321
+    }
+  ],
+  "player_similarity": [
+    {
+      "baseline": {
+        "mae": 22.475489092082938,
+        "similarity": 0.9118608270898708,
+        "changedFraction": 0.08813917291012917,
+        "edgeMAE": 1.9940861347699161
+      },
+      "candidate": {
+        "mae": 22.3950873083795,
+        "similarity": 0.9121761282024333,
+        "changedFraction": 0.08782387179756668,
+        "edgeMAE": 2.086179913925422
+      }
+    },
+    {
+      "baseline": {
+        "mae": 10.831597222222221,
+        "similarity": 0.9575231481481481,
+        "changedFraction": 0.04247685185185185,
+        "edgeMAE": 2.105513639001741
+      },
+      "candidate": {
+        "mae": 10.687962962962963,
+        "similarity": 0.9580864197530864,
+        "changedFraction": 0.04191358024691358,
+        "edgeMAE": 2.1173534532791645
+      }
+    },
+    {
+      "baseline": {
+        "mae": 4.432986111111111,
+        "similarity": 0.9826157407407408,
+        "changedFraction": 0.01738425925925926,
+        "edgeMAE": 0.8465467208357516
+      },
+      "candidate": {
+        "mae": 2.1131944444444444,
+        "similarity": 0.991712962962963,
+        "changedFraction": 0.008287037037037037,
+        "edgeMAE": 0.7478816018572257
+      }
+    },
+    {
+      "baseline": {
+        "mae": 5.548611111111111,
+        "similarity": 0.9782407407407407,
+        "changedFraction": 0.02175925925925926,
+        "edgeMAE": 1.126755658734765
+      },
+      "candidate": {
+        "mae": 5.562384259259259,
+        "similarity": 0.9781867283950617,
+        "changedFraction": 0.021813271604938272,
+        "edgeMAE": 1.0596633778293674
+      }
+    }
+  ],
+  "emo_visual": {
+    "changed": 19,
+    "glb": {
+      "meshes": 24,
+      "nodes": 24,
+      "meter_convention": true,
+      "transformed_nodes": 0
+    },
+    "sha256": "553c742f459099824fe7a3e0cd677d530e27e9f7c45e5da4639b5eadd8da984b",
+    "bounds": {
+      "min": [
+        -74.79399871826172,
+        -0.06800000369548798,
+        -33.85200119018555
+      ],
+      "max": [
+        74.79399871826172,
+        122.94300079345703,
+        33.849998474121094
+      ],
+      "extent_mm": [
+        149.58900451660156,
+        123.01000213623047,
+        67.7020034790039
+      ]
+    },
+    "visual_only": true
+  },
+  "aibi_visual": {
+    "changed": 3,
+    "glb": {
+      "meshes": 10,
+      "nodes": 10,
+      "meter_convention": true,
+      "transformed_nodes": 0
+    },
+    "sha256": "8669548985f9064d09ce5c9a4da54ff17e1c4d3be99e7c78377898033665aaae",
+    "bounds": {
+      "min": [
+        -23.261999130249023,
+        -0.0020000000949949026,
+        -23.261999130249023
+      ],
+      "max": [
+        23.261999130249023,
+        56.70199966430664,
+        23.261999130249023
+      ],
+      "extent_mm": [
+        46.52299880981445,
+        56.70399856567383,
+        46.52299880981445
+      ]
+    },
+    "visual_only": true
+  },
+  "emo_original_gate": {
+    "delta_iou": [
+      0.00539,
+      0.00383
+    ],
+    "improvement_both_views": false,
+    "promoted": false
+  },
+  "aibi_gate": {
+    "delta_iou": [
+      0.09804,
+      -0.01135
+    ],
+    "improvement_both_views": false,
+    "promoted": false
+  },
+  "inventory": [
+    {
+      "id": "emo",
+      "viewer_parts": 24,
+      "viewer_vertices": 379542,
+      "viewer_triangles": 759000,
+      "extent_mm": [
+        149.58900451660156,
+        123.01000213623047,
+        67.7020034790039
+      ],
+      "reference_count": 2,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "emo_original",
+      "viewer_parts": 24,
+      "viewer_vertices": 379542,
+      "viewer_triangles": 759000,
+      "extent_mm": [
+        149.58900451660156,
+        123.01000213623047,
+        67.7020034790039
+      ],
+      "reference_count": 4,
+      "viewer_failed": 0,
+      "status": "candidate_rejected"
+    },
+    {
+      "id": "eilik",
+      "viewer_parts": 14,
+      "viewer_vertices": 201396,
+      "viewer_triangles": 402756,
+      "extent_mm": [
+        109.01799774169922,
+        119.36799621582031,
+        109.01799774169922
+      ],
+      "reference_count": 2,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "eilik_dq",
+      "viewer_parts": 14,
+      "viewer_vertices": 213549,
+      "viewer_triangles": 427018,
+      "extent_mm": [
+        109.01799774169922,
+        119.36799621582031,
+        109.01799774169922
+      ],
+      "reference_count": 1,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "aibi",
+      "viewer_parts": 10,
+      "viewer_vertices": 243790,
+      "viewer_triangles": 487544,
+      "extent_mm": [
+        46.52299880981445,
+        56.70399856567383,
+        46.52299880981445
+      ],
+      "reference_count": 2,
+      "viewer_failed": 0,
+      "status": "candidate_rejected"
+    },
+    {
+      "id": "loona",
+      "viewer_parts": 22,
+      "viewer_vertices": 380426,
+      "viewer_triangles": 760764,
+      "extent_mm": [
+        111.0719985961914,
+        192.41200256347656,
+        100.00599670410156
+      ],
+      "reference_count": 2,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "looi",
+      "viewer_parts": 10,
+      "viewer_vertices": 118494,
+      "viewer_triangles": 236964,
+      "extent_mm": [
+        99.2770004272461,
+        109.76699829101562,
+        86.03399658203125
+      ],
+      "reference_count": 1,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "bmo",
+      "viewer_parts": 13,
+      "viewer_vertices": 189234,
+      "viewer_triangles": 304856,
+      "extent_mm": [
+        221.39599609375,
+        186.98300170898438,
+        85.51200103759766
+      ],
+      "reference_count": 1,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "walle",
+      "viewer_parts": 0,
+      "viewer_vertices": 0,
+      "viewer_triangles": 0,
+      "extent_mm": null,
+      "reference_count": 0,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "bmo_brux",
+      "viewer_parts": 14,
+      "viewer_vertices": 281448,
+      "viewer_triangles": 562840,
+      "extent_mm": [
+        215.28599548339844,
+        184.7740020751953,
+        183.30299377441406
+      ],
+      "reference_count": 2,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "moflin",
+      "viewer_parts": 5,
+      "viewer_vertices": 135580,
+      "viewer_triangles": 271140,
+      "extent_mm": [
+        129.57699584960938,
+        87.03199768066406,
+        193.11599731445312
+      ],
+      "reference_count": 1,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "ortomi_umi",
+      "viewer_parts": 6,
+      "viewer_vertices": 96463,
+      "viewer_triangles": 192902,
+      "extent_mm": [
+        80.00499725341797,
+        71.51699829101562,
+        52.93600082397461
+      ],
+      "reference_count": 1,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "linkiki",
+      "viewer_parts": 3,
+      "viewer_vertices": 73032,
+      "viewer_triangles": 146052,
+      "extent_mm": [
+        114.37999725341797,
+        83.49800109863281,
+        98.78600311279297
+      ],
+      "reference_count": 1,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "kata",
+      "viewer_parts": 11,
+      "viewer_vertices": 263836,
+      "viewer_triangles": 527628,
+      "extent_mm": [
+        171.97799682617188,
+        223.26100158691406,
+        154.41299438476562
+      ],
+      "reference_count": 1,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    },
+    {
+      "id": "pophie",
+      "viewer_parts": 7,
+      "viewer_vertices": 115814,
+      "viewer_triangles": 231600,
+      "extent_mm": [
+        126.00299835205078,
+        155.0679931640625,
+        129.0279998779297
+      ],
+      "reference_count": 1,
+      "viewer_failed": 0,
+      "status": "inventory_only"
+    }
+  ],
+  "tests": {
+    "synthetic_unit": "9/9",
+    "actual_catalog": 15,
+    "independent_view_pairs": 2
+  },
+  "previous": {
+    "emo_leg_only": {
+      "delta_iou": [
+        -0.00206,
+        0.00601
+      ]
+    },
+    "aibi_widen": {
+      "rejected": true
+    }
+  }
+}
