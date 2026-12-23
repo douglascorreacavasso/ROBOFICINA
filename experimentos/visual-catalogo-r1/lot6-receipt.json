@@ -1,0 +1,221 @@
+{
+  "engine_sha256": {
+    "ota": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+    "ocrota": "dcbdb8669559dfac599d3516b88119df6136cb2560f5b3c277139912ea927fcf",
+    "votra": "f3ef1fefdb0e472b656f46afb26289148ba3ca61ae3fbd5134453790f4255304",
+    "scan_contorno": "987937ca316ff881bfd84ada2b357ba268fc5afb46323f99ef7f45bff1a25d32",
+    "scan_render": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+    "scan_modelagem": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "scan_ficha": "588f3d56b6b9e06389bd8f7e1a97074983b9aafd39dc919a9de27c8f7302cf93",
+    "player": "2dd12b82a073929555fcabd86c1c7a3ea71c57561c9f57b78a920c96741d1ff9"
+  },
+  "cases": [
+    {
+      "robot": "eilik_dq",
+      "metrics": {
+        "iou": 0.88531,
+        "iou_eroded": 0.90024,
+        "iou_dilated": 0.84918,
+        "contour_pct": 2.793,
+        "missing_pct": 10.183,
+        "extra_pct": 1.453,
+        "ratio_ref": 1.2449,
+        "ratio_model": 1.1429
+      },
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/1.0"
+        },
+        "agreements": {
+          "ota-votra": 0.9914,
+          "ota-scan3d": 0.9811,
+          "votra-scan3d": 0.9806,
+          "basis-ota": 0.9274,
+          "basis-votra": 0.9283,
+          "basis-scan3d": 0.9248
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "scope": "external rigid head only; accessories and arms excluded",
+      "holdout": false,
+      "promoted": false
+    },
+    {
+      "robot": "looi",
+      "metrics": {
+        "iou": 0.75983,
+        "iou_eroded": 0.74946,
+        "iou_dilated": 0.76057,
+        "contour_pct": 4.324,
+        "missing_pct": 14.865,
+        "extra_pct": 12.045,
+        "ratio_ref": 1.0162,
+        "ratio_model": 1.027
+      },
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.961"
+        },
+        "agreements": {
+          "ota-votra": 0.778,
+          "ota-scan3d": 0.7777,
+          "votra-scan3d": 0.9986,
+          "basis-ota": 0.7783,
+          "basis-votra": 0.9995,
+          "basis-scan3d": 0.9991
+        },
+        "basis": "appearance-consensus-not-truth",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "scope": "device without phone; angle approximate",
+      "holdout": false,
+      "promoted": false
+    },
+    {
+      "robot": "ortomi_umi",
+      "metrics": {
+        "iou": 0.55416,
+        "iou_eroded": 0.59098,
+        "iou_dilated": 0.50317,
+        "contour_pct": 11.584,
+        "missing_pct": 44.216,
+        "extra_pct": 0.664,
+        "ratio_ref": 1.52,
+        "ratio_model": 1.12
+      },
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.505"
+        },
+        "agreements": {
+          "ota-votra": 0.9516,
+          "ota-scan3d": 0.9715,
+          "votra-scan3d": 0.9697,
+          "basis-ota": 0.8971,
+          "basis-votra": 0.9072,
+          "basis-scan3d": 0.9222
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "scope": "device with ears partially folded; first reference only",
+      "holdout": false,
+      "promoted": false
+    },
+    {
+      "robot": "linkiki",
+      "metrics": {
+        "iou": 0.89007,
+        "iou_eroded": 0.87078,
+        "iou_dilated": 0.89148,
+        "contour_pct": 2.529,
+        "missing_pct": 3.877,
+        "extra_pct": 7.994,
+        "ratio_ref": 1.2075,
+        "ratio_model": 1.3459
+      },
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.288"
+        },
+        "agreements": {
+          "ota-votra": 0.9636,
+          "ota-scan3d": 0.9645,
+          "votra-scan3d": 0.996,
+          "basis-ota": 0.934,
+          "basis-votra": 0.9217,
+          "basis-scan3d": 0.9222
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "scope": "plush exterior; moving fur boundary; title excluded",
+      "holdout": false,
+      "promoted": false
+    },
+    {
+      "robot": "kata",
+      "metrics": {
+        "iou": 0.77458,
+        "iou_eroded": 0.76415,
+        "iou_dilated": 0.73969,
+        "contour_pct": 4.025,
+        "missing_pct": 18.015,
+        "extra_pct": 5.845,
+        "ratio_ref": 0.7326,
+        "ratio_model": 0.7093
+      },
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.385"
+        },
+        "agreements": {
+          "ota-votra": 0.7606,
+          "ota-scan3d": 0,
+          "votra-scan3d": 0,
+          "basis-ota": 0.745,
+          "basis-votra": 0.9295,
+          "basis-scan3d": 0
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "scope": "body only, human hand at top occludes silhouette; uncalibrated",
+      "holdout": false,
+      "promoted": false
+    },
+    {
+      "robot": "bmo",
+      "metrics": {
+        "iou": 0.75129,
+        "iou_eroded": 0.70356,
+        "iou_dilated": 0.78871,
+        "contour_pct": 5.767,
+        "missing_pct": 8.68,
+        "extra_pct": 21.551,
+        "ratio_ref": 0.9583,
+        "ratio_model": 1.0741
+      },
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.306"
+        },
+        "agreements": {
+          "ota-votra": 0.9166,
+          "ota-scan3d": 0.9888,
+          "votra-scan3d": 0.9072,
+          "basis-ota": 0.9994,
+          "basis-votra": 0.9171,
+          "basis-scan3d": 0.9893
+        },
+        "basis": "appearance-consensus-not-truth",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "scope": "read-only third-party active viewer; no derivative or overlay saved",
+      "holdout": false,
+      "promoted": false
+    }
+  ],
+  "notes": [
+    "Única referência por item. Não ajustar porque não há holdout, perspectiva aproximada e incerteza grande de segmentação. BMO terceiro somente observado sem overlay/derivação. KATA referência tem oclusão de mão no topo, somente contorno de objeto."
+  ]
+}
