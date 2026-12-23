@@ -1,19 +1,19 @@
-name: Instalador Windows
-# Gera, homologa e publica o instalador com atualização automática.
-# Para lançar versão nova: aumente "versao" no instalador.json e faça push na main.
-# Detalhes: https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/tree/main/instalador-universal
+name: Revisao manual de fontes do instalador
+# Candidato: não gera EXE, não publica, não agenda tarefas, não inicia setup.
 on:
-  push:
-    branches: [main]
-    paths: ['instalador.json']
-  pull_request:
-    paths: ['instalador.json', '.github/workflows/instalador.yml']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  instalador:
-    uses: douglascorreacavasso/DOCUMENTA-O-BASE/.github/workflows/instalador-windows.yml@14c64307148e30866dcea2457375d168713e9808
-    with:
-      ref_central: 14c64307148e30866dcea2457375d168713e9808
-      publicar: ${{ github.event_name != 'pull_request' }}
+  revisar:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verificar fontes offline e recusa de adulteracao
+        working-directory: ferramentas_instalador/manual
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_manual.py
+      - name: Informar escopo
+        run: echo "Somente fontes verificadas. Sem build ou homologacao Windows."
