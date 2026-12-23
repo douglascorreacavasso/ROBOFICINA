@@ -1,0 +1,133 @@
+{
+  "engine_sha256": {
+    "ota": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+    "ocrota": "dcbdb8669559dfac599d3516b88119df6136cb2560f5b3c277139912ea927fcf",
+    "votra": "f3ef1fefdb0e472b656f46afb26289148ba3ca61ae3fbd5134453790f4255304",
+    "scan_contorno": "987937ca316ff881bfd84ada2b357ba268fc5afb46323f99ef7f45bff1a25d32",
+    "scan_render": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+    "scan_modelagem": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "scan_ficha": "588f3d56b6b9e06389bd8f7e1a97074983b9aafd39dc919a9de27c8f7302cf93",
+    "player": "2dd12b82a073929555fcabd86c1c7a3ea71c57561c9f57b78a920c96741d1ff9"
+  },
+  "cases": [
+    {
+      "role": "comparison",
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.261"
+        },
+        "agreements": {
+          "ota-votra": 0.9701,
+          "ota-scan3d": 0.6907,
+          "votra-scan3d": 0.718,
+          "basis-ota": 0.9714,
+          "basis-votra": 0.9986,
+          "basis-scan3d": 0.7192
+        },
+        "basis": "appearance-consensus-not-truth",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.77995,
+        "iou_eroded": 0.77763,
+        "iou_dilated": 0.75796,
+        "contour_pct": 3.135,
+        "missing_pct": 19.521,
+        "extra_pct": 3.185,
+        "ratio_ref": 0.821,
+        "ratio_model": 0.7336
+      },
+      "candidate": {
+        "iou": 0.76758,
+        "iou_eroded": 0.76484,
+        "iou_dilated": 0.74923,
+        "contour_pct": 3.252,
+        "missing_pct": 20.452,
+        "extra_pct": 3.634,
+        "ratio_ref": 0.821,
+        "ratio_model": 0.7304
+      }
+    },
+    {
+      "role": "independent",
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.155"
+        },
+        "agreements": {
+          "ota-votra": 0.8974,
+          "ota-scan3d": 0.8299,
+          "votra-scan3d": 0.7619,
+          "basis-ota": 0.9896,
+          "basis-votra": 0.9068,
+          "basis-scan3d": 0.8402
+        },
+        "basis": "appearance-consensus-not-truth",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.77128,
+        "iou_eroded": 0.71134,
+        "iou_dilated": 0.80276,
+        "contour_pct": 3.381,
+        "missing_pct": 3.806,
+        "extra_pct": 24.72,
+        "ratio_ref": 0.6447,
+        "ratio_model": 0.665
+      },
+      "candidate": {
+        "iou": 0.76658,
+        "iou_eroded": 0.70752,
+        "iou_dilated": 0.79694,
+        "contour_pct": 3.657,
+        "missing_pct": 3.697,
+        "extra_pct": 25.627,
+        "ratio_ref": 0.6447,
+        "ratio_model": 0.6717
+      }
+    }
+  ],
+  "delta_iou": [
+    -0.01237,
+    -0.0047
+  ],
+  "gate": false,
+  "promoted": false,
+  "visual": {
+    "changed": 6,
+    "glb": {
+      "meshes": 21,
+      "nodes": 21,
+      "meter_convention": true,
+      "transformed_nodes": 0
+    },
+    "sha256": "5d40918bba217d371660888a6a84d258b1638e0e52ca659e78609b98d53eac3f",
+    "bounds": {
+      "min": [
+        -45.900001525878906,
+        0,
+        -33.85200119018555
+      ],
+      "max": [
+        45.900001525878906,
+        122.94300079345703,
+        33.849998474121094
+      ],
+      "extent_mm": [
+        91.80000305175781,
+        122.94300079345703,
+        67.7020034790039
+      ]
+    },
+    "visual_only": true
+  },
+  "notes": [
+    "Duas imagens de pose distintas; candidato anterior pernas não melhora as duas. Não promover."
+  ]
+}
