@@ -1,0 +1,16 @@
+# Auditoria visual externa R1/R2 — candidato
+Pipeline local para ROBOFICINA. Inventariou 15 IDs de catálogo; 177 entradas de malha contando pasta EMO compartilhada duas vezes, não 177 peças exclusivas; 22 referências de fichas localizadas. Nenhuma foto, modelo de terceiro, binário ou caminho local privado publicado. A matriz está em receipt.json.
+
+## Contratos executados
+OTA subject_mask; OCROTA load_rgb/layers (profundidade totalmente desconhecida); VOTRA segment_box; SCAN3D segmentar, matriz_vista, silhueta, distância de contorno, Malha e salvar_glb; PLAYER similarity.js executado por Node. Arquivos e SHA256 estão no recibo. Não é triangulação de uma cena calibrada, nem reconstrução OEM exata. O carregamento SCAN3D usa fallback nativo sem CIS dinâmico; nenhuma dependência instalada. Dependências presentes Python NumPy/OpenCV/Pillow e Node.
+
+## Execução
+`python -B test_audit.py` (9/9 casos executados no Windows).
+`python -B audit_v2.py --roboficina <repo ROBOFICINA> --engines <pasta com os repos> --emo-legs <saída da candidata anterior> --out <diretório novo> --case-config <json privado>`
+Use --inventory-only para conferir o catálogo sem imagens. Configuração local contém emo_original e aibi, listas de duas vistas com index da ficha, roi [x,y,w,h], yaw/pitch aproximados, board boolean no EMO e polygon de pontos 2D delimitando a cabeça AIBI. Não compartilhe a configuração privada. O original permanece intocado. Os PNGs/GLBs/JSONs resultantes ficam somente no diretório de saída indicado.
+
+## Validação
+A câmera ortográfica aproxima a vista pela altura do objeto basal, depois fica congelada, sem realinhar o candidato. IoU, distância de contorno, erro por excesso/falta, banda de 2px de incerteza e PLAYER são reportados; a seleção usa apenas a primeira vista. As máscaras automáticas têm variação pequena entre chamadas, a pontuação publicada é a efetivamente medida ao final. Duas vistas aproximadas não garantem calibração, rigidez ou medidas internas. EMO tinha já candidato de pernas que piorou a vista com skate e melhorou a segunda. R2 acresceu +10% largura exterior agrupada da cabeça (inclui fones); melhora as duas IoU em +0,539 e +0,383 p.p. mas não passa limiar estabelecido >0,5 p.p. ambas. AIBI cabeça -15% melhora primeiro recorte em +9,804 p.p. e piora a vista independente em -1,135 p.p.; rejeitada. Nenhum foi promovido. AIBI anotação aproximada de cabeça no recorte em conjunto com dock; divergência dos três segmentadores impede tratar como verdade pericial.
+Fontes oficiais para aspecto exterior: https://living.ai/product/emo/ e https://living.ai/product/aibi-pocket/ (sem medida OEM calibrada verificada). Geometria local mede somente as próprias malhas.
+## Próxima rodada
+Eilik, Loona e BMO Brux possuem duas referências; porém verificar pose e oclusão antes da comparação. EMO Go Home requer montagem própria sem skate. Demais possuem uma ou nenhuma vista; buscar multivistas autorizadas adicionais e registrar procedência, nunca copiar malha protegida. BMO ativo utiliza modelo terceiro CC BY-NC, não substituir com nossa ficha; Wall-E é gerado proceduralmente sem visor JSON. Validar a saída real do viewer. Deve existir uma vista independente não usada no ajuste e evidência suficiente antes de promover cada item. Rejeições e ausências são resultados, não aprovações.
