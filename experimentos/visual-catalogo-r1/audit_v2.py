@@ -179,8 +179,18 @@ def overlay(ref,base,can):
     out=np.full((*ref.shape,3),245,np.uint8);out[ref]=[190,225,190];out[base&~ref]=[70,90,230];out[ref&~base]=[55,165,55]
     out2=np.full((*ref.shape,3),245,np.uint8);out2[ref]=[190,225,190];out2[can&~ref]=[70,90,230];out2[ref&~can]=[55,165,55]
     return np.hstack([out,out2])
-def compare(base,can,ref,cam,render):
-    a=raster(base,cam,ref.shape);b=raster(can,cam,ref.shape)
+def compare(base,can,ref,cam,render,raster_backend="cv2"):
+    """Compare on the same fixed camera. CPU is an explicit candidate API, never auto-selected.
+    Existing GUI/CLI callers keep the established CV2 union and unchanged metrics.
+    The candidate uses a different pixel coverage convention; it failed the
+    predeclared numerical equivalence gate and is NOT interchangeable.
+    """
+    if raster_backend=="cv2":rasterize=raster
+    elif raster_backend=="motriz_cpu":
+        from motriz_silhouette_cpu import raster_fixed_camera
+        rasterize=raster_fixed_camera
+    else:raise ValueError("unknown raster backend")
+    a=rasterize(base,cam,ref.shape);b=rasterize(can,cam,ref.shape)
     return measure(ref,a,render),measure(ref,b,render),a,b
 def export_visual(root,out,name,mesh,changed,mods,board=False):
     folder=out/name;folder.mkdir()
