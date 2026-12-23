@@ -1,7 +1,5 @@
 @echo off
-chcp 65001 >nul
-title Gerar instalador a partir desta pasta
-echo Gerando instalador com o codigo que esta nesta pasta agora...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ferramentas_instalador\gerar_instalador.ps1"
-echo.
-pause
+echo Build automatico legado suspenso para revisao.
+echo Consulte ferramentas_instalador\manual\CI_MANUAL_CHECKLIST.md.
+echo Este atalho nao baixa, instala ou executa nenhum programa.
+exit /b 2
