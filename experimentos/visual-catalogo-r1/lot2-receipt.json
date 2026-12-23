@@ -1,0 +1,202 @@
+{
+  "engines_sha256": {
+    "ota": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+    "ocrota": "dcbdb8669559dfac599d3516b88119df6136cb2560f5b3c277139912ea927fcf",
+    "votra": "f3ef1fefdb0e472b656f46afb26289148ba3ca61ae3fbd5134453790f4255304",
+    "scan_contorno": "987937ca316ff881bfd84ada2b357ba268fc5afb46323f99ef7f45bff1a25d32",
+    "scan_render": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+    "scan_modelagem": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "scan_ficha": "588f3d56b6b9e06389bd8f7e1a97074983b9aafd39dc919a9de27c8f7302cf93",
+    "player": "2dd12b82a073929555fcabd86c1c7a3ea71c57561c9f57b78a920c96741d1ff9"
+  },
+  "cases": [
+    {
+      "robot": "loona",
+      "role": "fit",
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.99"
+        },
+        "agreements": {
+          "ota-votra": 0.9897,
+          "ota-scan3d": 0.9985,
+          "votra-scan3d": 0.9888,
+          "basis-ota": 0.7637,
+          "basis-votra": 0.768,
+          "basis-scan3d": 0.7644
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.68455,
+        "iou_eroded": 0.71235,
+        "iou_dilated": 0.6164,
+        "contour_pct": 5.453,
+        "missing_pct": 30.862,
+        "extra_pct": 0.998,
+        "ratio_ref": 0.9726,
+        "ratio_model": 0.863
+      },
+      "candidate": {
+        "iou": 0.73404,
+        "iou_eroded": 0.71213,
+        "iou_dilated": 0.67742,
+        "contour_pct": 4.395,
+        "missing_pct": 24.898,
+        "extra_pct": 2.313,
+        "ratio_ref": 0.9726,
+        "ratio_model": 0.9589
+      }
+    },
+    {
+      "robot": "loona",
+      "role": "holdout",
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.666"
+        },
+        "agreements": {
+          "ota-votra": 0.9923,
+          "ota-scan3d": 0.2286,
+          "votra-scan3d": 0.2299,
+          "basis-ota": 0.8095,
+          "basis-votra": 0.8141,
+          "basis-scan3d": 0.1882
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "baseline": {
+        "iou": 0.67283,
+        "iou_eroded": 0.6657,
+        "iou_dilated": 0.65763,
+        "contour_pct": 5.503,
+        "missing_pct": 28.938,
+        "extra_pct": 5.618,
+        "ratio_ref": 0.9659,
+        "ratio_model": 0.8864
+      },
+      "candidate": {
+        "iou": 0.67049,
+        "iou_eroded": 0.64353,
+        "iou_dilated": 0.67401,
+        "contour_pct": 6.013,
+        "missing_pct": 25.645,
+        "extra_pct": 10.896,
+        "ratio_ref": 0.9659,
+        "ratio_model": 0.9886
+      }
+    }
+  ],
+  "eilik": {
+    "source": "https://www.energizelab.com/eilik/",
+    "target_xyz_mm": [
+      108,
+      133,
+      105
+    ],
+    "baseline_xyz_mm": [
+      109.01799774169922,
+      119.36799621582031,
+      109.01799774169922
+    ],
+    "candidate_xyz_mm": [
+      108,
+      133,
+      105
+    ],
+    "baseline_error_mm": [
+      1.0179977416992188,
+      13.632003784179688,
+      4.017997741699219
+    ],
+    "candidate_error_mm": [
+      0,
+      0,
+      0
+    ],
+    "duplicate_reference": true,
+    "independent_visual_holdout": false,
+    "promoted": false
+  },
+  "loona": {
+    "parts": [
+      "cabeca",
+      "rosto_vidro",
+      "sensor_lado_d",
+      "sensor_lado_e"
+    ],
+    "width_factor": 1.15,
+    "trials": [
+      [
+        0.85,
+        0.62458
+      ],
+      [
+        0.9,
+        0.645
+      ],
+      [
+        0.95,
+        0.66412
+      ],
+      [
+        1.05,
+        0.70603
+      ],
+      [
+        1.1,
+        0.72149
+      ],
+      [
+        1.15,
+        0.73404
+      ]
+    ],
+    "delta_iou": [
+      0.04949,
+      -0.00234
+    ],
+    "gate": false,
+    "promoted": false
+  },
+  "loona_visual": {
+    "changed": 4,
+    "glb": {
+      "meshes": 22,
+      "nodes": 22,
+      "meter_convention": true,
+      "transformed_nodes": 0
+    },
+    "sha256": "99ada2d1f4f1c8bb8a4e78e3f2cc13d66fb231ee7cc646abca8da7870f81be82",
+    "bounds": {
+      "min": [
+        -55.5359992980957,
+        -0.003000000026077032,
+        -53.00299835205078
+      ],
+      "max": [
+        55.5359992980957,
+        192.40899658203125,
+        47.00299835205078
+      ],
+      "extent_mm": [
+        111.0719985961914,
+        192.41200256347656,
+        100.00599670410156
+      ]
+    },
+    "visual_only": true
+  },
+  "notes": [
+    "Eilik dimensão do aparelho incluindo base é comparação de caixa; referência local duplicada sem holdout. Não comprova forma nem articulação.",
+    "Loona duas imagens de poses diferentes; só cabeça rígida e polígonos manuais aproximados, não orelhas móveis/rodas. A concordância SCAN3D em holdout é baixa e o gate não passa."
+  ]
+}
