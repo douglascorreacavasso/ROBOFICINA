@@ -1,0 +1,141 @@
+{
+  "source": "https://www.huyvector.org/robots-kinetic/wall-e-ai",
+  "engine_sha256": {
+    "ota": "26fae234f21c0bacde6a7fd7b15380329a73c7d5fd6a1614fb597d1c28eaa41b",
+    "ocrota": "dcbdb8669559dfac599d3516b88119df6136cb2560f5b3c277139912ea927fcf",
+    "votra": "f3ef1fefdb0e472b656f46afb26289148ba3ca61ae3fbd5134453790f4255304",
+    "scan_contorno": "987937ca316ff881bfd84ada2b357ba268fc5afb46323f99ef7f45bff1a25d32",
+    "scan_render": "f5d980c3fe1c41afd1f90556d169385dc036c944b43028eb0a70b31daa046ae9",
+    "scan_modelagem": "1971b3bf41af7680cbe06800c40021f9489d7a00e0695c89f5e3a5dbc95f409a",
+    "scan_ficha": "588f3d56b6b9e06389bd8f7e1a97074983b9aafd39dc919a9de27c8f7302cf93",
+    "player": "2dd12b82a073929555fcabd86c1c7a3ea71c57561c9f57b78a920c96741d1ff9"
+  },
+  "mesh_count": 326,
+  "vertices": 309371,
+  "triangles": 108082,
+  "extent_xyz_mm": [
+    52.5,
+    70.65399932861328,
+    61.13399887084961
+  ],
+  "cases": [
+    {
+      "view": 0,
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.457"
+        },
+        "agreements": {
+          "ota-votra": 0.9454,
+          "ota-scan3d": 0.9605,
+          "votra-scan3d": 0.9479,
+          "basis-ota": 0.8092,
+          "basis-votra": 0.8141,
+          "basis-scan3d": 0.7811
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "measurement": {
+        "iou": 0.71262,
+        "iou_eroded": 0.7122,
+        "iou_dilated": 0.69975,
+        "contour_pct": 4.873,
+        "missing_pct": 21.815,
+        "extra_pct": 9.715,
+        "ratio_ref": 0.9796,
+        "ratio_model": 0.8844
+      },
+      "candidate": {
+        "iou": 0.7156,
+        "iou_eroded": 0.70506,
+        "iou_dilated": 0.71175,
+        "contour_pct": 4.906,
+        "missing_pct": 20.664,
+        "extra_pct": 10.866,
+        "ratio_ref": 0.9796,
+        "ratio_model": 0.9189
+      },
+      "scope": "open wire frame; outer manual outline; corrected camera yaw sign"
+    },
+    {
+      "view": 1,
+      "mask": {
+        "engines": {
+          "ota": "appearance-mask",
+          "votra": "appearance_candidate",
+          "scan3d": "appearance-mask/0.312"
+        },
+        "agreements": {
+          "ota-votra": 0.8567,
+          "ota-scan3d": 0.9843,
+          "votra-scan3d": 0.859,
+          "basis-ota": 0.7639,
+          "basis-votra": 0.8803,
+          "basis-scan3d": 0.768
+        },
+        "basis": "manual-coarse-landmark-polygon",
+        "unknown_depth_pct": 100,
+        "occlusion_unverified": true
+      },
+      "measurement": {
+        "iou": 0.68953,
+        "iou_eroded": 0.68582,
+        "iou_dilated": 0.68845,
+        "contour_pct": 5.49,
+        "missing_pct": 23.59,
+        "extra_pct": 10.814,
+        "ratio_ref": 0.9326,
+        "ratio_model": 0.8342
+      },
+      "candidate": {
+        "iou": 0.68751,
+        "iou_eroded": 0.67654,
+        "iou_dilated": 0.69234,
+        "contour_pct": 5.653,
+        "missing_pct": 22.67,
+        "extra_pct": 12.479,
+        "ratio_ref": 0.9326,
+        "ratio_model": 0.8711
+      },
+      "scope": "open wire frame; outer manual outline; corrected camera yaw sign"
+    }
+  ],
+  "trials": [
+    [
+      1,
+      0.7141
+    ],
+    [
+      2,
+      0.7156
+    ],
+    [
+      3,
+      0.71143
+    ],
+    [
+      4,
+      0.70223
+    ]
+  ],
+  "track_shift_each_mm": 2,
+  "delta_iou": [
+    0.00298,
+    -0.00202
+  ],
+  "gate": false,
+  "promoted": false,
+  "candidate_extent_xyz_mm": [
+    56.5,
+    70.65399932861328,
+    61.13399887084961
+  ],
+  "status": "visual-only; preserved rigid assemblies, not joints or engineering dimensions",
+  "notes": [
+    "Reavaliado o sinal do yaw antes de alterar geometria: posição da tela na foto define lado visível; baseline original preservada. A seleção usa apenas vista 0. Translação rígida de cada conjunto esteira preserva dimensões internas do grupo, mas não recalcula eixo/juntas, só estudo visual; candidato rejeitado no segundo holdout."
+  ]
+}
