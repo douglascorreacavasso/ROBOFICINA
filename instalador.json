@@ -1,9 +1,10 @@
 {
   "app_id": "DouglasCorreaCavasso.ROBOFICINA",
   "nome": "ROBOFICINA",
-  "versao": "0.2.0",
+  "versao": "0.3.0",
   "modo": "pronto",
   "executavel": "ROBOFICINA.exe",
+  "icone": "PROGRAMA/web/icone.ico",
   "pronto": {
     "comando": "./instalador/build_embutido.ps1",
     "pasta_saida": "dist/ROBOFICINA"

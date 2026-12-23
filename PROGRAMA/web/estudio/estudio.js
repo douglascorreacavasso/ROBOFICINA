@@ -37,7 +37,7 @@ async function ir(tela, op = {}) {
   if (!TELAS[tela]) return; const n = ++pedido;
   if (!['hub', 'criar', 'elab'].includes(tela) && !PJ.estado.projeto && !PJ.estado.catalogo) { avisar('Abra um robô no Hub primeiro.', 'at'); return ir('hub'); }
   if (PJ.estado.projeto?.tipo === 'eletronica' && !['hub', 'criar', 'elab'].includes(tela)) { avisar('Este projeto é de eletrônica geral: ele vive na Bancada E-Lab. Para usar as mesas, abra um robô no Hub.', 'at'); return; }
-  let mod; try { mod = await TELAS[tela][2](); } catch (e) { console.error(e); (window.__erros ||= []).push(tela + ': ' + e.message); avisar(`A tela ${TELAS[tela][0]} não abriu: ${e.message}`, 'er'); return; }
+  marcarIndo(tela); let mod; try { mod = await TELAS[tela][2](); } catch (e) { console.error(e); (window.__erros ||= []).push(tela + ': ' + e.message); avisar(`A tela ${TELAS[tela][0]} não abriu: ${e.message}`, 'er'); marcarIndo(null); return; }
   if (n !== pedido) return;
   try { limpar?.(); } catch (e) { console.error(e); } limpar = null; fecharGaveta(); E.A.destaque = null; ponte.filtroPeca = null; E.A.passoMontagem = 99;
   desmontar(); if (E.A.modoVista !== 'montado' && !op.manterVista) { E.A.modoVista = 'montado'; } E.A.aplicarVista();
@@ -47,17 +47,32 @@ async function ir(tela, op = {}) {
   topo(); $('#stPonto').className = 'ponto' + (E.A.placa.software ? ' at' : '');
 }
 function saudeAtual() { return PJ.saude(E.A.ator.R, PJ.estado.projeto?.base || E.A.ator.R.id, PJ.estado.projeto); }
+// aceita o clique na hora: a aba pedida fica marcada enquanto a tela carrega
+const marcarIndo = tela => $$('#topo .trilha [data-ir]').forEach(b => b.classList.toggle('indo', b.dataset.ir === tela && E.tela !== tela));
+// troca só o que mudou na barra: refazer os botões perdia o clique dado no meio da troca
+function igualar(de, para) {
+  const a = [...de.childNodes], b = [...para.childNodes];
+  b.forEach((n, i) => {
+    const o = a[i]; if (!o) { de.append(n); return; }
+    if (o.nodeName !== n.nodeName || o.nodeType !== n.nodeType) { o.replaceWith(n); return; }
+    if (o.nodeType !== 1) { if (o.data !== n.data) o.data = n.data; return; }
+    for (const { name } of [...o.attributes]) if (!n.hasAttribute(name)) o.removeAttribute(name);
+    for (const { name, value } of n.attributes) if (o.getAttribute(name) !== value) o.setAttribute(name, value);
+    igualar(o, n);
+  });
+  a.slice(b.length).forEach(o => o.remove());
+}
+const cliqueTopo = ev => { const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; if (d.ir) ir(d.ir); else if ('saude' in d) janelaSaude(); else if ('exp' in d) exportarMenu(b); else if ('aj' in d) ajuda(); else if ('cf' in d) telaAjustes(); };
 export function topo() {
   const aberto = PJ.estado.projeto || PJ.estado.catalogo, t = E.tela, pj = PJ.estado.projeto, nome = pj?.nome || (PJ.estado.catalogo && E.A.ator?.R.nome), eletr = pj?.tipo === 'eletronica';
   const s = aberto && !eletr && E.A.ator ? saudeAtual() : [], por = Object.fromEntries(s.map(x => [x.k, x])), geral = s.length ? PJ.nivelGeral(s) : 'nd', cheio = !['hub', 'criar', 'elab'].includes(t);
   const passo = k => { const x = DOMINIO[k]?.map(d => por[d]).find(Boolean), on = t === k, n = x?.n || 'nd'; const [rot] = TELAS[k], r = /^(\d\.)(.*)/.exec(rot);
     return `<button class="et ${k === 'visao' ? '' : n} ${on ? 'on' : ''}" data-ir="${k}" ${aberto && !eletr ? '' : 'disabled'} ${on ? 'aria-current="page"' : ''} title="${esc(rot)}${x ? ': ' + esc(x.t) : aberto ? '' : ': abra um projeto primeiro'}">${ic(k === 'visao' || k === 'm6' ? TELAS[k][1] : n === 'nd' ? TELAS[k][1] : NIVEL[n])}<span class="nome">${r ? `${r[1]}<i>${r[2]}</i>` : rot}</span>${on ? `<span class="tag ${pj && cheio && k !== 'visao' ? 'at' : 'ac'} selo">${pj && k !== 'visao' ? 'Em edição' : 'Ativo'}</span>` : ''}</button>`; };
-  $('#topo').innerHTML = `<button class="logo" data-ir="hub" title="Hub de Projetos (H)"><img src="icone.png" alt=""><span><b>ROBOFICINA</b><small title="${esc(nome || '')}">${esc(nome || 'versão ' + E.versao)}</small></span></button>
+  const novo = document.createElement('div'); novo.innerHTML = `<button class="logo" data-ir="hub" title="Hub de Projetos (H)"><img src="icone.png" alt=""><span><b>ROBOFICINA</b><small title="${esc(nome || '')}">${esc(nome || 'versão ' + E.versao)}</small></span></button>
     <nav class="trilha" aria-label="Etapas do projeto"><button class="et ${t === 'hub' ? 'on' : ''}" data-ir="hub" title="Hub de Projetos (H)">${ic('hub')}<span class="nome">Hub</span></button>${TRILHA.map(k => '<span class="liga"></span>' + passo(k)).join('')}<span class="liga" style="width:18px;background:none"></span><button class="et ${t === 'elab' ? 'on' : ''}" data-ir="elab" title="Bancada E-Lab: eletrônica geral, foto de placa e diagnóstico (E)">${ic('multimetro')}<span class="nome">E-Lab</span></button></nav>
     <div class="dir">${s.length && cheio ? `<button class="saude ${geral}" data-saude title="Saúde do projeto: ${s.filter(x => x.n === 'ok').length} de ${s.length} conferidos">${ic(NIVEL[geral])}<span class="txt">Saúde</span> ${s.filter(x => x.n === 'ok').length}/${s.length}</button>` : ''}${aberto && t !== 'hub' ? `<button class="ico" data-exp title="Exportar" aria-label="Exportar">${ic('exportar')}</button>` : ''}
     <button class="ico" data-aj title="Ajuda e atalhos (?)" aria-label="Ajuda">${ic('ajuda')}</button><button class="ico" data-cf title="Ajustes" aria-label="Ajustes">${ic('ajustes')}</button></div>`;
-  $$('[data-ir]', $('#topo')).forEach(b => b.onclick = () => ir(b.dataset.ir)); const c = (s, f) => { const b = $(s, $('#topo')); if (b) b.onclick = f; };
-  c('[data-saude]', janelaSaude); c('[data-exp]', e => exportarMenu(e.currentTarget)); c('[data-aj]', ajuda); c('[data-cf]', telaAjustes); $('.trilha .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  igualar($('#topo'), novo); $('#topo').onclick = cliqueTopo; $('.trilha .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 // ---------------------------------------------------------------- abrir

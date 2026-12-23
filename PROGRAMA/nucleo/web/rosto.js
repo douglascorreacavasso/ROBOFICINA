@@ -13,7 +13,7 @@
 
 import { desenharCaraBmo, CARA_DA_EXPRESSAO } from './bmo_caras.js';
 export const ESTILOS = {
-  emo:   { fundo: '#05070a', olho: '#3ff0ee', brilho: '#9ffffb', forma: 'quadrado', largura: 0.20, altura: 0.30, sep: 0.15, y: 0.47, raio: 0.32, boca: 'nenhuma' },
+  emo:   { fundo: '#05070a', olho: '#2ffaf2', brilho: '#9ffffb', semPonto: true, forma: 'quadrado', largura: 0.262, altura: 0.31, sep: 0.055, y: 0.5, raio: 0.26, boca: 'nenhuma' },
   eilik: { fundo: '#020407', olho: '#38e6ff', brilho: '#c8fbff', forma: 'oval', largura: 0.2, altura: 0.34, sep: 0.13, y: 0.50, raio: 0.5, boca: 'nenhuma', pixel: 4 },
   aibi:  { fundo: '#06080a', olho: '#5bff5b', brilho: '#d9ffd0', forma: 'pilula', largura: 0.12, altura: 0.34, sep: 0.13, y: 0.50, raio: 0.5, boca: 'nenhuma' },
   loona: { fundo: '#0a0603', olho: '#ffb21c', brilho: '#fff1b8', forma: 'quadrado', largura: 0.19, altura: 0.27, sep: 0.11, y: 0.48, raio: 0.36, boca: 'nenhuma' },
@@ -292,7 +292,7 @@ export class Rosto {
         ctx.closePath(); ctx.fill(); ctx.restore();
       }
       // brilho do olho
-      if ((a.pupila || 0) > 0.05 && E.forma !== 'ponto' && eh > 10 && !arcoOk) {
+      if (!E.semPonto && (a.pupila || 0) > 0.05 && E.forma !== 'ponto' && eh > 10 && !arcoOk) {
         ctx.save(); ctx.shadowBlur = 0; ctx.globalAlpha = 0.85; ctx.fillStyle = E.brilho;
         const r = Math.min(ew, eh) * 0.13 * (0.6 + a.pupila);
         ctx.beginPath(); ctx.arc(cx - ew * 0.18 + desloc * 0.2, cy - eh * 0.2, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();

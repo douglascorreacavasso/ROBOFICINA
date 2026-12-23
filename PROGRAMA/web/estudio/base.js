@@ -3,6 +3,8 @@ import { api } from '/nucleo/aprendizado.js';
 export { api };
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// Os catálogos marcam o lado só com "e" ou "d" no fim do nome; na tela sai por extenso.
+export const lado = s => String(s ?? '').replace(/ ([ed])(?= nº \d+$| \(| com |$)/i, (_, l) => l.toLowerCase() === 'e' ? ' (esq.)' : ' (dir.)');
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const lim = (v, a, b) => Math.max(a, Math.min(b, v));
 export const num = (v, d = 1) => Number.isFinite(v) ? v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: d }) : '—';

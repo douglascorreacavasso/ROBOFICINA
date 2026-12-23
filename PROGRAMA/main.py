@@ -48,4 +48,4 @@ if __name__ == '__main__':
         threading.Thread(target=cliente_motor3d.garantir_aberto, daemon=True).start()
     except Exception:
         pass
-    Programa('roboficina', 'ROBOFICINA — Estúdio de Engenharia Robótica e Eletrônica', AQUI, PORTA, versao='0.2.0').rodar(sem_janela='--sem-janela' in sys.argv)
+    Programa('roboficina', 'ROBOFICINA — Estúdio de Engenharia Robótica e Eletrônica', AQUI, PORTA, versao='0.3.0').rodar(sem_janela='--sem-janela' in sys.argv)

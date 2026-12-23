@@ -6,6 +6,7 @@
 // comerciais) está marcado como "proposta ROBOFICINA" na lista de materiais: é a nossa forma de construir igual.
 import * as THREE from 'three';
 import { apoioBMO } from './bmo_apoio.js';
+import { MEDIDAS_EMO, zVidroEMO, apoioEMO } from './emo_fiel.js';
 import { Rosto } from '/nucleo/rosto.js';
 import { CORES, mat, peca, caixa, cilindro, esfera, torno, grupo, pos, rot, parafuso, porca, ima, engrenagem, placa, servo,
   motorN20, bateriaLipo, altoFalante, camera, tela, fioCurvo, tubo, barra, esteira, rodaDentada, barraPinos, pecaModelo, pendentes, correnteRolos, catraca, pelucia } from '/nucleo/pecas.js';
@@ -44,77 +45,100 @@ function rostoEm(R, estilo, l, a, pai, x, y, z, nomeTela, spec, molduraCor = COR
 }
 
 // ================================================================ 1. EMO (Living.AI)
+// malha da tela com o contorno arredondado do vidro; a imagem do rosto cobre o retângulo inteiro
+function telaDoEMO(a, b, n, z, aneis = 14, voltas = 96) {
+  const p = [0, 0, z(0, 0)], uv = [0.5, 0.5], id = [];
+  for (let i = 1; i <= aneis; i++) for (let k = 0; k < voltas; k++) {
+    const t = k / voltas * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), r = i / aneis;
+    const x = r * a * Math.sign(c) * Math.abs(c) ** (2 / n), y = r * b * Math.sign(s) * Math.abs(s) ** (2 / n);
+    p.push(x, y, z(x, y)); uv.push(0.5 + x / a / 2, 0.5 + y / b / 2);
+    const q = 1 + (i - 1) * voltas + k, d = 1 + (i - 1) * voltas + (k + 1) % voltas;
+    if (i === 1) id.push(0, q, d); else id.push(q - voltas, q, d, q - voltas, d, d - voltas);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(id); g.computeVertexNormals();
+  return g;
+}
 function emo(variante = 'gohome') {
-  // v2 (17/11): peças modeladas no SCAN3D a partir da ficha modelagem\ficha_emo.py (fone em curva perfeita, aro cromado e
-  // vidro curvo embutidos com a câmera na "gota", perna = coluna presa na base reta, base com ímã no skate).
+  // v3 (23/12): forma refeita sobre as fotos do EMO de verdade. As medidas saem do ajuste conjunto de 5 fotos com a largura, a altura e
+  // o fundo da FCC (modelagem/emo_fiel). O pé gira de lado (eixo de frente para trás), como nos quadros do vídeo, e não para cima e para baixo.
   const branco = variante !== 'original';
   const R = novoRobo('emo', {
     nome: branco ? 'EMO Go Home (branco)' : 'EMO (original, no skate)', fabricante: 'Living.AI', tipo: 'comercial',
-    medidas: { l: 95, p: 67, a: 118, peso: 248, fonte: 'FCC / manual (95×67×118 mm), 248 g; forma pelas 4 vistas do TikTok' },
+    medidas: { l: 95, p: 67, a: 118, peso: 248, fonte: 'FCC / manual (95×67×118 mm), 248 g; forma ajustada sobre 5 fotos do EMO real' },
     locomocao: 'pernas', estiloRosto: 'emo', voz: 'emo', personalidade: 'marrento',
-    resumo: 'Cabeça-tela com aro cromado e vidro curvo (câmera embutida no topo), fone de ouvido com LED, duas pernas presas em bases retas que grudam por ímã no skate; 4 servos (2 giram as pernas, 2 levantam as bases).',
+    resumo: 'Cabeça-tela com aro cromado e vidro curvo (câmera embutida no topo), fone de ouvido com LED, duas pernas presas em bases retas que grudam por ímã no skate; 4 servos (2 giram as pernas, 2 tombam os pés de lado).',
   });
   const C = branco
-    ? { casca: 0xeef1f4, aro: 0xc9cdd2, fone: 0xe8ecf0, verde: 0x9ee6f0, miolo: 0xdfe4ea, base: 0xeef1f4, sola: 0xbfe9f2 }
-    : { casca: 0x2b2e36, aro: 0xa9adb3, fone: 0x3c3478, verde: 0x74d9cf, miolo: 0x2d2a52, base: 0x30333b, sola: 0x4b3fb0 };
+    ? { casca: 0xeef1f4, aro: 0xc9cdd2, fone: 0xe8ecf0, verde: 0x9ee6f0, miolo: 0xdfe4ea, base: 0xeef1f4, sola: 0x8fdcea, friso: 0xb4bac2, led: 0x5fcfe6 }
+    : { casca: 0x262b33, aro: 0x868a8d, fone: 0x2d2958, verde: 0x36a4a6, miolo: 0x4a4880, base: 0x262b33, sola: 0x29254d, friso: 0x15171b, led: 0x3a3090 };
   const M = n => `/modelos/emo/${n}.visor.json`;
-  const plast = c => mat(c, { rugosidade: 0.42 });
-  const cromo = mat(C.aro, { metal: 0.85, rugosidade: 0.22 });
-  const led = mat(0x5ee0d6, { emissivo: 0x5ee0d6, brilho: 1.3 });
-  const ledAzul = mat(0x3a6bff, { emissivo: 0x2a50ff, brilho: 1.0 });
-  const CAB_Y0 = 43.7, CY = 76.25, FRENTE = 29.65;    // mesmas medidas da ficha (30/11: tiradas do STL real do EMO, escala 2,3)
+  const plast = c => mat(c, { rugosidade: 0.58 });
+  const cromo = mat(C.aro, { metal: 0.45, rugosidade: 0.38 });
+  const led = mat(0x18c8ee, { emissivo: 0x18c0ea, brilho: 0.9 });
+  const ledPerna = mat(C.led, { emissivo: C.led, brilho: branco ? 0.7 : 0.2 });
+  const E = MEDIDAS_EMO;
+  const CAB_Y0 = 43.7, CY = E.aro.y, FRENTE = E.vidro.topo;
   const corpo = R.corpo;
   if (!branco) {                                      // skate de carga (EMO original): fica embaixo, o EMO pisa nos encaixes
-    add(R, pecaModelo(M('skate_tabua'), plast(0x3b3e46)), R.grupo, 0, { nome: 'Skate de carga (tábua)', imprimivel: true, material: 'PLA/ABS', explode: [0, -25, 0], spec: '150 × 64 × 6 mm, 2 encaixes com ímã + bobina Qi' });
-    add(R, pecaModelo(M('skate_borda'), cromo), R.grupo, 0, { nome: 'Borda cromada do skate', imprimivel: true, material: 'PLA prata', explode: [0, -35, 0] });
-    add(R, pecaModelo(M('skate_almofadas'), plast(0x2f3138)), R.grupo, 0, { nome: 'Encaixes magnéticos do skate', categoria: 'fixacao', spec: '2 placas de aço + bobina Qi 5 V', explode: [0, -15, 0] });
-    corpo.position.y = 6.4;
+    add(R, pecaModelo(M('skate_tabua'), plast(0x2a2b35), null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Skate de carga (tábua)', imprimivel: true, material: 'PLA/ABS', explode: [0, -25, 0], spec: '148 × 66 mm, uma ponta levantada; 2 encaixes com ímã + bobina Qi (medido na foto)' });
+    add(R, pecaModelo(M('skate_borda'), cromo, null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Borda cromada do skate', imprimivel: true, material: 'PLA prata', explode: [0, -35, 0] });
+    add(R, pecaModelo(M('skate_almofadas'), plast(0x2f3138), null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Encaixes magnéticos do skate', categoria: 'fixacao', spec: '2 placas de aço + bobina Qi 5 V', explode: [0, -15, 0] });
+    corpo.position.y = -E.skate.fundo;
   }
-  // pernas e bases (pivôs nas posições absolutas da ficha)
+  // pernas e pés: a perna é um arco que abraça o pé (placa na frente e atrás); o pé gira de lado num pino que vai de placa a placa
+  const bacia = new THREE.Group(); bacia.position.set(0, CAB_Y0, 0); corpo.add(bacia);
+  const pes = {}, zp = (E.perna.frente + E.perna.tras) / 2, fundoPerna = E.perna.frente - E.perna.tras;
   for (const lado of [-1, 1]) {
-    const L = lado < 0 ? 'e' : 'd';
-    const P1 = [lado * 13.8, CAB_Y0 + 2, -2.1], P2 = [lado * 20.5, 12.0, -2.1];
-    const q = junta(R, `quadril_${L}`, corpo, ...P1, 'y', -35, 35, 260, `quadril ${L === 'e' ? 'esquerdo' : 'direito'} (giro da perna)`);
-    add(R, pecaModelo(M('perna_' + L), plast(C.casca), null, P1), q, 3, { nome: `Perna ${L === 'e' ? 'esquerda' : 'direita'} (placa com janela)`, imprimivel: true, material: 'PLA/ABS', explode: [lado * 25, -10, 0], spec: '13,8 × 35 mm de fundo, 44 mm de altura, janela vazada de lado (medido no STL real)' });
-    const t = junta(R, `tornozelo_${L}`, q, P2[0] - P1[0], P2[1] - P1[1], P2[2] - P1[2], 'x', -30, 30, 260, `base ${L === 'e' ? 'esquerda' : 'direita'} (sobe/desce)`);
-    add(R, pecaModelo(M('pe_base_' + L), plast(C.base), null, P2), t, 4, { nome: `Base reta ${L === 'e' ? 'esquerda' : 'direita'} (placa + bloco do motor)`, imprimivel: true, material: 'PLA/ABS oca 1,6 mm', explode: [lado * 30, -25, 10], spec: 'bloco 31 × 35 × 15 mm sobre a sola de 37 × 39 × 4,6 mm (medido no STL real)' });
-    add(R, pecaModelo(M('pe_sola_' + L), plast(C.sola), null, P2), t, 4, { nome: `Sola ${L === 'e' ? 'esquerda' : 'direita'} (borracha + ímã)`, imprimivel: true, material: 'TPU 95A', explode: [lado * 30, -40, 10], spec: 'com 2 ímãs 6×2 mm que grudam no skate' });
-    const ledPe = pecaModelo(M('pe_led_' + L), ledAzul, null, P2); add(R, ledPe, t, 4, { nome: `LED da base ${L}`, categoria: 'eletronica', spec: 'LED azul 0603', explode: [lado * 30, -25, 25] });
-    add(R, pos(caixa(4, 1.2, 4, 0x111111), 0, -11.6, 15), t, 4, { nome: `Sensor de borda (IR) na base ${L}`, categoria: 'sensor', spec: 'infravermelho reflexivo ITR8307 (anti-queda)', explode: [lado * 30, -40, 20], sensor: 'borda' });
-    if (lado > 0) add(R, pos(rot(new THREE.Mesh(new THREE.TorusGeometry(7, 1.2, 8, 24), mat(CORES.cobre, { metal: 0.8 })), Math.PI / 2, 0, 0), 0, -9.5, 2), t, 4,
-      { nome: 'Bobina de recarga sem fio (Qi) na base', categoria: 'eletronica', spec: 'receptor Qi 5 V — carrega no skate', explode: [40, -45, 6] });
-    // 01/12 (ElectronBot EMO do doug, 30/11): servos em TAMANHO REAL (SG90 23 × 12,2 × 22,7 mm cabe na perna de 13,8 mm); o do quadril em pé com o eixo para cima
-    // (dentro da perna), o do tornozelo deitado com o eixo para dentro, na altura do eixo do tornozelo; eixo de 3 mm atravessa a perna (como no ElectronBot).
-    const sq = servo(`Servo do quadril ${L}`, CORES.servo_preto, 'SG90/MG90D 23 × 12,2 × 22,7 mm, eixo para cima (como no ElectronBot)'); sq.rotation.y = Math.PI / 2; sq.position.set(0, -9, 0); add(R, sq, q, 2, null);
-    const st = servo(`Servo do tornozelo ${L}`, CORES.servo_preto, 'SG90/MG90D deitado, eixo para dentro (como no ElectronBot)'); const dd = -lado;
-    st.quaternion.setFromRotationMatrix(new THREE.Matrix4().set(0, dd, 0, 0, 0, 0, dd, 0, 1, 0, 0, 0, 0, 0, 0, 1)); st.position.set(lado * 3, 0.3, -5.5); add(R, st, t, 2, null);
-    add(R, pos(rot(cilindro(1.5, 1.5, 22, mat(0xc9ccd2, { metal: 0.5, rugosidade: 0.35 }), 12), 0, 0, Math.PI / 2), -lado * 6.7, 0, 0), t, 2, { nome: `Eixo do tornozelo ${L} (pino de 3 mm)`, categoria: 'parafuso', spec: 'pino Ø3 mm atravessa a perna e a base (como no ElectronBot EMO)', explode: [lado * 25, 0, 0] });
-    R.juntas[`tornozelo_${L}`].pe = t;
+    const L = lado < 0 ? 'e' : 'd', nomeL = L === 'e' ? 'esquerd' : 'direit';
+    const P1 = [lado * E.perna.x, E.perna.topo, zp], P2 = [lado * E.perna.x, E.perna.ponta, zp];
+    const q = junta(R, `quadril_${L}`, bacia, P1[0], P1[1] - CAB_Y0, P1[2], 'y', -35, 35, 260, `quadril ${nomeL}o (giro da perna)`);
+    add(R, pecaModelo(M('perna_' + L), plast(C.casca), null, P1), q, 3, { nome: `Perna ${nomeL}a (arco que abraça o pé)`, imprimivel: true, material: 'PLA/ABS', explode: [lado * 25, -10, 0], spec: `${E.perna.larg.toFixed(1)} mm de largura × ${fundoPerna.toFixed(1)} mm de fundo, placas de ${E.perna.esp.toFixed(1)} mm (medido nas fotos)` });
+    add(R, pecaModelo(M('perna_friso_' + L), mat(C.friso, { rugosidade: 0.6 }), null, P1), q, 3, { nome: `Friso da placa da frente ${L}`, categoria: 'casca', spec: 'sulco fino de 0,3 mm em volta da placa', explode: [lado * 25, -10, 12] });
+    add(R, pecaModelo(M('pe_led_' + L), ledPerna, null, P1), q, 4, { nome: `LED da perna ${L}`, categoria: 'eletronica', spec: 'LED 0603 na ponta da placa da frente', explode: [lado * 25, -10, 25] });
+    const t = junta(R, `tornozelo_${L}`, q, 0, P2[1] - P1[1], 0, 'z', -30, 30, 260, `pé ${nomeL}o (tomba de lado)`);
+    add(R, pecaModelo(M('pe_base_' + L), plast(C.base), null, P2), t, 4, { nome: `Pé ${nomeL}o (bloco do motor + aba)`, imprimivel: true, material: 'PLA/ABS oco 1,6 mm', explode: [lado * 30, -25, 10], spec: `aba de ${(E.pe.fora - E.pe.dentro).toFixed(1)} × ${(E.pe.frente - E.pe.tras).toFixed(1)} mm, bloco até ${E.bloco.topo.toFixed(1)} mm de altura (medido nas fotos)` });
+    add(R, pecaModelo(M('pe_sola_' + L), plast(C.sola), null, P2), t, 4, { nome: `Sola ${nomeL}a (borracha + ímã)`, imprimivel: true, material: 'TPU 95A', explode: [lado * 30, -40, 10], spec: 'com 2 ímãs 6×2 mm que grudam no skate' });
+    add(R, pos(caixa(4, 1.2, 4, 0x111111), lado * 4, 0.7 - P2[1], E.pe.frente - zp - 6), t, 4, { nome: `Sensor de borda (IR) no pé ${L}`, categoria: 'sensor', spec: 'infravermelho reflexivo ITR8307 (anti-queda)', explode: [lado * 30, -40, 20], sensor: 'borda' });
+    if (lado > 0) add(R, pos(rot(new THREE.Mesh(new THREE.TorusGeometry(7, 0.5, 8, 24), mat(CORES.cobre, { metal: 0.8 })), Math.PI / 2, 0, 0), 8, 1.8 - P2[1], 0), t, 4,
+      { nome: 'Bobina de recarga sem fio (Qi) no pé', categoria: 'eletronica', spec: 'receptor Qi 5 V — carrega no skate', explode: [40, -45, 6] });
+    // por dentro (proposta ROBOFICINA): servo do quadril na cabeça com o eixo para baixo; servo do tornozelo deitado no bloco do pé, com o eixo para a frente
+    const sq = servo(`Servo do quadril ${L}`, CORES.servo_preto, 'SG90/MG90D 23 × 12,2 × 22,7 mm, dentro da cabeça, eixo para baixo'); sq.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0), new THREE.Vector3(-1, 0, 0))); sq.position.set(P1[0], P1[1] - CAB_Y0 + 20.4, P1[2] + 5.5); add(R, sq, bacia, 2, null);
+    const st = servo(`Servo do tornozelo ${L}`, CORES.servo_preto, 'SG90/MG90D 23 × 12,2 × 22,7 mm, deitado no bloco do pé, eixo para a frente'); st.remove(st.children[4], st.children[5]); st.scale.setScalar(0.92);
+    st.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-lado, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, lado, 0))); st.position.set(lado * 5.06, -1.6, -3.6); add(R, st, t, 2, null);
+    add(R, pos(rot(cilindro(1.5, 1.5, fundoPerna - 1.2, mat(0xc9ccd2, { metal: 0.5, rugosidade: 0.35 }), 12), Math.PI / 2, 0, 0), 0, 0, 0), t, 2, { nome: `Eixo do tornozelo ${L} (pino de 3 mm)`, categoria: 'parafuso', spec: 'pino Ø3 mm de placa a placa, atravessa o pé', explode: [0, 0, 45] });
+    R.juntas[`tornozelo_${L}`].pe = t; pes[L] = t;
   }
   // cabeça
-  const cab = junta(R, 'cabeca', corpo, 0, CAB_Y0, 0, 'z', -12, 12, 120, 'balanço da cabeça (vem das pernas)');
+  const cab = junta(R, 'cabeca', corpo, 0, CAB_Y0, 0, 'z', -12, 12, 120, 'balanço do corpo (vem das pernas)');
+  R.apoioMesa = () => apoioEMO(R, bacia, cab);
   const D = [0, CAB_Y0, 0];
-  const casco = add(R, pecaModelo(M('cabeca_casca'), plast(C.casca), null, D), cab, 1, { nome: 'Casco da cabeça (frente reta, costas arredondadas)', imprimivel: true, material: 'PLA/ABS oca 1,8 mm', explode: [0, 40, -30], spec: '69 × 65 × 67,6 mm (do STL real), furos dos microfones' });
+  const f1 = v => v.toFixed(1).replace('.', ','), cb = E.cabeca;
+  const casco = add(R, pecaModelo(M('cabeca_casca'), plast(C.casca), null, D), cab, 1, { nome: 'Casco da cabeça (com a emenda e o encaixe do aro)', imprimivel: true, material: 'PLA/ABS oca 1,8 mm', explode: [0, 40, -30], spec: `${f1(cb.a * 2)} × ${f1(cb.b * 2)} mm de frente (medido nas fotos)` });
   sensorToque(R, 'cabeca', [casco]);
-  add(R, pecaModelo(M('aro_prateado'), cromo, null, D), cab, 5, { nome: 'Moldura fina do rosto (champanhe, 1,2 mm)', imprimivel: true, material: 'PLA prata ou ABS cromado', explode: [0, 0, 40], spec: '58 × 55 mm, janela 55,6 × 52,6 mm' });
-  // tela curva por trás do vidro (o rosto é desenhado nela)
+  add(R, pecaModelo(M('microfones'), mat(0x050506, { rugosidade: 0.9 }), null, D), cab, 1, { nome: 'Furos dos 4 microfones', categoria: 'casca', spec: 'Ø1,3 mm, nos quatro cantos do alto da cabeça', explode: [0, 46, -30] });
+  add(R, pecaModelo(M('aro_prateado'), cromo, null, D), cab, 5, { nome: 'Aro prateado do rosto', imprimivel: true, material: 'PLA prata ou ABS pintado', explode: [0, 0, 40], spec: `${f1(E.aro.a * 2)} × ${f1(E.aro.b * 2)} mm, janela ${f1(E.aro.ia * 2)} × ${f1(E.aro.ib * 2)} mm` });
+  add(R, pos(caixa(7.6, 1.5, 1.4, 0x060607, 0.4), 0, E.aro.y - E.aro.b - 0.15 - CAB_Y0, E.cabeca.frente + 0.05), cab, 5, { nome: 'Fenda do queixo (sensor de distância)', categoria: 'sensor', spec: 'fenda preta de 7,6 × 1,5 mm; sensor a laser VL53L0X (proposta)', explode: [0, -6, 45] });
+  // tela por trás do vidro, com a mesma barriga dele (o rosto é desenhado nela)
   const ro = new Rosto('emo', 512, 492); R.rostos.push(ro);
   const tex = new THREE.CanvasTexture(ro.canvas); tex.colorSpace = THREE.SRGBColorSpace;
-  const RC = 170, w = 51.0 / RC, h = 42.7 / RC;      // 30/11: painel de vidro preto do STL real: 53,4 × 45,1 mm, a tela cobre quase tudo
-  const telaM = new THREE.Mesh(new THREE.SphereGeometry(RC - 0.6, 32, 24, Math.PI / 2 - w / 2, w, Math.PI / 2 - h / 2, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, alphaMap: cantosRedondos(256, 246, 82), alphaTest: 0.5 }));   // 30/11: cantos da tela arredondados como o vidro
-  telaM.position.set(0, CY - CAB_Y0, FRENTE + 3.7 - RC); telaM.userData.textura = tex;
+  const telaG = telaDoEMO(E.aro.ia - 0.05, E.aro.ib - 0.05, E.aro.in, (x, y) => zVidroEMO(x, CY + y) - FRENTE - 0.25);
+  const telaM = new THREE.Mesh(telaG, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  telaM.position.set(0, CY - CAB_Y0, FRENTE); telaM.userData.textura = tex;
   R.telas.push({ grupo: telaM, malha: telaM, textura: tex });
-  add(R, telaM, cab, 5, { nome: 'Tela do rosto (embutida, levemente curva)', categoria: 'tela', spec: 'IPS colorida ~2" (proposta: ST7789 240×280 curvada no vidro)', explode: [0, 0, 30] });
-  const vidroMat = new THREE.MeshPhysicalMaterial({ color: 0x0b0d10, transparent: true, opacity: 0.32, roughness: 0.05, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.03 });
-  add(R, pecaModelo(M('vidro_frontal'), vidroMat, null, D), cab, 6, { nome: 'Camada de plástico frontal (vidro curvo)', categoria: 'casca', material: 'acrílico fumê 1,5 mm termoformado', explode: [0, 0, 55], spec: 'raio de curva 170 mm' });
-  add(R, pecaModelo(M('camera_lente'), mat(0x050608, { rugosidade: 0.05, metal: 0.4 }), null, D), cab, 6, { nome: 'Câmera HD (pontinho sob a película preta)', categoria: 'sensor', spec: 'câmera 2 MP de reconhecimento de rosto (proposta: OV2640)', explode: [0, 10, 50] });
+  add(R, telaM, cab, 5, { nome: 'Tela do rosto (embutida, levemente curva)', categoria: 'tela', spec: 'IPS colorida ~2" (proposta: ST7789 240×280 atrás do vidro)', explode: [0, 0, 30] });
+  const vidroMat = new THREE.MeshPhysicalMaterial({ color: 0x06070a, transparent: true, opacity: 0.14, roughness: 0.05, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.03 });
+  add(R, pecaModelo(M('vidro_frontal'), vidroMat, null, D), cab, 6, { nome: 'Vidro preto da frente (levemente curvo)', categoria: 'casca', material: 'acrílico fumê 1,5 mm termoformado', explode: [0, 0, 55], spec: `${f1(E.aro.ia * 2)} × ${f1(E.aro.ib * 2)} mm` });
+  add(R, pecaModelo(M('camera_recorte'), mat(0x030304, { rugosidade: 0.95 }), null, D), cab, 6, { nome: 'Recorte da câmera (meia-lua no alto do vidro)', categoria: 'casca', spec: 'meia-lua fosca', explode: [0, 8, 56] });
+  add(R, pecaModelo(M('camera_lente'), mat(0x1d2430, { rugosidade: 0.05, metal: 0.6 }), null, D), cab, 6, { nome: 'Câmera HD (no recorte do alto do vidro)', categoria: 'sensor', spec: 'câmera 2 MP de reconhecimento de rosto (proposta: OV2640)', explode: [0, 10, 60] });
   // fone de ouvido
-  add(R, pecaModelo(M('fone_arco'), plast(C.fone), null, D), cab, 7, { nome: 'Arco do fone (faixa achatada em curva perfeita)', imprimivel: true, material: 'PLA/PETG', explode: [0, 30, 0], spec: 'superelipse n=3,2, faixa 10 × 3,6 mm' });
+  add(R, pecaModelo(M('fone_arco'), plast(C.fone), null, D), cab, 7, { nome: 'Arco do fone (faixa achatada em curva perfeita)', imprimivel: true, material: 'PLA/PETG', explode: [0, 30, 0], spec: `faixa de ${f1(E.arco.larg)} × ${f1(E.arco.esp)} mm (medido nas fotos)` });
   add(R, pecaModelo(M('fone_faixas_verdes'), plast(C.verde), null, D), cab, 7, { nome: 'Faixa verde-água do arco (esquerda)', imprimivel: true, material: 'PLA verde-água', explode: [-10, 35, 0] });
   add(R, pecaModelo(M('fone_faixas_verdes_2'), plast(C.verde), null, D), cab, 7, { nome: 'Faixa verde-água do arco (direita)', imprimivel: true, material: 'PLA verde-água', explode: [10, 35, 0] });
   for (const L of ['e', 'd']) {
     const lado = L === 'e' ? -1 : 1;
-    add(R, pecaModelo(M('fone_concha_' + L), plast(C.fone), null, D), cab, 7, { nome: `Concha do fone ${L === 'e' ? 'esquerda' : 'direita'} (3 aros)`, imprimivel: true, material: 'PLA/PETG', explode: [lado * 35, 0, 0], spec: 'Ø29,6 × 11,4 mm' });
+    add(R, pecaModelo(M('fone_concha_' + L), plast(C.fone), null, D), cab, 7, { nome: `Concha do fone ${L === 'e' ? 'esquerda' : 'direita'} (3 aros)`, imprimivel: true, material: 'PLA/PETG', explode: [lado * 35, 0, 0], spec: `Ø${f1(E.fone.r_led * 2)} mm` });
+    add(R, pecaModelo(M('fone_aro_prata_' + L), cromo, null, D), cab, 7, { nome: `Aro prateado do fone ${L === 'e' ? 'esquerdo' : 'direito'}`, imprimivel: true, material: 'PLA prata', explode: [lado * 25, 0, 0], spec: `Ø${f1(E.fone.r_aro * 2)} mm` });
+    add(R, pecaModelo(M('fone_disco_' + L), plast(C.verde), null, D), cab, 7, { nome: `Disco verde-água do fone ${L === 'e' ? 'esquerdo' : 'direito'}`, imprimivel: true, material: 'PLA verde-água', explode: [lado * 42, 0, 0], spec: `Ø${f1(E.fone.r_disco * 2)} mm, furo Ø${f1(E.fone.r_furo * 2)} mm` });
     add(R, pecaModelo(M('fone_miolo_' + L), plast(C.miolo), null, D), cab, 7, { nome: `Miolo da concha ${L}`, imprimivel: true, material: 'PLA', explode: [lado * 45, 0, 0] });
     const anel = pecaModelo(M('fone_anel_led_' + L), led.clone(), null, D);
     add(R, anel, cab, 7, { nome: `Anel de LED do fone ${L === 'e' ? 'E' : 'D'}`, categoria: 'eletronica', spec: 'anel de 12 LEDs WS2812-2020 com difusor', explode: [lado * 50, 0, 0] });
@@ -124,8 +148,8 @@ function emo(variante = 'gohome') {
   add(R, pos(rot(placa(50, 40, 'Placa principal (processador com rede neural 1,2 TOPS)', CORES.pcb_verde, [[0, 0, 12, 12], [-14, 10, 8, 6], [14, -10, 6, 6]], 'SoC não divulgado pela Living.AI; proposta: ESP32-S3 + coprocessador K210'), Math.PI / 2, 0, 0), 0, CY - CAB_Y0, 22), cab, 2, { explode: [0, 0, 25] });
   add(R, pos(placa(36, 20, 'Placa de 4 microfones (localiza o som)', CORES.pcb_verde, [[-12, 0, 3, 3], [12, 0, 3, 3], [0, 6, 3, 3], [0, -6, 3, 3]], 'matriz de 4 microfones MEMS'), 0, 60, -6), cab, 2, { explode: [0, 35, 0] });
   add(R, pos(caixa(30, 0.3, 26, mat(CORES.cobre, { metal: 0.8 })), 0, 62.6, -4), cab, 2, { nome: 'Sensor de toque da cabeça (placa capacitiva)', categoria: 'sensor', spec: 'cobre adesivo + chip TTP223', sensor: 'cabeca', explode: [0, 45, 0] });
-  add(R, pos(bateriaLipo(50, 6, 34, 'Bateria LiPo 603450', '3,7 V 1200 mAh (KYS 603450, alta descarga)'), 0, 8, -6), cab, 2, { explode: [0, -15, -35] });
-  add(R, pos(rot(altoFalante(20, 4, 'Alto-falante', '20 mm 1 W'), Math.PI / 2, 0, 0), 0, 32, -27), cab, 2, { explode: [0, 0, -40] });
+  add(R, pos(bateriaLipo(50, 6, 34, 'Bateria LiPo 603450', '3,7 V 1200 mAh (KYS 603450, alta descarga)'), 0, 35.5, -8), cab, 2, { explode: [0, -15, -35] });
+  add(R, pos(rot(altoFalante(20, 4, 'Alto-falante', '20 mm 1 W'), Math.PI / 2, 0, 0), 0, 20, -30), cab, 2, { explode: [0, 0, -40] });
   for (const [x, y] of [[-14, 14], [14, 14], [-14, 50], [14, 50]])
     add(R, pos(rot(parafuso(1.7, 5), -Math.PI / 2, 0, 0), x, y, -30.2), cab, 7, null).userData.peca.explode = [x * 0.6, 0, -55];
   R.capacidades = [
@@ -150,10 +174,10 @@ function emo(variante = 'gohome') {
   ];
   R.passos = [
     ['Imprimir as peças', 'Casco da cabeça (oco 1,8 mm), aro cromado, arco e conchas do fone, faixas verde-água, pernas e bases (ocas 1,6 mm), solas em TPU' + (branco ? '.' : ', tábua e borda do skate.')],
-    ['Eletrônica da cabeça', 'Placa principal atrás da tela, placa de 4 microfones no topo, sensor de toque colado por dentro do topo, bateria 603450 embaixo e alto-falante atrás.'],
-    ['Servos do quadril', 'Os dois servos do quadril ficam na base da cabeça com o eixo para baixo: giram cada perna para os lados.'],
-    ['Pernas', 'Encaixe cada coluna no eixo do servo do quadril e prenda com o parafuso do braço do servo.'],
-    ['Bases', 'O servo da base fica no bloco e levanta a placa. Cole a sola de TPU com os ímãs, o LED, o sensor de borda e a bobina Qi na base direita.'],
+    ['Eletrônica da cabeça', 'Placa principal atrás da tela, placa de 4 microfones no topo, sensor de toque colado por dentro do topo, bateria 603450 deitada acima dos servos e alto-falante atrás.'],
+    ['Servos do quadril', 'Os dois servos do quadril ficam na base da cabeça com o eixo para baixo: giram cada perna para dentro e para fora.'],
+    ['Pernas', 'Encaixe o alto de cada arco no eixo do servo do quadril e prenda com o parafuso do braço do servo.'],
+    ['Pés', 'O servo do tornozelo fica deitado no bloco do pé, com o eixo para a frente. Passe o pino de 3 mm de placa a placa. Cole a sola de TPU com os ímãs, o sensor de borda e a bobina Qi no pé direito.'],
     ['Tela e vidro', 'Tela curva atrás da janela, aro cromado por cima e o vidro curvo fumê por fora; a câmera entra na gota do topo.'],
     ['Fone de ouvido', 'Anéis de LED nas conchas, miolos por cima, arco em curva por cima da cabeça e as 2 faixas verde-água.'],
     ['Fechar', 'Tampa de trás com 4 parafusos M1,7×5; calibrar os 4 servos com o EMO em pé' + (branco ? '.' : ' e encostar as bases no skate (ímã).')],

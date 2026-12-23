@@ -1,6 +1,7 @@
 {
   "entrada": "PROGRAMA/main.py",
   "janela": true,
+  "icone": "PROGRAMA/web/icone.ico",
   "pacotes": [
     "pywebview>=5,<7",
     "numpy",
@@ -11,7 +12,9 @@
   ],
   "excluir": [
     "testes",
-    "__pycache__"
+    "__pycache__",
+    "DADOS",
+    "saida_scan3d"
   ],
   "importar": [
     "webview",

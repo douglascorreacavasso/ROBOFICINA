@@ -8,6 +8,7 @@
 *.jpeg binary
 *.gif binary
 *.webp binary
+*.wasm binary
 *.ico binary
 *.zip binary
 *.rar binary

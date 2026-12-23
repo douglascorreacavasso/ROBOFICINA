@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import { Cancelado } from './mundo.js';
 
+// inclinação do pé esquerdo: no pé que tomba de lado (eixo z), o corpo se apoia nele quando o ângulo é negativo
+const ladoPe = (a, g) => (a.R.juntas.tornozelo_e?.eixo === 'z' ? -g : g);
 const sorteio = l => l[Math.floor(Math.random() * l.length)];
 const TAROT = ['O Louco: começo novo, coragem', 'O Mago: você tem as ferramentas', 'A Sacerdotisa: escute a intuição', 'A Imperatriz: fartura e criação',
   'O Imperador: organização', 'Os Enamorados: uma escolha do coração', 'O Carro: vitória pelo esforço', 'A Força: calma vence a briga',
@@ -14,7 +16,7 @@ async function dancaGenerica(a, M, segundos = 6) {
   const t0 = performance.now(); let i = 0;
   while (performance.now() - t0 < segundos * 1000) {
     const s = i % 2 ? 1 : -1;
-    a.j('quadril_e', 25 * s); a.j('quadril_d', 25 * s); a.j('tornozelo_e', s > 0 ? 20 : 0); a.j('tornozelo_d', s < 0 ? 20 : 0);
+    a.j('quadril_e', 25 * s); a.j('quadril_d', 25 * s); a.j('tornozelo_e', s > 0 ? ladoPe(a, 20) : 0); a.j('tornozelo_d', s < 0 ? 20 : 0);
     a.j('braco_e', i % 4 < 2 ? 100 : 20); a.j('braco_d', i % 4 < 2 ? 20 : 100);
     a.j('cintura', 30 * s); a.j('tronco', 8 * s); a.j('orelha_e', 30 * s); a.j('orelha_d', -30 * s);
     a.j('pescoco_giro', 40 * s); a.j('cabeca_inclina', 10 * s); a.j('cabeca_giro', 25 * s); a.j('pescoco', 12 * s); a.j('cabeca', 8 * s);
@@ -75,7 +77,7 @@ export const ACOES = {
   async baleado(a) {             // cena do tiro do EMO (TikTok): marca de bala na tela, olhos caem, cambaleia e "morre" de brincadeira
     a.voz.bipes('surpreso'); a.expr('surpreso', 0.6); await a.esperar(500);
     a.expr('baleado', 6); a.tremor = 0.6; a.voz.bipes('triste');
-    a.j('cabeca', 10); a.j('tornozelo_e', 20); a.j('quadril_d', -15); await a.falar('Ai! Fui atingido… o vidro rachou…', null);
+    a.j('cabeca', 10); a.j('tornozelo_e', ladoPe(a, 20)); a.j('quadril_d', -15); await a.falar('Ai! Fui atingido… o vidro rachou…', null);
     await a.esperar(1800); a.j('cabeca', -12); a.j('tornozelo_d', 25); await a.esperar(1500);
     a.zerar(); a.expr('rindo', 2); await a.falar('Brincadeira! Tô vivo! Bip bip!', 'rindo');
   },

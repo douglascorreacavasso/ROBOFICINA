@@ -221,8 +221,9 @@ export class Ator {
       if (R.locomocao === 'pernas') {
         const s = Math.sin(this.fase);
         this.j('quadril_e', 18 * s); this.j('quadril_d', 18 * s);
-        this.j('tornozelo_e', s > 0 ? 18 * s : 0); this.j('tornozelo_d', s < 0 ? -18 * s : 0);
-        this.j('cabeca', 5 * s);
+        const lateral = R.juntas.tornozelo_e?.eixo === 'z';   // pé que tomba de lado: o corpo inclina sobre o pé de apoio e o outro sai do chão
+        this.j('tornozelo_e', s > 0 ? (lateral ? -12 : 18) * s : 0); this.j('tornozelo_d', s < 0 ? (lateral ? -12 : -18) * s : 0);
+        this.j('cabeca', lateral ? 0 : 5 * s);
       }
     } else if (this._andavaAntes && R.locomocao === 'pernas') { this.j('quadril_e', 0); this.j('quadril_d', 0); this.j('tornozelo_e', 0); this.j('tornozelo_d', 0); this.j('cabeca', 0); }
     if (R.juntas.corpo_inclina && !this.ocupadoPose) this.j('corpo_inclina', this.andando > 0 ? 55 : 0);   // Loona deita para andar

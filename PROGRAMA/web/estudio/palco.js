@@ -66,7 +66,13 @@ function quadro() {
   if (!host) return; const c = cam(); c.updateMatrixWorld(); q.copy(c.quaternion).invert();
   if (cubo) { m4.makeRotationFromQuaternion(q); const e = m4.elements; cubo.firstElementChild.style.transform = `matrix3d(${[e[0], -e[1], e[2], 0, -e[4], e[5], -e[6], 0, e[8], -e[9], e[10], 0, 0, 0, 0, 1].map(n => n.toFixed(4)).join(',')})`; }
   if (eixos) [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach((a, i) => { v3.set(...a).applyQuaternion(q); const l = eixos.children[i * 2], t = eixos.children[i * 2 + 1]; l.setAttribute('x2', v3.x * 20); l.setAttribute('y2', -v3.y * 20); t.setAttribute('x', v3.x * 27); t.setAttribute('y', -v3.y * 27); });
-  for (const [, r] of rotulos) { const p = typeof r.pos === 'function' ? r.pos() : r.pos; if (!p) { r.el.style.display = 'none'; continue; } const s = naTela(p); r.el.style.display = s.fora ? 'none' : ''; r.el.style.left = s.x + 'px'; r.el.style.top = s.y + 'px'; }
+  const postos = []; for (const [id, r] of rotulos) { const p = typeof r.pos === 'function' ? r.pos() : r.pos; if (!p) { r.el.style.display = 'none'; continue; } const s = naTela(p); r.el.style.display = s.fora ? 'none' : ''; 
+    if (id.startsWith('s_') && !s.fora) { // etiquetas de sensores vizinhos não ficam uma por cima da outra
+      if (r.m !== r.t) { r.m = r.t; r.w = r.el.offsetWidth; r.h = r.el.offsetHeight; }
+      for (let k = 0; k < 6; k++) { const o = postos.find(o => Math.abs(o.x - s.x) < (o.w + r.w) / 2 + 4 && Math.abs(o.y - s.y) < (o.h + r.h) / 2 + 3); if (!o) break; s.y = o.y + (o.h + r.h) / 2 + 4; }
+      postos.push({ x: s.x, y: s.y, w: r.w, h: r.h });
+    }
+    r.el.style.left = s.x + 'px'; r.el.style.top = s.y + 'px'; }
   const b = $('#balao'); if (b.style.display === 'block' && A.ator && !ponte.alternativa) { const a = A.ator, w = host.clientWidth, h = host.clientHeight; v3.set(a.pos.x, a.altura + (a.R.envelope?.a || a.R.medidas.a || 100) * 0.92, a.pos.y); const t = naTela(v3); const bx = lim(t.x + 60, 10, w - b.offsetWidth - 10), by = lim(t.y - b.offsetHeight - 8, 58, Math.max(60, h - b.offsetHeight - 120)); b.style.left = bx + 'px'; b.style.top = by + 'px'; }
 }
 // ângulos do cubo: valem para o robô e para as cenas próprias das mesas

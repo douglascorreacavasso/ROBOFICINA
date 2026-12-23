@@ -32,7 +32,7 @@ export function torques(R, ms) {
   const r = {}; for (const [n, J] of Object.entries(R.juntas)) {
     const w = J.obj.getWorldPosition(new THREE.Vector3()), e = new THREE.Vector3(J.eixo === 'x' ? 1 : 0, J.eixo === 'y' ? 1 : 0, J.eixo === 'z' ? 1 : 0).applyQuaternion(J.obj.getWorldQuaternion(new THREE.Quaternion())).normalize();
     const perna = /quadril|tornozelo|perna|joelho|pata/.test(n) && R.locomocao === 'pernas'; let cm = centroDeMassa(ms, x => dentro(x.o, J.obj) !== perna), m = perna ? cm.m / 2 : cm.m;
-    const d = cm.p.clone().sub(w); if (perna) d.x = 0; const f = new THREE.Vector3(0, -m, 0), atual = Math.abs(d.clone().cross(f).dot(e)) / 10000, h = d.clone().addScaledVector(e, -d.dot(e)).length(), pior = m * h * Math.hypot(e.x, e.z) / 10000, at = atuadorDa(R, n);
+    const d = cm.p.clone().sub(w); if (perna) { if (Math.abs(e.z) > 0.7) m = cm.m; else d.x = 0; } const f = new THREE.Vector3(0, -m, 0), atual = Math.abs(d.clone().cross(f).dot(e)) / 10000, h = d.clone().addScaledVector(e, -d.dot(e)).length(), pior = m * h * Math.hypot(e.x, e.z) / 10000, at = atuadorDa(R, n);
     r[n] = { atual, pior, massa: m, ...at, uso: at.cap ? (perna ? atual : pior) / at.cap : 0, vertical: Math.abs(e.y) > 0.95 };
   } return r;
 }

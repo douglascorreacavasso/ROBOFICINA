@@ -1,44 +1,386 @@
 {
  "aro_prateado": {
   "tela": {
-   "vertices": 3030,
-   "triangulos": 6060,
-   "area_mm2": 917.7,
-   "volume_mm3": 336.4,
+   "vertices": 3520,
+   "triangulos": 7040,
    "tamanho_mm": [
-    55.75,
-    47.59,
-    1.89
+    60.56,
+    56.02,
+    6.1
    ],
    "fechada": true
-  },
-  "stl": {
-   "vertices": 6708,
-   "triangulos": 13416,
-   "area_mm2": 996.1,
-   "volume_mm3": 398.2,
+  }
+ },
+ "cabeca_casca": {
+  "tela": {
+   "vertices": 30882,
+   "triangulos": 61760,
    "tamanho_mm": [
-    55.93,
-    47.62,
-    1.87
+    70.04,
+    68.46,
+    63.53
    ],
    "fechada": true
-  },
-  "s": 0.2
+  }
+ },
+ "camera_lente": {
+  "tela": {
+   "vertices": 642,
+   "triangulos": 1280,
+   "tamanho_mm": [
+    1.8,
+    1.8,
+    0.6
+   ],
+   "fechada": true
+  }
+ },
+ "camera_recorte": {
+  "tela": {
+   "vertices": 642,
+   "triangulos": 1280,
+   "tamanho_mm": [
+    6.8,
+    3.23,
+    2.1
+   ],
+   "fechada": true
+  }
+ },
+ "fone_anel_led_d": {
+  "tela": {
+   "vertices": 1920,
+   "triangulos": 3840,
+   "tamanho_mm": [
+    0.84,
+    31.92,
+    31.92
+   ],
+   "fechada": true
+  }
+ },
+ "fone_anel_led_e": {
+  "tela": {
+   "vertices": 1920,
+   "triangulos": 3840,
+   "tamanho_mm": [
+    0.84,
+    31.92,
+    31.92
+   ],
+   "fechada": true
+  }
+ },
+ "fone_arco": {
+  "tela": {
+   "vertices": 57922,
+   "triangulos": 115840,
+   "tamanho_mm": [
+    94.93,
+    34.09,
+    19.92
+   ],
+   "fechada": true
+  }
+ },
+ "fone_aro_prata_d": {
+  "tela": {
+   "vertices": 1280,
+   "triangulos": 2560,
+   "tamanho_mm": [
+    4.35,
+    36.78,
+    36.78
+   ],
+   "fechada": true
+  }
+ },
+ "fone_aro_prata_e": {
+  "tela": {
+   "vertices": 1280,
+   "triangulos": 2560,
+   "tamanho_mm": [
+    4.35,
+    36.78,
+    36.78
+   ],
+   "fechada": true
+  }
+ },
+ "fone_concha_d": {
+  "tela": {
+   "vertices": 5442,
+   "triangulos": 10880,
+   "tamanho_mm": [
+    13.53,
+    32.28,
+    32.28
+   ],
+   "fechada": true
+  }
+ },
+ "fone_concha_e": {
+  "tela": {
+   "vertices": 5442,
+   "triangulos": 10880,
+   "tamanho_mm": [
+    13.53,
+    32.28,
+    32.28
+   ],
+   "fechada": true
+  }
+ },
+ "fone_disco_d": {
+  "tela": {
+   "vertices": 960,
+   "triangulos": 1920,
+   "tamanho_mm": [
+    1.0,
+    19.3,
+    19.3
+   ],
+   "fechada": true
+  }
+ },
+ "fone_disco_e": {
+  "tela": {
+   "vertices": 960,
+   "triangulos": 1920,
+   "tamanho_mm": [
+    1.0,
+    19.3,
+    19.3
+   ],
+   "fechada": true
+  }
+ },
+ "fone_faixas_verdes": {
+  "tela": {
+   "vertices": 3362,
+   "triangulos": 6720,
+   "tamanho_mm": [
+    6.85,
+    5.41,
+    14.07
+   ],
+   "fechada": true
+  }
+ },
+ "fone_faixas_verdes_2": {
+  "tela": {
+   "vertices": 3362,
+   "triangulos": 6720,
+   "tamanho_mm": [
+    6.85,
+    5.41,
+    14.07
+   ],
+   "fechada": true
+  }
+ },
+ "fone_miolo_d": {
+  "tela": {
+   "vertices": 642,
+   "triangulos": 1280,
+   "tamanho_mm": [
+    0.6,
+    8.7,
+    8.7
+   ],
+   "fechada": true
+  }
+ },
+ "fone_miolo_e": {
+  "tela": {
+   "vertices": 642,
+   "triangulos": 1280,
+   "tamanho_mm": [
+    0.6,
+    8.7,
+    8.7
+   ],
+   "fechada": true
+  }
+ },
+ "microfones": {
+  "tela": {
+   "vertices": 1928,
+   "triangulos": 3840,
+   "tamanho_mm": [
+    37.86,
+    2.03,
+    38.05
+   ],
+   "fechada": true
+  }
+ },
+ "pe_base_d": {
+  "tela": {
+   "vertices": 7682,
+   "triangulos": 15360,
+   "tamanho_mm": [
+    43.51,
+    18.82,
+    57.9
+   ],
+   "fechada": true
+  }
+ },
+ "pe_base_e": {
+  "tela": {
+   "vertices": 7682,
+   "triangulos": 15360,
+   "tamanho_mm": [
+    43.51,
+    18.82,
+    57.9
+   ],
+   "fechada": true
+  }
+ },
+ "pe_led_d": {
+  "tela": {
+   "vertices": 482,
+   "triangulos": 960,
+   "tamanho_mm": [
+    1.5,
+    3.5,
+    0.62
+   ],
+   "fechada": true
+  }
+ },
+ "pe_led_e": {
+  "tela": {
+   "vertices": 482,
+   "triangulos": 960,
+   "tamanho_mm": [
+    1.5,
+    3.5,
+    0.62
+   ],
+   "fechada": true
+  }
+ },
+ "pe_sola_d": {
+  "tela": {
+   "vertices": 1122,
+   "triangulos": 2240,
+   "tamanho_mm": [
+    43.46,
+    2.93,
+    57.9
+   ],
+   "fechada": true
+  }
+ },
+ "pe_sola_e": {
+  "tela": {
+   "vertices": 1122,
+   "triangulos": 2240,
+   "tamanho_mm": [
+    43.46,
+    2.93,
+    57.9
+   ],
+   "fechada": true
+  }
+ },
+ "perna_d": {
+  "tela": {
+   "vertices": 24322,
+   "triangulos": 48640,
+   "tamanho_mm": [
+    15.87,
+    36.61,
+    45.17
+   ],
+   "fechada": true
+  }
+ },
+ "perna_e": {
+  "tela": {
+   "vertices": 24322,
+   "triangulos": 48640,
+   "tamanho_mm": [
+    15.87,
+    36.61,
+    45.17
+   ],
+   "fechada": true
+  }
+ },
+ "perna_friso_d": {
+  "tela": {
+   "vertices": 786,
+   "triangulos": 1568,
+   "tamanho_mm": [
+    13.91,
+    27.74,
+    0.12
+   ],
+   "fechada": true
+  }
+ },
+ "perna_friso_e": {
+  "tela": {
+   "vertices": 786,
+   "triangulos": 1568,
+   "tamanho_mm": [
+    13.91,
+    27.74,
+    0.12
+   ],
+   "fechada": true
+  }
+ },
+ "skate_almofadas": {
+  "tela": {
+   "vertices": 644,
+   "triangulos": 1280,
+   "tamanho_mm": [
+    84.0,
+    1.25,
+    47.0
+   ],
+   "fechada": true
+  }
+ },
+ "skate_borda": {
+  "tela": {
+   "vertices": 1600,
+   "triangulos": 3200,
+   "tamanho_mm": [
+    148.5,
+    17.22,
+    67.8
+   ],
+   "fechada": true
+  }
+ },
+ "skate_tabua": {
+  "tela": {
+   "vertices": 2242,
+   "triangulos": 4480,
+   "tamanho_mm": [
+    145.6,
+    24.37,
+    64.9
+   ],
+   "fechada": true
+  }
  },
  "vidro_frontal": {
   "tela": {
-   "vertices": 16,
-   "triangulos": 28,
-   "area_mm2": 1338.2,
-   "volume_mm3": 727.5,
+   "vertices": 2242,
+   "triangulos": 4480,
    "tamanho_mm": [
-    35.38,
-    22.25,
-    1.67
+    52.2,
+    46.92,
+    5.67
    ],
    "fechada": true
-  },
-  "s": 0.2
+  }
  }
 }
