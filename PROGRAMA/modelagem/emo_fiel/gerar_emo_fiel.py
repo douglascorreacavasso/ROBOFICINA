@@ -368,9 +368,71 @@ for L, s in (('e', -1), ('d', 1)):
     for n, fn in (('fone_concha', concha), ('fone_aro_prata', anel_prata), ('fone_anel_led', anel_led), ('fone_disco', disco), ('fone_miolo', miolo), ('perna', perna), ('perna_friso', friso), ('pe_led', led_pe), ('pe_base', pe), ('pe_sola', sola)):
         PECAS[f'{n}_{L}'] = lambda fn=fn, s=s: fn(s)
 
+
+def preparar_visor(v, f):
+    """Elimina somente colapsos de arestas IDENTICAS na precisao do visor.
+    Sem tolerancia espacial, deslocamento de vertices, simplificacao ou fusao
+    entre componentes que apenas coincidam. Falha se a superficie restante
+    deixar de ser fechada e orientavel. O formato de exportacao permanece f4/u4.
+    """
+    v = np.ascontiguousarray(v, dtype='<f4')
+    f = np.ascontiguousarray(f, dtype='<u4')
+    if (v.ndim != 2 or v.shape[1] != 3 or f.ndim != 2 or f.shape[1] != 3
+            or not len(v) or not len(f) or not np.isfinite(v).all()
+            or int(f.max()) >= len(v)):
+        raise ValueError('malha invalida')
+    # O problema nasce de aneis coincidentes ou extremos repetidos no contorno.
+    # Identificar apenas arestas colapsadas que pertencem a um triangulo.
+    edges = np.concatenate((f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]))
+    same = np.all(v[edges[:, 0]] == v[edges[:, 1]], axis=1)
+    if not np.any(same):
+        return v, f
+    parent = np.arange(len(v), dtype=np.int64)
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for a, b in edges[same]:
+        a, b = root(int(a)), root(int(b))
+        if a != b:
+            parent[max(a, b)] = min(a, b)
+    mapped = np.array([root(i) for i in range(len(v))])
+    idx = mapped[f]
+    keep = ((idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2])
+            & (idx[:, 2] != idx[:, 0]))
+    # Todos descartados devem ser colapsos exatos, nunca laminas finas.
+    removed = v[f[~keep]]
+    if len(removed) and np.any(np.cross(removed[:, 1] - removed[:, 0],
+                                        removed[:, 2] - removed[:, 0]) != 0):
+        raise ValueError('colapso modificaria superficie')
+    sel = np.unique(mapped)
+    new_v = v[sel]
+    remap = np.full(len(v), -1, dtype=np.int64)
+    remap[sel] = np.arange(len(sel))
+    new_f = remap[idx[keep]].astype('<u4')
+    if not len(new_f) or len(new_v) < 4:
+        raise ValueError('colapso eliminaria malha')
+    tri = new_v[new_f].astype(np.float64)
+    if np.any(np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0],
+                                     tri[:, 2] - tri[:, 0]), axis=1) < 2e-10):
+        raise ValueError('degeneracao remanescente: revisar anel')
+    oriented = np.concatenate((new_f[:, [0, 1]], new_f[:, [1, 2]], new_f[:, [2, 0]]))
+    _, inv, count = np.unique(np.sort(oriented, axis=1), axis=0,
+                              return_inverse=True, return_counts=True)
+    balance = np.bincount(inv, weights=np.where(oriented[:, 0] < oriented[:, 1], 1, -1))
+    if np.any(count != 2) or np.any(balance != 0):
+        raise ValueError('colapso abriu buracos ou alterou orientacao')
+    if not np.array_equal(new_v[new_f], v[f[keep]]):
+        raise ValueError('colapso alterou triangulos nao degenerados')
+    return new_v, new_f
+
+
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for nome, fn in PECAS.items():
-        v, f = fn()
+        v, f = preparar_visor(*fn())
         json.dump({'nome': nome, 'n_vertices': len(v), 'n_triangulos': len(f), 'posicoes': base64.b64encode(v.astype('<f4').tobytes()).decode(), 'indices': base64.b64encode(f.astype('<u4').tobytes()).decode()}, open(os.path.join(out, nome + '.visor.json'), 'w'))
         print(f'{nome:22} {len(v):6} vértices  X {v[:,0].min():6.1f} {v[:,0].max():6.1f}  Y {v[:,1].min():6.1f} {v[:,1].max():6.1f}  Z {v[:,2].min():6.1f} {v[:,2].max():6.1f}')
