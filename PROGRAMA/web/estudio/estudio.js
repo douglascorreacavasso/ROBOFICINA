@@ -13,6 +13,7 @@ const TELAS = {
   hub: ['Hub de Projetos', 'hub', () => import('./hub.js')], visao: ['Visão Geral', 'estrela', () => import('./visao.js')],
   m1: ['1. Corpo', 'cubo', () => import('./mesa1.js')], m2: ['2. Mecânica', 'chave', () => import('./mesa2.js')], m3: ['3. Sensores', 'radar', () => import('./mesa3.js')],
   m4: ['4. Circuitos', 'chip', () => import('./mesa4.js')], m5: ['5. Programação', 'codigo', () => import('./mesa5.js')], m6: ['6. Bancada 3D', 'arena', () => import('./mesa6.js')],
+  flex: ['Atuadores flexíveis', 'chave', () => import('./softlab/softlab.mjs')],
   fab: ['7. Fabricação', 'impressora', () => import('./fabrica.js')], elab: ['Bancada E-Lab', 'multimetro', () => import('./elab/tela.js')], criar: ['Criar robô', 'mais', () => import('./criar.js')],
 };
 const TRILHA = ['visao', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'fab'], DOMINIO = { m1: ['malhas'], m2: ['mec'], m3: ['sens'], m4: ['elet'], m5: ['firm'], fab: ['malhas'] };
@@ -35,8 +36,8 @@ function aplicarAjustes() { const a = PJ.ajustes(); document.body.classList.togg
 // ---------------------------------------------------------------- telas
 async function ir(tela, op = {}) {
   if (!TELAS[tela]) return; const n = ++pedido;
-  if (!['hub', 'criar', 'elab'].includes(tela) && !PJ.estado.projeto && !PJ.estado.catalogo) { avisar('Abra um robô no Hub primeiro.', 'at'); return ir('hub'); }
-  if (PJ.estado.projeto?.tipo === 'eletronica' && !['hub', 'criar', 'elab'].includes(tela)) { avisar('Este projeto é de eletrônica geral: ele vive na Bancada E-Lab. Para usar as mesas, abra um robô no Hub.', 'at'); return; }
+  if (!['hub', 'criar', 'elab', 'flex'].includes(tela) && !PJ.estado.projeto && !PJ.estado.catalogo) { avisar('Abra um robô no Hub primeiro.', 'at'); return ir('hub'); }
+  if (PJ.estado.projeto?.tipo === 'eletronica' && !['hub', 'criar', 'elab', 'flex'].includes(tela)) { avisar('Este projeto é de eletrônica geral: ele vive na Bancada E-Lab. Para usar as mesas, abra um robô no Hub.', 'at'); return; }
   let mod; try { mod = await TELAS[tela][2](); } catch (e) { console.error(e); (window.__erros ||= []).push(tela + ': ' + e.message); avisar(`A tela ${TELAS[tela][0]} não abriu: ${e.message}`, 'er'); return; }
   if (n !== pedido) return;
   try { limpar?.(); } catch (e) { console.error(e); } limpar = null; fecharGaveta(); E.A.destaque = null; ponte.filtroPeca = null; E.A.passoMontagem = 99;
@@ -49,11 +50,11 @@ async function ir(tela, op = {}) {
 function saudeAtual() { return PJ.saude(E.A.ator.R, PJ.estado.projeto?.base || E.A.ator.R.id, PJ.estado.projeto); }
 export function topo() {
   const aberto = PJ.estado.projeto || PJ.estado.catalogo, t = E.tela, pj = PJ.estado.projeto, nome = pj?.nome || (PJ.estado.catalogo && E.A.ator?.R.nome), eletr = pj?.tipo === 'eletronica';
-  const s = aberto && !eletr && E.A.ator ? saudeAtual() : [], por = Object.fromEntries(s.map(x => [x.k, x])), geral = s.length ? PJ.nivelGeral(s) : 'nd', cheio = !['hub', 'criar', 'elab'].includes(t);
+  const s = aberto && !eletr && E.A.ator ? saudeAtual() : [], por = Object.fromEntries(s.map(x => [x.k, x])), geral = s.length ? PJ.nivelGeral(s) : 'nd', cheio = !['hub', 'criar', 'elab', 'flex'].includes(t);
   const passo = k => { const x = DOMINIO[k]?.map(d => por[d]).find(Boolean), on = t === k, n = x?.n || 'nd'; const [rot] = TELAS[k], r = /^(\d\.)(.*)/.exec(rot);
     return `<button class="et ${k === 'visao' ? '' : n} ${on ? 'on' : ''}" data-ir="${k}" ${aberto && !eletr ? '' : 'disabled'} ${on ? 'aria-current="page"' : ''} title="${esc(rot)}${x ? ': ' + esc(x.t) : aberto ? '' : ': abra um projeto primeiro'}">${ic(k === 'visao' || k === 'm6' ? TELAS[k][1] : n === 'nd' ? TELAS[k][1] : NIVEL[n])}<span class="nome">${r ? `${r[1]}<i>${r[2]}</i>` : rot}</span>${on ? `<span class="tag ${pj && cheio && k !== 'visao' ? 'at' : 'ac'} selo">${pj && k !== 'visao' ? 'Em edição' : 'Ativo'}</span>` : ''}</button>`; };
   $('#topo').innerHTML = `<button class="logo" data-ir="hub" title="Hub de Projetos (H)"><img src="icone.png" alt=""><span><b>ROBOFICINA</b><small title="${esc(nome || '')}">${esc(nome || 'versão ' + E.versao)}</small></span></button>
-    <nav class="trilha" aria-label="Etapas do projeto"><button class="et ${t === 'hub' ? 'on' : ''}" data-ir="hub" title="Hub de Projetos (H)">${ic('hub')}<span class="nome">Hub</span></button>${TRILHA.map(k => '<span class="liga"></span>' + passo(k)).join('')}<span class="liga" style="width:18px;background:none"></span><button class="et ${t === 'elab' ? 'on' : ''}" data-ir="elab" title="Bancada E-Lab: eletrônica geral, foto de placa e diagnóstico (E)">${ic('multimetro')}<span class="nome">E-Lab</span></button></nav>
+    <nav class="trilha" aria-label="Etapas do projeto"><button class="et ${t === 'hub' ? 'on' : ''}" data-ir="hub" title="Hub de Projetos (H)">${ic('hub')}<span class="nome">Hub</span></button>${TRILHA.map(k => '<span class="liga"></span>' + passo(k)).join('')}<span class="liga" style="width:18px;background:none"></span><button class="et ${t === 'elab' ? 'on' : ''}" data-ir="elab" title="Bancada E-Lab: eletrônica geral, foto de placa e diagnóstico (E)">${ic('multimetro')}<span class="nome">E-Lab</span></button><button class="et ${t === 'flex' ? 'on' : ''}" data-ir="flex" title="Bancada de atuadores virtuais">${ic('chave')}<span class="nome">Atuadores</span></button></nav>
     <div class="dir">${s.length && cheio ? `<button class="saude ${geral}" data-saude title="Saúde do projeto: ${s.filter(x => x.n === 'ok').length} de ${s.length} conferidos">${ic(NIVEL[geral])}<span class="txt">Saúde</span> ${s.filter(x => x.n === 'ok').length}/${s.length}</button>` : ''}${aberto && t !== 'hub' ? `<button class="ico" data-exp title="Exportar" aria-label="Exportar">${ic('exportar')}</button>` : ''}
     <button class="ico" data-aj title="Ajuda e atalhos (?)" aria-label="Ajuda">${ic('ajuda')}</button><button class="ico" data-cf title="Ajustes" aria-label="Ajustes">${ic('ajustes')}</button></div>`;
   $$('[data-ir]', $('#topo')).forEach(b => b.onclick = () => ir(b.dataset.ir)); const c = (s, f) => { const b = $(s, $('#topo')); if (b) b.onclick = f; };

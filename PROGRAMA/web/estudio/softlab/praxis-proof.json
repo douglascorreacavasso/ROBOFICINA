@@ -1,0 +1,6 @@
+{
+  "source_sha256": "d21faa1bcab5f82c065075a3be50109d84003169531563381a94343b95e90113",
+  "cases": 25,
+  "max_error_mm": 1.0048591735576161e-14,
+  "scope": "PRAXIS actual planar FK two links only; no dynamic or continuum model integration"
+}

@@ -1,0 +1,122 @@
+{
+  "checks": 44841,
+  "comparison": [
+    {
+      "mode": "servo",
+      "lengthMm": 80,
+      "angleDeg": 65,
+      "tipMm": [
+        63.96448814719438,
+        40.749873146350936,
+        0
+      ],
+      "arcSampleMm": 80.00000000000001,
+      "arcErrorMm": 1.4210854715202004e-14,
+      "curvaturePerMm": 0.014180800172453928,
+      "diskSphereClearanceMm": 6.788965127636641,
+      "innerApproxGapMm": 7.807343987928225,
+      "localCurvatureClearanceMm": 63.51788247763977,
+      "externalEnvelopeClearanceMm": null,
+      "idealServoAngleDeg": 8.125,
+      "servoWithinUserAngle": true,
+      "tendonDifferentialMm": 7.5335019730261905,
+      "tendonStrokeAmm": 3.7406905968395705,
+      "tendonStrokeBmm": -3.79281137618662,
+      "idealSpoolTurnDeg": 107.90946700196982,
+      "idealGravityMomentNm": null,
+      "idealTensionN": null,
+      "tensionStatus": "indeterminado",
+      "pressureEstimateKpa": null,
+      "pressureStatus": "indeterminado",
+      "collisionStatus": "sem interferência detectada na amostragem; não é certificação",
+      "assumption": "cinemática planar de curvatura constante; sem atrito, histerese, elastividade, pressão real, fadiga ou dinâmica"
+    },
+    {
+      "mode": "tendon",
+      "lengthMm": 80,
+      "angleDeg": 65,
+      "tipMm": [
+        63.910906014820256,
+        40.71573756330473,
+        0
+      ],
+      "arcSampleMm": 79.99953450291088,
+      "arcErrorMm": 0.00046549708912380083,
+      "curvaturePerMm": 0.014180800172453928,
+      "diskSphereClearanceMm": 6.77225351106894,
+      "innerApproxGapMm": 7.807343987928225,
+      "localCurvatureClearanceMm": 63.51788247763977,
+      "externalEnvelopeClearanceMm": null,
+      "idealServoAngleDeg": 8.125,
+      "servoWithinUserAngle": true,
+      "tendonDifferentialMm": 8.702886354933213,
+      "tendonStrokeAmm": 4.351828655827276,
+      "tendonStrokeBmm": -4.351057699105937,
+      "idealSpoolTurnDeg": 124.65966442991653,
+      "idealGravityMomentNm": null,
+      "idealTensionN": null,
+      "tensionStatus": "indeterminado",
+      "pressureEstimateKpa": null,
+      "pressureStatus": "indeterminado",
+      "collisionStatus": "sem interferência detectada na amostragem; não é certificação",
+      "assumption": "cinemática planar de curvatura constante; sem atrito, histerese, elastividade, pressão real, fadiga ou dinâmica"
+    },
+    {
+      "mode": "pneumatic",
+      "lengthMm": 80,
+      "angleDeg": 65,
+      "tipMm": [
+        63.910906014820256,
+        40.71573756330473,
+        0
+      ],
+      "arcSampleMm": 79.99953450291088,
+      "arcErrorMm": 0.00046549708912380083,
+      "curvaturePerMm": 0.014180800172453928,
+      "diskSphereClearanceMm": 6.77225351106894,
+      "innerApproxGapMm": 7.807343987928225,
+      "localCurvatureClearanceMm": 63.51788247763977,
+      "externalEnvelopeClearanceMm": null,
+      "idealServoAngleDeg": 8.125,
+      "servoWithinUserAngle": true,
+      "tendonDifferentialMm": 8.702886354933213,
+      "tendonStrokeAmm": 4.351828655827276,
+      "tendonStrokeBmm": -4.351057699105937,
+      "idealSpoolTurnDeg": 124.65966442991653,
+      "idealGravityMomentNm": null,
+      "idealTensionN": null,
+      "tensionStatus": "indeterminado",
+      "pressureEstimateKpa": null,
+      "pressureStatus": "indeterminado",
+      "collisionStatus": "sem interferência detectada na amostragem; não é certificação",
+      "assumption": "cinemática planar de curvatura constante; sem atrito, histerese, elastividade, pressão real, fadiga ou dinâmica"
+    }
+  ],
+  "components": 14,
+  "exported": {
+    "servo": {
+      "parts": 17,
+      "glbBytes": 31244,
+      "stlBytes": 301042
+    },
+    "tendon": {
+      "parts": 14,
+      "glbBytes": 85092,
+      "stlBytes": 1174199
+    },
+    "pneumatic": {
+      "parts": 28,
+      "glbBytes": 69836,
+      "stlBytes": 787583
+    },
+    "arm-bmo": {
+      "parts": 13,
+      "glbBytes": 83444
+    },
+    "legs-bmo": {
+      "parts": 37,
+      "glbBytes": 64860
+    }
+  },
+  "scope": "pure CPU geometry + GLB structural readback; no Unity/physical robot"
+}

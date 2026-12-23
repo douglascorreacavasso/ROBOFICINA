@@ -1,0 +1,32 @@
+{
+  "prancha-geometria.png": {
+    "bytes": 69183,
+    "sha256": "ad1245ad7c11d9b055452c9aac11f98be6348f6fea91698e64cf899b94e7a1a4",
+    "git": "1c59889110e413f8d8029df230bc0bc3a8f1066c"
+  },
+  "virtual-servo.glb": {
+    "bytes": 31244,
+    "sha256": "56f0f548da3c65b58591c2f14ecfe9041604d589998591db20e637f913c573d5",
+    "git": "33de59ed28c1222b6498d41822b2df9dd7bcde62"
+  },
+  "virtual-tendon.glb": {
+    "bytes": 85092,
+    "sha256": "794a4554f7487c93918d0dd7a2ba101acd7cf114440e9ba050b5da1c579d3e8c",
+    "git": "6930b4575f4436ca7f40404992423ebea158494b"
+  },
+  "virtual-pneumatic.glb": {
+    "bytes": 69836,
+    "sha256": "6a3edd8cdcdf6d580e7e3d71aa3a1eed574262a52b7f4a602c418effe593ac8b",
+    "git": "5b365614f69d43c8baf86b7f2135af11ff39855b"
+  },
+  "virtual-arm-bmo.glb": {
+    "bytes": 83444,
+    "sha256": "59fc05a841b6c4c3b00911f4634c1b18e92fe166b9ae5a450bef231e0abecdae",
+    "git": "2d627db627800faf77a26914c27ca93c214e3c8a"
+  },
+  "virtual-legs-bmo.glb": {
+    "bytes": 64860,
+    "sha256": "3baad58199a4e93466fa32c80e67160a7135f0997ab24d0cdd64958cf74a8d5c",
+    "git": "f902987651ab4ef4e2a2e27db367c01322c9a3c4"
+  }
+}

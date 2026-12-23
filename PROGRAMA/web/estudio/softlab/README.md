@@ -1,0 +1,31 @@
+# ROBOFICINA — Bancada virtual de miniatuadores e braços contínuos
+
+Candidata autoral, não instalada. Base cumulativa: catálogo compartilhado commit 01c07480473170b2b970feaee6819620d4d20154. Nova rota Atuadores no estúdio (flex) e página isolada; não modifica os 15 robôs existentes nem seus modelos, dados ou rotinas. Sem comando de hardware, pressão, fabricação, arquivo de firmware ou CAD de terceiros.
+
+## Bancada
+
+- 14 componentes paramétricos visuais (espinha flexível, disco guia, tendão, polia, carretel, microservo, micromotor, engrenagem simbólica, tensor, junta, câmara pneumática visual maciça, válvula, bomba, pé). 8 referências aos componentes já validados do catálogo comum, sem IDs duplicados: servos, cabo, polia, motor DC, engrenagem, junta, válvula, bomba. A geometria ilustrativa da bancada tem schema próprio, distinta das dimensões e ratings do catálogo. Referências resolvidas pelo módulo comum no estúdio; em modo isolado, referência não carregada é explicitada.
+- Controles de comprimento, segmentos, raios, taper, ângulo, plano, folga, raio de carretel e limite articular informado. A geometria é recalculada, com viewport CPU perspectivo, órbita, zoom e escolha de componente.
+- Comparação servo articulado vs cabo/curvatura constante vs câmara pneumática em modelo geométrico. Curvatura, curso diferencial dos cabos por comprimento amostrado, giro ideal do carretel, ângulo articular, aproximação de folga interna, envelopes de colisão e erro do comprimento.
+- Massa/limite de tensão/calibração/limite de pressão opcionais, **sem valores de pressão ou tensão recomendados**. Momento gravitacional ideal apenas da carga de ponta; tensão proxy sem atrito, elasticidade, contato ou histerese; pressão proxy linear de calibração informada, não dimensionamento de câmara, bomba ou válvula. Sem dado, status indeterminado. Mesmo abaixo do limite informado não significa aprovação.
+- Bino não está identificado na fonte auditada. BMO é uma referência independente: envelope nominal da fonte e metadados de corpo/pinagem (robos.js, _medidas.json), nenhum STL original redistribuído. Pino/furo quadril nominal Ø5 mm sem folga, eixo original y; montagem motorizada não certificada. Arm/leg view usa caixa externa autoral e módulos virtuais, não posição interna ou encaixe validado. Projeção hipotética de COM em apoio retangular é função de análise estática, não caminhada. Não confundir Bino com BMO.
+
+## Referências científicas e licenças
+- Webster & Jones, [Design and Kinematic Modeling of Constant Curvature Continuum Robots](https://doi.org/10.1177/0278364910368147), abordagem geométrica. Citação conceitual, licença de conteúdo não verificada; sem reprodução.
+- Rao, Peyron, Lilge e Burgner-Kahrs (2021), [TDCR modelling and benchmarking](https://doi.org/10.3389/frobt.2020.630245), artigo CC BY: distinção entre cinemática aproximada e modelos estáticos/dinâmicos. Nenhum código ou figura copiado.
+- Wang, Freris e Wei (2025), [SpiRobs](https://doi.org/10.1016/j.device.2024.100646), artigo [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Inspiração apenas no conceito geral de apêndice flexível e redução exponencial do raio; não reproduz o artigo, CAD, geometria do protótipo ou mecanismo protegido. Curva constante autoral, não a espiral experimental SpiRobs.
+- Mosadegh et al., [Pneumatic Networks for Soft Robotics that Actuate Rapidly](https://doi.org/10.1002/adfm.201303288), referência ao conceito, não ao desenho fabricável. Não copiar STL, figura ou instruções do artigo. Sem modelo de elastômero ou solver pressurizado.
+- BMO Bren Poly: referência de metadados locais, geometrias fonte CC BY-NC / divergência BY-NC-SA anotada no repo. Não redistribuir malhas nem personagem.
+
+## Provas executadas no Windows E isolado
+- **44.841 checks Node**, incluem muitos índices de malha, 45 combinações modo/ângulo/plano, entradas inválidas, neutralidade, delta de cabo analítico quando raio constante, detecção de limite geométrico, catálogo e 8 referências, fechamento de cada sólido, winding, triângulos não degenerados, headers/índices GLB/contagem STL. Não são 44 mil experiências físicas.
+- Comparativo exemplo virtual de 80 mm / 8 segmentos / 65°: servo ideal 8,125°/junta, ponta 63,964×40,750×0 mm; cabo/pneumática geométrica 63,911×40,716×0 mm, diferencial cabo 8,703 mm, erro discretizado do comprimento 0,000465 mm. Tendão e pneumática compartilham a mesma trajetória alvo e **não são prova de equivalência de força/pressão**.
+- PRÁXIS V0.6, core.py pin d21faa1bcab5f82c065075a3be50109d84003169531563381a94343b95e90113, executado read-only em 25 casos de comparação FK de dois elos; erro máx 1,005e-14 mm (matemática idêntica, não movimento físico). CINÉTICA/MATERIA não empregados: contratos comprovados não equivalem a solver contínuo elastomérico ou pressão.
+- Exportações reais: 5 GLBs autorais, 3 STL visuais gerados localmente e regeneráveis. GLB metros; STL mm. Cada sólido fecha isoladamente; montagem tem interseções não unidas, não é malha de fabricação. A câmara é propositalmente volume visual maciço, não reservatório funcional. Relatório e hashes em proof-final.json, praxis-proof.json e binary-receipt.json.
+- Prancha PNG de render CPU dos GLB exportados, não captura de interface.
+- Edge headless: tentativa real encerrou por timeout de navegação e diálogo de sincronização inesperado; não houve interação com sync/AV; somente os processos do perfil E exclusivo foram encerrados. UI candidata com sintaxe verificada, preview GUI não homologado, sem afirmar FPS físico/WebGL. Não há instalação ou mudança de produção.
+
+Reproduzir: Node test-softlab.mjs a partir desta pasta (usa catálogo comum pinado). Verificações PRÁXIS: node verify-praxis.mjs > praxis-input.json; Python -B verify-praxis.py caminho/core.py praxis-input.json. render-proof.py gera prancha do GLB em CPU, requer Pillow e fonte Arial disponível. A UI pode exportar sem dependências externas; arquivos GLB ilustrativos em evidencias.
+
+## Próximos gates
+Validar interface integrada em navegador com autorização e perfil dedicado, identificar Bino com medidas externas verificadas, projetar encaixe somente após tolerâncias/COM/limitadores/dados certificados. Não fazer testes pressurizados ou elétricos por este módulo. Nenhuma alteração de robô físico.
