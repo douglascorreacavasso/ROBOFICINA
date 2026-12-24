@@ -1,0 +1,44 @@
+{
+  "schema": "roboficina.emotion.preview.qa/1",
+  "fixture": "synthetic-authorial; static visual only",
+  "backend": "native LCD SVG + Skia canvas + native ROBOFICINA tela/Three.js CanvasTexture; no WebGL/browser",
+  "checks": {
+    "native_svg_exact": true,
+    "native_texture_canvas": true,
+    "native_plane": true,
+    "dimensions": true,
+    "every_native_pixel_exact": true,
+    "background_rgb": true,
+    "visible_layer": true,
+    "changed_recipe_changes_pixels": true,
+    "new_texture_no_live_mutation": true,
+    "refuse_target": true,
+    "refuse_shape": true,
+    "refuse_unknown": true,
+    "refuse_range": true,
+    "refuse_style": true,
+    "refuse_color": true,
+    "refuse_extra_layer": true,
+    "refuse_outside": true,
+    "refuse_provenance": true,
+    "refuse_name": true,
+    "refuse_schema": true,
+    "refuse_family": true,
+    "refuse_oversized": true,
+    "native_catalog_unchanged": true,
+    "input_unchanged": true,
+    "texture_disposable": true
+  },
+  "artifacts": {
+    "preview-c.png": {
+      "sha256": "8360b9ed1d8c29398d295f3e126d56d0a90e008ec6442acb7bd72217223b6d6f",
+      "bytes": 5083
+    },
+    "preview-d.png": {
+      "sha256": "be771dd557e7562de9c0a4286e7c86b3e7ee6e516cd27361b056fccda2859570",
+      "bytes": 5413
+    }
+  },
+  "elapsed_sec": 0.105651,
+  "webgl": "blocked: Chromium launcher without binary, Playwright cache absent"
+}

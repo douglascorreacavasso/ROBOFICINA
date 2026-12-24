@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>EMOTION–ROBOFICINA • Prévia QA</title>
+<style>body{background:#111c24;color:#dceaf1;font:16px system-ui;padding:20px}header{color:#64dbe3}main{display:flex;gap:24px;flex-wrap:wrap}section{border:1px solid #41616f;padding:12px;background:#172933}textarea{width:550px;height:145px;background:#111c24;color:#dceaf1}button{background:#58d6df;padding:9px;border:0}canvas{display:block;image-rendering:auto}pre{white-space:pre-wrap}</style>
+<script type="importmap">{"imports":{"three":"./native/three/three.module.min.js","three/addons/":"./native/three/addons/"}}</script>
+<script src="./native/lcd.js"></script>
+<header><h1>EMOTION → ROBOFICINA</h1><p>Prévia LCD sintética, estática e exclusivamente visual. Não controla robô, voz ou atuadores.</p></header>
+<label for="recipe">Receita JSON local</label><br><textarea id="recipe" spellcheck="false"></textarea><br><button id="preview">Validar e visualizar</button><button id="example">Exemplo autoral</button><p id="status" role="status"></p>
+<main><section><h2>EMOTION • LCD</h2><div id="lcd"></div></section><section><h2>ROBOFICINA • tela 3D nativa</h2><div id="scene"></div></section></main>
+<script type="module" src="./ui.mjs"></script></html>
