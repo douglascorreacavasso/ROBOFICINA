@@ -1,0 +1,112 @@
+{
+  "schema": "roboficina.softlab-ui-stale-export-candidate/1",
+  "source": "d2450e7a8f93699671725e28f0bc424a1a88e88c",
+  "original_ui_blob": "8dbf24229b726c84befcd435a59b3e0a229b91c3",
+  "candidate_ui_blob": "8a9059368c4c405c08f6942471150566f0739fc9",
+  "candidate_ui_sha256": "1f98061298a67895018d45faecc40f532c23a9e2822b436b7def822abfc4ee0c",
+  "source_blobs": {
+    "nucleo/componentes_eletromecanicos.js": "d2ee17581136c99b5a4f93f9027e03ffbad06b63",
+    "estudio/softlab/index.html": "49dcb4468edb9d56c7303363dc5aed32f57692bc",
+    "estudio/softlab/softlab-core.mjs": "7c13715669fb85deb826d553a72e5ba8b618180e",
+    "estudio/softlab/softlab.mjs": "8a9059368c4c405c08f6942471150566f0739fc9"
+  },
+  "checks": {
+    "valid_state_exports_enabled": true,
+    "invalid_state_disables_all_four_export_controls": true,
+    "invalid_state_clears_stale_visual_indicators": true,
+    "forced_invalid_catalog_handler_no_download": true,
+    "forced_invalid_report_handler_no_download": true,
+    "valid_reset_reenables_controls": true,
+    "restored_json_native_and_current": true,
+    "unverified_bino_route_stays_blocked": true,
+    "recover_to_valid_native_preview": true,
+    "zero_js_exceptions": true,
+    "zero_external_requests_observed": false
+  },
+  "passed": 10,
+  "total": 11,
+  "rounds": {
+    "browser-baseline": {
+      "sha256": "5dc059adaedb898bdf11e7095d017fd692afb740707b39302747573bcccec805",
+      "passed": 11,
+      "total": 12,
+      "checks": {
+        "actual_isolated_softlab_entrypoint": true,
+        "visible_nonhardware_scope": true,
+        "bino_unidentified_not_bmo": true,
+        "exact_14_native_component_buttons": true,
+        "all_14_component_visual_views_work": true,
+        "all_8_real_shared_refs_confirmed": true,
+        "native_json_report_selected_component": true,
+        "native_catalog_json_visual_only": true,
+        "virtual_ui_parameter_and_mode_update": true,
+        "native_report_bound_to_current_ui_values": true,
+        "no_physical_calibration_invented": true,
+        "ui_harness_completed": false
+      },
+      "details": {
+        "all_14_component_visual_views_work": {
+          "distinct_canvas_hashes": 14
+        },
+        "all_8_real_shared_refs_confirmed": 8,
+        "ui_harness_completed": "AssertionError('Locator expected to contain text \\'Parâmetro inválido\\'\\nActual value: segmentos inteiros \\nCall log:\\n  - Expect \"to_contain_text\" with timeout 5000ms\\n  - waiting for locator(\"#sl-error\")\\n    14 × locator resolved to <div role=\"alert\" class=\"error\" id=\"sl-error\">segmentos inteiros</div>\\n       - unexpected value \"segmentos inteiros\"\\n\\nAria snapshot:\\n- alert: segmentos inteiros')"
+      }
+    },
+    "browser-tail": {
+      "sha256": "2af3ec1f2d6e63bf4f5e3db5dae5c770a7aab5ab1f00fd210ff6583e5c4f0406",
+      "passed": 6,
+      "total": 8,
+      "checks": {
+        "invalid_input_report_export_blocked": true,
+        "invalid_input_catalog_export_blocked": false,
+        "recover_after_invalid_input": true,
+        "tampered_bino_route_refused": true,
+        "recover_after_bino_tamper": true,
+        "mobile_no_horizontal_overflow": true,
+        "zero_js_exceptions_tail": true,
+        "zero_external_requests_observed": false
+      },
+      "details": {
+        "mobile_no_horizontal_overflow": {
+          "width": 390,
+          "scroll": 390
+        },
+        "zero_js_exceptions_tail": [],
+        "zero_external_requests_observed": {
+          "count": 6,
+          "hosts": [
+            "me.kis.v2.scr.kaspersky-labs.com"
+          ]
+        }
+      }
+    },
+    "browser-candidate": {
+      "sha256": "397d6546e46152ba20abab2672418582ae1ba1d52396e0a518a96d53b07a83db",
+      "passed": 10,
+      "total": 11,
+      "checks": {
+        "valid_state_exports_enabled": true,
+        "invalid_state_disables_all_four_export_controls": true,
+        "invalid_state_clears_stale_visual_indicators": true,
+        "forced_invalid_catalog_handler_no_download": true,
+        "forced_invalid_report_handler_no_download": true,
+        "valid_reset_reenables_controls": true,
+        "restored_json_native_and_current": true,
+        "unverified_bino_route_stays_blocked": true,
+        "recover_to_valid_native_preview": true,
+        "zero_js_exceptions": true,
+        "zero_external_requests_observed": false
+      },
+      "details": {
+        "zero_js_exceptions": [],
+        "zero_external_requests_observed": {
+          "count": 6,
+          "hosts": [
+            "me.kis.v2.scr.kaspersky-labs.com"
+          ]
+        }
+      }
+    }
+  },
+  "scope": "headless standalone actual GUI, no physical hardware/commands, no STL/GLB exports, no Bino actual source/integration, no production promotion; all functional candidate checks pass but strict zero-egress false because endpoint protection observed, no bypass. Full studio and Bino not homologated."
+}
