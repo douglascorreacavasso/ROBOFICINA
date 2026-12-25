@@ -1,0 +1,12 @@
+{
+  "original_sha": "cb4ea1c6da19a90e604fb128547a85b5a55945c78ad4b337fd5cf2a4c6e23cdd",
+  "patched_sha": "4d113d6ad0dbbc0704cc90075c9ac93d69f7f95c8efe76964b1cac055a079454",
+  "helper_sha": "02ea9d929a4afaccb8e00073d8dfc1059439bfc2ef05ddc4deb52b9eef048225",
+  "backup_sha": "cb4ea1c6da19a90e604fb128547a85b5a55945c78ad4b337fd5cf2a4c6e23cdd",
+  "rollback_exact": true,
+  "ast_ok": true,
+  "installed_readback_exact": true,
+  "only_generic_shell": true,
+  "production_entrypoint_executed": false,
+  "theme_global_changed": false
+}

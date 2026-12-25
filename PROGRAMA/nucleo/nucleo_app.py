@@ -418,8 +418,12 @@ class Programa:
         try:
             import webview
             icone = os.path.join(self.web, 'icone.ico')
+            from janela_integrada import ControlesJanela
+            controles = ControlesJanela()
             self.janela = webview.create_window(self.titulo, url, width=1440, height=920, min_size=(1024, 680),
-                                                background_color='#101a24', text_select=False)
+                                                background_color='#101a24', text_select=False, frameless=True,
+                                                easy_drag=False, js_api=controles)
+            controles._bind(self.janela)
             webview.start(private_mode=False, storage_path=os.path.join(self.dados, 'webview'),
                           icon=icone if os.path.exists(icone) else None)
         except Exception as e:
