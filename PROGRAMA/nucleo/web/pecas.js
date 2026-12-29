@@ -266,7 +266,7 @@ export function carregarVisor(url) {
 // cria um Group que recebe a malha quando ela chegar; desloc = posição absoluta do pivô onde o grupo fica pendurado
 export function pecaModelo(url, material, dados, desloc = [0, 0, 0]) {
   const g = new THREE.Group();
-  carregarVisor(url).then(geo => {
+  g.userData.carga = carregarVisor(url).then(geo => {
     const m = new THREE.Mesh(geo, material); m.position.set(-desloc[0], -desloc[1], -desloc[2]);
     m.castShadow = !material.userData.pintura; m.receiveShadow = !material.userData.semSombra; g.add(m);
   }).catch(e => console.warn(e.message));

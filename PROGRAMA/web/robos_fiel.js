@@ -2,7 +2,7 @@
 // As formas saem de modelagem/fiel. O que nenhuma foto mostra (por dentro) é marcado como provável.
 import * as THREE from 'three';
 import { Rosto } from '/nucleo/rosto.js';
-import { CORES, mat, caixa, cilindro, grupo, pos, rot, placa, servo, motorN20, bateriaLipo, altoFalante, camera, pecaModelo, engrenagem, fioCurvo, pelagem, ima, peca } from '/nucleo/pecas.js';
+import { CORES, mat, caixa, cilindro, grupo, pos, rot, placa, servo, motorN20, bateriaLipo, altoFalante, camera, pecaModelo, engrenagem, fioCurvo, pelagem, ima, peca, servoEM3 } from '/nucleo/pecas.js';
 import { novoRobo, junta, add, sensorToque } from './robos.js';
 
 const M = (id, n) => `/modelos/${id}/${n}.visor.json`;
@@ -73,7 +73,7 @@ export function loona() {
   add(R, pm('vidro_rosto', preto, D), inc, 5, { nome: 'Vidro preto oval do rosto', categoria: 'casca', material: 'acrílico preto', explode: [0, 40, 45] });
   const I = 9.62 * Math.PI / 180, ro = telaRosto(R, 'loona', 62, 52, 60, { nome: 'Tela LCD do rosto', categoria: 'tela', spec: 'LCD 2,4" 320×240 atrás do vidro', explode: [0, 40, 60] }, inc, ...rel(0, 129, 43.2), -I); ro.mascaraElipse = true;
   add(R, pos(camera('Câmera RGB 720p', 'HD 720p; na foto fica atrás do vidro, no alto (posição provável)', 6), ...rel(0, 163, 31.5)), inc, 5, { explode: [0, 60, 40] }).rotation.x = Math.PI / 2 - I;
-  add(R, pos(placa(52, 44, 'Placa principal', CORES.pcb_verde, [[0, 0, 14, 14], [-16, 11, 8, 8], [15, -11, 10, 6]], 'quad-core Cortex-A53 1,5 GHz + BPU 5 TOPS (ficha KEYi)'), ...rel(0, 132, 18)), inc, 2, { explode: [0, 55, -10] }).rotation.x = Math.PI / 2 - I;
+  add(R, pos(placa(35, 44, 'Placa principal', CORES.pcb_verde, [[0, 0, 14, 14], [-16, 11, 8, 8], [15, -11, 10, 6]], 'quad-core Cortex-A53 1,5 GHz + BPU 5 TOPS (ficha KEYi)'), ...rel(0, 132, 18)), inc, 2, { explode: [0, 55, -10] }).rotation.x = Math.PI / 2 - I;
   add(R, pos(placa(30, 36, 'Placa das costas: motores, carga e USB-C', CORES.pcb_azul, [[0, 6, 8, 8], [-9, -10, 6, 6], [10, -12, 5, 5]], 'fica em pé atrás do pescoço, como no raio X'), ...rel(0, 88, -10)), inc, 2, { explode: [0, 10, -60] }).rotation.x = Math.PI / 2;
   add(R, pos(altoFalante(20, 6, 'Alto-falante', '8 Ω 1 W, atrás do sorriso de saídas de ar'), ...rel(0, 128, -20)), inc, 2, { explode: [0, 45, -40] }).rotation.x = -Math.PI / 2;
   add(R, pos(bateriaLipo(44, 16, 30, 'Bateria de lítio', '1.350 mAh a 2.500 mAh conforme a fonte; posição provável'), ...rel(0, 52, 8)), inc, 2, { explode: [0, -30, 30] });
@@ -88,17 +88,22 @@ export function loona() {
     add(R, po('orelha_eixo', mat(0x8f9296, { rugosidade: 0.5 })), o, 6, { nome: `Eixo da orelha ${L}`, ...casca(), explode: [lado * 18, 20, 0] });
     add(R, pos(rot(motorN20(100), 0, lado * Math.PI / 2, 0), ...rel(lado * 24, 137.2, 13)), inc, 2, null).scale.setScalar(0.75);
     // perna em arco: gira inteira no eixo dos ombros
-    const q = junta(R, `pata_${L}d`, R.corpo, ...D, 'x', -55, 12, 150, `perna ${L} (levanta a roda da frente)`), pp = (n, m) => pm(n + '_' + L, m, D);
+    const q = junta(R, `pata_${L}d`, R.corpo, ...D, 'x', -45, 12, 150, `perna ${L} (levanta a roda da frente)`), pp = (n, m) => pm(n + '_' + L, m, D);
     add(R, pp('perna', cinza), q, 3, { nome: `Perna em arco ${L}`, ...casca(), spec: '45 × 73 × 171 mm', explode: [lado * 40, 0, 0] });
     add(R, pp('painel', branco), q, 3, { nome: `Painel branco da perna ${L}`, ...casca(), explode: [lado * 62, 0, 0] });
     add(R, pp('sensor_lado', mat(0x111215, { rugosidade: 0.08, metal: 0.2 })), q, 3, { nome: `Janela do sensor lateral ${L}`, categoria: 'sensor', spec: 'infravermelho atrás de lente preta', explode: [lado * 75, 0, 0] });
-    add(R, pos(tubo(12.5, 27, aco), ...rel(lado * 21, 58.1, -23.1)), inc, 2, { nome: `Motor do ombro ${L} (eixo de lado a lado)`, categoria: 'motor', spec: 'motor com redução e encoder no eixo dos ombros, como no raio X oficial', explode: [lado * 15, -20, -20] });
-    add(R, pos(rot(engrenagem(1, 22, 5, CORES.aco, 4), 0, 0, Math.PI / 2), ...rel(lado * 46, 58.1, -23.1)), q, 2, { nome: `Engrenagem do ombro ${L}`, categoria: 'mecanica', spec: 'módulo 1, 22 dentes (provável)', explode: [lado * 22, -20, -20] });
-    for (const [n, c, R0, nm] of [['frente', [59.5, 39.55, 62.65], 39.6, 'da frente'], ['tras', [51.5, 29.8, -76.3], 29.8, 'de trás']]) {
+    add(R, pos(tubo(12.5, 27, aco), ...rel(lado * 20, 58.1, -23.1)), inc, 2, { nome: `Motor do ombro ${L} (alumínio, de lado a lado)`, categoria: 'motor', spec: 'motor com redução e encoder no eixo dos ombros, como no raio X oficial', explode: [lado * 15, -20, -20] });
+    add(R, pp('eixo_ombro', aco), q, 2, { nome: `Eixo de aço do ombro ${L}`, categoria: 'mecanica', material: 'aço Ø8 mm', spec: 'preso na perna; gira no furo do corpo', explode: [lado * 22, -20, -20] });
+    // suporte das rodas: a da frente é vazada e gira em volta de um anel preso na perna; a de trás é um tambor com motor dentro
+    add(R, pp('anel_frente', mat(0x8f9296, { rugosidade: 0.5 })), q, 3, { nome: `Anel fixo da roda da frente ${L}`, categoria: 'mecanica', imprimivel: true, material: 'POM ou PETG', spec: 'preso na cunha da perna; a roda gira em volta dele com 0,35 mm de folga', explode: [lado * 14, -25, 0] });
+    add(R, pp('eixo_tras', aco), q, 2, { nome: `Eixo de aço da roda de trás ${L}`, categoria: 'mecanica', material: 'aço Ø5 mm', spec: 'fixo na perna; a roda gira nele', explode: [lado * 8, -25, -30] });
+    add(R, pp('estator', mat(0x6b7078, { metal: 0.6, rugosidade: 0.45 })), q, 2, { nome: `Estator do motor de trás ${L}`, categoria: 'motor', spec: 'motor sem escovas, 12 dentes, Ø41 mm, fixo no eixo (raio X oficial)', explode: [lado * 28, -25, -30] });
+    add(R, pp('bobinas', mat(0xb87333, { metal: 0.7, rugosidade: 0.4 })), q, 2, { nome: `Bobinas de cobre ${L}`, categoria: 'motor', spec: 'fio esmaltado em volta de cada dente', explode: [lado * 28, -25, -30] });
+    add(R, pp('tampa_tras', cinza), q, 3, { nome: `Tampa da roda de trás ${L}`, ...casca(), spec: 'presa na perna; esconde o motor', explode: [lado * 34, -25, -30] });
+    for (const [n, c, R0, nm, miolo] of [['frente', [59.5, 39.55, 62.65], 39.6, 'da frente', 'aro'], ['tras', [51.5, 29.8, -76.3], 29.8, 'de trás', 'rotor']]) {
       const e = [lado * c[0], c[1], c[2]], g = new THREE.Group(); g.position.set(...rel(...e)); q.add(g); R.rodas.push(g);
       add(R, pm(`pneu_${n}_${L}`, borr, e), g, 3, { nome: `Pneu ${nm} ${L}`, ...casca('TPU 85A'), spec: `Ø${(2 * R0).toFixed(0)} mm`, explode: [lado * 18, -25, 0] });
-      add(R, pm(`miolo_${n}_${L}`, claro, e), g, 3, { nome: `Aro e miolo da roda ${nm} ${L}`, ...casca(), explode: [lado * 8, -25, 0] });
-      const mt = grupo(tubo(R0 * 0.42, 7, mat(0x2a2c30, { rugosidade: 0.5 })), pos(tubo(R0 * 0.36, 7.4, mat(0xb87333, { metal: 0.7, rugosidade: 0.4 })), 0, 0, 0)); add(R, pos(mt, lado * 1.5, 0, 0), g, 2, { nome: `Motor dentro da roda ${nm} ${L}`, categoria: 'motor', spec: 'motor sem escovas chato, dentro do aro (raio X oficial mostra bobinas em volta do eixo)', explode: [lado * 28, -25, 0] });
+      add(R, pm(`${miolo}_${n}_${L}`, claro, e), g, 3, { nome: `${miolo === 'aro' ? 'Aro vazado' : 'Tambor com ímãs'} da roda ${nm} ${L}`, categoria: 'mecanica', imprimivel: true, material: 'PETG', explode: [lado * 8, -25, 0] });
     }
   }
   R.capacidades = [
@@ -109,7 +114,7 @@ export function loona() {
   R.passos = [
     ['Imprimir', 'Corpo em duas metades na linha da emenda, aro do rosto, pernas, painéis e orelhas em PETG ou resina; pontas das orelhas em resina translúcida; pneus em TPU.'],
     ['Eixo dos ombros', 'Prenda os dois motores com redução no eixo que atravessa o corpo; a engrenagem de cada lado gira a perna inteira.'],
-    ['Pernas e rodas', 'Um motor chato dentro de cada roda, fios por dentro do arco da perna. Depois feche com o painel branco e a janela do sensor.'],
+    ['Pernas e rodas', 'Um motor chato dentro de cada roda DE TRÁS, com os fios por dentro do arco da perna. A roda da frente não tem motor: é vazada e gira solta em volta do anel preso na perna. Depois feche com o painel branco e a janela do sensor.'],
     ['Corpo', 'Bateria embaixo na frente, placa de motores em pé atrás do pescoço com botão e USB-C, alto-falante atrás das saídas de ar.'],
     ['Cabeça', 'Placa principal, tela 2,4" atrás do vidro oval e câmera no alto; aro cinza por cima.'], ['Orelhas', 'Um motorzinho por orelha; encaixe o disco no eixo.'],
   ];
@@ -205,29 +210,37 @@ export function aibi() {
     nome: 'AIBI Pocket', fabricante: 'Living.AI', tipo: 'comercial',
     medidas: { l: 37, p: 27, a: 57, peso: 46, fonte: 'cabeça de 37 mm (≈ caixa de fósforos), 46 g; o resto medido na foto de frente em relação à cabeça' },
     locomocao: 'bolso', estiloRosto: 'aibi', voz: 'aibi', personalidade: 'carinhoso',
-    resumo: 'Bichinho de bolso: cabeça-tela que gira e inclina, câmera na borda de cima do vidro, alça no topo, corpinho com duas pás na frente, ímã para prender na roupa e base de carga em gota.',
+    resumo: 'Bichinho de bolso: cabeça-tela que gira e inclina, câmera na borda de cima do vidro, alça no topo, corpinho fino com dois bracinhos que são ganchos para prender no bolso, ímã nas costas e base de carga em gota.',
   });
   const P = n => M('aibi', n), pl = (c, r = 0.36) => mat(c, { rugosidade: r }), Y0 = 10.8;
   add(R, pecaModelo(P('dock'), pl(0xe9eaef)), R.corpo, 1, { nome: 'Base de carga em gota', ...casca('PLA oca 1,6 mm'), explode: [0, -22, 0], spec: '44 × 51 × 11 mm; cabo na ponta de trás' });
   const faixa = add(R, pecaModelo(P('dock_anel'), mat(0xa9aeb8, { emissivo: 0x9cc8ee, brilho: 0.25 })), R.corpo, 1, { nome: 'Anel de luz da base (aberto atrás)', categoria: 'eletronica', spec: 'LED com difusor', explode: [0, -14, 0] }); R.luzes.push(faixa);
-  add(R, pos(cilindro(7, 7, 0.8, CORES.cobre || 0xb87333, 40), 0, 9.6, 0), R.corpo, 1, { nome: 'Contatos e ímã da base', categoria: 'eletronica', spec: 'contatos de mola e ímã (vistos na foto por cima)', explode: [0, -18, 0] });
-  const cp = add(R, pecaModelo(P('corpo'), pl(0xe6e7ed)), R.corpo, 1, { nome: 'Corpo', ...casca('PLA oca 1,4 mm'), explode: [0, 0, -20], spec: '26,7 × 23,4 × 21 mm' }); sensorToque(R, 'barriga', [cp]);
-  for (const L of ['e', 'd']) add(R, pecaModelo(P('aba_' + L), pl(0xdfe1e7)), R.corpo, 3, { nome: `Pá da frente ${L.toUpperCase()}`, ...casca(), explode: [(L === 'e' ? -1 : 1) * 10, 0, 12] });
-  add(R, pecaModelo(P('janela'), mat(0x141518, { rugosidade: 0.12 })), R.corpo, 3, { nome: 'Porta USB-C', categoria: 'eletronica', spec: 'carga 5 V', explode: [0, -5, 15] });
-  add(R, pos(letreiro('AIBI', 7.6, 2.5, 'rgba(150,156,166,0.55)', 0, '800 {}px "Eurostile", "Trebuchet MS", sans-serif'), 0, Y0 + 13.6, 10.56), R.corpo, 3, { nome: 'Nome em relevo', categoria: 'acabamento', explode: [0, 0, 14] });
-  add(R, pos(ima(8, 2), 0, Y0 + 12, -8.6), R.corpo, 2, { nome: 'Ímã das costas', explode: [0, 0, -18] }).rotation.x = Math.PI / 2;
-  add(R, pos(bateriaLipo(16, 5, 12, 'Bateria LiPo', '3,7 V ~300 mAh (não divulgada; 2–4 h)'), 0, Y0 + 5, -1), R.corpo, 2, { explode: [0, -10, -20] });
-  add(R, pos(rot(motorN20(30), -Math.PI / 2, 0, 0), 0, Y0 + 14, -2), R.corpo, 2, { nome: 'Motor do giro (provável)' }).scale.setScalar(0.45);
-  const p1 = [0, 34, 0], p2 = [0, 38, 0], ds = (a, b) => a.map((v, i) => v - b[i]);
+  add(R, pos(cilindro(7, 7, 0.8, CORES.cobre || 0xb87333, 40), 0, 10.36, 0), R.corpo, 1, { nome: 'Contatos e ímã da base', categoria: 'eletronica', spec: 'contatos de mola e ímã (vistos na foto por cima)', explode: [0, -18, 0] });
+  add(R, pecaModelo(P('dock_usb'), mat(0x8f949b, { metal: 0.8, rugosidade: 0.3 })), R.corpo, 1, { nome: 'Porta USB-C da base (atrás)', categoria: 'eletronica', explode: [0, -18, -14] });
+  const cp = add(R, pecaModelo(P('corpo'), pl(0xe6e7ed)), R.corpo, 1, { nome: 'Corpo', ...casca('PLA oca 1,4 mm, em duas metades na emenda do lado'), explode: [0, 0, -20], spec: '26,7 × 24 × 16,3 mm' }); sensorToque(R, 'barriga', [cp]);
+  add(R, pecaModelo(P('pe'), pl(0xd3d5dc)), R.corpo, 1, { nome: 'Tampa cinza de baixo', ...casca(), explode: [0, -8, -20] });
+  for (const L of ['e', 'd']) add(R, pecaModelo(P('aba_' + L), pl(0xd9dbe1)), R.corpo, 3, { nome: `Bracinho-gancho ${L.toUpperCase()}`, ...casca('PETG ou nylon (precisa de mola)'), spec: 'preso no ombro, solto embaixo: vão de 1,5 mm entre ele e o corpo, com um dentinho, para prender no bolso ou na roupa', explode: [(L === 'e' ? -1 : 1) * 10, 0, 12] });
+  add(R, pecaModelo(P('janela'), mat(0x141518, { rugosidade: 0.12 })), R.corpo, 3, { nome: 'Janela preta da barriga', categoria: 'eletronica', spec: 'função não divulgada na foto; aqui, sensor de luz', explode: [0, -5, 15] });
+  add(R, pecaModelo(P('contatos'), mat(0x4d4f54, { rugosidade: 0.35, metal: 0.4 })), R.corpo, 3, { nome: 'Contatos das costas', categoria: 'eletronica', spec: 'dois retângulos escuros e dois furinhos, vistos na foto oficial de costas', explode: [0, 0, -14] });
+  add(R, pos(letreiro('AIBI', 7.6, 2.5, 'rgba(150,156,166,0.55)', 0, '800 {}px "Eurostile", "Trebuchet MS", sans-serif'), 0, Y0 + 14, 8.56), R.corpo, 3, { nome: 'Nome em relevo', categoria: 'acabamento', explode: [0, 0, 14] });
+  add(R, pos(ima(8, 1.2), 0, Y0 + 16.5, -5.0), R.corpo, 2, { nome: 'Ímã das costas', explode: [0, 0, -18] }).rotation.x = Math.PI / 2;
+  add(R, pos(rot(bateriaLipo(17, 2.8, 12, 'Bateria LiPo', '3,7 V ~200 mAh (não divulgada; 2–4 h)'), Math.PI / 2, 0, 0), 0, Y0 + 14, 5.0), R.corpo, 2, { explode: [0, -10, 20] });
+  const microMotor = (nome, comp, spec) => grupo(cilindro(3, 3, comp, mat(0xb9bdc3, { metal: 0.9, rugosidade: 0.3 }), 32), pos(cilindro(0.5, 0.5, 3, mat(0xdadde1, { metal: 0.9, rugosidade: 0.25 }), 16), 0, comp / 2 + 1.5, 0));
+  add(R, pos(microMotor('', 13), 0, Y0 + 12.4, 0), R.corpo, 2, { nome: 'Motor do giro (provável)', categoria: 'motor', spec: 'micro motor com redução Ø6 × 13 mm; o eixo entra no pescoço', explode: [0, -10, -10] });
+  const p1 = [0, 34, 0], p2 = [0, Y0 + 31.5, 0], ds = (a, b) => a.map((v, i) => v - b[i]);
   const giro = junta(R, 'pescoco_giro', R.corpo, ...p1, 'y', -90, 90, 200, 'giro da cabeça (pan)');
-  add(R, pecaModelo(P('pescoco'), pl(0xc5c8cd, 0.45), null, p1), giro, 4, { nome: 'Pescoço giratório', ...casca('POM ou PLA cinza'), spec: 'Ø6 mm', explode: [0, 8, 0] });
-  const c = junta(R, 'cabeca_inclina', giro, ...ds(p2, p1), 'x', -22, 20, 160, 'inclinação da cabeça (tilt)'), dp = d => ds(d, p2);
-  const cab = [add(R, pecaModelo(P('cabeca'), pl(0xe6e7ed), null, p2), c, 4, { nome: 'Cabeça', ...casca('PLA oca 1,4 mm'), explode: [0, 25, 0], spec: '37 × 19,5 × 26 mm' }), add(R, pecaModelo(P('alca'), pl(0xcdd1d9), null, p2), c, 4, { nome: 'Alça do topo (área de carinho)', ...casca(), spec: '16 × 11 × 2,8 mm', explode: [0, 36, 0] })]; sensorToque(R, 'cabeca', cab);
+  add(R, pecaModelo(P('pescoco'), pl(0xc5c8cd, 0.45), null, p1), giro, 4, { nome: 'Pescoço giratório', ...casca('POM ou PLA cinza'), spec: 'Ø5,7 mm; gira no furo do corpo, com uma aba por dentro que não o deixa sair', explode: [0, 8, 0] });
+  const c = junta(R, 'cabeca_inclina', giro, ...ds(p2, p1), 'x', -18, 18, 160, 'inclinação da cabeça (tilt)'), dp = d => ds(d, p2), aco = mat(0xc9cdd2, { metal: 0.9, rugosidade: 0.25 });
+  const cab = [add(R, pecaModelo(P('cabeca'), pl(0xe6e7ed), null, p2), c, 4, { nome: 'Cabeça', ...casca('PLA oca 1,4 mm, em duas metades na emenda'), explode: [0, 25, 0], spec: '37 × 20 × 26 mm; mais alta na frente que atrás' }), add(R, pecaModelo(P('alca'), pl(0xcdd1d9), null, p2), c, 4, { nome: 'Alça do topo (área de carinho)', ...casca(), spec: '16 × 9 × 2 mm', explode: [0, 36, 0] })]; sensorToque(R, 'cabeca', cab);
   add(R, pecaModelo(P('vidro'), mat(0x15171a, { rugosidade: 0.09, metal: 0.25 }), null, p2), c, 5, { nome: 'Vidro preto da frente', categoria: 'casca', material: 'acrílico preto', explode: [0, 25, 20] });
   add(R, pecaModelo(P('camera'), mat(0x050505, { rugosidade: 0.08 }), null, p2), c, 5, { nome: 'Câmera (borda de cima do vidro)', categoria: 'sensor', spec: 'gira junto com a cabeça', explode: [0, 25, 30] });
-  telaRosto(R, 'aibi', 27.5, 12.2, 60, { nome: 'Tela do rosto', categoria: 'tela', spec: 'tela colorida (proposta: ST7789 240×135)', explode: [0, 25, 26] }, c, ...dp([0, 44.3, 13.0]), 0, 448);
-  add(R, pos(placa(24, 15, 'Placa principal', CORES.pcb_verde, [[0, 0, 6, 6]], 'não divulgada; proposta: ESP32-S3 mini com câmera e microfones'), ...dp([0, 45.1, 3])), c, 2, { explode: [0, 25, -25] }).rotation.x = Math.PI / 2;
-  add(R, pos(rot(motorN20(30), 0, Math.PI / 2, 0), ...dp([4, 39.8, -4])), c, 2, { nome: 'Motor da inclinação (provável)' }).scale.setScalar(0.42);
+  telaRosto(R, 'aibi', 27.5, 12.2, 60, { nome: 'Tela do rosto', categoria: 'tela', spec: 'tela colorida (proposta: ST7789 240×135)', explode: [0, 25, 26] }, c, ...dp([0, 45.9, 18.12]), 0, 448);
+  add(R, pos(placa(24, 13, 'Placa principal', CORES.pcb_verde, [[0, 0, 6, 6]], 'não divulgada; proposta: ESP32-S3 mini com câmera e microfones'), ...dp([0, 47, 11.6])), c, 2, { explode: [0, 25, 12] }).rotation.x = Math.PI / 2;
+  // inclinação: motor deitado na cabeça, com uma engrenagem que anda em volta de outra, presa no pescoço
+  add(R, pos(rot(microMotor('', 9), 0, 0, Math.PI / 2), ...dp([9.7, p2[1], 4.65])), c, 2, { nome: 'Motor da inclinação (provável)', categoria: 'motor', spec: 'micro motor com redução Ø6 × 9 mm', explode: [20, 25, 0] });
+  add(R, pos(rot(engrenagem(0.3, 10, 1.4, CORES.latao, 0.5), 0, 0, Math.PI / 2), ...dp([3.85, p2[1], 4.65])), c, 2, { nome: 'Engrenagem do motor (10 dentes)', categoria: 'mecanica', spec: 'módulo 0,3 (provável)', explode: [12, 25, 0] });
+  add(R, pos(rot(engrenagem(0.3, 21, 1.4, CORES.latao, 0.8), 0, 0, Math.PI / 2), 3.6, p2[1] - p1[1], 0), giro, 2, { nome: 'Engrenagem presa no pescoço (21 dentes)', categoria: 'mecanica', spec: 'módulo 0,3 (provável)', explode: [12, 14, 0] });
+  R.ignorar = [['Engrenagem do motor (10 dentes)', 'Engrenagem presa no pescoço (21 dentes)']];
   R.capacidades = [
     ['acordar', 'Acorda com carinho na cabeça', 'v04 1:10'],
     ['carinho', 'Muitas reações ao toque na cabeça', 'v04 1:15'],
@@ -245,8 +258,8 @@ export function aibi() {
     ['lembrete', 'Despertador e lembrete de remédio', 'v05 2:26'],
   ];
   R.passos = [
-    ['Imprimir', 'Base, corpo, pás, pescoço, cabeça e alça (bico 0,2 mm, camada 0,08 mm: peças pequenas). Vidro em acrílico.'],
-    ['Corpo', 'Bateria, ímã nas costas e motor do giro dentro do corpo; USB-C embaixo da frente; pás coladas.'],
+    ['Imprimir', 'Base, corpo, bracinhos, pescoço, cabeça e alça (bico 0,2 mm, camada 0,08 mm: peças pequenas). Vidro em acrílico.'],
+    ['Corpo', 'Bateria, ímã nas costas e motor do giro dentro do corpo; bracinhos colados só no ombro, soltos embaixo.'],
     ['Cabeça', 'Motor de inclinação, placa principal, câmera na borda de cima e a tela atrás do vidro.'],
     ['Juntar', 'Encaixe a cabeça no pescoço giratório.'],
   ];
@@ -260,40 +273,62 @@ export function looi() {
     nome: 'LOOI', fabricante: 'TangibleFuture', tipo: 'comercial',
     medidas: { l: 98, p: 110, a: 110, peso: 385, fonte: 'ficha (110 × 98 × 110 mm, 385 g, bateria 6.000 mAh); forma medida nas fotos oficiais' },
     locomocao: 'rodas', estiloRosto: 'looi', voz: 'looi', personalidade: 'timido',
-    resumo: 'Base baixa e arredondada com dois rolos de borracha na frente, visor preto com barra de luz, gola metálica e um disco magnético (MagSafe, carga de 10 W) onde o celular encaixa e vira rosto, câmera e cérebro.',
+    resumo: 'Base baixa com quatro rodas de borracha embutidas nos cantos, visor preto com barra de luz e uma torre de onde sai um braço articulado com o prato magnético (MagSafe, carga de 10 W): o celular encaixa ali e vira rosto, câmera e cérebro.',
   });
-  const P = n => M('looi', n), pl = (c, r = 0.42, metal = 0.15) => mat(c, { rugosidade: r, metal });
-  add(R, pecaModelo(P('corpo'), pl(0x2c2e33)), R.corpo, 1, { nome: 'Corpo', ...casca('PETG grafite oca 1,8 mm'), explode: [0, -8, 0], spec: '98 × 31 × 110 mm' });
-  add(R, pecaModelo(P('frente'), mat(0x050608, { rugosidade: 0.06, metal: 0.3 })), R.corpo, 3, { nome: 'Visor preto da frente', categoria: 'sensor', material: 'acrílico preto', spec: 'atrás dele: sensor de distância (ToF) e de borda', explode: [0, 0, 24] });
-  const luz = add(R, pecaModelo(P('barra_luz'), mat(0x1f8fe8, { emissivo: 0x0f7fe8, brilho: 0.9 })), R.corpo, 3, { nome: 'Barra de luz', categoria: 'eletronica', spec: 'LED RGB com difusor, 25 mm', explode: [0, 0, 32] }); R.luzes.push(luz);
+  const P = n => M('looi', n), pl = (c, r = 0.42, metal = 0.15) => mat(c, { rugosidade: r, metal }), aco = mat(0xc9cdd2, { metal: 0.9, rugosidade: 0.25 });
+  add(R, pecaModelo(P('corpo'), pl(0x2c2e33)), R.corpo, 1, { nome: 'Base', ...casca('PETG grafite oca 1,8 mm'), explode: [0, -8, 0], spec: '98 × 31 × 110 mm; embaixo, dois furos dos sensores de borda' });
+  add(R, pecaModelo(P('frente'), mat(0x050608, { rugosidade: 0.06, metal: 0.3 })), R.corpo, 3, { nome: 'Visor preto da frente', categoria: 'casca', material: 'acrílico preto', spec: 'atrás dele: sensor de distância (ToF)', explode: [0, 0, 24] });
+  const luz = add(R, pecaModelo(P('barra_luz'), mat(0x1f8fe8, { emissivo: 0x0f7fe8, brilho: 0.9 })), R.corpo, 3, { nome: 'Barra de luz', categoria: 'casca', material: 'difusor translúcido', spec: 'LED RGB atrás, 25 mm', explode: [0, 0, 32] }); R.luzes.push(luz);
   for (const lado of [-1, 1]) {
-    const L = lado < 0 ? 'e' : 'd', o = [lado * 36.6, 13.4, 42.4], g = new THREE.Group(); g.position.set(...o); R.corpo.add(g); R.rodas.push(g);
-    add(R, pecaModelo(P('rolo_' + L), mat(0x1c1d20, { rugosidade: 0.85 }), null, o), g, 2, { nome: `Rolo de borracha ${L.toUpperCase()}`, categoria: 'motor', imprimivel: true, material: 'TPU 85A', spec: 'Ø26 × 15 mm, com frisos', explode: [lado * 8, -6, 30] });
-    add(R, pos(rot(motorN20(120), 0, lado * Math.PI / 2, 0), lado * 17, 13.4, 34), R.corpo, 2, { nome: `Motor do rolo ${L.toUpperCase()} (provável)` });
-    add(R, pecaModelo(P('painel_' + L), mat(0x55585f, { rugosidade: 0.7, metal: 0.1 })), R.corpo, 2, { nome: `Painel da lateral ${L.toUpperCase()}`, ...casca('PETG cinza, textura fina'), explode: [lado * 26, 0, 0] });
-    add(R, pecaModelo(P('filete_' + L), pl(0x101114, 0.3)), R.corpo, 2, { nome: `Filete preto da lateral ${L.toUpperCase()}`, categoria: 'casca', explode: [lado * 34, 0, 0] });
-    add(R, pos(rot(cilindro(6, 6, 9, 0x222326, 24), 0, 0, Math.PI / 2), lado * 36, 6, -40), R.corpo, 2, { nome: `Rolete livre de trás ${L.toUpperCase()} (provável)`, categoria: 'mecanica', explode: [0, -14, -10] });
+    const L = lado < 0 ? 'e' : 'd', NL = L.toUpperCase();
+    for (const [n, z, onde] of [['', 42.4, 'da frente'], ['t', -42.4, 'de trás']]) {
+      const o = [lado * 36.6, 13.4, z], g = new THREE.Group(), s = Math.sign(z); g.position.set(...o); R.corpo.add(g); R.rodas.push(g);
+      add(R, pecaModelo(P(`rolo${n}_${L}`), mat(0x1c1d20, { rugosidade: 0.85 }), null, o), g, 2, { nome: `Pneu ${onde} ${NL}`, categoria: 'mecanica', imprimivel: true, material: 'TPU 85A', spec: 'Ø26 × 15 mm, com frisos', explode: [lado * 8, -6, s * 30] });
+      add(R, pecaModelo(P(`cubo${n}_${L}`), pl(0x3a3d43), null, o), g, 2, { nome: `Cubo da roda ${onde} ${NL}`, categoria: 'mecanica', imprimivel: true, material: 'PETG', spec: 'gira no eixo de 3 mm', explode: [lado * 14, -6, s * 30] });
+    }
+    // tração: motor deitado atrás do eixo, com um par de engrenagens de redução; o eixo gira nos furos da base
+    const gf = R.rodas[R.rodas.length - 2];
+    add(R, pos(rot(cilindro(1.6, 1.6, 22.2, aco, 24), 0, 0, Math.PI / 2), lado * -1.1, 0, 0), gf, 2, { nome: `Eixo da roda da frente ${NL}`, categoria: 'mecanica', material: 'aço Ø3,2 × 22 mm', spec: 'preso no cubo; gira nos furos da base', explode: [lado * -10, -6, 30] });
+    add(R, pos(rot(engrenagem(0.6, 12, 1.8, CORES.latao, 1.6), 0, 0, Math.PI / 2), lado * -11.1, 0, 0), gf, 2, { nome: `Engrenagem do eixo ${NL} (12 dentes)`, categoria: 'mecanica', spec: 'módulo 0,6 (provável)', explode: [lado * -18, -6, 30] });
+    add(R, pos(rot(engrenagem(0.6, 28, 1.8, CORES.latao, 1.2), 0, 0, Math.PI / 2), lado * 25.5, 13.4, 30.4), R.corpo, 2, { nome: `Engrenagem do motor ${NL} (28 dentes)`, categoria: 'mecanica', spec: 'módulo 0,6 (provável)', explode: [0, -14, 20] });
+    { const m = motorN20(120); m.scale.setScalar(0.8); add(R, pos(rot(m, 0, lado * Math.PI / 2, 0), lado * 7, 13.4, 30.4), R.corpo, 2, { nome: `Motor da roda da frente ${NL} (provável)`, spec: 'micro motor com redução, 9,6 × 8 × 19 mm, eixo 2,4 mm', explode: [0, -14, 10] }); }
+    R.ignorar = [...(R.ignorar || []), [`Engrenagem do eixo ${NL} (12 dentes)`, `Engrenagem do motor ${NL} (28 dentes)`]];
+    add(R, pos(rot(cilindro(1.5, 1.5, 24, aco, 24), 0, 0, Math.PI / 2), lado * 32, 13.4, -42.4), R.corpo, 2, { nome: `Eixo fixo da roda de trás ${NL}`, categoria: 'mecanica', material: 'aço Ø3 × 24 mm', explode: [0, -14, -30] });
+    add(R, pecaModelo(P('painel_' + L), mat(0x55585f, { rugosidade: 0.7, metal: 0.1 })), R.corpo, 2, { nome: `Painel fundo da lateral ${NL}`, ...casca('PETG cinza, textura fina'), explode: [lado * 26, 0, 0] });
+    add(R, pecaModelo(P('filete_' + L), pl(0x1b1c20, 0.35)), R.corpo, 2, { nome: `Friso da lateral ${NL}`, categoria: 'casca', imprimivel: true, explode: [lado * 34, 0, 0] });
+    add(R, pos(cilindro(2.4, 2.4, 4, mat(0x15161a, { rugosidade: 0.15 }), 24), lado * 16, 6, 42), R.corpo, 2, { nome: `Sensor de borda ${NL} (posição provável)`, categoria: 'sensor', spec: 'infravermelho virado para a mesa: percebe a beirada e para', explode: [0, -24, 20] });
+    const t = letreiro('01', 7, 5, '#5b5f66', 0, '700 {}px "Eurostile", "Trebuchet MS", sans-serif'); t.rotation.y = lado * Math.PI / 2; t.rotation.z = 0; t.position.set(lado * 30.6, 53, lado * 0 - 26); add(R, t, R.corpo, 3, null);
   }
-  add(R, pecaModelo(P('gola'), mat(0x85888e, { rugosidade: 0.38, metal: 0.55 })), R.corpo, 3, { nome: 'Gola metálica (suporte do celular)', ...casca('alumínio ou PETG prata'), explode: [0, 22, -14] });
-  add(R, pecaModelo(P('pescoco'), pl(0x17181b, 0.3)), R.corpo, 3, { nome: 'Pescoço preto', ...casca('PETG preta'), explode: [0, 22, 10] });
-  R.luzes.push(add(R, pecaModelo(P('anel_luz'), mat(0x9dffc4, { emissivo: 0x38e07a, brilho: 0.9 })), R.corpo, 3, { nome: 'Anel de luz do pescoço', categoria: 'eletronica', spec: 'acende em verde nas fotos', explode: [0, 15, 10] }));
+  add(R, pecaModelo(P('usb'), mat(0x9a9fa6, { metal: 0.8, rugosidade: 0.3 })), R.corpo, 2, { nome: 'Porta USB-C (atrás)', categoria: 'eletronica', spec: 'carga 9 V 2 A', explode: [0, 0, -30] });
+  // torre: vista sem o celular nas fotos da loja oficial e de costas no vídeo oficial
+  add(R, pecaModelo(P('torre'), pl(0x26282c, 0.34)), R.corpo, 3, { nome: 'Torre do pescoço', ...casca('PETG preta oca 1,8 mm'), spec: '64 × 38 × 54 mm; guarda o motor do braço', explode: [0, 22, 0] });
+  add(R, pecaModelo(P('gola'), mat(0x85888e, { rugosidade: 0.38, metal: 0.55 })), R.corpo, 3, { nome: 'Gola cinza da torre', ...casca('PETG prata'), explode: [0, 14, 0] });
+  add(R, pecaModelo(P('painel01'), mat(0xb4b7bd, { rugosidade: 0.35, metal: 0.45 })), R.corpo, 3, { nome: 'Painéis “01” dos lados da torre', ...casca('PETG prata'), explode: [0, 14, -14] });
+  add(R, pecaModelo(P('pinos_costas'), pl(0x8d9096)), R.corpo, 3, { nome: 'Ressaltos das costas da torre', ...casca(), explode: [0, 14, -30] });
+  R.luzes.push(add(R, pecaModelo(P('anel_luz'), mat(0x9dffc4, { emissivo: 0x38e07a, brilho: 0.9 })), R.corpo, 3, { nome: 'Luz ao pé da torre', categoria: 'casca', material: 'difusor translúcido', spec: 'acende em verde nas fotos', explode: [0, 8, 14] }));
   // marcas impressas no tampo
   const chao = (o, x, z, gira) => { o.rotation.set(-Math.PI / 2, 0, gira); o.position.set(x, 33.12, z); return add(R, o, R.corpo, 3, null); };
-  chao(letreiro('LOOI', 12, 4, '#c9ccd2', 0, '700 {}px "Trebuchet MS", sans-serif'), 36, 22, Math.PI * 0.5); chao(letreiro('◄', 3, 3, '#e08a2a'), 36, 30, -Math.PI * 0.5);
-  chao(new THREE.Mesh(new THREE.PlaneGeometry(0.5, 20), mat(0xb9bcc2)), 36, 4, 0); chao(letreiro('▬', 15, 5, '#7b7e85'), -37, 14, Math.PI / 2); chao(letreiro('· · · · · · · ·', 11, 1.6, '#aab0b8'), 0, 33, 0); chao(letreiro('///', 7, 5, '#8d9097'), 38, -40, 0);
-  add(R, pos(bateriaLipo(60, 12, 46, 'Bateria LiPo', '6.000 mAh (também carrega o celular sem fio, 10 W)'), 0, 11, -20), R.corpo, 2, { explode: [0, -30, -10] });
-  add(R, pos(placa(48, 34, 'Placa de controle (motores + Bluetooth)', CORES.pcb_verde, [[0, 0, 7, 7]], 'proposta: ESP32-C3 + driver DRV8833'), 0, 24, -18), R.corpo, 2, { explode: [0, 25, 10] });
-  const p1 = [0, 62, -13], pesc = junta(R, 'pescoco', R.corpo, ...p1, 'x', -25, 20, 90, 'inclinação do celular');
-  add(R, pos(servo('Servo da inclinação (provável)', CORES.servo_preto, 'micro servo metálico (proposta: MG90S)'), 0, 40, -6), R.corpo, 2, { explode: [0, 20, -30] }).scale.setScalar(0.8);
-  add(R, pecaModelo(P('disco_magnetico'), pl(0x24262a), null, p1), pesc, 4, { nome: 'Disco magnético (MagSafe) com bobina de carga', categoria: 'eletronica', spec: 'ímãs em anel + bobina Qi 10 W', explode: [0, 30, 6] });
-  add(R, pecaModelo(P('disco_aro'), mat(0x9aa0a8, { metal: 0.5 }), null, p1), pesc, 4, { nome: 'Anel de ímãs', categoria: 'eletronica', explode: [0, 30, 14] });
-  const cg = new THREE.Group(), inc = -12 * Math.PI / 180; cg.position.set(0, 78 + 9.6 * Math.sin(-inc) - p1[1], -4 + 9.6 * Math.cos(inc) - p1[2]); cg.rotation.x = inc; pesc.add(cg);
+  chao(letreiro('LOOI', 12, 4, '#c9ccd2', 0, '700 {}px "Trebuchet MS", sans-serif'), 37, 26, Math.PI * 0.5); chao(letreiro('◄', 3, 3, '#e08a2a'), 37, 34, -Math.PI * 0.5);
+  chao(new THREE.Mesh(new THREE.PlaneGeometry(0.5, 14), mat(0xb9bcc2)), 37, 12, 0); chao(letreiro('▬', 15, 5, '#7b7e85'), -37, 20, Math.PI / 2); chao(letreiro('· · · · · · · ·', 11, 1.6, '#aab0b8'), 0, 33, 0); chao(letreiro('///', 7, 5, '#8d9097'), 38, -40, 0);
+  add(R, pos(bateriaLipo(60, 12, 46, 'Bateria LiPo', '6.000 mAh (também carrega o celular sem fio, 10 W)'), 0, 11, -10), R.corpo, 2, { explode: [0, -30, -10] });
+  add(R, pos(placa(48, 34, 'Placa de controle (motores + Bluetooth)', CORES.pcb_verde, [[0, 0, 7, 7]], 'proposta: ESP32-C3 + driver DRV8833'), 0, 22, -14), R.corpo, 2, { explode: [0, 25, 10] });
+  { const m = pos(servoEM3('Motor do braço (provável)', 'servo de 28,5 × 12 × 20 mm; o disco dele encaixa no cubo do braço'), 9.8, 50, -10); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, -1, 0))); add(R, m, R.corpo, 2, { explode: [26, 26, 0] }); }
+  // braço articulado: sai pela fenda da torre e segura o prato magnético
+  const p1 = [0, 50, -10], p2 = [0, 89.0456, 0.3053], pesc = junta(R, 'pescoco', R.corpo, ...p1, 'x', -8, 22, 90, 'sobe e desce o braço'), inc = -12 * Math.PI / 180;
+  add(R, pecaModelo(P('braco'), pl(0x33363b), null, p1), pesc, 4, { nome: 'Braço do pescoço', categoria: 'mecanica', imprimivel: true, material: 'PETG ou POM', spec: 'gira no eixo dentro da torre', explode: [0, 30, 0] });
+  const pr = junta(R, 'prato', pesc, 0, p2[1] - p1[1], p2[2] - p1[2], 'x', -14, 7, 90, 'inclina o celular');
+  add(R, pecaModelo(P('prato'), pl(0x2b2d31, 0.5), null, p2), pr, 4, { nome: 'Prato magnético (MagSafe)', ...casca('PETG preta, em duas metades'), spec: '81 × 53 mm, com as duas abas dos lados', explode: [0, 34, 10] });
+  add(R, pecaModelo(P('marca_prato'), pl(0xe08a2a), null, p2), pr, 4, { nome: 'Marca laranja do prato', categoria: 'acabamento', explode: [0, 34, 16] });
+  const face = new THREE.Group(); face.position.set(0, 91 - p2[1], 9.5 - p2[2]); face.rotation.x = inc; pr.add(face);
+  add(R, pos(new THREE.Mesh(new THREE.TorusGeometry(17, 1.1, 12, 60), mat(0xb87333, { metal: 0.7, rugosidade: 0.4 })), 0, 0, -2.6), face, 4, { nome: 'Bobina de carga sem fio', categoria: 'eletronica', spec: 'Qi 10 W, dentro do prato', explode: [0, 34, 4] });
+  { const t = letreiro('TangibleFuture', 18, 2.2, '#9ba0a8'); t.position.z = 0.06; add(R, t, face, 4, null); }
+  const cg = new THREE.Group(); cg.position.set(0, 0, 3.95); face.add(cg);
   const cel = add(R, caixa(147, 71.5, 7.6, mat(0x9b9a96, { rugosidade: 0.28, metal: 0.8 }), 3.4, 6), cg, 6, { nome: 'Celular (o rosto e o cérebro do LOOI)', categoria: 'eletronica', spec: 'iOS 17+ / Android 12+, o seu celular', explode: [0, 40, 40] });
   { const f = new THREE.Shape(), w = 73.5, h = 35.75, r = 12; f.moveTo(-w + r, -h); f.lineTo(w - r, -h); f.quadraticCurveTo(w, -h, w, -h + r); f.lineTo(w, h - r); f.quadraticCurveTo(w, h, w - r, h); f.lineTo(-w + r, h); f.quadraticCurveTo(-w, h, -w, h - r); f.lineTo(-w, -h + r); f.quadraticCurveTo(-w, -h, -w + r, -h);
     const ge = new THREE.ExtrudeGeometry(f, { depth: 6.6, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelOffset: -0.5, bevelSegments: 3, curveSegments: 16 }); ge.translate(0, 0, -3.8); let ml = null; cel.traverse(o => { if (o.isMesh && !ml) ml = o; }); ml.geometry = ge;
-    const vd = new THREE.Mesh(new THREE.ExtrudeGeometry(f, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.3, bevelOffset: -1.4, curveSegments: 16 }), mat(0x050506, { rugosidade: 0.06, metal: 0.3 })); vd.position.z = 3.3; add(R, vd, cg, 6, { nome: 'Vidro do celular', categoria: 'tela', explode: [0, 40, 43] }); }
+    const vd = new THREE.Mesh(new THREE.ExtrudeGeometry(f, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.3, bevelOffset: -1.4, curveSegments: 16 }), mat(0x050506, { rugosidade: 0.06, metal: 0.3 })); vd.position.z = 3.62; add(R, vd, cg, 6, { nome: 'Vidro do celular', categoria: 'tela', explode: [0, 40, 43] }); }
   sensorToque(R, 'cabeca', [cel]);
-  telaRosto(R, 'looi', 141, 65, 46, { nome: 'Tela do celular', categoria: 'tela', spec: 'a tela do seu celular', explode: [0, 40, 45] }, cg, 0, 0, 4.2, 0, 640);
+  telaRosto(R, 'looi', 141, 65, 46, { nome: 'Tela do celular', categoria: 'tela', spec: 'a tela do seu celular', explode: [0, 40, 45] }, cg, 0, 0, 4.5, 0, 640);
   R.capacidades = [
     ['rosto_celular', 'O celular vira o rosto com emoções', 'v05 0:35'],
     ['conversa', 'Conversa (no original, ChatGPT só em inglês; aqui em português)', 'v05 0:45 (melhoria)'],
@@ -305,10 +340,10 @@ export function looi() {
     ['rotina', 'Memória da rotina', 'v05 0:56'],
   ];
   R.passos = [
-    ['Imprimir', 'Corpo em duas metades, painéis das laterais, gola e pescoço (PETG). Rolos em TPU 85A com frisos.'],
-    ['Motores', 'Dois motores N20, um para cada rolo da frente; dois roletes livres atrás; driver na placa de controle.'],
+    ['Imprimir', 'Base e torre em duas metades, painéis, gola, braço e prato (PETG). Pneus em TPU 85A com frisos.'],
+    ['Motores', 'Dois motores N20, um para cada roda da frente; as de trás giram livres em eixos de 3 mm presos na base.'],
     ['Bateria', 'Bateria 6.000 mAh no fundo do corpo.'],
-    ['Suporte', 'Servo no pescoço; disco magnético com bobina Qi no eixo (inclina para a frente e para trás).'],
+    ['Suporte', 'Servo dentro da torre gira o braço; na ponta, um pino segura o prato magnético com a bobina de carga.'],
     ['Celular', 'Encoste o celular no disco (ímã) e abra o aplicativo do rosto.'],
   ];
   R.stlFicha = 'SAIDA\\STL_impressao\\looi'; return R;

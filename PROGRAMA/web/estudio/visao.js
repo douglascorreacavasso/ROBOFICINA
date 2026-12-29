@@ -7,6 +7,8 @@ import * as PJ from './projeto.js';
 import { palco, montar, enquadrarLivre, barraVista, ligarBarra, vista, rotulo, tirarRotulo } from './palco.js';
 import { itens, custos, reais, htmlLista, exportarCSV, exportarJSON, manualPDF, marcar } from './bom.js';
 
+import { ligarBotao } from './documento.js';
+
 let FOTOS = null;
 export async function fotosDe() { FOTOS ||= await fetch('estudio/fotos/fotos.json').then(r => r.json()).catch(() => ({})); const p = PJ.estado.projeto; if (p?.fotos?.length) return p.fotos.map(f => ({ foto: f.url, nome: f.nome, vista: { Frente: 'frente', Lado: 'lado', Trás: 'tras', Cima: 'cima' }[f.nome] || 'tres4', modo: 'montado', fonte: 'foto sua' })); return FOTOS[p?.base || PJ.estado.catalogo] || []; }
 const bracos = R => Object.keys(R.juntas).filter(j => /ombro|braco|braço/.test(j));
@@ -27,12 +29,14 @@ export async function abrir(el, op) {
       <div class="tt">Validação de engenharia<button class="btn s mini" id="vf">Verificar agora</button></div><div id="sem"></div>
       <div class="tt">Projeto</div><button class="sem nd" id="bm">${ic('lista')}<span>Lista de materiais e custo<small id="cst"></small></span></button>
       ${pj?.base ? `<button class="sem nd" id="df">${ic('camadas')}<span>O que mudou em relação ao original<small>${diferencas(pj).length} mudança(s)</small></span></button>` : ''}
+      <button class="sem nd" id="dc">${ic('pdf')}<span></span></button>
       <button class="sem nd" id="uc">${ic('arena')}<span>Última corrida na Bancada 3D<small id="uct"></small></span></button></div>
       <footer class="pilha"><button class="btn larga" id="ar">${ic('play')}Testar na Arena 3D</button><button class="btn am larga" id="ed">${ic('lapis')}${pj ? 'Continuar editando' : 'Editar / Remixar (Criar Cópia)'}</button><button class="btn con larga" id="im">${ic('impressora')}Imprimir e Fabricar</button><div class="fila nq"><button class="btn s" style="flex:1" id="pr">${ic('chip')}Enviar para Placa Real</button><button class="btn ruim" id="pt" aria-label="Parar tudo" title="Para o robô, a voz e os motores (Espaço)">${ic('parar')}Parar</button></div></footer></aside></div>`;
   montar($('#pc')); const enq = () => enquadrarLivre('tres4', { baixo: 0.2, folga: 1.2 }); enq(); requestAnimationFrame(() => requestAnimationFrame(enq)); A.esperarModelos().then(() => { if (E.tela === 'visao') enq(); }); ponte.toque = true;
   const semaforo = () => { const s = E.saudeAtual(); $('#sem').innerHTML = s.map((x, i) => `<button class="sem ${x.n}" data-s="${i}">${ic(NIVEL[x.n])}<span>${x.nome}: ${esc(x.t)}</span></button>`).join(''); $$('[data-s]', el).forEach(b => b.onclick = () => { const x = s[+b.dataset.s]; x.mesa === 'lic' ? E.licenca() : E.ir(x.mesa); }); E.topo(); }; semaforo();
   const custo = () => { const k = custos(); $('#cst').textContent = `${k.g ? num(k.g, 0) + ' g de filamento' + (k.kg ? ' (' + reais(k.fil) + ')' : '') + ' · ' : ''}${k.comPreco ? `${reais(k.comprados)} em ${k.comPreco} de ${k.total} itens comprados` : 'preços dos componentes a informar'}`; }; A.esperarModelos().then(() => { if ($('#cst')) custo(); }); custo();
   const co = PJ.verif(E.chave()).corrida; $('#uct').textContent = co ? `${co.arena}: ${num(co.dist / 10)} cm em ${num(co.t)} s, ${co.batidas} batida(s)` : 'nenhuma ainda';
+  ligarBotao($('#dc'));
   $('#vf').onclick = async () => { const b = $('#vf'); b.disabled = true; b.textContent = 'Verificando…'; try { const [f, m2] = await Promise.all([import('./fabrica.js'), import('./mesa2.js')]); m2.verificar(); await f.verificarMalhas((i, n) => { b.textContent = `${i} de ${n}`; }); avisar('Verificação concluída.'); } catch (e) { avisar('A verificação parou: ' + e.message, 'er'); } if (b.isConnected) { b.disabled = false; b.textContent = 'Verificar agora'; semaforo(); } };
   ligarBarra(el, () => {}, () => comparar(fotos, el));
   const F = (n, extra = {}) => A.executar(a(), n, extra);

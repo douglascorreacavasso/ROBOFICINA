@@ -50,14 +50,17 @@ def acrescenta(P, E):
             P[n_ + lado] = E.solido(o + np.c_[q[:, 0], q[:, 1] * np.cos(al) + q[:, 2] * np.sin(al), -q[:, 1] * np.sin(al) + q[:, 2] * np.cos(al)], np.asarray(me.tri_verts))
     # ------------------------------------------------ alças por cima dos ombros
     def alca(pts, larg, esp):
-        pts = np.array(pts, float); u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]; t = np.linspace(0, u[-1], 80); C = Curva(u, pts)(t)
+        pts = np.array(pts, float)
+        for i in range(len(pts)):      # a ponta da frente acompanha a pele do corpo, sem afundar nela
+            if pts[i, 2] > 0 and pts[i, 1] < 72: k = (E.RB(pts[i, 1]) + esp * .28) / np.hypot(pts[i, 0], pts[i, 2]); pts[i, [0, 2]] *= max(1, k)
+        u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]; t = np.linspace(0, u[-1], 80); C = Curva(u, pts)(t)
         d = np.gradient(C, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; n = C * [1, 0, 1] / 26 + [0, .9, 0] * np.clip((C[:, 1:2] - 60) / 10, 0, 1); n -= d * (n * d).sum(1)[:, None]; n /= np.linalg.norm(n, axis=1)[:, None]; w = np.cross(d, n)
         e = .5; cs, sn = np.cos(T), np.sin(T); A = []
         for i in range(80):
             r = min(t[i], u[-1] - t[i]); k = np.sqrt(max(0.02, 1 - max(0, 1 - r / (larg * .5)) ** 2)); q = min(1, .35 + .65 * k)
             A.append(C[i] + w[i] * (larg / 2 * k * np.sign(cs) * abs(cs) ** e)[:, None] + n[i] * (esp / 2 * q * np.sign(sn) * abs(sn) ** .7)[:, None])
         return E.loft(A), (C, d, n, w, t)
-    cheio = E.corpo_cheio(0.0)
+    cheio = E.corpo_cheio(-.3)
     s_d, e_d = alca(F['alca_d'], 10.4, 3.8); s_e, e_e = alca(F['alca_e'], 12.4, 3.8)
     P['laranja_alca_d'] = s_d - cheio; P['laranja_alca_e'] = s_e - cheio
     def bloco(ei, t0, comp, larg, alt, base=1.3, giro=0):
@@ -66,9 +69,28 @@ def acrescenta(P, E):
             x = comp / 2 * k * np.sign(np.cos(T)) * abs(np.cos(T)) ** .4; y = larg / 2 * k * np.sign(np.sin(T)) * abs(np.sin(T)) ** .4
             A.append(C[i] + d[i] * x[:, None] + w[i] * y[:, None] + n[i] * h)
         return E.loft(A)
-    P['marrom_presilha_d'] = bloco(e_d, F['presilha_d'], 8.8, 6.2, 1.5); P['marrom_presilha_e'] = bloco(e_e, F['presilha_e'], 9.2, 7.2, 1.6)
+    P['marrom_presilha_d'] = bloco(e_d, F['presilha_d'], 9.6, 7.4, 1.3) + bloco(e_d, F['presilha_d'], 6.6, 4.6, 2.0); P['marrom_presilha_e'] = bloco(e_e, F['presilha_e'], 9.6, 7.6, 1.4) + bloco(e_e, F['presilha_e'], 6.6, 4.8, 2.1)
     C, d, n, w, t = e_e; i = np.argmin(abs(t - F['botao'])); f = T
     P['vermelho_botao'] = E.loft([C[i] + n[i] * h + r * (d[i] * np.cos(f)[:, None] + w[i] * np.sin(f)[:, None]) for r, h in ((3.7, .8), (3.7, 2.3), (3.3, 3.1), (2.4, 3.6), (1.0, 3.8))])
+
+    # filetes prateados da foto: na boca do encaixe do ombro, na emenda do braço e em volta da gola
+    def fio(C, r, fechado=False):
+        C = np.array(C, float); d = np.roll(C, -1, 0) - np.roll(C, 1, 0) if fechado else np.gradient(C, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; a = np.linspace(0, 2 * np.pi, 10, endpoint=False)
+        n = np.cross(d, [0.31, .2, .93]); n /= np.linalg.norm(n, axis=1)[:, None]; w = np.cross(d, n); return E.loft([c_ + r * (np.outer(np.cos(a), i) + np.outer(np.sin(a), j)) for c_, i, j in zip(C, n, w)], fechado)
+    def parelho(C, passo, fechado=False):
+        C = np.array(C, float); C = np.r_[C, C[:1]] if fechado else C; u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; t = np.linspace(0, u[-1], int(u[-1] / passo), endpoint=not fechado)
+        return np.c_[[np.interp(t, u, C[:, k]) for k in range(3)]].T
+    o_ = M['ombro']
+    for lado, sg in (('e', -1), ('d', 1)):
+        a = np.linspace(0, 2 * np.pi, 140, endpoint=False); y = o_['y'] + (o_['r'] + .02) * np.sin(a); z = o_['z'] + (o_['r'] + .02) * np.cos(a)
+        P['prata_ombro_' + lado] = fio(np.c_[sg * np.sqrt(E.RB(y) ** 2 - z ** 2), y, z], .24, True)
+        al = np.radians(F['braco_' + lado]); L_ = np.array(E.LINHA[sg]); fs = []; o = np.array([0, b['py'], b['pz']])
+        fim = next(i for i in range(len(L_)) if np.linalg.norm(L_[i, 0] - L_[i, 1]) < 6 and i > 40); ini = next(i for i in range(len(L_)) if min(abs(L_[i, :, 0])) > E.RAIZ_LIVRE + .3)
+        cam = np.r_[L_[ini:fim, 0], L_[fim - 1:ini - 1 if ini else None:-1, 1]] - o
+        cam = np.c_[cam[:, 0], cam[:, 1] * np.cos(al) + cam[:, 2] * np.sin(al), -cam[:, 1] * np.sin(al) + cam[:, 2] * np.cos(al)] + o
+        P['prata_braco_' + lado] = fio(parelho(cam, .5), .2)
+    G = np.array(M['gota_dq']); G = G[np.argsort(G[:, 0], kind='stable')]; G = G[abs(G[:, 0]) < 88]; q = np.radians(G[:, 0]); r = E.RB(G[:, 1]) + .12
+    P['prata_gola'] = fio(parelho(np.c_[r * np.sin(q), G[:, 1], r * np.cos(q)], .5), .19)
 
     # ------------------------------------------------ riscos no peito (pintura)
     def risco(p, larg):
@@ -130,7 +152,7 @@ def acrescenta(P, E):
         if L_ < 1e-3 or borda[i, 1] > 70.5: continue
         d_ /= L_
         if rng.random() < .85: ls.append(lasca(borda[i] - d_ * .2, d_, L_ + .7, .3 + .2 * rng.random(), nocorpo))
-        if rng.random() < .22: ls.append(lasca(borda[i], np.array([d_[1], -d_[0]]), .4 + 1.3 * rng.random() ** 2, .5, nocorpo))
+        if rng.random() < .22: ls.append(lasca(borda[i], np.array([d_[1], -d_[0]]), .25 + .8 * rng.random() ** 2, .3, nocorpo))
     P['desgaste_gola'] = m3.Manifold.batch_boolean(ls, m3.OpType.Add)
     R2 = M['R2']; h = M['hb']
     def naborda(q): a = q[0] / R2; return np.array([R2 * np.sin(a), q[1], R2 * np.cos(a)]), np.array([np.sin(a), 0, np.cos(a)])
@@ -156,7 +178,7 @@ def acrescenta(P, E):
             d_ = np.array([np.sin(np.radians(a)), np.cos(np.radians(a))]); p_ = cen_ + d_ * (o_['r'] + .12); tg = np.array([d_[1], -d_[0]])
             try:
                 if rng.random() < .9: ls.append(lasca(p_, tg, .55, .3 + .25 * rng.random(), nolado))
-                if rng.random() < .8: ls.append(lasca(p_, d_ + tg * rng.normal(0, .3), .3 + 1.1 * rng.random() ** 2, .3, nolado))
+                if rng.random() < .12: ls.append(lasca(p_, d_ + tg * rng.normal(0, .3), .3 + 1.1 * rng.random() ** 2, .3, nolado))
             except ValueError: pass
         P['desgaste_ombro_' + lado] = m3.Manifold.batch_boolean(ls, m3.OpType.Add)
         A_, B_ = P['braco_' + lado], P['braco_lado_verde_' + lado]; U = malha(A_ + B_); a_ = malha(A_); b_ = malha(B_); ls = []
