@@ -162,6 +162,7 @@ function enquadrar(vista) {
 // ------------------------------------------------------------ vistas: montado / explodido / raio-X / passo
 let passoMontagem = 99, destaque = null;
 function clonarMaterialVista(original) {
+  if (original.isShaderMaterial && original.color) return new THREE.MeshStandardMaterial({ color: original.color, roughness: 0.9 });   // pelagem
   const copia = original.clone();
   // Material.clone() não preserva os callbacks de shader; o acabamento do BMO deve sobreviver ao raio-X/destaque.
   copia.onBeforeCompile = original.onBeforeCompile;
@@ -523,6 +524,7 @@ function colocarRoboPronto(R) {
   aplicarVista();
   enquadrar('tres4');
   for (const f of ponte.aoTrocarRobo) f(ator);
+  const m = R.medidas; $('#stPecas').textContent = `${contarPecas(R).total} peças${m?.a ? ` · ${m.l}×${m.p}×${m.a} mm` : ''}`;
   return ator;
 }
 function renderPainel() {
@@ -669,7 +671,7 @@ function renderPainel() {
           try {
             let triangulos = 0;
             obj.traverse(o => {
-              if (!o.isMesh) return;
+              if (!o.isMesh || o.userData.pelo) return;
               const pos = o.geometry?.attributes?.position;
               if (!pos || pos.itemSize !== 3) throw Error('Posições da malha ausentes');
               const count = o.geometry.index?.count ?? pos.count;
@@ -677,7 +679,7 @@ function renderPainel() {
               triangulos += count / 3;
             });
             if (!triangulos) throw Error('Peça sem malha carregada');
-            const g = new THREE.Group(), copia = obj.clone(true);
+            const g = new THREE.Group(), copia = obj.clone(true); const fios = []; copia.traverse(o => { if (o.userData.pelo) fios.push(o); }); fios.forEach(o => o.removeFromParent());
             copia.position.set(0, 0, 0); copia.rotation.set(0, 0, 0); g.add(copia); g.updateMatrixWorld(true);
             const stl = ex.parse(g, { binary: false }), auditoria = conferirSTLAscii(stl, triangulos);
             const nome = `${peca.auditoriaSTL ? 'STL_diagnostico' : 'STL'}/${R.id}/${String(imp.indexOf(obj) + 1).padStart(2, '0')}_${peca.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 50)}.stl`;
@@ -733,7 +735,7 @@ function renderPainel() {
     $('#pesos').innerHTML = linhas.map(([c, a, w]) => `<tr><td>${esc(c)}</td><td>${esc(a.slice(0, 60))}</td><td>${w.toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="3" class="dica">ainda sem notas</td></tr>';
   } else if (abaAtual === 'ajuda') {
     p.innerHTML = `<h3>Como usar</h3><div class="linha"><button class="btn ok" data-tour="principal">Passo a passo</button> <button class="btn" data-manual="1" title="Abre a pasta do programa, onde está o MANUAL_ROBOFICINA.docx">Abrir a pasta do manual</button></div><div class="texto">
-      <p><b>Robôs:</b> escolha na coluna da esquerda. São réplicas dos 15 robôs dos vídeos que você mandou (EMO GoHome e original com skate, Eilik branco e DQ, AIBI Pocket, Loona, LOOI, BMO caseiro, BMO portátil do Brux, mini WALL-E, Moflin, Ortomi Umi, Linkiki, KATA Friends e Pophie).</p>
+      <p><b>Robôs:</b> escolha na coluna da esquerda. São réplicas dos 20 robôs dos vídeos que você mandou (EMO GoHome e original com skate, Eilik branco e DQ, AIBI Pocket, Loona, LOOI, BMO caseiro, BMO portátil do Brux, mini WALL-E, Moflin, Ortomi Umi, Linkiki, KATA Friends e Pophie).</p>
       <p><b>Circuito:</b> a parte de dentro: placa, pino por pino de cada peça (tela, câmera, servos, sensores, som e bateria) e a lógica de estados (o que ele faz em cada situação).</p>
       <p><b>A+:</b> no canto de cima aumenta a letra (3 tamanhos).</p>
       <p><b>Mexer:</b> clique no robô para fazer carinho (cabeça, barriga ou costas), clique duplo para cutucar, arraste para mover na mesa e arraste balançando rápido para sacudir.</p>
@@ -780,7 +782,7 @@ function gerarManual(R) {
 }
 
 // ------------------------------------------------------------ lateral e botões
-$('#listaRobos').innerHTML = CATALOGO.map(c => `<div class="robo-item" data-id="${c.id}"><span class="bolinha" style="background:${{ emo: '#e9edf2', emo_original: '#4b3fb0', eilik: '#6fd6c4', eilik_dq: '#f0a020', aibi: '#f2f3f5', loona: '#dadde1', looi: '#3a3d43', bmo: '#62d2bd', walle: '#c9a24a', bmo_brux: '#7fd3c4', moflin: '#b8b6b2', ortomi_umi: '#7cc0d8', linkiki: '#8fd6c8', kata: '#f3f1ee', pophie: '#f4b7c8' }[c.id] || '#888'}"></span><div>${esc(c.nome)}</div></div>`).join('');
+$('#listaRobos').innerHTML = CATALOGO.map(c => `<div class="robo-item" data-id="${c.id}"><span class="bolinha" style="background:${{ emo: '#e9edf2', emo_original: '#4b3fb0', aranha_azul: '#1c3cf0', aranha_azul_plus: '#1c3cf0', aranha_metal: '#766a60', aranha_hexapode: '#26272b', aranha_meped: '#e3bd85', eilik: '#6fd6c4', eilik_dq: '#f0a020', aibi: '#f2f3f5', loona: '#dadde1', looi: '#3a3d43', bmo: '#62d2bd', walle: '#c9a24a', bmo_brux: '#7fd3c4', moflin: '#b8b6b2', ortomi_umi: '#7cc0d8', linkiki: '#8fd6c8', kata: '#f3f1ee', pophie: '#f4b7c8' }[c.id] || '#888'}"></span><div>${esc(c.nome)}</div></div>`).join('');
 document.querySelectorAll('.robo-item').forEach(el => el.onclick = () => escolherRobo(el.dataset.id));
 // letra maior (conforto visual): 100% → 115% → 130% → volta; lembra no navegador
 { let i = 0; try { i = +localStorage.getItem('roboficina_letra') || 0; } catch (e) {}

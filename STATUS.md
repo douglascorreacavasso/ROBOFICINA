@@ -22,6 +22,21 @@ Fecha o produto antes de gastar horas varrendo arquivo.
 - Varredura estática (compilação Python + sintaxe JS): 0 arquivos quebrados. Nenhum código alterado.
 
 <!-- EXECUCAO-2026-12-22 -->
+## Execução 28/12/2026 (versão 0.5.0)
+
+- Catálogo com 20 robôs: 4 robôs-aranha novos feitos a partir das fotos e a versão melhorada do azul. BMO 1 é o principal; BMO 2 é a versão alternativa.
+- Eilik laranja (DQ07) refeito: arma, ombro e letreiro pela foto; 4 motores internos prováveis.
+- Biblioteca: 18 mecanismos com medidas ajustáveis (tentáculo, pegador de dobras, garras, braços, SCARA, delta, Stewart...) e 106 peças de vários tamanhos.
+- Placa do zero: escolha de blocos, posição e trilhas automáticas, verificação, Gerber, furação, lista de peças e pinos.h.
+- Gerador de robô: cabeça, corpo, braços e base de robôs diferentes, com encaixes, equilíbrio, servo de cada junta, circuito proposto e programa.
+- Limites: nenhuma placa foi fabricada; nenhum mecanismo foi impresso; costas e interior dos robôs que as fotos não mostram são estimados. Loona, LOOI, AIBI, WALL-E, moflin, umi, linkiki, kata e pophie ainda não são cópias fiéis.
+
+## Execução 23/12/2026 (versão 0.4.0)
+
+- Eilik branco e Eilik DQ refeitos sobre as fotos: câmera das 3 fotos e formas ajustadas juntas, presas a 133 × 108 mm. Olhos, sorriso, gola, letreiro, ombros, ferramentas e pintura gasta tirados das fotos. Gerador e medidas em `PROGRAMA/modelagem/eilik_fiel/`.
+- A cabeça do Eilik agora gira separada do corpo e o braço gira no eixo do ombro. No DQ o curso do braço vai de -6° a 24°: acima disso a parafusadeira bate na cabeça.
+- Não dá para conferir pelas fotos: as costas, o fundo da base, o interior e a parte de trás das ferramentas do DQ (só há uma foto dele).
+
 ## Execução 23/12/2026 (versão 0.3.0)
 
 - EMO branco e EMO original refeitos sobre as fotos: medidas tiradas de 5 fotos ao mesmo tempo, presas a 95 × 118 × 67 mm. Contorno do modelo a cerca de 1 pixel do contorno da foto (mediana, fotos de 640 pixels). Gerador e medidas em `PROGRAMA/modelagem/emo_fiel/`.
@@ -52,3 +67,11 @@ Fecha o produto antes de gastar horas varrendo arquivo.
 
 ---
 Plano mestre: `DOCUMENTA-O-BASE/PLANO-MELHORIAS-2026-12.md`
+
+## Execução 29/12/2026 (versão 0.6.0)
+
+- 9 réplicas refeitas pelas fotos: Loona, Kata, Pophie, AIBI, LOOI, Umi, Moflin, Linkiki e WALL-E, com o interior provável. Costas, interior e medidas não publicadas são estimados.
+- Tela nova Desenho e mecânica: desenho técnico com cotas, corte e DXF; conferência do modelo contra a foto; par de engrenagens, planetária, came e quatro barras. Usa 5 motores novos do MOTRIZ.
+- Conferência de frente: Pophie 97 % de coincidência, AIBI 97,4 %, Loona 90 a 96 % conforme o lado.
+- Pelo em fios, com raio-X, STL e peso certos.
+- Nenhum mecanismo ou engrenagem foi impresso ainda.

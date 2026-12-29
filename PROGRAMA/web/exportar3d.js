@@ -20,7 +20,7 @@ export function exportar(ator, celulas = 260) {
   raiz.traverse(o => {
     if (!o.isMesh || !visivel(o) || !o.geometry || !o.geometry.attributes.position) return;
     const m = Array.isArray(o.material) ? o.material[0] : o.material;
-    if (!m || m.isShaderMaterial) return;   // 01/12: camadas de pelo (12 cópias da casca) ficam de fora; a casca-base já leva a cor (galeria ~5x mais leve)
+    if (!m || o.userData.pelo || m.isShaderMaterial && !m.color) return;   // 01/12: camadas de pelo (12 cópias da casca) ficam de fora; a casca-base já leva a cor (galeria ~5x mais leve)
     const g = o.geometry, pos = g.attributes.position, uv = g.attributes.uv, idx = g.index;
     const n = pos.count, mw = o.matrixWorld, v = new THREE.Vector3();
     const mapa = new Map(), novoPos = [], novoUv = [], remap = new Int32Array(n);

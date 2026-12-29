@@ -7,14 +7,19 @@ import { iniciarPalco, aparencia, desmontar } from './palco.js';
 import { E } from './nucleo.js';
 import { roboParametrico } from '../criador.js';
 import { roboImportado } from './importar.js';
+import { criarItem, item } from '../biblioteca.js';
+import { itemDaPlaca } from '../placa3d.js';
+import { roboGerado } from '../gerador.js';
+
 import { servo, motorN20, placa, camera, caixa, cilindro, mat, bateriaLipo } from '/nucleo/pecas.js';
 
 const TELAS = {
   hub: ['Hub de Projetos', 'hub', () => import('./hub.js')], visao: ['Visão Geral', 'estrela', () => import('./visao.js')],
   m1: ['1. Corpo', 'cubo', () => import('./mesa1.js')], m2: ['2. Mecânica', 'chave', () => import('./mesa2.js')], m3: ['3. Sensores', 'radar', () => import('./mesa3.js')],
   m4: ['4. Circuitos', 'chip', () => import('./mesa4.js')], m5: ['5. Programação', 'codigo', () => import('./mesa5.js')], m6: ['6. Bancada 3D', 'arena', () => import('./mesa6.js')],
-  fab: ['7. Fabricação', 'impressora', () => import('./fabrica.js')], elab: ['Bancada E-Lab', 'multimetro', () => import('./elab/tela.js')], criar: ['Criar robô', 'mais', () => import('./criar.js')],
+  fab: ['7. Fabricação', 'impressora', () => import('./fabrica.js')], elab: ['Bancada E-Lab', 'multimetro', () => import('./elab/tela.js')], bib: ['Biblioteca', 'livro', () => import('./biblioteca.js')], pcb: ['Placa do zero', 'placa', () => import('./pcb.js')], gerar: ['Gerador de robô', 'varinha', () => import('./gerador.js')], mot: ['Desenho e mecânica', 'regua', () => import('./motores.js')], criar: ['Criar robô', 'mais', () => import('./criar.js')],
 };
+const LIVRES = ['hub', 'criar', 'elab', 'bib', 'pcb', 'gerar', 'mot'];   // telas que abrem sem robô
 const TRILHA = ['visao', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'fab'], DOMINIO = { m1: ['malhas'], m2: ['mec'], m3: ['sens'], m4: ['elet'], m5: ['firm'], fab: ['malhas'] };
 let limpar = null, pedido = 0, historico = [], refazer = [], ultimoJSON = '';
 
@@ -35,8 +40,8 @@ function aplicarAjustes() { const a = PJ.ajustes(); document.body.classList.togg
 // ---------------------------------------------------------------- telas
 async function ir(tela, op = {}) {
   if (!TELAS[tela]) return; const n = ++pedido;
-  if (!['hub', 'criar', 'elab'].includes(tela) && !PJ.estado.projeto && !PJ.estado.catalogo) { avisar('Abra um robô no Hub primeiro.', 'at'); return ir('hub'); }
-  if (PJ.estado.projeto?.tipo === 'eletronica' && !['hub', 'criar', 'elab'].includes(tela)) { avisar('Este projeto é de eletrônica geral: ele vive na Bancada E-Lab. Para usar as mesas, abra um robô no Hub.', 'at'); return; }
+  if (!LIVRES.includes(tela) && !PJ.estado.projeto && !PJ.estado.catalogo) { avisar('Abra um robô no Hub primeiro.', 'at'); return ir('hub'); }
+  if (PJ.estado.projeto?.tipo === 'eletronica' && !LIVRES.includes(tela)) { avisar('Este projeto é de eletrônica geral: ele vive na Bancada E-Lab. Para usar as mesas, abra um robô no Hub.', 'at'); return; }
   marcarIndo(tela); let mod; try { mod = await TELAS[tela][2](); } catch (e) { console.error(e); (window.__erros ||= []).push(tela + ': ' + e.message); avisar(`A tela ${TELAS[tela][0]} não abriu: ${e.message}`, 'er'); marcarIndo(null); return; }
   if (n !== pedido) return;
   try { limpar?.(); } catch (e) { console.error(e); } limpar = null; fecharGaveta(); E.A.destaque = null; ponte.filtroPeca = null; E.A.passoMontagem = 99;
@@ -65,7 +70,7 @@ function igualar(de, para) {
 const cliqueTopo = ev => { const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; if (d.ir) ir(d.ir); else if ('saude' in d) janelaSaude(); else if ('exp' in d) exportarMenu(b); else if ('aj' in d) ajuda(); else if ('cf' in d) telaAjustes(); };
 export function topo() {
   const aberto = PJ.estado.projeto || PJ.estado.catalogo, t = E.tela, pj = PJ.estado.projeto, nome = pj?.nome || (PJ.estado.catalogo && E.A.ator?.R.nome), eletr = pj?.tipo === 'eletronica';
-  const s = aberto && !eletr && E.A.ator ? saudeAtual() : [], por = Object.fromEntries(s.map(x => [x.k, x])), geral = s.length ? PJ.nivelGeral(s) : 'nd', cheio = !['hub', 'criar', 'elab'].includes(t);
+  const s = aberto && !eletr && E.A.ator ? saudeAtual() : [], por = Object.fromEntries(s.map(x => [x.k, x])), geral = s.length ? PJ.nivelGeral(s) : 'nd', cheio = !LIVRES.includes(t);
   const passo = k => { const x = DOMINIO[k]?.map(d => por[d]).find(Boolean), on = t === k, n = x?.n || 'nd'; const [rot] = TELAS[k], r = /^(\d\.)(.*)/.exec(rot);
     return `<button class="et ${k === 'visao' ? '' : n} ${on ? 'on' : ''}" data-ir="${k}" ${aberto && !eletr ? '' : 'disabled'} ${on ? 'aria-current="page"' : ''} title="${esc(rot)}${x ? ': ' + esc(x.t) : aberto ? '' : ': abra um projeto primeiro'}">${ic(k === 'visao' || k === 'm6' ? TELAS[k][1] : n === 'nd' ? TELAS[k][1] : NIVEL[n])}<span class="nome">${r ? `${r[1]}<i>${r[2]}</i>` : rot}</span>${on ? `<span class="tag ${pj && cheio && k !== 'visao' ? 'at' : 'ac'} selo">${pj && k !== 'visao' ? 'Em edição' : 'Ativo'}</span>` : ''}</button>`; };
   const novo = document.createElement('div'); novo.innerHTML = `<button class="logo" data-ir="hub" title="Hub de Projetos (H)"><img src="icone.png" alt=""><span><b>ROBOFICINA</b><small title="${esc(nome || '')}">${esc(nome || 'versão ' + E.versao)}</small></span></button>
@@ -87,7 +92,7 @@ async function abrirNovo(p, tela = null) {
   await montarRobo(p); await ir(tela || 'visao'); return true;
 }
 async function montarRobo(p) {
-  if (p.importado) E.A.colocarRoboPronto(await roboImportado(p)); else if (p.receita) E.A.colocarRoboPronto(roboParametrico({ ...p.receita, id: p.id, nome: p.nome })); else E.A.escolherRobo(p.base || 'emo');
+  if (p.importado) E.A.colocarRoboPronto(await roboImportado(p)); else if (p.receita?.gerador) E.A.colocarRoboPronto(await roboGerado({ ...p.receita, id: p.id, nome: p.nome })); else if (p.receita) E.A.colocarRoboPronto(roboParametrico({ ...p.receita, id: p.id, nome: p.nome })); else E.A.escolherRobo(p.base || 'emo');
   const m = E.A.ator.R.medidas; if (!m.l || !m.a) { const g = E.A.ator.R.grupo; g.updateMatrixWorld(true); const s = new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()); Object.assign(m, { l: Math.round(s.x), a: Math.round(s.y), p: Math.round(s.z) }); }
   aplicarMudancas(p);
 }
@@ -95,7 +100,8 @@ E.montarRobo = montarRobo;
 // limites, atuadores, sensores e outros componentes que o projeto acrescenta ao robô de base
 export function construirExtra(x) {
   const t = x.tipo, n = x.nome; let o;
-  if (/servo/.test(t)) o = servo(n, t === 'servo_mg90s' ? 0x2b2f36 : 0x2f6fd0, x.spec); else if (t === 'n20') o = motorN20(x.rpm || 100); else if (t === 'camera') o = camera(n, x.spec, 14); else if (t === 'bateria') o = bateriaLipo(...(x.dim || [50, 6, 34]), n, x.spec);
+  if (t === 'lib') { o = criarItem(x.lib, x.params, x.dados ? itemDaPlaca(x.dados) : null) || placa(15, 12, n, 0x1d4fa8, [[0, 0, 4, 4]], x.spec); let vi = 0; o.traverse(k => { if (k.userData.imprime) vi++; }); o.userData.peca = { nome: n, categoria: x.cat || 'mecanica', spec: x.spec || '', imprimivel: vi > 0, material: vi ? 'PLA' : '', qtd: 1, passo: 0, explode: [0, 0, 0], sensor: null, massa: x.dados ? itemDaPlaca(x.dados).massa : item(x.lib)?.massa }; }
+  else if (/servo/.test(t)) o = servo(n, t === 'servo_mg90s' ? 0x2b2f36 : 0x2f6fd0, x.spec); else if (t === 'n20') o = motorN20(x.rpm || 100); else if (t === 'camera') o = camera(n, x.spec, 14); else if (t === 'bateria') o = bateriaLipo(...(x.dim || [50, 6, 34]), n, x.spec);
   else if (t === 'ultrassom') { o = new THREE.Group(); o.add(caixa(45, 20, 1.6, 0x2360a8, 0.5)); for (const s of [-1, 1]) { const c = cilindro(8, 8, 12, mat(0xb8bec6, { metal: 0.8, rugosidade: 0.35 }), 28); c.rotation.x = Math.PI / 2; c.position.set(s * 13, 0, 7); o.add(c); const g = cilindro(6.4, 6.4, 0.6, 0x23262b, 24); g.rotation.x = Math.PI / 2; g.position.set(s * 13, 0, 13.2); o.add(g); } }
   else if (t === 'parafuso' || t === 'pino') o = cilindro(x.d / 2 || 1.5, x.d / 2 || 1.5, x.c || 10, mat(0xc9ccd2, { metal: 0.7, rugosidade: 0.3 }), 14); else if (t === 'junta') o = cilindro(5, 5, 5, mat(0x2ab7a3, { rugosidade: 0.4 }), 24);
   else o = placa(...(x.dim2 || [15, 12]), n, 0x1d4fa8, [[0, 0, 4, 4]], x.spec);
@@ -103,11 +109,16 @@ export function construirExtra(x) {
   Object.assign(o.userData.peca, { nome: n, categoria: x.cat || o.userData.peca.categoria, spec: x.spec || o.userData.peca.spec, passo: 0, explode: [0, 0, 40], extra: x.id });
   o.position.set(...(x.pos || [0, 20, 0])); const g = x.rot || [0, 0, 0]; o.rotation.set(...g.map(v => v * Math.PI / 180)); o.userData.posMontada = o.position.clone(); return o;
 }
+// o mecanismo da biblioteca vira uma junta de 0 a 180°: o giro do servo leva o mecanismo do começo ao fim do curso
+function juntaDoMecanismo(R, x, o, lim) {
+  const eixo = new THREE.Object3D(), base = eixo.updateMatrix; let ultimo = NaN; eixo.updateMatrix = function () { const v = this.rotation.x; if (v !== ultimo) { ultimo = v; o.userData.mover(v / Math.PI); } base.call(this); }; o.add(eixo); o.children.unshift(o.children.pop());
+  R.juntas['mec_' + x.id] = { obj: eixo, eixo: 'x', min: lim ? lim[0] * Math.PI / 180 : 0, max: lim ? lim[1] * Math.PI / 180 : Math.PI, valor: 0, alvo: 0, base: 0, vel: 2.5, rotulo: x.nome, mecanismo: x.id };
+}
 export function aplicarMudancas(p) {
   const a = E.A.ator, R = a.R; a.modificado = true;
   for (const [k, [mn, mx]] of Object.entries(p.limites || {})) if (R.juntas[k]) { R.juntas[k].min = mn * Math.PI / 180; R.juntas[k].max = mx * Math.PI / 180; }
-  for (const o of R.pecas.filter(o => o.userData.peca.extra)) o.removeFromParent(); R.pecas = R.pecas.filter(o => !o.userData.peca.extra);
-  for (const x of [...(p.extras || []), ...(p.sensores || [])]) { const o = construirExtra(x); (R.juntas[x.pai]?.obj || R.corpo).add(o); R.pecas.push(o); }
+  for (const o of R.pecas.filter(o => o.userData.peca.extra)) o.removeFromParent(); R.pecas = R.pecas.filter(o => !o.userData.peca.extra); for (const k of Object.keys(R.juntas)) if (R.juntas[k].mecanismo) delete R.juntas[k];
+  for (const x of [...(p.extras || []), ...(p.sensores || [])]) { const o = construirExtra(x); (R.juntas[x.pai]?.obj || R.corpo).add(o); R.pecas.push(o); if (o.userData.mover) juntaDoMecanismo(R, x, o, p.limites?.['mec_' + x.id]); }
   E.A.aplicarVista();
 }
 E.aplicarMudancas = aplicarMudancas;

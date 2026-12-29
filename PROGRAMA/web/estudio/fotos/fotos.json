@@ -196,5 +196,50 @@
    "modo": "montado",
    "fonte": "vídeo 10 ~7:15"
   }
+ ],
+ "aranha_azul": [
+  {
+   "foto": "estudio/fotos/aranha_azul_1.webp",
+   "nome": "Robô-aranha azul",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  }
+ ],
+ "aranha_metal": [
+  {
+   "foto": "estudio/fotos/aranha_metal_1.webp",
+   "nome": "Robô-aranha metálico",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  }
+ ],
+ "aranha_hexapode": [
+  {
+   "foto": "estudio/fotos/aranha_hexapode_1.webp",
+   "nome": "Hexápode preto",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  }
+ ],
+ "aranha_meped": [
+  {
+   "foto": "estudio/fotos/aranha_meped_1.webp",
+   "nome": "mePed v2 de madeira",
+   "vista": "frente",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  }
+ ],
+ "aranha_azul_plus": [
+  {
+   "foto": "estudio/fotos/aranha_azul_1.webp",
+   "nome": "Robô-aranha azul",
+   "vista": "tres4",
+   "modo": "montado",
+   "fonte": "foto enviada pelo doug"
+  }
  ]
 }

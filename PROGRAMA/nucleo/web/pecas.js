@@ -18,7 +18,7 @@ export function mat(cor, opcoes = {}) {
   if (!cacheMat.has(chave)) {
     cacheMat.set(chave, new THREE.MeshStandardMaterial({ color: cor, roughness: opcoes.rugosidade ?? 0.55, metalness: opcoes.metal ?? 0.0,
       emissive: opcoes.emissivo ?? 0x000000, emissiveIntensity: opcoes.brilho ?? 1, transparent: !!opcoes.transparente,
-      opacity: opcoes.opacidade ?? 1, side: opcoes.duplo ? THREE.DoubleSide : THREE.FrontSide }));
+      opacity: opcoes.opacidade ?? 1, side: opcoes.duplo ? THREE.DoubleSide : THREE.FrontSide, envMapIntensity: opcoes.reflexo ?? 1, toneMapped: !opcoes.corViva }));
   }
   return cacheMat.get(chave);
 }
@@ -133,6 +133,20 @@ export function servo(nome = 'Micro servo 9 g', cor = CORES.servo_azul, spec = '
   const fio = cilindro(0.7, 0.7, 14, mat(0xd8a020), 6); fio.rotation.z = Math.PI / 2; fio.position.set(-17, -8, 0); g.add(fio);
   for (const lado of [-1, 1]) { const f = cilindro(1, 1, 2.6, mat(0x111111), 10); f.position.set(lado * 14, 6, 0); g.add(f); }
   return peca(g, { nome, categoria: 'motor', spec });
+}
+
+// Servo KPOWER EM3 em tamanho real (28,5 × 12 × 20 mm, 9 g). Origem no eixo de saída, na face de cima; o eixo aponta para +Y e a cauda para -X.
+export function servoEM3(nome = 'Servo EM3', spec = '') {
+  const g = new THREE.Group(), preto = mat(0x202226, { rugosidade: 0.5 });
+  const c = caixa(28.5, 10.4, 12, preto, 0.8); c.position.set(-8.25, -9.7, 0); g.add(c);
+  const tampaCima = caixa(28.5, 4.4, 12, mat(0x2b2e33, { rugosidade: 0.5 }), 0.8); tampaCima.position.set(-8.25, -2.4, 0); g.add(tampaCima);
+  const tampaBaixo = caixa(28.5, 2, 12, mat(0x2b2e33, { rugosidade: 0.5 }), 0.6); tampaBaixo.position.set(-8.25, -16, 0); g.add(tampaBaixo);
+  const ressalto = cilindro(5.6, 5.6, 0.6, preto, 28); ressalto.position.set(0, 0, 0); g.add(ressalto);
+  const disco = cilindro(4.8, 4.8, 1.6, mat(0xe8e8e4), 28); disco.position.set(0, 1.4, 0); g.add(disco);
+  const paraf = cilindro(1.3, 1.3, 0.5, mat(CORES.aco, { metal: 0.9 }), 14); paraf.position.set(0, 2.4, 0); g.add(paraf);
+  for (const x of [-21, 4.4]) for (const z of [-4.6, 4.6]) { const f = cilindro(0.7, 0.7, 0.4, mat(0x9a9da2, { metal: 0.8 }), 10); f.position.set(x, -17.05, z); g.add(f); }
+  const con = caixa(5, 3.4, 6.4, mat(0xf2f2ee), 0.3); con.position.set(-20.4, -12.4, 0); con.scale.set(1.02, 1, 1); g.add(con);
+  return peca(g, { nome, categoria: 'motor', spec: spec || 'KPOWER EM3: 28,5 × 12 × 20 mm, 9 g, 3 kg·cm em 3,3 a 9 V, comunicação TTL, embreagem de sobrecarga. Posição calculada para caber na casca (provável)' });
 }
 
 // motor N20 com caixa de redução (12 × 10 × 24 mm + eixo D 3 mm)
@@ -254,7 +268,7 @@ export function pecaModelo(url, material, dados, desloc = [0, 0, 0]) {
   const g = new THREE.Group();
   carregarVisor(url).then(geo => {
     const m = new THREE.Mesh(geo, material); m.position.set(-desloc[0], -desloc[1], -desloc[2]);
-    m.castShadow = true; m.receiveShadow = true; g.add(m);
+    m.castShadow = !material.userData.pintura; m.receiveShadow = !material.userData.semSombra; g.add(m);
   }).catch(e => console.warn(e.message));
   if (dados) peca(g, dados);
   return g;
@@ -317,7 +331,41 @@ export function pelucia(url, cor, desloc = [0, 0, 0], camadas = 12, comprimento 
             #include <colorspace_fragment>
           }`,   // 17/11: converte para sRGB (antes a pelúcia saía escura: branco virava cinza)
       });
-      const sh = new THREE.Mesh(geo, m); sh.position.copy(base.position); g.add(sh);
+      const sh = new THREE.Mesh(geo, m); sh.position.copy(base.position); sh.userData.pelo = sh.userData.textura = true; g.add(sh);
+    }
+  }).catch(e => console.warn(e.message));
+  return g;
+}
+
+// pelagem em fios (28/12): cada fio tem altura, grossura e tom próprios, afina na ponta e deita para onde o pelo é penteado.
+// pente = direção em que o fio cai; comprimento em mm; densidade = fios por mm (o número de camadas decide se o fio parece contínuo).
+export function pelagem(url, cor, { desloc = [0, 0, 0], comprimento = 5, camadas = 22, densidade = 1.5, pente = [0, -0.55, 0.05], raiz = 0.74, ponta = 1.04, falha = 0.06, furos = [] } = {}) {
+  const g = new THREE.Group();
+  carregarVisor(url).then(geo => {
+    const c = new THREE.Color(cor), fios = [], base = new THREE.Mesh(geo); base.position.set(-desloc[0], -desloc[1], -desloc[2]); base.castShadow = true; g.add(base);
+    for (let i = 0; i <= camadas; i++) {
+      const t = i / camadas, m = new THREE.ShaderMaterial({
+        uniforms: { cor: { value: c }, L: { value: comprimento }, t: { value: t }, dens: { value: densidade }, pente: { value: new THREE.Vector3(...pente) }, tom: { value: new THREE.Vector2(raiz, ponta) }, falha: { value: falha }, furos: { value: Array.from({ length: 8 }, (_, k) => new THREE.Vector4(...(furos[k] || [0, 0, -1, 1]))) } },
+        vertexShader: `uniform float L, t; uniform vec3 pente; varying vec3 vP, vN;
+          void main(){ vec3 n = normalize(normal), q = pente - n * dot(pente, n); vP = position; vN = normalize(mat3(modelMatrix) * n);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position + n * L * t * (1.0 - 0.25 * t * length(q)) + q * L * t * t, 1.0); }`,
+        fragmentShader: `uniform vec3 cor; uniform float t, dens, falha; uniform vec2 tom; uniform vec3 pente; uniform vec4 furos[8]; varying vec3 vP, vN;
+          vec3 h3(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+          void main(){ if (t > 0. && vP.z > 0.) for (int i = 0; i < 8; i++) { vec4 f = furos[i]; if (f.w < 0. ? distance(vP, f.xyz) < -f.w : (f.z > 0. && length((vP.xy - f.xy) / f.zw) < 1.)) discard; }   // furo oval visto de frente, ou bola (x, y, z, -raio)
+            vec3 pd = normalize(pente + 1e-4), q = vP * dens; q -= pd * dot(q, pd) * .72; vec3 c = floor(q), melhor = vec3(0.); float d = 9.;
+            for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) { vec3 k = c + vec3(float(x), float(y), float(z)), r = h3(k); float e = distance(q, k + .5 + (r - .5) * .9); if (e < d) { d = e; melhor = r; } }
+            if (t > 0.) { float alt = 1. - melhor.x * melhor.x * .75; if (melhor.y < falha || t > alt || d > .62 * (1. - .72 * t / alt)) discard; }
+            float luz = .62 + .30 * max(dot(vN, normalize(vec3(.35, .8, .5))), 0.) + .08 * vN.y;
+            gl_FragColor = vec4(cor * luz * mix(tom.x, tom.y, pow(t, .7)) * (.93 + .14 * melhor.z), 1.);
+            #include <colorspace_fragment>
+          }`,
+      });
+      if (!i) {   // a base guarda os fios: raio-X, destaque e as cores das mesas trocam o material dela, e aí os fios somem; cor nova vale para todos
+        m.color = c; let atual = m;
+        Object.defineProperty(base, 'material', { configurable: true, enumerable: true, get: () => atual, set(v) { atual = v; const pelo = !!v?.isShaderMaterial; if (pelo && v.color) c.copy(v.color); for (const f of fios) f.visible = pelo; } });
+        continue;
+      }
+      const sh = new THREE.Mesh(geo, m); sh.position.copy(base.position); sh.userData.pelo = sh.userData.textura = true; fios.push(sh); g.add(sh);
     }
   }).catch(e => console.warn(e.message));
   return g;

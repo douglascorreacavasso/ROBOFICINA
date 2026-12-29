@@ -43,13 +43,14 @@ TIPOS = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=u
          '.md': 'text/markdown; charset=utf-8', '.woff2': 'font/woff2', '.webp': 'image/webp', '.wasm': 'application/wasm', '.pdf': 'application/pdf'}
 
 RESERVADOS = {'CON', 'PRN', 'AUX', 'NUL', *(f'COM{i}' for i in range(1, 10)), *(f'LPT{i}' for i in range(1, 10))}
+LIMITE_SALVAR = 200 * 1024 * 1024        # exportar robô inteiro (URDF com todas as malhas)
 LIMITE_CORPO = 40 * 1024 * 1024          # nenhum pedido maior que 40 MB (bancada de ataque)
 STUDIO_XODO = os.environ.get('STUDIO_XODO', r'C:\Users\Douglas\Documents\GitHub\Studio XODO')
 PONTE_XODO = r'E:\PROJETOS NERAEL\32 - XODÓ – bichinho virtual que evolui\PROGRAMA\SAIDA\ponte_roboficina'
 NOME_SEGURO = re.compile(r'^[A-Za-z0-9_\-. ÀÁÂÃÇÉÊÍÓÔÕÚàáâãçéêíóôõú/]{1,180}$')
 
 
-MOTORES = ('kirchhoff', 'testpilot', 'scanpcb')
+MOTORES = ('kirchhoff', 'testpilot', 'scanpcb', 'prancheta', 'aferidor', 'engrenar', 'biela', 'came')
 _TRAVA_MOTOR = threading.Lock()
 
 
@@ -248,7 +249,7 @@ class Programa:
             def do_POST(self):
                 try:
                     n = int(self.headers.get('Content-Length') or 0)
-                    if n < 0 or n > LIMITE_CORPO:
+                    if n < 0 or n > (LIMITE_SALVAR if self.path.split('?')[0] == '/api/salvar' else LIMITE_CORPO):
                         return self._responder(413, {'erro': 'pedido grande demais'})
                     corpo = self.rfile.read(n) if n else b'{}'
                     try:

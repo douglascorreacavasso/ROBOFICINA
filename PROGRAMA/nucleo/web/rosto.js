@@ -14,18 +14,24 @@
 import { desenharCaraBmo, CARA_DA_EXPRESSAO } from './bmo_caras.js';
 export const ESTILOS = {
   emo:   { fundo: '#05070a', olho: '#2ffaf2', brilho: '#9ffffb', semPonto: true, forma: 'quadrado', largura: 0.262, altura: 0.31, sep: 0.055, y: 0.5, raio: 0.26, boca: 'nenhuma' },
-  eilik: { fundo: '#020407', olho: '#38e6ff', brilho: '#c8fbff', forma: 'oval', largura: 0.2, altura: 0.34, sep: 0.13, y: 0.50, raio: 0.5, boca: 'nenhuma', pixel: 4 },
+  eilik: { fundo: '#0b0c0f', olho: '#26f0fc', brilho: '#c8fbff', semPonto: true, forma: 'desenho', largura: 0.275, altura: 0.217, sep: 0.0867, y: 0.536, raio: 0.5, boca: 'nenhuma', pixel: 4,
+    desenho: [[-0.498,-0.0],[-0.485,-0.077],[-0.464,-0.151],[-0.431,-0.22],[-0.394,-0.286],[-0.349,-0.349],[-0.294,-0.404],[-0.23,-0.452],[-0.159,-0.489],[-0.079,-0.5],[0.0,-0.5],[0.076,-0.482],[0.145,-0.447],[0.211,-0.414],[0.261,-0.359],[0.313,-0.313],[0.357,-0.259],[0.387,-0.197],[0.415,-0.135],[0.435,-0.069],[0.457,0.0],[0.476,0.075],[0.493,0.16],[0.5,0.255],[0.492,0.357],[0.443,0.443],[0.362,0.499],[0.235,0.46],[0.138,0.423],[0.062,0.388],[0.0,0.388],[-0.062,0.39],[-0.132,0.407],[-0.217,0.426],[-0.309,0.426],[-0.388,0.388],[-0.446,0.324],[-0.481,0.245],[-0.5,0.162],[-0.5,0.079]] },
   aibi:  { fundo: '#06080a', olho: '#5bff5b', brilho: '#d9ffd0', forma: 'pilula', largura: 0.12, altura: 0.34, sep: 0.13, y: 0.50, raio: 0.5, boca: 'nenhuma' },
   loona: { fundo: '#0a0603', olho: '#ffb21c', brilho: '#fff1b8', forma: 'quadrado', largura: 0.19, altura: 0.27, sep: 0.11, y: 0.48, raio: 0.36, boca: 'nenhuma' },
-  looi:  { fundo: '#04070d', olho: '#8fd8ff', brilho: '#ffffff', forma: 'meialua', largura: 0.20, altura: 0.20, sep: 0.17, y: 0.48, raio: 0.5, boca: 'nenhuma' },
+  // LOOI: azul-claro chapado com sombra azul-escura deslocada para baixo e para a direita (fotos oficiais); meia-lua no neutro, bola quando olha atento
+  looi:  { fundo: '#040607', olho: '#58dffb', brilho: '#ffffff', semPonto: true, estiloSemBrilho: true, sombra: '#0a10c0', forma: 'meialua', largura: 0.20, altura: 0.27, sep: 0.075, y: 0.46, raio: 0.5, boca: 'nenhuma' },
   bmo:   { fundo: '#bff2c8', olho: '#101810', brilho: '#101810', forma: 'ponto', largura: 0.035, altura: 0.06, sep: 0.13, y: 0.42, raio: 0.5, boca: 'traco', corBoca: '#101810' },
   // BMO do Brux (v09): tela BRANCA com rosto de meme de olhos meio fechados e sorriso de lado (foto q_0058), não o rosto verde do BMO
   bmo_brux: { fundo: '#f4f6f4', olho: '#202020', brilho: '#202020', forma: 'meialua', largura: 0.14, altura: 0.08, sep: 0.12, y: 0.40, raio: 0.5, boca: 'traco', corBoca: '#202020' },
   // BMO oficial (Bren Poly, MIT): rostos PNG do repositório be-more-agent (idle, listening, thinking, speaking, error, capturing, warmup), escolhidos pelo estado
   bmo_oficial: { fundo: '#bff2c8', olho: '#101810', brilho: '#101810', forma: 'ponto', largura: 0.035, altura: 0.06, sep: 0.13, y: 0.42, raio: 0.5, boca: 'traco', corBoca: '#101810', imagens: '/modelos/bmo_oficial/faces/' },
-  walle: { fundo: '#05080a', olho: '#5fe6c4', brilho: '#cffff2', forma: 'quadrado', largura: 0.26, altura: 0.30, sep: 0.15, y: 0.32, raio: 0.30, boca: 'nenhuma', texto: true },
-  eilik_dq: { fundo: '#050403', olho: '#ffe23a', brilho: '#fffbd0', forma: 'oval', largura: 0.2, altura: 0.34, sep: 0.13, y: 0.50, raio: 0.5, boca: 'nenhuma', corFixa: true },
-  umi:   { fundo: '#05070a', olho: '#f4f7ff', brilho: '#ffffff', forma: 'anel', largura: 0.17, altura: 0.36, sep: 0.13, y: 0.50, raio: 0.5, boca: 'nenhuma' },
+  walle: { fundo: '#06090b', olho: '#55dcb4', brilho: '#cffff2', semPonto: true, estiloSemBrilho: true, sombra3d: '#2fa586', forma: 'quadrado', largura: 0.27, altura: 0.235, sep: 0.083, y: 0.265, raio: 0.24, boca: 'nenhuma', texto: true },
+  eilik_dq: { fundo: '#050403', olho: '#f7e002', brilho: '#fffbd0', semPonto: true, forma: 'desenho', largura: 0.266, altura: 0.284, sep: 0.0912, y: 0.572, raio: 0.5, boca: 'nenhuma', corFixa: true,
+    desenho: [[-0.5,-0.0],[-0.487,-0.077],[-0.483,-0.157],[-0.473,-0.241],[-0.457,-0.332],[-0.417,-0.417],[-0.353,-0.485],[-0.255,-0.5],[-0.158,-0.485],[-0.072,-0.454],[0.0,-0.418],[0.063,-0.395],[0.119,-0.365],[0.171,-0.335],[0.222,-0.306],[0.276,-0.276],[0.332,-0.241],[0.383,-0.195],[0.434,-0.141],[0.478,-0.076],[0.494,0.0],[0.485,0.077],[0.461,0.15],[0.424,0.216],[0.393,0.286],[0.348,0.348],[0.295,0.406],[0.229,0.449],[0.158,0.485],[0.079,0.5],[0.0,0.5],[-0.079,0.5],[-0.158,0.485],[-0.232,0.456],[-0.303,0.417],[-0.359,0.359],[-0.41,0.298],[-0.442,0.225],[-0.471,0.153],[-0.48,0.076]] },
+  umi:   { fundo: '#070414', olho: '#f6f7ff', brilho: '#ffffff', semPonto: true, estiloSemBrilho: true, forma: 'anel', largura: 0.155, altura: 0.44, sep: 0.095, y: 0.50, raio: 0.5, boca: 'nenhuma' },
+  // robô-aranha azul: olhos em anel cortado no meio e sorriso curto (medidas da foto do Douglas)
+  aranha_azul: { fundo: '#02040a', olho: '#0cf0ff', brilho: '#0cf0ff', semPonto: true, forma: 'anelCortado', largura: 0.264, altura: 0.485, sep: 0.143, y: 0.44, raio: 0.5, boca: 'traco', corBoca: '#0cf0ff', bocaY: 0.79, bocaL: 0.205, bocaCurva: 0.2, bocaTraco: 0.036, bocaBase: 0.75 },
+  aranha_metal: { fundo: '#000000', olho: '#2ab4ff', brilho: '#d8fbff', semPonto: true, forma: 'desenho', contorno: true, largura: 0.246, altura: 0.475, sep: 0.183, y: 0.510, raio: 0.5, boca: 'nenhuma', desenho: [[-0.139, -0.5], [-0.361, -0.384], [-0.492, -0.163], [-0.5, 0.098], [-0.413, 0.333], [-0.195, 0.476], [0.153, 0.5], [0.436, 0.468], [0.5, 0.357], [0.441, 0.137], [0.321, -0.088], [0.169, -0.299], [0.016, -0.455]] },
   xodo:  { fundo: '#120a1e', olho: '#ffd36b', brilho: '#ffffff', forma: 'oval', largura: 0.18, altura: 0.26, sep: 0.15, y: 0.46, raio: 0.5, boca: 'traco', corBoca: '#ffd36b' },
 };
 
@@ -237,16 +243,17 @@ export class Rosto {
     // cheia (feijão largo, topo levemente côncavo) ocupando a metade de baixo da viseira; antes eram arcos e uma boquinha inclinada.
     if ((this.estilo === 'eilik' || this.estilo === 'eilik_dq') && (a.arco || 0) > 0.6 && (a.bocaAberta || 0) > 0.7) {
       ctx.shadowColor = cor; ctx.shadowBlur = W * 0.03; ctx.strokeStyle = cor; ctx.fillStyle = cor; ctx.lineCap = 'round';
-      const ey = H * 0.37; ctx.lineWidth = Math.max(4, W * 0.018);
+      // medidas tiradas da foto dos dois Eiliks: olhos em arco fino e boca de feijão com cantos redondos
+      const ey = H * 0.40; ctx.lineWidth = Math.max(4, W * 0.017);
       for (const lado of [-1, 1]) {
-        const xo = W / 2 + lado * W * 0.32, xi = W / 2 + lado * W * 0.10;
-        ctx.beginPath(); ctx.moveTo(xo, ey - H * 0.03); ctx.quadraticCurveTo((xo + xi) / 2, ey - H * 0.07, xi, ey + H * 0.035); ctx.stroke();
+        const xo = W / 2 + lado * W * 0.36, xi = W / 2 + lado * W * 0.10;
+        ctx.beginPath(); ctx.moveTo(xo, ey - H * 0.005); ctx.quadraticCurveTo(W / 2 + lado * W * 0.24, ey - H * 0.075, xi, ey + H * 0.03); ctx.stroke();
       }
-      const t = H * 0.53, b = H * 0.80, hw = W * 0.215 * (0.9 + 0.1 * Math.min(1, a.bocaAberta));
-      ctx.beginPath(); ctx.moveTo(W / 2 - hw, t + H * 0.02);
-      ctx.quadraticCurveTo(W / 2, t + H * 0.075, W / 2 + hw, t + H * 0.02);                         // topo: levemente côncavo
-      ctx.bezierCurveTo(W / 2 + hw * 1.05, b - H * 0.02, W / 2 + hw * 0.55, b + H * 0.01, W / 2, b);
-      ctx.bezierCurveTo(W / 2 - hw * 0.55, b + H * 0.01, W / 2 - hw * 1.05, b - H * 0.02, W / 2 - hw, t + H * 0.02);
+      const k = 0.9 + 0.1 * Math.min(1, a.bocaAberta), hw = W * 0.245 * k, X = f => W / 2 + f * hw, Y = f => H * (0.476 + 0.29 * f);
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0.17));
+      ctx.bezierCurveTo(X(0.35), Y(0.17), X(0.45), Y(0), X(0.68), Y(0)); ctx.bezierCurveTo(X(0.9), Y(0), X(1), Y(0.2), X(1), Y(0.42));
+      ctx.bezierCurveTo(X(1), Y(0.85), X(0.6), Y(1), X(0), Y(1)); ctx.bezierCurveTo(X(-0.6), Y(1), X(-1), Y(0.85), X(-1), Y(0.42));
+      ctx.bezierCurveTo(X(-1), Y(0.2), X(-0.9), Y(0), X(-0.68), Y(0)); ctx.bezierCurveTo(X(-0.45), Y(0), X(-0.35), Y(0.17), X(0), Y(0.17));
       ctx.closePath(); ctx.fill();
       ctx.shadowBlur = 0; ctx.restore();
       if (this.mascaraElipse) { ctx.save(); ctx.globalCompositeOperation = 'destination-in'; ctx.beginPath(); ctx.ellipse(W / 2, H / 2, W / 2 - 1, H / 2 - 1, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
@@ -265,15 +272,27 @@ export class Rosto {
         ctx.lineWidth = Math.max(4, ew * 0.22); ctx.strokeStyle = cor; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.arc(cx, cy + ew * 0.25, ew * 0.42, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
       } else if (E.forma === 'quadrado') {
+        if (E.sombra3d) { ctx.fillStyle = E.sombra3d; rr(ctx, cx - ew * 0.55, cy - eh * 0.46, ew, eh, Math.min(ew, eh) * E.raio); ctx.fill(); ctx.fillStyle = cor; }
         rr(ctx, cx - ew / 2, cy - eh / 2, ew, eh, Math.min(ew, eh) * E.raio);
         ctx.fill();
       } else if (E.forma === 'pilula') {
         rr(ctx, cx - ew / 2, cy - eh / 2, ew, eh, ew / 2); ctx.fill();
+      } else if (E.forma === 'meialua' && E.sombra) {
+        const cheia = (a.abertura || 0) > 1.02, meia = dx => { ctx.beginPath(); if (cheia) ctx.ellipse(cx + dx * 0.4, cy + dx * 1.4, ew * 0.47, Math.max(2, ehBase * 0.66 * ab), 0, 0, Math.PI * 2); else { const w2 = ew / 2, h2 = Math.max(4, ehBase * ab), y0 = cy + ehBase * 0.45 + dx * 1.5, x0 = cx + dx * 0.6, q = Math.min(w2, h2) * 0.13; ctx.moveTo(x0 - w2 + q, y0); ctx.quadraticCurveTo(x0 - w2, y0, x0 - w2, y0 - q); ctx.bezierCurveTo(x0 - w2, y0 - h2 * 0.75, x0 - w2 * 0.55, y0 - h2, x0, y0 - h2); ctx.bezierCurveTo(x0 + w2 * 0.55, y0 - h2, x0 + w2, y0 - h2 * 0.75, x0 + w2, y0 - q); ctx.quadraticCurveTo(x0 + w2, y0, x0 + w2 - q, y0); } ctx.closePath(); ctx.fill(); };
+        ctx.fillStyle = E.sombra; meia(W * 0.012); ctx.fillStyle = cor; meia(0);
       } else if (E.forma === 'meialua') {
         ctx.beginPath(); ctx.ellipse(cx, cy + ehBase * 0.25, ew / 2, Math.max(2, ehBase * ab), 0, Math.PI, 0); ctx.closePath(); ctx.fill();
       } else if (E.forma === 'anel') {                // Ortomi Umi: olhos ovais vazados (contorno branco)
-        ctx.beginPath(); ctx.ellipse(cx, cy, ew / 2, eh / 2, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = E.fundo; ctx.beginPath(); ctx.ellipse(cx, cy, ew / 2 * 0.62, Math.max(1, eh / 2 * 0.75), 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        const g = 0.14;                                    // anel fino, inclinado, mais grosso embaixo e à esquerda, com um ponto de luz no alto
+        ctx.beginPath(); ctx.ellipse(cx, cy, ew / 2, eh / 2, g, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = E.fundo; ctx.beginPath(); ctx.ellipse(cx + ew * 0.012, cy - eh * 0.01, ew / 2 * 0.79, Math.max(1, eh / 2 * 0.86), g, 0, Math.PI * 2); ctx.fill();
+        if (ab > 0.4) { ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(cx + ew * 0.17, cy - eh * 0.27, ew * 0.085, 0, Math.PI * 2); ctx.fill(); }
+      } else if (E.forma === 'anelCortado') {         // aranha azul: dois meios anéis com uma fresta no meio
+        const e = ew * 0.125, f = Math.min(eh * 0.3, ew * 0.035); ctx.strokeStyle = cor; ctx.lineWidth = e; ctx.lineCap = 'butt';
+        for (const m of [-1, 1]) { ctx.beginPath(); ctx.ellipse(cx, cy + m * f, ew / 2 - e / 2, Math.max(1, eh / 2 - e / 2), 0, m > 0 ? 0 : Math.PI, m > 0 ? Math.PI : Math.PI * 2); ctx.stroke(); }
+      } else if (E.forma === 'desenho') {             // contorno copiado da foto (olho esquerdo; o direito é espelhado)
+        ctx.beginPath(); E.desenho.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](cx - lado * x * ew, cy + y * eh)); ctx.closePath();
+        if (E.contorno) { ctx.lineJoin = 'round'; ctx.save(); ctx.globalAlpha = 0.07; ctx.shadowBlur = 0; ctx.fill(); ctx.restore(); ctx.shadowBlur = W * 0.035; for (const [l, k, al] of [[0.034, cor, 0.55], [0.022, cor, 1], [0.009, E.brilho, 1]]) { ctx.globalAlpha = al; ctx.lineWidth = W * l; ctx.strokeStyle = k; ctx.stroke(); } ctx.globalAlpha = 1; } else ctx.fill();
       } else if (E.forma === 'ponto') {
         ctx.beginPath(); ctx.ellipse(cx, cy, ew / 2, Math.max(1.5, eh / 2), 0, 0, Math.PI * 2); ctx.fill();
       } else {
@@ -306,8 +325,8 @@ export class Rosto {
     // boca (BMO, XODÓ) ou boca de expressão forte nos outros
     const temBoca = E.boca === 'traco' || Math.abs(a.bocaAberta || 0) > 0.55;
     if (temBoca) {
-      const by = cy + ehBase * 0.85 + H * 0.06, bw = W * 0.14 * (E.boca === 'traco' ? 1 : 0.7);
-      ctx.strokeStyle = E.corBoca || cor; ctx.fillStyle = E.corBoca || cor; ctx.lineWidth = Math.max(3, W * 0.012); ctx.lineCap = 'round';
+      const by = E.bocaY ? H * E.bocaY : cy + ehBase * 0.85 + H * 0.06, bw = E.bocaL ? W * E.bocaL : W * 0.14 * (E.boca === 'traco' ? 1 : 0.7);
+      ctx.strokeStyle = E.corBoca || cor; ctx.fillStyle = E.corBoca || cor; ctx.lineWidth = Math.max(3, W * (E.bocaTraco || 0.012)); ctx.lineCap = 'round';
       const fala = a.falar > 0.5 ? (0.3 + 0.7 * Math.abs(Math.sin(this.t * 14))) : 1;
       const ab2 = (a.bocaAberta || 0) * fala;
       if (ab2 > 0.7 && (a.arco || 0) > 0.6) {            // gargalhada: boca grande em "D" (como o Eilik rindo na foto)
@@ -318,7 +337,7 @@ export class Rosto {
         ctx.beginPath(); ctx.ellipse(W / 2, by, bw * 0.55, H * 0.05 * ab2 + 2, 0, 0, Math.PI * 2);
         if (E.boca === 'traco') { ctx.fill(); } else { ctx.globalAlpha = 0.9; ctx.fill(); ctx.globalAlpha = 1; }
       } else {
-        const curva = (a.boca || 0) * H * 0.06;
+        const curva = Math.max(-1, Math.min(1.15, (a.boca || 0) + (E.bocaBase && a.boca >= 0 ? E.bocaBase : 0))) * H * (E.bocaCurva || 0.06);
         ctx.beginPath(); ctx.moveTo(W / 2 - bw / 2, by - curva * 0.2); ctx.quadraticCurveTo(W / 2, by + curva, W / 2 + bw / 2, by - curva * 0.2); ctx.stroke();
       }
     }

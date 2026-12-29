@@ -10,18 +10,18 @@ export function volume(obj) {
   return s;
 }
 // massa típica (g) das peças compradas; as impressas usam volume × densidade
-const TIPICA = [[/raspberry pi 5/i, 95], [/tela.*5"|1200×980/i, 130], [/celular/i, 190], [/MG996R/i, 55], [/MG90S|EM3/i, 13.4], [/servo/i, 9], [/brushless/i, 45], [/N20/i, 10], [/placa principal/i, 9], [/XIAO/i, 4], [/câmera/i, 3], [/alto-falante/i, 5], [/bobina/i, 6], [/ímã/i, 0.4], [/parafuso|porca|arruela/i, 0.5]];
+const TIPICA = [[/raspberry pi 5/i, 95], [/tela.*5"|1200×980/i, 130], [/celular/i, 190], [/MG996R/i, 55], [/EM3/i, 9], [/MG90S/i, 13.4], [/servo/i, 9], [/brushless/i, 45], [/N20/i, 10], [/placa principal/i, 9], [/XIAO/i, 4], [/câmera/i, 3], [/alto-falante/i, 5], [/bobina/i, 6], [/ímã/i, 0.4], [/parafuso|porca|arruela/i, 0.5]];
 export function massas(R) {
-  const l = R.pecas.map(o => { const d = o.userData.peca, bx = new THREE.Box3().setFromObject(o), vol = volume(o), t = TIPICA.find(t => t[0].test(d.nome)); let m;
+  const l = R.pecas.map(o => { const extra = o.userData.peca.extra ? o.userData.peca.massa ?? -1 : null; const d = o.userData.peca, bx = new THREE.Box3().setFromObject(o), vol = volume(o), t = TIPICA.find(t => t[0].test(d.nome)); let m;
     if (d.categoria === 'bateria') { const mah = +(/(\d{1,2}\.\d{3}|\d{3,5})\s*mAh/.exec(d.spec)?.[1] || '800').replace('.', ''), cel = /7,4|2S/.test(d.spec) ? 2 : /11,1|3 células/.test(d.spec) ? 3 : 1; m = mah * cel * 0.021; }
     else m = t ? t[1] : d.imprimivel ? vol * densidade(d.material) / 1000 : Math.min(vol * 1.4 / 1000, 60);
-    return { o, d, vol, m, cen: bx.isEmpty() ? new THREE.Vector3() : bx.getCenter(new THREE.Vector3()) }; });
-  const bruto = l.reduce((s, x) => s + x.m, 0), peso = R.medidas.peso || 0, k = peso && bruto ? peso / bruto : 1; l.forEach(x => { x.m *= k; });
-  return { l, total: peso || bruto, ajuste: k, estimado: !peso };
+    return { o, d, vol, m: extra > 0 ? extra : m, extra: extra != null, cen: bx.isEmpty() ? new THREE.Vector3() : bx.getCenter(new THREE.Vector3()) }; });
+  const bruto = l.reduce((s, x) => s + (x.extra ? 0 : x.m), 0), mais = l.reduce((s, x) => s + (x.extra ? x.m : 0), 0), peso = R.medidas.peso || 0, k = peso && bruto ? peso / bruto : 1; l.forEach(x => { if (!x.extra) x.m *= k; });
+  return { l, total: (peso || bruto) + mais, ajuste: k, estimado: !peso };
 }
 export function centroDeMassa(ms, filtro = null) { const r = new THREE.Vector3(); let t = 0; for (const x of ms.l) if (!filtro || filtro(x)) { r.addScaledVector(x.cen, x.m); t += x.m; } return { p: t ? r.divideScalar(t) : r, m: t }; }
 const dentro = (o, pai) => { for (let p = o; p; p = p.parent) if (p === pai) return true; return false; };
-const CAP = [[/MG996R/i, 9.4, 'MG996R'], [/MG90S|EM3/i, 1.8, 'MG90S'], [/SG90|MG90D|servo/i, 1.8, 'SG90'], [/N20/i, 1.5, 'N20']];
+const CAP = [[/MG996R/i, 9.4, 'MG996R'], [/EM3/i, 3, 'EM3'], [/MG90S/i, 1.8, 'MG90S'], [/SG90|MG90D|servo/i, 1.8, 'SG90'], [/N20/i, 1.5, 'N20']];
 export function atuadorDa(R, nome) {
   const J = R.juntas[nome], cand = R.pecas.filter(o => o.userData.peca.categoria === 'motor'); let melhor = null, dm = 1e9; const pj = J.obj.getWorldPosition(new THREE.Vector3());
   for (const o of cand) { const d = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).distanceTo(pj); if (d < dm) { dm = d; melhor = o; } }

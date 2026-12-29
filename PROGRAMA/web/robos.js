@@ -7,8 +7,11 @@
 import * as THREE from 'three';
 import { apoioBMO } from './bmo_apoio.js';
 import { MEDIDAS_EMO, zVidroEMO, apoioEMO } from './emo_fiel.js';
+import { aranhaAzul, aranhaMetal, hexapodePreto, mePedMadeira } from './robos_aranha.js';
+import { loona, kata, pophie, aibi, looi, ortomiUmi, linkiki, moflin, walle } from './robos_fiel.js';
+import { MEDIDAS_EILIK, telaDoEilik, letreiroEilik } from './eilik_fiel.js';
 import { Rosto } from '/nucleo/rosto.js';
-import { CORES, mat, peca, caixa, cilindro, esfera, torno, grupo, pos, rot, parafuso, porca, ima, engrenagem, placa, servo,
+import { CORES, mat, peca, caixa, cilindro, esfera, torno, grupo, pos, rot, parafuso, porca, ima, engrenagem, placa, servo, servoEM3,
   motorN20, bateriaLipo, altoFalante, camera, tela, fioCurvo, tubo, barra, esteira, rodaDentada, barraPinos, pecaModelo, pendentes, correnteRolos, catraca, pelucia } from '/nucleo/pecas.js';
 
 // ---------------------------------------------------------------- base comum
@@ -189,80 +192,112 @@ function emo(variante = 'gohome') {
 
 // ================================================================ 2. Eilik (Energize Lab)
 function eilik(variante = 'branco') {
-  // v2 (17/11): peças modeladas no SCAN3D pela ficha modelagem\ficha_eilik.py (corpo em ovo medido na foto do doug,
-  // viseira oval grande, gola com a gota no peito, bracinhos curvos que só giram no ombro; DQ com parafusadeira e espátula).
-  const dq = variante === 'dq';
+  // v3 (23/12): forma refeita sobre as 3 fotos (branco, DQ e os dois rindo), com as câmeras e as medidas ajustadas juntas (modelagem/eilik_fiel).
+  // Nas fotos a cabeça olha para um lado e o corpo para outro: os 4 servos são cintura, cabeça e os dois braços. O braço gira no eixo do ombro.
+  const dq = variante === 'dq', E = MEDIDAS_EILIK;
   const R = novoRobo(dq ? 'eilik_dq' : 'eilik', {
     nome: dq ? 'Eilik DQ (Desert Quester)' : 'Eilik', fabricante: 'Energize Lab', tipo: 'comercial',
-    medidas: { l: 108, p: 105, a: 133, peso: 230, fonte: 'ficha Energize Lab (108×105×133 mm, 230 g); forma pela foto do doug' },
+    medidas: { l: 108, p: 105, a: 133, peso: 230, fonte: 'ficha Energize Lab (108×105×133 mm, 230 g); forma ajustada sobre as fotos do doug' },
     locomocao: 'fixo', estiloRosto: dq ? 'eilik_dq' : 'eilik', voz: 'eilik', personalidade: dq ? 'marrento' : 'brincalhao',
-    resumo: dq ? 'Versão aventureira: corpo laranja com alças marrons, botão vermelho, braços mecânicos com parafusadeira e espátula; mesma eletrônica do Eilik.'
-      : 'Corpinho em forma de ovo sobre base redonda, cabeça com viseira oval e tela OLED 128×64, dois bracinhos curvos que giram no ombro; 4 servos EM3 (cintura, tronco e braços).',
+    resumo: dq ? 'Versão aventureira: corpo laranja com gola marrom, alças com presilhas, botão vermelho, riscos no peito, parafusadeira numa mão e garra na outra; mesma eletrônica do Eilik.'
+      : 'Corpo em forma de ovo sobre base redonda, capacete com viseira oval, orelhas em concha e dois braços curvos que giram no ombro; 4 servos EM3 (cintura, cabeça e braços).',
   });
   const pasta = dq ? 'eilik_dq' : 'eilik_branco';
   const M = n => `/modelos/${pasta}/${n}.visor.json`;
-  const C = dq ? { base: 0x3b2a20, corpo: 0xf0a020, gola: 0x5a3a26, orelha: 0xe09018, miolo: 0x5a3a26 }
-    : { base: 0xf2f3f4, corpo: 0xf4f5f6, gola: 0x73d6c6, orelha: 0xc9ced3, miolo: 0xf4f5f6 };
-  const plast = c => mat(c, { rugosidade: 0.38 });
-  const BASE_A = 7, CORPO_Y0 = 7, OMBRO_Y = CORPO_Y0 + 50, CAB_C = [0, CORPO_Y0 + 61 + 24, 1];
-  add(R, pecaModelo(M('base'), plast(C.base)), R.corpo, 1, { nome: 'Base redonda (carrega pelo USB-C)', imprimivel: true, material: 'PLA oca 1,6 mm', explode: [0, -30, 0], spec: 'Ø109 × 7 mm' });
-  const cintura = junta(R, 'cintura', R.corpo, 0, BASE_A, 0, 'y', -60, 60, 180, 'giro da cintura');
-  const tronco = junta(R, 'tronco', cintura, 0, 2, 0, 'x', -18, 18, 150, 'inclinação do tronco');
-  const T = [0, BASE_A + 2, 0];
-  const corpoM = add(R, pecaModelo(M('corpo'), plast(C.corpo), null, T), tronco, 1, { nome: 'Corpo (casca em forma de ovo)', imprimivel: true, material: 'PLA oca 1,6 mm (lixar e envernizar)', explode: [0, 0, -40], spec: 'Ø56 × 61 mm' });
+  const C = dq ? { base: 0x3f2a1e, corpo: 0xf09400, gola: 0x3a2519, orelha: 0xf09400, miolo: 0x4a1f04, atras: 0x4a372c, topete: 0x5a463c, cava: 0x3e2a20, marrom: 0x4a301f }
+    : { base: 0xeef0f1, corpo: 0xf4f5f6, gola: 0x3aae9e, orelha: 0xf4f5f6, miolo: 0x4a4c50, atras: 0xd3dadd, topete: 0x48cdbb, cava: 0x7fb5a9, marrom: 0 };
+  const plast = c => mat(c, dq ? { rugosidade: 0.6, reflexo: 0.45, corViva: true } : { rugosidade: 0.42 }), PLA = dq ? 'PLA laranja' : 'PLA branco', f1 = v => v.toFixed(1).replace('.', ',');
+  const tinta = (c, r) => { const m = mat(c, { rugosidade: r }); m.userData.pintura = true; return m; };   // pintura não faz sombra na própria casca
+  const cavaM = mat(C.cava, { rugosidade: 0.43, reflexo: dq ? 0.6 : 1 }); cavaM.userData.semSombra = true;   // a sombra do braço deixava o encaixe preto; nas fotos ele é claro
+  const R_BASE = dq ? E.R2 : E.R, OMB = E.braco, lados = [['e', -1], ['d', 1]];
+  add(R, pecaModelo(M('base'), plast(C.base)), R.corpo, 1, { nome: 'Base redonda (carrega pelo USB-C)', imprimivel: true, material: dq ? 'PLA marrom' : 'PLA branco', explode: [0, -30, 0], spec: `Ø${f1(R_BASE * 2)} × ${f1(E.hb)} mm` });
+  const cintura = junta(R, 'cintura', R.corpo, 0, E.hb, 0, 'y', -60, 60, 180, 'giro da cintura');
+  const T = [0, E.hb, 0];
+  add(R, pecaModelo(M('pe_escuro'), plast(0x3a3a3e), null, T), cintura, 1, { nome: 'Eixo da cintura (anel escuro)', imprimivel: true, material: 'PLA preto', explode: [0, -15, 0], spec: 'Ø18,8 mm' });
+  const corpoM = add(R, pecaModelo(M('corpo'), plast(C.corpo), null, T), cintura, 1, { nome: 'Corpo (casca em forma de ovo)', imprimivel: true, material: `${PLA}, parede de 1,8 mm (lixar e envernizar)`, explode: [0, 0, -40], spec: `Ø${f1(Math.max(...E.rb) * 2)} × ${f1(E.yb1 - E.yb0)} mm` });
   sensorToque(R, 'barriga', [corpoM]);
-  add(R, pecaModelo(M('gola'), plast(C.gola), null, T), tronco, 1, { nome: dq ? 'Alças marrons (pintura chapada)' : 'Pintura verde-água chapada (gola e gota do peito)', imprimivel: false, material: dq ? 'pintura/adesivo marrom' : 'pintura/adesivo verde-água (sem relevo)', explode: [0, 20, 0] });
-  const rotulo = document.createElement('canvas'); rotulo.width = 128; rotulo.height = 48; const rc = rotulo.getContext('2d');
-  rc.fillStyle = dq ? '#5a3a26' : '#5a6066'; rc.font = '28px "Segoe UI", sans-serif'; rc.fillText('Eilik', 30, 34);
-  const plRotulo = new THREE.Mesh(new THREE.PlaneGeometry(12, 4.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(rotulo), transparent: true }));
-  plRotulo.position.set(11, 42 + CORPO_Y0 - T[1], 24.1); plRotulo.rotation.y = 0.42; tronco.add(plRotulo);
-  if (dq) {
-    add(R, pecaModelo(M('botao_vermelho'), mat(0xd02020, { rugosidade: 0.3 }), null, T), tronco, 1, { nome: 'Botão vermelho do peito', imprimivel: true, material: 'PLA vermelho', explode: [-10, 0, 20] });
-    add(R, pecaModelo(M('arranhao'), mat(0x4a2a16), null, T), tronco, 1, { nome: 'Marca de arranhão (pintura)', categoria: 'casca', spec: 'acabamento' });
-  }
-  for (const lado of [-1, 1]) {
-    const L = lado < 0 ? 'e' : 'd';
+  add(R, pecaModelo(M('gola'), tinta(C.gola, 0.41), null, T), cintura, 1, { nome: dq ? 'Gola marrom com a gota do peito (pintura)' : 'Gola verde-água com a gota do peito (pintura)', imprimivel: false, material: 'pintura ou adesivo, sem relevo', explode: [0, 20, 0] });
+  add(R, pecaModelo(M('pescoco'), plast(0x2e2c30), null, T), cintura, 1, { nome: 'Pescoço (anel escuro)', imprimivel: true, material: 'PLA preto', explode: [0, 24, 0], spec: 'Ø18 mm' });
+  const letra = dq ? '#5b3410' : '#3c4146';
+  const rotulo = letreiroEilik(25.8, 50.2, dq ? 49.2 : 55.2, 62.4, (c, W, H) => {
+    c.fillStyle = letra; c.textBaseline = 'alphabetic'; const h = dq ? H * 0.58 : H; let px = 40; c.font = `${px}px "Segoe UI", "Open Sans", sans-serif`;
+    px *= W * 0.94 / c.measureText('Eilik').width; c.font = `${px}px "Segoe UI", "Open Sans", sans-serif`; c.fillText('Eilik', W * 0.02, h * 0.86);
+    if (dq) {   // alvo, DQ07 e as duas linhas miúdas (DEFEND / THE DUNES), nas proporções da foto
+      const y = H * 0.8, r = H * 0.082; c.lineWidth = r * 0.42; c.strokeStyle = letra; c.beginPath(); c.arc(r * 1.35, y, r, 0, 7); c.stroke(); c.beginPath(); c.arc(r * 1.35, y, r * 0.36, 0, 7); c.fill();
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; c.beginPath(); c.moveTo(r * 1.35 + Math.cos(a) * r, y + Math.sin(a) * r); c.lineTo(r * 1.35 + Math.cos(a) * r * 1.32, y + Math.sin(a) * r * 1.32); c.stroke(); }
+      const linha = (t, x, yy, alt, larg, peso) => { c.save(); c.font = `${peso} 100px "Consolas", "Lucida Console", monospace`; const m = c.measureText(t); c.translate(x, yy); c.scale(larg / m.width, alt / 66); c.fillText(t, 0, 0); c.restore(); };
+      linha('DQ07', W * 0.215, y + H * 0.085, H * 0.17, W * 0.46, 600); linha('DEFEND', W * 0.72, y - H * 0.015, H * 0.062, W * 0.2, 700); linha('THE DUNES', W * 0.72, y + H * 0.08, H * 0.062, W * 0.27, 700);
+    }
+  });
+  rotulo.position.y = -E.hb; cintura.add(rotulo);
+  for (const [L, s] of lados) {
+    const nl = L === 'e' ? 'esquerdo' : 'direito';
+    add(R, pecaModelo(M('cava_' + L), cavaM, null, T), cintura, 1, { nome: `Encaixe redondo do ombro ${nl}`, imprimivel: true, material: dq ? 'PLA marrom' : 'PLA verde-água', explode: [s * 14, 0, 0], spec: `Ø${f1(E.ombro.r * 2)} mm` });
+    const P1 = [s * OMB.raiz, OMB.py, OMB.pz];
+    const o = junta(R, `braco_${L}`, cintura, P1[0], P1[1] - T[1], P1[2], 'x', dq ? -6 : -30, dq ? 24 : 180, 260, `braço ${nl} (gira no ombro)`);
+    R.juntas[`braco_${L}`].sinal = -1;                 // ângulo positivo levanta o braço pela frente
+    add(R, pecaModelo(M('braco_' + L), plast(C.corpo), null, P1), o, 3, { nome: `Braço curvo ${nl} (lado de fora)`, imprimivel: true, material: PLA, explode: [s * 34, 0, 0], spec: `${f1(OMB.L)} mm pelo meio da curva` });
+    add(R, pecaModelo(M('braco_lado_verde_' + L), plast(dq ? C.cava : 0x74b0a3), null, P1), o, 3, { nome: `Lado de dentro do braço ${nl}`, imprimivel: true, material: dq ? 'PLA marrom' : 'PLA verde-água', explode: [s * 24, 0, 0] });
+    { const i = E.internos['braco_' + L], v = servoEM3(`Servo EM3 do braço ${nl}`);   // eixo para fora, cauda para baixo
+      v.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(s, 0, 0), new THREE.Vector3(0, 0, -s))); v.position.set(i.c[0] + s * i.t[0] / 2, P1[1] - T[1], P1[2]); add(R, v, cintura, 2, { explode: [s * 26, 0, 0] }); }
     if (dq) {
-      const P1 = [lado * 27, OMBRO_Y + 2, 2];
-      const o = junta(R, `braco_${L}`, tronco, P1[0], P1[1] - T[1], P1[2], 'x', -60, 40, 200, `braço mecânico ${L} (sobe/desce na base)`);
-      add(R, pecaModelo(M('braco_mecanico_' + L), plast(0xf0a020), null, P1), o, 3, { nome: lado < 0 ? 'Braço mecânico com parafusadeira' : 'Braço mecânico com espátula', imprimivel: true, material: 'PLA laranja + detalhes cinza', explode: [lado * 30, 0, 10] });
-      add(R, pos(servo(`Servo do braço ${L}`, CORES.servo_preto, 'servo EM3 com embreagem (proposta: SG90 com embreagem)'), lado * 13, P1[1] - T[1] - 2, -3), tronco, 2, null).scale.setScalar(0.5);   // 30/11: servo fica DENTRO do corpo (não gira com o braço nem aparece por fora)
-    } else {
-      const P1 = [lado * 19.5, OMBRO_Y + 4, 5];
-      const o = junta(R, `braco_${L}`, tronco, P1[0], P1[1] - T[1], P1[2], 'z', -20, 130, 260, `braço ${L === 'e' ? 'esquerdo' : 'direito'} (só gira no ombro)`);
-      R.juntas[`braco_${L}`].sinal = lado;
-      add(R, pecaModelo(M('braco_' + L), plast(C.corpo), null, P1), o, 3, { nome: `Bracinho curvo ${L === 'e' ? 'esquerdo' : 'direito'}`, imprimivel: true, material: 'PLA branco', explode: [lado * 30, 0, 0], spec: '34 mm, banana achatada' });
-      add(R, pecaModelo(M('braco_lado_verde_' + L), plast(C.gola), null, P1), o, 3, { nome: `Lado de dentro verde-água do bracinho ${L}`, imprimivel: true, material: 'PLA verde-água', explode: [lado * 24, 0, 0] });
-      add(R, pos(servo(`Servo do braço ${L}`, CORES.servo_preto, 'servo EM3 com embreagem de sobrecarga (proposta: SG90 com embreagem)'), lado * 12, P1[1] - T[1] - 4, -4), tronco, 2, null).scale.setScalar(0.45);   // 30/11: servo dentro do corpo
+      add(R, pecaModelo(M('desgaste_ombro_' + L), tinta(0xb3a89c, 0.7), null, T), cintura, 1, { nome: `Pintura gasta na borda do ombro ${nl}`, categoria: 'casca', spec: 'acabamento' });
+      add(R, pecaModelo(M('desgaste_braco_' + L), tinta(0xa89c90, 0.7), null, P1), o, 3, { nome: `Pintura gasta na emenda do braço ${nl}`, categoria: 'casca', spec: 'acabamento' });
+      const F = L === 'e'
+        ? [['laranja_bico', 'Bocal da parafusadeira'], ['laranja_luva', 'Anel laranja do bocal'], ['marrom_gola', 'Anel marrom do bocal'], ['laranja_bloco', 'Corpo da parafusadeira'], ['laranja_barril', 'Motor da parafusadeira'], ['marrom_pescoco', 'Pescoço do motor'], ['laranja_punho', 'Cotovelo da parafusadeira'], ['marrom_placa1', 'Placa do motor'], ['preto_marcas', 'Letrinhas do motor (pintura)'], ['marrom_placa2', 'Placa do bocal'], ['marrom_placa3', 'Presilhas da parafusadeira']]
+        : [['laranja_punho', 'Cotovelo da garra'], ['laranja_aro', 'Trava da junta'], ['laranja_antebraco', 'Antebraço da garra'], ['marrom_junta', 'Junta da garra'], ['laranja_garra', 'Garra'], ['marrom_mordente', 'Mordente da garra'], ['preto_simbolo', 'Símbolos do antebraço (pintura)']];
+      for (const [n, nome] of F) add(R, pecaModelo(M(`ferramenta_${n}_${L}`), n[0] === 'p' ? tinta(0x2c160a, 0.8) : plast(n[0] === 'l' ? 0xec9200 : C.marrom), null, P1), o, 4, { nome, imprimivel: true, material: n[0] === 'l' ? 'PLA laranja' : 'PLA marrom', explode: [s * 46, 0, 22] });
     }
   }
-  add(R, pos(servo('Servo da cintura', CORES.servo_preto, 'servo EM3 (proposta: MG90S)'), 0, 6, 0), tronco, 2, null).scale.setScalar(0.6);
-  add(R, pos(servo('Servo do tronco', CORES.servo_preto, 'servo EM3 (proposta: MG90S)'), 0, 20, -6), tronco, 2, null).scale.setScalar(0.6);
-  add(R, pos(bateriaLipo(30, 8, 26, 'Bateria LiPo', '3,7 V 450 mAh (~1,5 h de uso)'), 0, 30, -8), tronco, 2, { explode: [0, 0, -35] });
-  add(R, pos(rot(placa(34, 30, 'Placa principal (MCU, modelo não divulgado)', CORES.pcb_verde, [[0, 0, 9, 9], [10, 8, 5, 5]], 'proposta ROBOFICINA: ESP32-S3 (Wi-Fi + Bluetooth)'), Math.PI / 2, 0, 0), 0, 30, 12), tronco, 2, { explode: [0, 0, 30] });
-  add(R, pos(caixa(16, 0.3, 14, mat(CORES.cobre, { metal: 0.8 })), 0, 30, 21.5), tronco, 2, { nome: 'Sensor de toque da barriga', categoria: 'sensor', sensor: 'barriga', spec: 'pad capacitivo + TTP223', explode: [0, 0, 40] }).rotation.x = Math.PI / 2;
-  add(R, pos(caixa(16, 0.3, 14, mat(CORES.cobre, { metal: 0.8 })), 0, 30, -21.5), tronco, 2, { nome: 'Sensor de toque das costas', categoria: 'sensor', sensor: 'costas', spec: 'pad capacitivo + TTP223', explode: [0, 0, -45] }).rotation.x = Math.PI / 2;
-  add(R, pos(rot(altoFalante(18, 4, 'Alto-falante 3 W', '3 W'), Math.PI / 2, 0, 0), 0, 12, -18), tronco, 2, { explode: [0, -10, -40] });
-  add(R, pos(cilindro(1.2, 1.2, 1.5, 0x111111), -2, 22, 26.2), tronco, 4, { nome: 'Sensor infravermelho (pontinho da barriga)', categoria: 'sensor', spec: 'IR de presença', explode: [0, 30, 40] }).rotation.x = Math.PI / 2;
-  // cabeça (presa no tronco)
-  const cab = new THREE.Group(); tronco.add(cab);
-  const cabM = add(R, pecaModelo(M('cabeca'), plast(C.corpo), null, T), cab, 4, { nome: 'Cabeça (capacete)', imprimivel: true, material: 'PLA oca 1,6 mm', explode: [0, 45, 0], spec: '59 × 53 × 55 mm' });
-  sensorToque(R, 'cabeca', [cabM]);
-  add(R, pecaModelo(M('viseira'), mat(0x07090c, { rugosidade: 0.06, metal: 0.35 }), null, T), cab, 4, { nome: 'Viseira preta oval (acrílico curvo)', categoria: 'casca', material: 'acrílico preto brilhante termoformado', explode: [0, 45, 25] });
-  add(R, pecaModelo(M('topete'), plast(C.gola), null, T), cab, 4, { nome: dq ? 'Faixa marrom do topo' : 'Topete verde-água', imprimivel: true, material: 'PLA', explode: [0, 70, 0] });
-  for (const L of ['e', 'd']) {
-    add(R, pecaModelo(M('orelha_' + L), plast(C.orelha), null, T), cab, 4, { nome: `Orelha ${L === 'e' ? 'E' : 'D'} (disco)`, imprimivel: true, material: 'PLA', explode: [(L === 'e' ? -1 : 1) * 25, 45, 0] });
-    add(R, pecaModelo(M('orelha_miolo_' + L), plast(C.miolo), null, T), cab, 4, { nome: `Miolo da orelha ${L}`, imprimivel: true, material: 'PLA', explode: [(L === 'e' ? -1 : 1) * 32, 45, 0] });
+  if (dq) {
+    for (const [L, s] of lados) {
+      add(R, pecaModelo(M('laranja_alca_' + L), plast(0xf09400), null, T), cintura, 4, { nome: `Alça do ombro ${L === 'e' ? 'esquerdo' : 'direito'}`, imprimivel: true, material: 'PLA laranja', explode: [s * 12, 22, 0] });
+      add(R, pecaModelo(M('marrom_presilha_' + L), plast(0x33251e), null, T), cintura, 4, { nome: `Presilha da alça ${L === 'e' ? 'esquerda' : 'direita'}`, imprimivel: true, material: 'PLA marrom', explode: [s * 12, 26, 10] });
+    }
+    const gasto = tinta(0xa89c90, 0.7);
+    add(R, pecaModelo(M('desgaste_gola'), gasto, null, T), cintura, 1, { nome: 'Pintura gasta na borda da gola', categoria: 'casca', spec: 'acabamento' });
+    add(R, pecaModelo(M('desgaste_base'), gasto), R.corpo, 1, { nome: 'Pintura gasta no aro da base', categoria: 'casca', spec: 'acabamento' });
+    add(R, pecaModelo(M('vermelho_botao'), mat(0xd01212, { rugosidade: 0.3 }), null, T), cintura, 4, { nome: 'Botão vermelho da alça', imprimivel: true, material: 'PLA vermelho', explode: [-14, 10, 24], spec: 'Ø7,4 mm' });
+    for (const n of [1, 2]) add(R, pecaModelo(M('preto_risco_' + n), tinta(0x2c160a, 0.8), null, T), cintura, 1, { nome: `Risco ${n} do peito (pintura)`, categoria: 'casca', spec: 'acabamento' });
   }
-  // tela OLED desenhada num pedaço de esfera colado na viseira (oval, fora fica transparente)
-  const roE = new Rosto(dq ? 'eilik_dq' : 'eilik', 512, 384); roE.mascaraElipse = true; R.rostos.push(roE);
+  // Por dentro: tamanhos reais e a posição que cabe na casca (modelagem/eilik_fiel/internos.py). Comprovado nos dados públicos: 4 servos EM3, bateria, placa, alto-falante e toques.
+  const I = E.internos, noCorpo = (k, o, e, meta = {}) => add(R, pos(o, I[k].c[0], I[k].c[1] - T[1], I[k].c[2]), cintura, 2, { explode: e, ...meta });
+  { const v = servoEM3('Servo EM3 da cintura'); v.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -I.giro_cintura), new THREE.Vector3(0, -1, 0), new THREE.Vector3(-I.giro_cintura, 0, 0))); v.position.set(0, I.cintura.c[1] - I.cintura.t[1] / 2 - T[1], 0); add(R, v, cintura, 2, { explode: [0, -26, 0] });
+    const h = I.cintura.c[1] - I.cintura.t[1] / 2 - 2.4 - T[1]; add(R, pos(cilindro(5.5, 7.5, h, mat(0x26282c), 32), 0, h / 2 + T[1], 0), R.corpo, 1, { nome: 'Coluna do eixo da cintura (presa na base)', imprimivel: true, material: 'PLA preto', explode: [0, -22, 0], spec: `Ø15 × ${f1(h)} mm` }); }
+  noCorpo('bateria', bateriaLipo(...I.bateria.t, 'Bateria LiPo', '3,7 V 450 mAh (~1,5 h de uso)'), [0, 0, -30]);
+  noCorpo('placa', rot(placa(28, 32, 'Placa principal (MCU, modelo não divulgado)', CORES.pcb_verde, [[0, 0, 9, 9], [8, 9, 5, 5], [-8, -9, 6, 4]], 'proposta ROBOFICINA: ESP32-S3 (Wi-Fi + Bluetooth)'), Math.PI / 2, 0, 0), [0, 0, 30]);
+  noCorpo('alto_falante', rot(altoFalante(16, 4, 'Alto-falante 3 W', '3 W, no fundo da casca de trás'), Math.PI / 2, 0, 0), [0, 0, -46]);
+  add(R, pos(caixa(33, 26, 1.4, mat(0x1d1f22), 0.4), 0, 53 - T[1], -3.4), cintura, 2, { nome: 'Chassi preto que segura os servos', imprimivel: true, material: 'PLA preto', explode: [0, 0, -14], spec: '33 × 26 × 1,4 mm' });
+  const toque = (nome, sensor, z, e) => { const o = add(R, pos(caixa(16, 14, 0.3, mat(CORES.cobre, { metal: 0.8 })), 0, 34 - T[1], z), cintura, 2, { nome, categoria: 'sensor', sensor, spec: 'fita de cobre colada por dentro da casca (capacitivo)', explode: e }); return o; };
+  toque('Sensor de toque da barriga', 'barriga', 25.4, [0, 0, 40]); toque('Sensor de toque das costas', 'costas', -25.4, [0, 0, -56]);
+  add(R, pecaModelo(M('sensor'), mat(0x1a1c1f, { rugosidade: 0.5 }), null, T), cintura, 4, { nome: 'Sensor infravermelho (pontinho da barriga)', categoria: 'sensor', spec: 'IR de presença, bem na frente do corpo', explode: [0, 10, 40] });
+  // cabeça: gira separada do corpo
+  const Y_CAB = 73.5, H0 = [0, Y_CAB, 0];
+  const cab = junta(R, 'cabeca', cintura, 0, Y_CAB - E.hb, 0, 'y', -45, 45, 200, 'giro da cabeça');
+  const cabM = add(R, pecaModelo(M('cabeca'), plast(C.corpo), null, H0), cab, 4, { nome: 'Cabeça (capacete)', imprimivel: true, material: `${PLA}, parede de 1,8 mm`, explode: [0, 45, 0], spec: '61 × 58 mm' });
+  sensorToque(R, 'cabeca', [cabM]);
+  add(R, pecaModelo(M('costas_cabeca'), plast(C.atras), null, H0), cab, 4, { nome: 'Tampa de trás da cabeça', imprimivel: true, material: PLA, explode: [0, 45, -30] });
+  add(R, pecaModelo(M('viseira'), mat(0x0b0c0f, { rugosidade: 0.06, metal: 0.2 }), null, H0), cab, 4, { nome: 'Viseira preta oval (acrílico curvo)', categoria: 'casca', material: 'acrílico preto brilhante termoformado', explode: [0, 45, 25], spec: '47,6 × 38,3 mm' });
+  if (dq) add(R, pecaModelo(M('desgaste_viseira'), tinta(0xa89c90, 0.7), null, H0), cab, 4, { nome: 'Pintura gasta em volta da viseira', categoria: 'casca', spec: 'acabamento' });
+  if (dq) add(R, pecaModelo(M('viseira_beirada'), mat(0xe6c39a, { rugosidade: 0.5 }), null, H0), cab, 4, { nome: 'Beirada gasta da viseira (pintura)', categoria: 'casca', spec: 'acabamento' });
+  add(R, pecaModelo(M('topete'), plast(C.topete), null, H0), cab, 4, { nome: dq ? 'Marca marrom do topo' : 'Topete verde-água', imprimivel: true, material: dq ? 'PLA marrom' : 'PLA verde-água', explode: [0, 70, 0] });
+  for (const [L, s] of lados) {
+    const nl = L === 'e' ? 'esquerda' : 'direita';
+    add(R, pecaModelo(M('orelha_' + L), plast(C.orelha), null, H0), cab, 4, { nome: `Orelha ${nl} (concha)`, imprimivel: true, material: PLA, explode: [s * 25, 45, 0] });
+    add(R, pecaModelo(M('orelha_miolo_' + L), plast(C.miolo), null, H0), cab, 4, { nome: `Fundo escuro da orelha ${nl}`, imprimivel: true, material: dq ? 'PLA marrom' : 'PLA cinza', explode: [s * 34, 45, 0] });
+  }
+  { const v = servoEM3('Servo EM3 da cabeça'); v.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0), new THREE.Vector3(1, 0, 0)));
+    const base = I.cabeca.c[1] - I.cabeca.t[1] / 2; v.position.set(0, base - Y_CAB, 0); add(R, v, cab, 2, { explode: [0, 20, -30] });
+    const h = base - 2.4 - 70; add(R, pos(cilindro(4, 4, h, mat(0x26282c), 28), 0, 70 + h / 2 - T[1], 0), cintura, 2, { nome: 'Eixo do pescoço (preso no corpo)', imprimivel: true, material: 'PLA preto', explode: [0, 30, 0], spec: `Ø8 × ${f1(h)} mm` });
+    add(R, pos(caixa(...I.oled.t, mat(0x101418), 0.3), 0, I.oled.c[1] - Y_CAB, I.oled.c[2]), cab, 5, { nome: 'Painel OLED de 1,54" (vidro reto atrás da viseira)', categoria: 'tela', spec: '42 × 27,2 × 1,5 mm, montado de cabeça para baixo no original', explode: [0, 20, 30] });
+    add(R, pos(caixa(18, 0.3, 14, mat(CORES.cobre, { metal: 0.8 })), 0, I.cabeca.c[1] + 14 - Y_CAB, -8), cab, 5, { nome: 'Sensor de toque da cabeça', categoria: 'sensor', sensor: 'cabeca', spec: 'fita de cobre embaixo do oval do topo', explode: [0, 62, 0] }); }
+  // rosto: a imagem cobre a viseira inteira
+  const roE = new Rosto(dq ? 'eilik_dq' : 'eilik', 512, 412); R.rostos.push(roE);
   const texE = new THREE.CanvasTexture(roE.canvas); texE.colorSpace = THREE.SRGBColorSpace;
-  const rr = 30.25, w = 44 / rr, h = 33 / (rr * 0.9);
-  const telaCurva = new THREE.Mesh(new THREE.SphereGeometry(rr, 48, 24, Math.PI / 2 - w / 2, w, Math.PI / 2 - h / 2 + 0.07, h),
-    new THREE.MeshBasicMaterial({ map: texE, toneMapped: false, transparent: true }));
-  telaCurva.scale.set(1, 0.9, 0.94); telaCurva.position.set(CAB_C[0], CAB_C[1] - T[1], CAB_C[2]); telaCurva.userData.textura = texE;
+  const telaCurva = new THREE.Mesh(telaDoEilik(), new THREE.MeshBasicMaterial({ map: texE, toneMapped: false }));
+  telaCurva.position.y = -Y_CAB; telaCurva.userData.textura = texE;
   R.telas.push({ grupo: telaCurva, malha: telaCurva, textura: texE });
-  add(R, telaCurva, cab, 5, { nome: 'Tela OLED do rosto (atrás da viseira)', categoria: 'tela', spec: 'OLED 1,54" 128×64 (SSD1309)', explode: [0, 45, 45] });
+  add(R, telaCurva, cab, 5, { nome: 'Tela OLED do rosto (atrás da viseira)', categoria: 'tela', spec: 'OLED 1,54" 128×64 (SSD1309)', explode: [0, 0, 45] });
   R.capacidades = [
     ['carinho', 'Carinho na cabeça: fica feliz', 'v05 7:01'],
     ['barriga', 'Toque na barriga: cócegas', 'v05 7:01'],
@@ -279,233 +314,18 @@ function eilik(variante = 'branco') {
     ['dormir', 'Dormir', 'loja Energize Lab'],
   ];
   R.passos = [
-    ['Imprimir', 'Base, corpo, gola, cabeça, topete, orelhas e bracinhos (ocos 1,6 mm onde marcado). Viseira em acrílico termoformado.'],
-    ['Servos', 'Servo da cintura preso na base (eixo para cima); servo do tronco acima dele; um servo em cada ombro (os bracinhos só giram ali).'],
+    ['Imprimir', 'Base, corpo, encaixes dos ombros, capacete, tampa de trás, topete, orelhas e braços (o corpo e a cabeça são cascas de 1,8 mm). A gola é pintura. Viseira em acrílico termoformado.'],
+    ['Servos', 'Servo da cintura preso na base (eixo para cima); servo da cabeça no alto do corpo; um servo em cada ombro, com o eixo de lado.'],
     ['Eletrônica', 'Bateria 450 mAh nas costas, placa principal na frente, pads de toque por dentro da barriga e das costas, alto-falante embaixo, IR no pontinho da barriga.'],
-    ['Bracinhos', 'Encaixe cada bracinho curvo no eixo do servo do ombro.'],
+    ['Braços', 'Cole o lado de dentro no lado de fora e encaixe cada braço no eixo do servo do ombro.'],
     ['Cabeça', 'Tela OLED atrás da viseira; pad de toque no topo; orelhas nos lados.'],
-    ['Fechar', 'Encaixe a cabeça no tronco e a gola por cima.'],
+    ['Fechar', 'Encaixe a cabeça no servo do pescoço e feche a tampa de trás.'],
   ];
   R.stlFicha = 'SAIDA\\STL_impressao\\' + pasta;
   return R;
 }
 
 // ================================================================ 3. AIBI Pocket (Living.AI)
-function aibi() {
-  // v2 (17/11): peças do SCAN3D pela ficha modelagem\ficha_aibi.py (cabeça TVzinha com ressalto da câmera, pescoço curto,
-  // corpinho com 2 abas de capuz e USB-C, dock com faixa azul).
-  const R = novoRobo('aibi', {
-    nome: 'AIBI Pocket', fabricante: 'Living.AI', tipo: 'comercial',
-    medidas: { l: 37, p: 30, a: 64, peso: 46, fonte: '≈ caixa de fósforos; 46 g (guia Keyi); forma pelos quadros do v04 e v05' },
-    locomocao: 'bolso', estiloRosto: 'aibi', voz: 'aibi', personalidade: 'carinhoso',
-    resumo: 'Bichinho de bolso: cabeça-tela que gira e inclina (câmera no ressalto do topo), corpinho com abas e ímã para prender na roupa, base de carga redonda.',
-  });
-  const M = n => `/modelos/aibi/${n}.visor.json`;
-  const plast = c => mat(c, { rugosidade: 0.34 });
-  const DOCK_A = 9.5, CORPO_Y0 = 8.5, CY = CORPO_Y0 + 12;
-  add(R, pecaModelo(M('dock'), plast(0xf3f4f6)), R.corpo, 1, { nome: 'Base de carga (dock)', imprimivel: true, material: 'PLA oca 1,6 mm', explode: [0, -20, 0], spec: 'Ø46 × 9,5 mm' });
-  const faixa = add(R, pecaModelo(M('dock_faixa_azul'), mat(0x8fc7f0, { emissivo: 0x4aa0e0, brilho: 0.6 })), R.corpo, 1, { nome: 'Faixa de luz da base', categoria: 'eletronica', spec: 'LED RGB com difusor', explode: [0, -15, 0] });
-  const corpoM = add(R, pecaModelo(M('corpo'), plast(0xf4f5f7)), R.corpo, 1, { nome: 'Corpo (estojo)', imprimivel: true, material: 'PLA oca 1,4 mm', explode: [0, 0, -20], spec: '27 × 24 × 22 mm' });
-  sensorToque(R, 'barriga', [corpoM]);
-  for (const L of ['e', 'd']) add(R, pecaModelo(M('aba_' + L), plast(0xeceef1)), R.corpo, 3, { nome: `Aba da frente ${L === 'e' ? 'E' : 'D'} (capuz)`, imprimivel: true, explode: [(L === 'e' ? -1 : 1) * 10, 0, 10] });
-  add(R, pecaModelo(M('usb_c'), mat(0x1a1a1a)), R.corpo, 3, { nome: 'Porta USB-C', categoria: 'eletronica', spec: 'carga 5 V', explode: [0, -5, 15] });
-  add(R, pos(ima(8, 2), 0, CY, -10.4), R.corpo, 2, { explode: [0, 0, -18] }).rotation.x = Math.PI / 2;
-  add(R, pos(bateriaLipo(16, 5, 12, 'Bateria LiPo', '3,7 V ~300 mAh (não divulgada; 2–4 h)'), 0, CY - 2, -2), R.corpo, 2, { explode: [0, -10, -20] });
-  add(R, pos(motorN20(30), 0, CY + 4, -2), R.corpo, 2, null).scale.setScalar(0.45);
-  const P1 = [0, CORPO_Y0 + 24, -5];
-  const giro = junta(R, 'pescoco_giro', R.corpo, ...P1, 'y', -90, 90, 200, 'giro da cabeça (pan)');
-  add(R, pecaModelo(M('pescoco'), plast(0xdcdfe4), null, P1), giro, 4, { nome: 'Pescoço giratório', imprimivel: true, explode: [0, 8, 0] });
-  const P2 = [0, P1[1] + 3, -5];
-  const incl = junta(R, 'cabeca_inclina', giro, 0, 3, 0, 'x', -30, 25, 160, 'inclinação da cabeça (tilt)');
-  const cab = add(R, pecaModelo(M('cabeca'), plast(0xf4f5f7), null, P2), incl, 4, { nome: 'Cabeça (TVzinha)', imprimivel: true, material: 'PLA oca 1,4 mm', explode: [0, 25, 0], spec: '36,5 × 21 × 30 mm' });
-  sensorToque(R, 'cabeca', [cab]);
-  add(R, pecaModelo(M('vidro'), mat(0x07090c, { rugosidade: 0.06, metal: 0.35 }), null, P2), incl, 5, { nome: 'Vidro preto da frente', categoria: 'casca', material: 'acrílico preto', explode: [0, 25, 20] });
-  add(R, pecaModelo(M('camera'), mat(0x050505, { rugosidade: 0.1 }), null, P2), incl, 5, { nome: 'Câmera de reconhecimento facial (no ressalto)', categoria: 'sensor', spec: 'câmera no topo (gira com a cabeça)', explode: [0, 40, 10] });
-  const CABC = [0, CORPO_Y0 + 24 + 3.2 + 10.5, 2.0];
-  const ro = new Rosto('aibi', 448, 240); ro.mascaraRaio = 70; R.rostos.push(ro);
-  const tex = new THREE.CanvasTexture(ro.canvas); tex.colorSpace = THREE.SRGBColorSpace;
-  const tl = new THREE.Mesh(new THREE.PlaneGeometry(31.5, 16.8), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
-  tl.position.set(0, CABC[1] - 0.4 - P2[1], CABC[2] + 15 + 0.35 - P2[2]); tl.userData.textura = tex;
-  R.telas.push({ grupo: tl, malha: tl, textura: tex });
-  add(R, tl, incl, 5, { nome: 'Tela do rosto', categoria: 'tela', spec: 'tela colorida ~1,3" (proposta: ST7789 240×135)', explode: [0, 25, 25] });
-  add(R, pos(placa(22, 18, 'Placa principal', CORES.pcb_verde, [[0, 0, 6, 6]], 'não divulgada; proposta: ESP32-S3 mini + radar 24 GHz'), 0, CABC[1] - P2[1], CABC[2] - 8 - P2[2]), incl, 2, { explode: [0, 25, -25] }).rotation.x = Math.PI / 2;
-  add(R, pos(motorN20(30), 8, 2, 0), incl, 2, null).scale.setScalar(0.45);
-  R.luzes.push(faixa);
-  R.capacidades = [
-    ['acordar', 'Acorda com carinho na cabeça', 'v04 1:10'],
-    ['carinho', 'Muitas reações ao toque na cabeça', 'v04 1:15'],
-    ['toque_duplo', 'Toque duplo: fica irritado e solta raios/bolas de fogo', 'v04 1:20'],
-    ['sacudir', 'Sacudido com força: vomita arco-íris', 'v04 1:25'],
-    ['virar', 'De cabeça para baixo: reclama', 'v04 1:30'],
-    ['hora', 'Diz a hora', 'v04 2:10'], ['tempo', 'Diz o tempo', 'v04 2:05'], ['timer', 'Timer', 'v04 2:15'], ['foto', 'Tira foto', 'v04 2:20'],
-    ['cantar', 'Canta e dança (gira)', 'v04 2:40; v03 7:38'],
-    ['passeio', 'Passeio no bolso: olha tudo ao redor, conta passos', 'v04 3:00'],
-    ['moedas', 'Passos viram moedas e moedas compram comida (donut 2, estrela 1)', 'v04 4:00; 10:40'],
-    ['fantasia', 'Fantasias: roupão de mago e orelhas de coelho (animação de coelho)', 'v04 5:30'],
-    ['luminaria', 'Acende e apaga a luminária-estrela', 'v04 6:20'],
-    ['tarot', 'Lê cartas de tarô', 'v04 4:50'],
-    ['briga_emo', 'Briga com o EMO, faz as pazes e dançam juntos', 'v04 7:00'],
-    ['lembrete', 'Despertador e lembrete de remédio', 'v05 2:26'],
-  ];
-  R.passos = [
-    ['Imprimir', 'Dock, corpo, abas, pescoço e cabeça (bico 0,2 mm, camada 0,08 mm: peças pequenas). Vidro em acrílico.'],
-    ['Corpo', 'Bateria, ímã nas costas e motor do giro dentro do corpo; USB-C embaixo da frente; abas coladas.'],
-    ['Cabeça', 'Motor de inclinação, placa principal, câmera no ressalto do topo e a tela atrás do vidro.'],
-    ['Juntar', 'Encaixe a cabeça no pescoço giratório.'],
-  ];
-  R.stlFicha = 'SAIDA\\STL_impressao\\aibi';
-  return R;
-}
-
-// ================================================================ 4. Loona (KEYi Tech)
-function loona() {
-  // v2 (17/11): peças do SCAN3D pela ficha modelagem\ficha_loona.py. Pose sentada (como nas fotos 9 e 10): cabeça-capacete
-  // com rosto preto oval, orelhas que GIRAM na base, rodas grandes nos braços da frente e menores atrás; para andar ela deita
-  // para a frente girando em volta do eixo de trás (junta "corpo_inclina").
-  const R = novoRobo('loona', {
-    nome: 'Loona', fabricante: 'KEYi Tech', tipo: 'comercial',
-    medidas: { l: 210, p: 172, a: 172, peso: 1100, fonte: 'ficha KEYi Tech (21 × 17,2 × 17,2 cm deitada, 1,1 kg); forma pelos quadros do v05/v10' },
-    locomocao: 'rodas', estiloRosto: 'loona', voz: 'loona', personalidade: 'brincalhao',
-    resumo: 'Pet de chão: senta para conversar e carregar; deita para a frente e anda nas 4 rodas. Rosto preto oval (LCD 2,4"), orelhas giratórias, sensor ToF no peito e sensores laterais.',
-  });
-  const M = n => `/modelos/loona/${n}.visor.json`;
-  const plast = c => mat(c, { rugosidade: 0.45 });
-  const pneu = mat(0xa19e9a, { rugosidade: 0.7 }), cubo = mat(0xe4e2df, { rugosidade: 0.35, metal: 0.1 });   // 01/12: rodas cinza-claras como nas fotos (eram escuras)
-  const EIXO = [0, 23, -30];
-  for (const lado of [-1, 1]) {           // rodas de trás ficam no chão (fora da junta que deita)
-    const L = lado < 0 ? 'e' : 'd';
-    const r = new THREE.Group(); r.position.set(lado * 31, 23, -30); R.corpo.add(r); R.rodas.push(r);
-    add(R, pecaModelo(M('roda_tras_' + L), pneu, null, [lado * 31, 23, -30]), r, 2, { nome: `Roda de trás ${L}`, categoria: 'motor', spec: 'Ø46 × 18 mm, livre', explode: [lado * 40, -10, 0] });
-    add(R, pecaModelo(M('cubo_tras_' + L), cubo, null, [lado * 31, 23, -30]), r, 2, null);
-  }
-  const deita = junta(R, 'corpo_inclina', R.corpo, ...EIXO, 'x', 0, 62, 70, 'deitar para andar (gira no eixo de trás)');
-  const D = EIXO;
-  const tronco = add(R, pecaModelo(M('tronco'), plast(0xe2e4e8), null, D), deita, 1, { nome: 'Tronco (casca)', imprimivel: true, material: 'PETG oca 2 mm', explode: [0, 0, -40], spec: '64 × 58 × 60 mm' });
-  sensorToque(R, 'costas', [tronco]);
-  add(R, pecaModelo(M('sensor_frente'), mat(0x15171b, { rugosidade: 0.1 }), null, D), deita, 1, { nome: 'Sensor 3D ToF do peito (distância/obstáculos)', categoria: 'sensor', spec: 'ToF 3D + microfone', explode: [0, 0, 30] });
-  for (const lado of [-1, 1]) {
-    const L = lado < 0 ? 'e' : 'd';
-    add(R, pecaModelo(M('sensor_lado_' + L), mat(0x15171b, { rugosidade: 0.1 }), null, D), deita, 1, { nome: `Sensor lateral ${L} (infravermelho de borda)`, categoria: 'sensor', spec: 'IR anti-queda', explode: [lado * 20, 0, 0] });
-    add(R, pecaModelo(M('perna_' + L), plast(0xd9dce0), null, D), deita, 2, { nome: `Perna de trás ${L}`, imprimivel: true, material: 'PETG oca', explode: [lado * 25, -10, -10] });
-    const om = [lado * 33, 88, 0];
-    const o = junta(R, `pata_${L}d`, deita, om[0] - D[0], om[1] - D[1], om[2] - D[2], 'x', -60, 40, 150, `braço ${L} (roda da frente)`);
-    add(R, pecaModelo(M('braco_' + L), plast(0xd9dce0), null, om), o, 3, { nome: `Braço da frente ${L}`, imprimivel: true, material: 'PETG oca', explode: [lado * 30, 0, 20] });
-    const ro = [lado * 45, 50, 20];
-    const rg = new THREE.Group(); rg.position.set(ro[0] - om[0], ro[1] - om[1], ro[2] - om[2]); o.add(rg); R.rodas.push(rg);
-    add(R, pecaModelo(M('roda_frente_' + L), pneu, null, ro), rg, 2, { nome: `Roda da frente ${L} com motor brushless`, categoria: 'motor', spec: 'Ø54 × 21 mm, motor brushless de rotor externo', explode: [lado * 40, -10, 0] });
-    add(R, pecaModelo(M('cubo_frente_' + L), cubo, null, ro), rg, 2, null);
-  }
-  const PESC = [0, 96, -2];
-  const giro = junta(R, 'cabeca_giro', deita, PESC[0] - D[0], PESC[1] - D[1], PESC[2] - D[2], 'y', -45, 45, 150, 'giro da cabeça');
-  const incl = junta(R, 'cabeca_inclina', giro, 0, 0, 0, 'x', -20, 25, 120, 'inclinação da cabeça');
-  const cab = add(R, pecaModelo(M('cabeca'), plast(0xe7e9ec), null, PESC), incl, 4, { nome: 'Cabeça (capacete)', imprimivel: true, material: 'PETG oca 2 mm', explode: [0, 45, 20], spec: '92 × 80 × 84 mm' });
-  sensorToque(R, 'cabeca', [cab]);
-  add(R, pecaModelo(M('rosto_vidro'), mat(0x06070a, { rugosidade: 0.06, metal: 0.3 }), null, PESC), incl, 5, { nome: 'Vidro preto oval do rosto', categoria: 'casca', material: 'acrílico preto termoformado', explode: [0, 45, 50] });
-  for (const lado of [-1, 1]) {
-    const L = lado < 0 ? 'e' : 'd';
-    const base = [lado * 30, 128 + 35, 4 - 8];
-    const o = junta(R, `orelha_${L}`, incl, base[0] - PESC[0], base[1] - PESC[1], base[2] - PESC[2], 'y', -90, 90, 300, `orelha ${L} (gira na base)`);
-    add(R, pecaModelo(M('orelha_' + L), plast(0xe7e9ec), null, base), o, 6, { nome: `Orelha ${L} (giratória)`, imprimivel: true, explode: [lado * 25, 35, 0] });
-    add(R, pecaModelo(M('orelha_base_' + L), plast(0xa9aeb5), null, base), o, 6, { nome: `Eixo da orelha ${L}`, imprimivel: true, explode: [lado * 25, 25, 0] });
-    add(R, pos(servo(`Motor da orelha ${L}`, CORES.servo_preto, 'motor DC escovado com redução + encoder'), 0, -8, 0), o, 2, null).scale.setScalar(0.4);
-  }
-  const ro = new Rosto('loona', 512, 430); ro.mascaraElipse = true; R.rostos.push(ro);
-  const tex = new THREE.CanvasTexture(ro.canvas); tex.colorSpace = THREE.SRGBColorSpace;
-  const rr = 47.2, w = 70 / rr, h = 58 / (rr * 0.9);
-  const tela = new THREE.Mesh(new THREE.SphereGeometry(rr, 48, 32, Math.PI / 2 - w / 2, w, Math.PI / 2 - h / 2 - 0.02, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
-  tela.scale.set(1.0, 0.9, 1.0); tela.position.set(0, 129 - PESC[1], 4 - PESC[2]); tela.userData.textura = tex;
-  R.telas.push({ grupo: tela, malha: tela, textura: tex });
-  add(R, tela, incl, 5, { nome: 'Tela LCD do rosto', categoria: 'tela', spec: 'LCD 2,4" (320×240) atrás do vidro', explode: [0, 45, 60] });
-  add(R, pos(camera('Câmera RGB 720p', 'HD 720p'), 0, 152 - PESC[1], 36 - PESC[2]), incl, 5, { explode: [0, 60, 50] }).rotation.x = Math.PI / 2;
-  add(R, pos(placa(60, 50, 'Placa principal (4 núcleos A53 + BPU 5 TOPS)', CORES.pcb_verde, [[0, 0, 14, 14], [-18, 12, 8, 8], [16, -12, 10, 6]], 'quad-core Cortex-A53 1,5 GHz + BPU dual 5 TOPS'), 0, 128 - PESC[1], -14 - PESC[2]), incl, 2, { explode: [0, 50, -30] }).rotation.x = Math.PI / 2;
-  add(R, pos(bateriaLipo(50, 18, 40, 'Bateria de lítio', '7,4 V ~2.500 mAh (proposta; não divulgada)'), 0, 70 - D[1], -10 - D[2]), deita, 2, { explode: [0, -20, -50] });
-  add(R, pos(placa(30, 20, 'IMU (acelerômetro + giroscópio 3 eixos)', CORES.pcb_azul, [[0, 0, 4, 4]], 'MPU-6050 ou similar'), 0, 90 - D[1], -4 - D[2]), deita, 2, { explode: [0, -5, 0] });
-  R.capacidades = [
-    ['andar', 'Deita e corre pela casa sozinha', 'v05 3:37'],
-    ['bola', 'Persegue brinquedos (bola)', 'v05 3:37'],
-    ['gesto', 'Reconhece gestos com a câmera', 'v05 3:42'],
-    ['cachorro', 'Reações de cachorrinho/gatinho carente', 'v05 3:47'],
-    ['conversa', 'Conversa por voz', 'v05 3:52'],
-    ['vigiar', 'Monitor de segurança: câmera controlada pelo celular', 'v05 3:56'],
-    ['seguir_olhos', 'Segue você com os olhos e inclina a cabeça', 'v10 3:04'],
-    ['chegou', 'Fica empolgada quando você volta', 'v10 3:04'],
-    ['orelhas', 'Gira as orelhas', 'quadros v05'],
-    ['carregar_loona', 'Senta na base para carregar', 'v05 q_0097'],
-  ];
-  R.passos = [
-    ['Imprimir', 'Cabeça, tronco, braços e pernas (PETG ocos), orelhas e eixos; cubos das rodas. Vidro do rosto em acrílico.'],
-    ['Rodas', 'Motores brushless de rotor externo nas rodas da frente; rodas de trás livres no eixo traseiro (onde ela gira para deitar).'],
-    ['Tronco', 'Bateria, IMU, sensor ToF no peito e sensores IR nas laterais; servo de deitar no eixo traseiro.'],
-    ['Braços', 'Braços da frente nos servos dos ombros (levantam as rodas como patas).'],
-    ['Cabeça', 'Placa principal, câmera, tela 2,4" atrás do vidro e os dois motores das orelhas giratórias.'],
-  ];
-  R.stlFicha = 'SAIDA\\STL_impressao\\loona';
-  return R;
-}
-
-// ================================================================ 5. LOOI (TangibleFuture)
-function looi() {
-  // v2 (17/11): peças do SCAN3D pela ficha modelagem\ficha_looi.py: tanquinho com esteiras, barra de luz, torre atrás com
-  // faixa azul e o disco magnético inclinado (plataforma de encaixe) que mexe; o celular encaixa no disco.
-  const R = novoRobo('looi', {
-    nome: 'LOOI', fabricante: 'TangibleFuture', tipo: 'comercial',
-    medidas: { l: 110, p: 98, a: 110, peso: 385, fonte: 'ficha (110 × 98 × 110 mm, 385 g, bateria 6.000 mAh); forma pelos quadros do v05' },
-    locomocao: 'rodas', estiloRosto: 'looi', voz: 'looi', personalidade: 'timido',
-    resumo: 'Base tipo tanquinho com esteiras; atrás, uma torre com disco magnético inclinado (MagSafe + carga 10 W) onde o celular encaixa e vira rosto, câmera e cérebro.',
-  });
-  const M = n => `/modelos/looi/${n}.visor.json`;
-  const plast = c => mat(c, { rugosidade: 0.5 });
-  add(R, pecaModelo(M('base'), plast(0x3a3d43)), R.corpo, 1, { nome: 'Chassi do tanquinho', imprimivel: true, material: 'PETG grafite oca 1,8 mm', explode: [0, -10, 0], spec: '58 × 32 × 80 mm' });
-  const luz = add(R, pecaModelo(M('barra_luz'), mat(0x5ab8ff, { emissivo: 0x2a90ff, brilho: 1.4 })), R.corpo, 1, { nome: 'Barra de luz frontal', categoria: 'eletronica', spec: 'LED azul com difusor', explode: [0, 0, 20] });
-  for (const L of ['e', 'd']) {
-    const lado = L === 'e' ? -1 : 1;
-    add(R, pecaModelo(M('esteira_' + L), mat(0x1d1f23, { rugosidade: 0.9 })), R.corpo, 2, { nome: `Esteira ${L} (borracha)`, categoria: 'motor', spec: 'esteira de borracha sobre 2 rodas, motor N20 dentro', explode: [lado * 30, 0, 0] });
-    add(R, pecaModelo(M('esteira_tampa_' + L), mat(0x8c9198, { metal: 0.4, rugosidade: 0.35 })), R.corpo, 2, { nome: `Tampa cinza da esteira ${L}`, imprimivel: true, explode: [lado * 40, 0, 0] });
-    add(R, pos(motorN20(120), lado * 39, 17, -10), R.corpo, 2, null).scale.setScalar(0.7);
-  }
-  add(R, pecaModelo(M('torre'), plast(0x3f4249)), R.corpo, 3, { nome: 'Torre traseira (plataforma do celular)', imprimivel: true, material: 'PETG oca', explode: [0, 20, -20] });
-  add(R, pecaModelo(M('torre_azul'), mat(0x3a8be0, { rugosidade: 0.4 })), R.corpo, 3, { nome: 'Faixa azul da torre (subcamada)', categoria: 'casca', spec: 'acabamento azul', explode: [0, 15, -20] });
-  add(R, pos(bateriaLipo(50, 12, 60, 'Bateria LiPo', '6.000 mAh (também carrega o celular sem fio 10 W)'), 0, 12, -4), R.corpo, 2, { explode: [0, -30, 0] });
-  add(R, pos(placa(40, 30, 'Placa de controle (motores + Bluetooth)', CORES.pcb_verde, [[0, 0, 7, 7]], 'proposta: ESP32-C3 + driver DRV8833'), 0, 28, 6), R.corpo, 2, { explode: [0, 25, 20] });
-  const P1 = [0, 64, -14];
-  const pesc = junta(R, 'pescoco', R.corpo, ...P1, 'x', -25, 20, 90, 'inclinação da plataforma do celular');
-  add(R, pos(servo('Servo da plataforma', CORES.servo_preto, 'micro servo metálico (proposta: MG90S)'), 0, -6, 0), pesc, 2, null).scale.setScalar(0.7);
-  add(R, pecaModelo(M('disco_magnetico'), plast(0x33363c), null, P1), pesc, 4, { nome: 'Disco magnético (MagSafe) com bobina de carga', categoria: 'eletronica', spec: 'ímãs em anel + bobina Qi 10 W', explode: [0, 30, 10] });
-  add(R, pecaModelo(M('disco_aro'), mat(0x9aa0a8, { metal: 0.5 }), null, P1), pesc, 4, null);
-  // celular encaixado no disco (deitado, como nos quadros)
-  const n = new THREE.Vector3(0, Math.sin(12 * Math.PI / 180), Math.cos(12 * Math.PI / 180));
-  const centro = new THREE.Vector3(0, 78, -4).addScaledVector(n, 9.5).sub(new THREE.Vector3(...P1));
-  const celG = new THREE.Group(); celG.position.copy(centro); celG.rotation.x = -12 * Math.PI / 180; pesc.add(celG);
-  const cel = add(R, caixa(147, 71.5, 8, mat(0x0b0c0e, { rugosidade: 0.2, metal: 0.4 }), 9), celG, 6, { nome: 'Celular (o rosto e o cérebro do LOOI)', categoria: 'eletronica', spec: 'iOS 17+ / Android 12+, o seu celular', explode: [0, 40, 40] });
-  sensorToque(R, 'cabeca', [cel]);
-  const ro = new Rosto('looi', 640, 300); ro.mascaraRaio = 40; R.rostos.push(ro);
-  const tex = new THREE.CanvasTexture(ro.canvas); tex.colorSpace = THREE.SRGBColorSpace;
-  const tl = new THREE.Mesh(new THREE.PlaneGeometry(139, 64), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
-  tl.position.z = 4.05; tl.userData.textura = tex; R.telas.push({ grupo: tl, malha: tl, textura: tex });
-  add(R, tl, celG, 6, { nome: 'Tela do celular', categoria: 'tela', spec: 'a tela do seu celular', explode: [0, 40, 45] });
-  R.luzes.push(luz);
-  // rodas internas giram com o deslocamento (para a simulação)
-  R.rodas = [];
-  R.capacidades = [
-    ['rosto_celular', 'O celular vira o rosto com emoções', 'v05 0:35'],
-    ['conversa', 'Conversa (no original, ChatGPT só em inglês; aqui em português)', 'v05 0:45 (melhoria)'],
-    ['seguir', 'Segue o movimento e repara quando você chega perto', 'v10 4:26'],
-    ['inclinar', 'Inclina a plataforma do celular (acena com a cabeça)', 'quadros v05'],
-    ['relogio', 'Relógio de mesa', 'v05 1:01'],
-    ['jogos', 'Jogos', 'v05 1:01'],
-    ['carregar', 'Base carrega o celular sem fio (10 W)', 'v05 1:01'],
-    ['rotina', 'Memória da rotina', 'v05 0:56'],
-  ];
-  R.passos = [
-    ['Imprimir', 'Chassi, torre e tampas das esteiras (PETG). Esteiras de borracha prontas (ou TPU 85A).'],
-    ['Motores', 'Dois motores N20 com rodas dentro das esteiras; driver na placa de controle.'],
-    ['Bateria', 'Bateria 6.000 mAh no fundo do chassi.'],
-    ['Plataforma', 'Servo na torre; disco magnético com bobina Qi no eixo (inclina para a frente e para trás).'],
-    ['Celular', 'Encoste o celular no disco (ímã) e abra o aplicativo do rosto.'],
-  ];
-  R.stlFicha = 'SAIDA\\STL_impressao\\looi';
-  return R;
-}
 
 // ================================================================ 6. BMO caseiro (Bren Poly, be-more-agent)
 function bmo(v = 'bren') {
@@ -735,178 +555,9 @@ function bmoOficial() {
 }
 
 // ================================================================ 7. Mini WALL-E (HVT Lab)
-function walle() {
-  const R = novoRobo('walle', {
-    nome: 'Mini WALL-E (HVT Lab)', fabricante: 'HVT Lab / huyvector.org', tipo: 'caseiro',
-    medidas: { l: 62, p: 66, a: 66, peso: 95, fonte: 'esboço do vídeo (travessas de 3,2 cm, altura ~6 cm) + proporção dos quadros' },
-    locomocao: 'esteira', estiloRosto: 'walle', voz: 'walle', personalidade: 'carinhoso',
-    resumo: 'Estrutura de tubo de latão 1,5 mm soldada, esteiras de corrente de fidget spinner, 2 motores com engrenagens, XIAO ESP32-S3 Sense, tela TFT 1,54".',
-  });
-  const lat = mat(CORES.latao, { metal: 0.85, rugosidade: 0.28 });
-  const corpo = new THREE.Group(); corpo.position.y = 10; R.corpo.add(corpo);
-  const perfil = [[22, 0], [22, 40], [8, 50], [-12, 50], [-22, 30], [-22, 0]];   // (z, y) da lateral (proporção dos quadros)
-  const estrutura = new THREE.Group();
-  for (const x of [-16, 16]) for (let i = 0; i < perfil.length; i++) {
-    const [z1, y1] = perfil[i], [z2, y2] = perfil[(i + 1) % perfil.length];
-    estrutura.add(barra([x, y1, z1], [x, y2, z2], 0.75, lat));
-  }
-  for (const [z, y] of perfil) estrutura.add(barra([-16, y, z], [16, y, z], 0.75, lat));
-  estrutura.add(barra([-16, 18, 22], [16, 18, 22], 0.75, lat)); estrutura.add(barra([-16, 12, -22], [16, 12, -22], 0.75, lat));
-  add(R, estrutura, corpo, 1, { nome: 'Estrutura de tubo de latão (2 hexágonos + 8 travessas de 3,2 cm)', categoria: 'casca', material: 'tubo de latão Ø1,5 mm soldado', spec: 'molde A4 em tamanho real (huyvector.org)', explode: [0, 0, 0] });
-  for (const lado of [-1, 1]) {
-    const L = lado < 0 ? 'e' : 'd';
-    // corrente de bicicleta (de fidget spinner) em laço em pé em volta de 2 catracas, como no vídeo (q_0056, q_0216)
-    const g = new THREE.Group(); g.position.set(lado * 22.5, -2, 4); corpo.add(g);
-    const est = correnteRolos(13.5, 14, 7.5, CORES.latao, 3.0); est.position.y = 4; g.add(est); R.esteiras.push(est);
-    peca(est, { nome: `Corrente ${L} (corrente de rolos do fidget spinner)`, categoria: 'motor', spec: 'corrente de bicicleta em miniatura, dourada, em volta de 2 catracas', explode: [lado * 25, 0, 0] }); est.userData.peca.passo = 2; R.pecas.push(est); est.userData.posMontada = est.position.clone();
-    for (const y of [4, 18]) { const rd = catraca(12.2, 6.5, CORES.latao, 14, 0xb8924a); rd.position.y = y; g.add(rd); }
-    add(R, pos(barra([-lado * 7, 4, 0], [0, 4, 0], 2, lat), 0, 0, 0), g, 2, { nome: `Eixo da esteira ${L} (tubo de latão 4 mm)`, categoria: 'parafuso', spec: '2 pedaços de tubo 4 mm soldados', explode: [lado * 20, 0, 0] });
-    const mot = add(R, pos(motorN20(68), -lado * 9, 6, -12), g, 3, null); mot.rotation.y = Math.PI;
-    mot.userData.peca.explode = [lado * 15, -10, 0];
-    const e1 = engrenagem(0.5, 12, 3, CORES.latao, 1.5); e1.rotation.z = Math.PI / 2; e1.position.set(-lado * 4, 4, -3); add(R, e1, g, 3, null);
-    const e2 = engrenagem(0.5, 24, 3, CORES.latao, 1.5); e2.rotation.z = Math.PI / 2; e2.position.set(-lado * 4, 4, -12); add(R, e2, g, 3, null);
-    R.rodas.push(g);
-  }
-  const t = rostoEm(R, 'walle', 29, 34, corpo, 0, 21, 23.6, 'Tela TFT 1,54" (rosto + legenda)', 'TFT 1,54" 240×240 ST7789 (PCB recortada)', 0x0d0f12, 2.5, 384);
-  t.grupo.rotation.x = -0.12; add(R, t.grupo, corpo, 4, null); t.grupo.userData.peca.explode = [0, 0, 30];
-  R.rostos[0].legendaFixa = 'Ei, pessoal! O Wall-E está acenando o bracinho para vocês!';
-  add(R, pos(rot(placa(21, 17.8, 'Seeed XIAO ESP32-S3 Sense', CORES.pcb_azul, [[0, 0, 7, 7], [0, 6, 6, 3, 1, 0xc0c0c0]], 'ESP32-S3, 8 MB PSRAM, microfone embutido'), Math.PI / 2 - 0.12, 0, 0), 0, 22, 19), corpo, 4, { explode: [0, 0, 18] });
-  add(R, pos(rot(camera('Câmera OV3660 (da XIAO Sense)', '3 MP, virada para a frente e um pouco para cima, na altura dos olhos', 8), Math.PI / 2 - 0.2, 0, 0), 0, 54, 10), corpo, 5, { explode: [0, 25, 10] });
-  add(R, barra([0, 50, 8], [0, 54, 9], 1.6, lat), corpo, 5, { nome: 'Haste de latão da câmera', categoria: 'casca', explode: [0, 25, 10] });
-  add(R, pos(rot(altoFalante(14, 3, 'Alto-falante ultrafino 20×14 mm', '8 Ω 1 W'), Math.PI / 2, 0, 0), 0, 22, 15.5), corpo, 4, { explode: [0, 0, 8] }).scale.set(1.4, 1, 1);
-  add(R, pos(placa(16, 18, 'Amplificador MAX98357A (I2S)', 0x5a2a8a, [[0, 0, 4, 4]], '3 W classe D'), 6, 8, 8), corpo, 3, { explode: [10, -10, 10] });
-  add(R, pos(placa(24, 21, 'Driver de motor mini L298N', 0xb02020, [[0, 0, 8, 8]], 'ponte H dupla, 1,5 A'), 0, 4, -10), corpo, 3, { explode: [0, -25, 0] });
-  add(R, pos(placa(25, 19, 'Módulo de carga (power bank, saída 5 V)', CORES.pcb_azul, [[0, 0, 5, 5], [8, 0, 6, 4, 2, 0x999999]], 'TP4056 + boost 5 V'), 0, 30, -17), corpo, 3, { explode: [0, 0, -20] });
-  add(R, pos(rot(grupo(cilindro(5.25, 5.25, 30, mat(0xc8ccd2, { metal: 0.35, rugosidade: 0.4 }), 24), pos(cilindro(2.2, 2.2, 1.6, mat(0xd8dce0, { metal: 0.4 }), 16), 0, 15.6, 0)), 0, 0, Math.PI / 2), -6, 44, -8), corpo, 5,
-    { nome: 'Pilha de lítio 3,7 V (deitada no alto, entra pelo lado)', categoria: 'bateria', spec: 'Li-ion 10440 ~350 mAh (uma só, como no vídeo q_0181)' })
-    .userData.peca.explode = [0, 25, -10];
-  add(R, pos(caixa(6, 4, 3, 0x222222), 12, 52, -18), corpo, 5, { nome: 'Chave liga/desliga', categoria: 'eletronica', spec: 'chave deslizante SS12D00', explode: [10, 20, -10] });
-  add(R, fioCurvo([[0, 30, 14], [8, 16, 10], [8, 6, 4], [4, 6, -4]], 0xd8b04a, 0.5), corpo, 3, { nome: 'Fiação de fio de latão 1 mm (terra soldado na estrutura)', categoria: 'eletronica', spec: 'fio de latão nu 1 mm', explode: [0, 0, 0] });
-  R.capacidades = [
-    ['vir', '"Venha aqui": vai até você', 'v06 0:10'],
-    ['acenar', 'Acena para todo mundo', 'v06 0:20'],
-    ['dancar', 'Dança: gira para a esquerda e direita, passinho para frente e para trás', 'v06 12:40'],
-    ['frente_girar', 'Vai para a frente e gira', 'v06 12:55'],
-    ['olhar', '"Olhe para mim": tira foto e descreve o que vê', 'v06 0:40; 13:10'],
-    ['piada', 'Conta piada (pergunta antes se a pessoa quer)', 'v06 1:10'],
-    ['tempo', 'Diz o tempo e a sensação térmica', 'v06 1:40'],
-    ['idiomas', 'Fala qualquer idioma (aqui: português com jeito brasileiro)', 'v06 0:25'],
-    ['dormir', '"Afaste-se e vá dormir": modo de suspensão', 'v06 13:30'],
-  ];
-  R.passos = [
-    ['Molde', 'Imprima o molde A4 em tamanho real e dobre o tubo de latão 1,5 mm por cima das linhas. Faça 2 hexágonos iguais.'],
-    ['Soldar a estrutura', 'Corte 8 pedaços de 3,2 cm; solde 7 nas dobras de um hexágono, junte o outro lado e solde a última no topo (fluxo antes).'],
-    ['Esteiras', 'Desmonte o fidget spinner de corrente; estanhe a barra do eixo e solde 2 pedaços de tubo de 4 mm (espelhado do outro lado).'],
-    ['Motores', 'Alargue o furo da engrenagem grande e cole no eixo do motor; solde (ou cole) os 2 motores na estrutura.'],
-    ['Tela + placa', 'Separe a tela da PCB sem danificar o flat, recorte a PCB, monte a XIAO atrás da tela, o alto-falante atrás e empilhe como hambúrguer; solde o terra primeiro, incline a tela para cima.'],
-    ['Firmware', 'Ligue no computador e grave o firmware pelo instalador (huyvector.github.io/wall-e-ai-installer); configure Wi-Fi, idioma, voz e personalidade.'],
-    ['Energia', 'Módulo de carga com saída 5 V ligado à XIAO por uma chave; 2 baterias tipo AAA em paralelo.'],
-    ['Câmera e esteiras', 'Câmera inclinada para cima na altura dos olhos, moldura de latão; por último encaixe as esteiras.'],
-  ];
-  return R;
-}
 
 // ================================================================ 8–13. Robôs que faltavam (v10 + v09)
 // Peças do SCAN3D pela ficha modelagem\ficha_novos.py; pelo feito por camadas (pelucia). Tamanhos estimados pelos quadros.
-function petPelucia(id, cfg) {
-  const R = novoRobo(id, { nome: cfg.nome, fabricante: cfg.fabricante, tipo: 'comercial', medidas: cfg.medidas, locomocao: 'fixo',
-    estiloRosto: cfg.estilo || 'xodo', voz: cfg.voz || 'eilik', personalidade: cfg.pers || 'carinhoso', resumo: cfg.resumo });
-  const M = n => `/modelos/${id}/${n}.visor.json`;
-  const balanco = junta(R, 'balanco', R.corpo, 0, 0, 0, 'z', -14, 14, 60, 'balanço do corpo');
-  const cab = cfg.cabecaPivo ? junta(R, 'cabeca_giro', balanco, ...cfg.cabecaPivo, 'y', -40, 40, 90, 'giro da cabeça') : balanco;
-  const off = cfg.cabecaPivo || [0, 0, 0];
-  for (const p of cfg.pecas) {
-    const alvo = p.naCabeca ? cab : balanco, d = p.naCabeca ? off : [0, 0, 0];
-    const obj = p.pelo ? pelucia(M(p.n), p.cor, d, 10, p.pelo, 2.4) : pecaModelo(M(p.n), p.mat || mat(p.cor, { rugosidade: 0.5 }), null, d);
-    add(R, obj, alvo, p.passo || 1, { nome: p.nome, categoria: p.cat || 'casca', imprimivel: !!p.imprime, material: p.material || '', spec: p.spec || '', explode: p.explode || [0, 10, 0] });
-    if (p.sensor) sensorToque(R, p.sensor, [obj]);
-    if (p.avanca) { obj.position.z += p.avanca; obj.userData.posMontada = obj.position.clone(); }   // olhos e nariz por cima do pelo
-  }
-  for (const e of cfg.eletronica || []) add(R, pos(placa(e[1], e[2], e[0], CORES.pcb_verde, [[0, 0, 6, 6]], e[3]), ...e[4]), balanco, 2, { explode: [0, -20, -20] });
-  if (cfg.bateria) add(R, pos(bateriaLipo(...cfg.bateria.dims, cfg.bateria.nome, cfg.bateria.spec), ...cfg.bateria.pos), balanco, 2, { explode: [0, -25, 0] });
-  if (cfg.tela) {
-    const ro = new Rosto(cfg.estilo, 448, Math.round(448 * cfg.tela.a / cfg.tela.l)); ro.mascaraRaio = cfg.tela.raio || 0; R.rostos.push(ro);
-    const tex = new THREE.CanvasTexture(ro.canvas); tex.colorSpace = THREE.SRGBColorSpace;
-    const tl = new THREE.Mesh(new THREE.PlaneGeometry(cfg.tela.l, cfg.tela.a), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
-    tl.position.set(...cfg.tela.pos); tl.userData.textura = tex; R.telas.push({ grupo: tl, malha: tl, textura: tex });
-    add(R, tl, cab, 5, { nome: 'Tela do rosto', categoria: 'tela', spec: cfg.tela.spec, explode: [0, 0, 20] });
-  }
-  R.capacidades = cfg.capacidades; R.passos = cfg.passos; R.stlFicha = 'SAIDA\\STL_impressao\\' + id;
-  return R;
-}
-const olhoBrilho = (cor) => mat(cor, { emissivo: cor, brilho: 1.4, rugosidade: 0.1 });
-function moflin() {
-  return petPelucia('moflin', { nome: 'Casio Moflin', fabricante: 'Casio', pers: 'timido', voz: 'eilik',
-    medidas: { l: 130, p: 180, a: 90, peso: 260, fonte: 'site oficial da Casio (casio.com/moflin): 130 × 90 × 180 mm, ~260 g' },
-    resumo: 'Bichinho de pelo sem tela e sem aplicativo: aprende a personalidade pelo jeito que você segura; movimentos suaves, sons baixinhos e calor.',
-    pecas: [{ n: 'corpo', nome: 'Corpo de pelo (casca + pelúcia)', cor: 0xc4c1bb, pelo: 5.5, sensor: 'cabeca', imprime: true, material: 'casca PLA oca + pelúcia sintética' },
-      { avanca: 5.0, n: 'aro_e', nome: 'Pálpebra cinza do olho E', mat: mat(0x8d8d94, { rugosidade: 0.25 }) }, { avanca: 5.0, n: 'aro_d', nome: 'Pálpebra cinza do olho D', mat: mat(0x8d8d94, { rugosidade: 0.25 }) },
-      { avanca: 5.0, n: 'olho_e', nome: 'Olho esquerdo', mat: mat(0x0b0b0d, { rugosidade: 0.05 }) }, { avanca: 5.0, n: 'olho_d', nome: 'Olho direito', mat: mat(0x0b0b0d, { rugosidade: 0.05 }) }],
-    eletronica: [['Placa com sensores de toque e de movimento', 40, 30, 'proposta: ESP32-C3 + IMU + 4 pads de toque', [0, 40, 0]]],
-    bateria: { dims: [40, 10, 30], nome: 'Bateria LiPo', spec: '3,7 V ~1.000 mAh (proposta)', pos: [0, 24, -10] },
-    capacidades: [['carinho', 'Fica mais calmo e carinhoso quando é pego com jeito', 'v10 0:38'], ['tedio', 'Reage diferente depois de ficar sozinho', 'v10 0:50'],
-      ['ronronar', 'Movimentos suaves, sons baixinhos e calor', 'v10 0:55'], ['personalidade', 'A personalidade cresce com o tempo', 'v10 1:05'], ['dormir', 'Dormir', 'v10']],
-    passos: [['Casca', 'Imprima a casca oca e cubra com pelúcia sintética.'], ['Eletrônica', 'Placa com IMU e pads de toque por dentro; bateria embaixo; motor de vibração para "respirar".']] });
-}
-function ortomiUmi() {
-  return petPelucia('ortomi_umi', { nome: 'Ortomi Umi', fabricante: 'Ortomi', pers: 'marrento', estilo: 'umi', voz: 'loona',
-    medidas: { l: 80, p: 52, a: 58, peso: 150, fonte: 'estimado pela foto do v10 (aparelho baixo com duas abas atrás)' },
-    resumo: 'Caixinha azul com tela, "o robô mais dramático do mundo": reações exageradas e opinião própria.',
-    pecas: [{ n: 'corpo', nome: 'Corpo (caixinha azul)', cor: 0x4cb6d8, imprime: true, material: 'PLA azul oca', sensor: 'cabeca' },
-      { n: 'tela_vidro', nome: 'Vidro da tela', mat: mat(0x06080b, { rugosidade: 0.06, metal: 0.3 }) },
-      { n: 'aleta_e', nome: 'Aba de trás esquerda', cor: 0x4cb6d8, imprime: true }, { n: 'aleta_d', nome: 'Aba de trás direita', cor: 0x4cb6d8, imprime: true },
-      { n: 'base', nome: 'Base', cor: 0x3a8fb0, imprime: true }],
-    tela: { l: 60, a: 28, pos: [0, 26, 25.9], raio: 40, spec: 'LCD ~2,4"' },
-    eletronica: [['Placa principal', 50, 34, 'proposta: ESP32-S3 + alto-falante', [0, 30, -10]]],
-    capacidades: [['drama', 'Reação exagerada e dramática', 'v10 3:47'], ['bravo_umi', 'Diz quando não gostou, com drama', 'v10 3:55'], ['carinho', 'Fica radiante com atenção', 'v10 4:00'], ['piada', 'Piada', 'melhoria']],
-    passos: [['Corpo', 'Imprima o corpo oco; tela atrás do vidro; (sem antena: na foto do vídeo 10 não há antena).'], ['Eletrônica', 'Placa e alto-falante dentro; base com bateria.']] });
-}
-function linkiki() {
-  const R = petPelucia('linkiki', { nome: 'Linkiki', fabricante: 'Linke.ai', pers: 'carinhoso', voz: 'aibi',
-    medidas: { l: 114, p: 99, a: 82, peso: 200, fonte: 'estimado pela foto do v10 (mais larga que alta)' },
-    resumo: 'Bolinha de pelo verde-água com orelhinhas e olhos que brilham; lembra das conversas e continua de onde parou.',
-    pecas: [{ n: 'corpo', nome: 'Corpo de pelo com orelhas', cor: 0x86e6d6, pelo: 4.2, sensor: 'cabeca', imprime: true, material: 'casca oca + pelúcia' },
-      { avanca: 4.2, n: 'olho_e', nome: 'Olho luminoso E', mat: olhoBrilho(0xf4efff) }, { avanca: 4.2, n: 'olho_d', nome: 'Olho luminoso D', mat: olhoBrilho(0xf4efff) }],
-    eletronica: [['Placa com microfone e memória', 40, 30, 'proposta: ESP32-S3 + 8 MB PSRAM + microfone', [0, 44, -6]]],
-    capacidades: [['lembrar', 'Lembra o que você contou e continua a conversa', 'v10 5:08'], ['conversa', 'Conversa', 'v10 5:15'], ['carinho', 'Carinho', 'v10']],
-    passos: [['Casca', 'Casca oca coberta de pelúcia verde-água; olhos de acrílico com LED atrás.']] });
-  return R;
-}
-function kata() {
-  // refeito 17/11 pelos quadros q_0176–0194 do v10: ovo alto de pelo branco com orelhinhas, máscara cinza, olhos de tela azuis,
-  // narizinho preto (câmera) e base com 2 rodas + rodinha boba. Não é um gatinho sentado (a versão anterior estava errada).
-  const R = petPelucia('kata', { nome: 'SwitchBot KATA Friends', fabricante: 'SwitchBot', pers: 'timido', voz: 'eilik', cabecaPivo: [0, 30, 0],
-    medidas: { l: 172, p: 150, a: 222, peso: 900, fonte: 'estimado pelos quadros do v10 (altura do joelho da moça sentada no chão)' },
-    resumo: 'Bichinho de pelo branco em forma de ovo, sobre rodas: máscara cinza com olhos de tela azuis e câmera no nariz. Muda com o tempo: no começo é curioso e tímido, depois aprende a rotina e fica mais próximo.',
-    pecas: [{ n: 'corpo', nome: 'Corpo de pelo (ovo com orelhinhas)', cor: 0xf6f5f2, pelo: 4.0, sensor: 'cabeca', imprime: true, material: 'casca PLA oca + pelúcia branca', naCabeca: true },
-      { avanca: 2.0, n: 'mascara', nome: 'Máscara cinza do rosto (pelo curto)', cor: 0x66686e, naCabeca: true, material: 'pelúcia cinza de pelo curto' },
-      { avanca: 2.6, n: 'olho_e', nome: 'Olho de tela E (azul)', mat: olhoBrilho(0x2f86ff), naCabeca: true, cat: 'tela', spec: 'tela redonda GC9A01 (proposta)' },
-      { avanca: 2.6, n: 'olho_d', nome: 'Olho de tela D (azul)', mat: olhoBrilho(0x2f86ff), naCabeca: true, cat: 'tela', spec: 'tela redonda GC9A01 (proposta)' },
-      { avanca: 2.8, n: 'pupila_e', nome: 'Pupila E', mat: mat(0x0d1a2e, { rugosidade: 0.05 }), naCabeca: true }, { avanca: 2.8, n: 'pupila_d', nome: 'Pupila D', mat: mat(0x0d1a2e, { rugosidade: 0.05 }), naCabeca: true },
-      { avanca: 2.6, n: 'nariz', nome: 'Narizinho (lente da câmera)', mat: mat(0x141418, { rugosidade: 0.05, metal: 0.3 }), naCabeca: true, cat: 'sensor', spec: 'câmera OV2640 atrás do nariz' },
-      { n: 'base_rodas', nome: 'Base com rodas', cor: 0x8a8d93, imprime: true, material: 'PLA cinza oca' },
-      { n: 'roda_e', nome: 'Roda esquerda', cor: 0x6f7277, imprime: true, material: 'TPU' }, { n: 'roda_d', nome: 'Roda direita', cor: 0x6f7277, imprime: true, material: 'TPU' },
-      { n: 'roda_boba', nome: 'Rodinha boba (atrás)', cor: 0x6f7277, cat: 'mecanica', spec: 'esfera de 16 mm' }],
-    eletronica: [['Placa principal', 44, 34, 'proposta: ESP32-S3 + câmera + IMU', [0, 110, -10]], ['Ponte H dos motores das rodas', 24, 20, 'DRV8833 + 2 motores N20', [0, 40, 0]]],
-    bateria: { dims: [50, 12, 34], nome: 'Bateria LiPo', spec: '3,7 V ~2.000 mAh (proposta)', pos: [0, 54, -10] },
-    capacidades: [['evoluir', 'Muda com o passar das semanas (tímido → próximo)', 'v10 5:50'], ['rotina', 'Aprende sua rotina', 'v10 6:00'], ['carinho', 'Carinho na cabeça', 'v10 q_0184'], ['andar', 'Anda pela casa sobre rodas', 'v10 q_0182']],
-    passos: [['Base', 'Imprima a base, coloque os 2 motores N20 com as rodas de TPU e a rodinha boba atrás.'], ['Casca', 'Casca oca do ovo coberta de pelúcia branca; máscara de pelúcia cinza curta no rosto.'], ['Olhos e nariz', '2 telas redondas atrás de lentes; câmera atrás do nariz preto.']] });
-  R.locomocao = 'rodas';   // anda pela casa (quadro q_0182)
-  return R;
-}
-function pophie() {
-  return petPelucia('pophie', { nome: 'Pophie', fabricante: 'Pophie', pers: 'brincalhao', voz: 'xodo', cabecaPivo: [0, 90, 0],
-    medidas: { l: 130, p: 145, a: 155, peso: 865, fonte: 'Keyi (keyirobot.com): 130 × 145 × 155 mm, 865 g' },
-    resumo: '"Forma de vida de IA": cabeça de pelo com olhos de tela grandes estilo anime e corpo de joão-bobo rosa; responde ao toque e no tempo certo da conversa.',
-    pecas: [{ n: 'corpo_rosa', nome: 'Corpo de joão-bobo (rosa)', cor: 0xf4a7bd, imprime: true, material: 'PLA rosa oca com peso embaixo' },
-      { n: 'coracao', nome: 'Coração branco da barriga (tela)', mat: mat(0xffffff, { rugosidade: 0.4 }) },
-      { n: 'cabeca', nome: 'Cabeça de pelo com orelhas', cor: 0xf6f4f2, pelo: 3.2, naCabeca: true, sensor: 'cabeca', imprime: true, material: 'casca oca + pelúcia' },
-      { avanca: 3.2, n: 'mascara', nome: 'Máscara cinza-clara do rosto', mat: mat(0xe6e9ee, { rugosidade: 0.45 }), naCabeca: true }, { avanca: 3.2, n: 'olho_tela_e', nome: 'Olho fechado E', mat: mat(0x59647a, { rugosidade: 0.5 }), naCabeca: true }, { avanca: 3.2, n: 'olho_tela_d', nome: 'Olho fechado D', mat: mat(0x59647a, { rugosidade: 0.5 }), naCabeca: true },
-      { avanca: 3.2, n: 'nariz', nome: 'Narizinho', cor: 0x6a5a60, naCabeca: true }],
-    eletronica: [['Placa com 2 telas redondas', 50, 30, 'proposta: ESP32-S3 + 2 × GC9A01 1,28"', [0, 78, 10]]],
-    capacidades: [['carinho', 'Responde ao toque', 'v10 7:15'], ['conversa', 'Conversa no tempo certo', 'v10 7:20'], ['evoluir', 'Vai ficando "mais ela mesma" com o tempo', 'v10 7:25'], ['balancar', 'Balança como joão-bobo', 'quadros v10']],
-    passos: [['Corpo', 'Corpo rosa oco com chumbinho embaixo (joão-bobo).'], ['Cabeça', 'Casca de pelúcia; 2 telas redondas nos olhos; servo de giro no pescoço.']] });
-}
 function bmoBrux() {
   const R = bmo('brux'); R.id = 'bmo_brux'; R.nome = 'BMO portátil (Brux, mini PC i7)'; R.fabricante = 'Brux (vídeo 9)';
   R.resumo = 'Mesma ideia do BMO, mas com mini PC (Intel i7-1280P, Iris Xe, 32 GB, tela 1200×980 90 Hz, bateria 5,4 Ah) para jogar; controle no lugar dos botões.';
@@ -939,12 +590,19 @@ export const CATALOGO = [
   { id: 'looi', nome: 'LOOI', criar: looi },
   { id: 'bmo', nome: 'BMO (Bren Poly, modelo aberto)', criar: bmoOficial },
   { id: 'walle', nome: 'Mini WALL-E', criar: walle },
-  { id: 'bmo_brux', nome: 'BMO portátil (Brux)', criar: bmoBrux },
+  { id: 'bmo_brux', nome: 'BMO portátil (Brux)', criar: bmoBrux, alternativaDe: 'bmo' },   // versão alternativa do mesmo robô (escolha do Douglas, 23/12)
   { id: 'moflin', nome: 'Casio Moflin', criar: moflin },
   { id: 'ortomi_umi', nome: 'Ortomi Umi', criar: ortomiUmi },
   { id: 'linkiki', nome: 'Linkiki', criar: linkiki },
   { id: 'kata', nome: 'KATA Friends', criar: kata },
   { id: 'pophie', nome: 'Pophie', criar: pophie },
+  { id: 'aranha_azul', nome: 'Robô-aranha azul', criar: () => aranhaAzul() },
+  { id: 'aranha_azul_plus', nome: 'Aranha azul melhorada', criar: () => aranhaAzul('mais'), alternativaDe: 'aranha_azul' },
+  { id: 'aranha_metal', nome: 'Robô-aranha metálico', criar: aranhaMetal },
+  { id: 'aranha_hexapode', nome: 'Hexápode preto', criar: hexapodePreto },
+  { id: 'aranha_meped', nome: 'mePed v2 de madeira', criar: mePedMadeira },
 ];
+// versões do mesmo robô: a principal primeiro, depois as alternativas
+export function versoesDe(id) { const c = CATALOGO.find(x => x.id === id); if (!c) return []; const p = c.alternativaDe || c.id, l = CATALOGO.filter(x => x.id === p || x.alternativaDe === p).sort((a, b) => !!a.alternativaDe - !!b.alternativaDe); return l.length > 1 ? l : []; }
 export function criarRobo(id) { const c = CATALOGO.find(x => x.id === id) || CATALOGO[0]; return c.criar(); }
 export { novoRobo, junta, add, sensorToque, rostoEm };

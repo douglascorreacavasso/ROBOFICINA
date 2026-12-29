@@ -162,7 +162,7 @@ body.letra-1 .painel,body.letra-2 .painel,body.letra-1 .balao,body.letra-2 .bala
 .hub{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--li2) transparent;padding:22px 28px 28px}
 .hub h1{font-size:24px;font-weight:600;line-height:1.2}.hub .sub{color:var(--tx2);margin:3px 0 16px}
 .hub .filtros{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.hub .filtros .busca{flex:1 1 300px;max-width:430px}
-.fch{border:1px solid var(--li);background:var(--f2);color:var(--tx2);border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer}.fch:hover{color:var(--tx)}.fch.on{background:var(--acf);border-color:var(--ac);color:var(--ac2)}
+.fch{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--li);background:var(--f2);color:var(--tx2);border-radius:7px;padding:6px 11px;font-size:13px;cursor:pointer}.fch:hover{color:var(--tx)}.fch.on{background:var(--acf);border-color:var(--ac);color:var(--ac2)}
 .inicios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
 .inicio{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--li);background:var(--f2);color:var(--tx);border-radius:10px;padding:15px 16px;cursor:pointer;min-height:104px}
 .inicio:hover{border-color:var(--ac);background:var(--f3)}.inicio svg.i{width:46px;height:46px;stroke-width:1.1;color:var(--ac2)}.inicio b{font-size:15.5px;display:block;margin-bottom:2px}.inicio p{color:var(--tx2);font-size:13px;line-height:1.35;margin-bottom:6px}

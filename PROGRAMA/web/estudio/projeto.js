@@ -1,6 +1,6 @@
-// projeto.js: projetos do estúdio. O catálogo (15 robôs) é só leitura; editar cria uma cópia com identidade própria.
+// projeto.js: projetos do estúdio. O catálogo (20 robôs) é só leitura; editar cria uma cópia com identidade própria.
 // Cada projeto fica num slot do programa (DADOS/prj_<id>.json, com .bak) e o índice em DADOS/projetos.json.
-import { CATALOGO, criarRobo } from '../robos.js';
+import { CATALOGO, criarRobo, versoesDe } from '../robos.js';
 import { CIRCUITOS, auditarCircuito } from '../circuitos.js';
 import { api, novoId, avisar } from './base.js';
 import { pendentes } from '/nucleo/pecas.js';
@@ -130,4 +130,4 @@ export const nivelGeral = l => l.some(x => x.n === 'er') ? 'er' : l.some(x => x.
 
 // procedência de cada peça: a ficha diz "proposta/não divulgada" quando o fabricante não publica
 export const procedencia = x => /proposta|não divulgad|estimad|a confirmar/i.test(x.spec + ' ' + x.nome) ? 'inferida' : 'observada';
-export { CATALOGO, CIRCUITOS, auditarCircuito };
+export { CATALOGO, versoesDe, CIRCUITOS, auditarCircuito };
