@@ -166,15 +166,34 @@ def fora_do_ombro(s, d=0.0, r=0.0):
     return p ^ extrudar(np.c_[o['z'] + (o['r'] + r) * np.cos(T), o['y'] + (o['r'] + r) * np.sin(T)], 'x', s * 5, s * 60)
 
 
+DQ = [False]; LINHA = {}
 def corpo():
     s = corpo_cheio() - corpo_cheio(ESP)
     for k in (-1, 1): s = s - fora_do_ombro(k, -1.4)
+    if DQ[0]:
+        for k in (-1, 1): s = s - extrudar(np.c_[M['ombro']['z'] + M['ombro']['r'] * np.cos(T), M['ombro']['y'] + M['ombro']['r'] * np.sin(T)], 'x', k * 17, k * 60)
     for i in M.get('internos', {}).values():      # rebaixo para os servos e a eletrônica, que encostam na parede
         if isinstance(i, dict) and i['c'][1] < 72: s = s - m3.Manifold.cube([q + .5 for q in i['t']], True).rotate([i['giro'], 0, 0]).translate(i['c']).__xor__(corpo_cheio(1.0))
     return s - torno([(7.5, 60), (7.5, 80)]) - torno([(8, 0), (8, 9)])
 
 
+def cava_dq(s):
+    """encaixe do ombro do DQ, lido na foto: aro marrom saliente que acompanha a pele, canal fundo e escuro, e o cubo do eixo no meio"""
+    b = M['braco']; o = M['ombro']; f = np.linspace(0, 2 * np.pi, 96, endpoint=False); cil = lambda y, z, r, a, c: extrudar(np.c_[z + r * np.cos(T), y + r * np.sin(T)], 'x', s * a, s * c)
+    pele = lambda r: (lambda y, z: np.c_[s * np.sqrt(np.maximum(RB(y) ** 2 - z ** 2, 1)), y, z])(o['y'] + r * np.sin(f), o['z'] + r * np.cos(f))
+    r0 = o['r'] - 2.7; an = [np.c_[np.full(96, s * 19.0), o['y'] + k * np.sin(f), o['z'] + k * np.cos(f)] for k in (.1, r0 - 1.2)]
+    an.append(np.c_[np.full(96, s * 19.9), o['y'] + (r0 - .3) * np.sin(f), o['z'] + (r0 - .3) * np.cos(f)])
+    for r, d in ((r0, -1.0), (r0 + .35, -.35), (r0 + 1.0, .1)): q = pele(r); q[:, 0] += s * d; an.append(q)   # beirada arredondada
+    q = pele(r0 + 1.0); q[:, 0] = s * 50; an.append(q)
+    cubo = cil(b['py'], b['pz'], 5.0, 17, 24.2) - cil(b['py'], b['pz'], 5.6, 23.4, 26) + cil(b['py'], b['pz'], 4.5, 17, 24.2)
+    p = (corpo_cheio(-.12) ^ cil(o['y'], o['z'], o['r'] - .05, 17.5, 60)) - (loft(an) - cubo) - cil(b['py'], b['pz'], 7.8, 24.2, 60) - cil(b['py'], b['pz'], 3.45, 10, 40)
+    for i in M.get('internos', {}).values():
+        if isinstance(i, dict) and i['t'][1] > 28: p = p - m3.Manifold.cube([q + .4 for q in i['t']], True).translate(i['c'])
+    return maior(p)
+
+
 def cava(s):
+    if DQ[0]: return cava_dq(s)
     b = M['braco']; x0 = fundo_ombro(b['py']); o = M['ombro']
     # nas fotos o encaixe é um disco que sobe até a borda, sem degrau: o vão é um cone em volta da raiz do braço
     f = np.linspace(0, 2 * np.pi, 80, endpoint=False); an = []
@@ -183,18 +202,18 @@ def cava(s):
     vao = loft(an); rp = 9.2 if AFINA[0] == 1 else 7.8; prato = extrudar(np.c_[b['pz'] + rp * np.cos(T), b['py'] + rp * np.sin(T)], 'x', s * 23.8, s * 50); p = maior((corpo_cheio(0.3) ^ fora_do_ombro(s, -2.6, 0.4)) - vao - prato)
     for i in M.get('internos', {}).values():
         if isinstance(i, dict) and i['t'][1] > 28: p = p - (m3.Manifold.cube([q + .4 for q in i['t']], True).translate(i['c']) - fora_do_ombro(s, -.8, 3))
-    return p - extrudar(np.c_[b['pz'] + 4.2 * np.cos(T), b['py'] + 4.2 * np.sin(T)], 'x', s * (x0 - 9), s * (x0 + 9))
+    return p - extrudar(np.c_[b['pz'] + 3.45 * np.cos(T), b['py'] + 3.45 * np.sin(T)], 'x', s * (x0 - 9), s * (x0 + 9))
 
 
 def gola(var):
     q = np.array(M['gota_' + var]); q = q[np.argsort(q[:, 0], kind='stable')]
     a = np.arange(-180, 180, 0.4); u, i = np.unique(np.round(q[:, 0], 1), return_index=True); h = q[i, 1]
     y = np.interp(a, np.r_[-180, u, 180], np.r_[71.3, h, 71.3]); k = np.array([1, 2, 3, 2, 1]) / 9.; y = np.convolve(np.r_[y[-2:], y, y[:2]], k, 'valid')
-    topo = M['yb1'] - 0.12; e = 0.22; an = []
+    ys = np.linspace(66, M['yb1'], 800); topo = float(ys[RB(ys) > 9.6].max()); e = 0.22; an = []
     for g_, yy in zip(np.radians(a), y):
         L = yy + (topo - yy) * np.linspace(0, 1, 26); r = RB(L)
         dr = np.array([(RB(q + .02) - RB(q - .02)) / .04 for q in L]); nn = np.sqrt(1 + dr ** 2); k = np.minimum(e, .06 + np.arange(26) * .08)
-        p = np.r_[np.c_[r + k / nn, L - k * dr / nn], np.c_[r[::-1] - .5, L[::-1] - .05]]
+        p = np.r_[np.c_[r + k / nn, L - k * dr / nn], np.c_[r[::-1] - .3, L[::-1] - .05]]
         an.append(np.c_[p[:, 0] * np.sin(g_), p[:, 1], p[:, 0] * np.cos(g_)])
     return loft(an, True)
 
@@ -236,13 +255,14 @@ def braco(s, parte, ns=70):
         # por fora bem redondo; por dentro mais chato, com quina na emenda, como na foto
         k = E[i] * np.where(sn > off[i], sn, off[i] + (sn - off[i]) * np.interp(t[i], [0, .12, .3, .55, 1], [1, .9, AFINA[0], AFINA[1], .8]))
         x = c[i, 0] + n[i, 0] * k; y = c[i, 1] + n[i, 1] * k; w = W[i] * cs
+        if parte == 'fora': LINHA.setdefault(s, []).append([[s * (b['raiz'] - 1.2 + x[j]), b['py'] - y[j], b['pz'] + w[j]] for j in (0, -1)])
         corda = np.linspace(0, 1, 22)[1:-1, None]; p = np.c_[x, y, w]; p = np.r_[p, p[-1] + (p[0] - p[-1]) * corda]
         an.append(np.c_[s * (b['raiz'] - 1.2 + p[:, 0]), b['py'] - p[:, 1], b['pz'] + p[:, 2]])
     return loft(an)
 
 
 def pecas(var):
-    if var == 'dq': AFINA[:] = [.5, .5]
+    if var == 'dq': AFINA[:] = [.5, .5]; DQ[0] = True
     P = {'base': base(var), 'pe_escuro': pe_escuro(), 'corpo': corpo(), 'gola': gola(var), 'pescoco': pescoco(), 'sensor': sensor(), 'cabeca': capacete(), 'costas_cabeca': costas_cabeca(), 'viseira': viseira(), 'topete': topete()}
     for L, s in (('e', -1), ('d', 1)):
         P['orelha_' + L], P['orelha_miolo_' + L] = orelhas(s)

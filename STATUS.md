@@ -56,7 +56,7 @@ Fecha o produto antes de gastar horas varrendo arquivo.
 - Fabricação mostra a lista de peças desde o início, com o andamento da conferência; nome de cada peça em cima dela.
 - Mecânica avisa quando o servo não aguenta; lados escritos como (esq.) e (dir.).
 - Bancada 3D enquadra a arena inteira em qualquer tamanho de janela.
-- Instalador sem o atualizador em PowerShell oculto, acusado pelo Kaspersky. O gerador central ainda o inclui: não publicar Release antes de trocá-lo.
+- Instalador sem o atualizador em PowerShell oculto, acusado pelo Kaspersky. Desde a 0.7.0 a Release é montada pelo gerador deste repositório (`ferramentas_instalador`), que não o inclui; o gerador central não é mais usado aqui.
 
 ## Execução 22/12/2026 (versão 0.2.0)
 
@@ -67,6 +67,23 @@ Fecha o produto antes de gastar horas varrendo arquivo.
 
 ---
 Plano mestre: `DOCUMENTA-O-BASE/PLANO-MELHORIAS-2026-12.md`
+
+## Execução 29/12/2026 (versão 0.7.0)
+
+- Publicação: `.github/workflows/instalador.yml` constrói, instala por cima de uma versão anterior, abre, confere os documentos, confere que não sobrou atualizador e desinstala, tudo no Windows do GitHub. Só publica na `main`.
+- Corretor: põe prato no eixo do motor que não alcança a peça, tenta outro lugar quando o apoio fica sem caminho, faz guia redonda quando o centro está ocupado, abre mais espaço na junta que quase não gira e escreve qual peça segura cada junta.
+- Projeto próprio (robô do Gerador): GIFs, circuitos com fios e Word provados de ponta a ponta; liberados ao concluir a etapa 4.
+- Em aberto: aranha azul com 1 peça solta (anel do giro da cabeça); aranha azul melhorada e aranha de metal ainda sem correção aplicada; WALL-E com rodas dentadas a 12 mm uma da outra e Ø23 (redesenhar); interior dos robôs é provável, nada foi impresso.
+
+- Oficina mecânica: o próprio programa confere e corrige cada robô (`PROGRAMA/oficina_mecanica/corrigir.py`). Abre folga, põe eixo e mancal, muda placa e motor de lugar, prende o que está solto e limita o giro que bate. Se uma medida do desenho for impossível, avisa em vez de esconder.
+- Motores ENCAIXE (nada atravessa nada, tudo gira num eixo, nada solto) e PAQUÍMETRO (peça desenhada comparada com a peça real), os mesmos do MOTRIZ.
+- FIAÇÃO (`oficina_mecanica/fiacao.py`): cada cabo sai da placa e termina na superfície da peça, passa pelos eixos das juntas e marca onde a parede precisa de furo.
+- Ficha: imagem por fora, em camadas, circuitos com fios, lógica de programação e GIF com a corrente passando. Botão "Fazer as imagens e o GIF" na Oficina; sai em `SAIDA/fichas`.
+- Movimentos (`web/estudio/movimentos.js`): um GIF com cada motor sozinho (em laranja, o que ele leva) e outro com os motores juntos. O robô é assentado no chão pelo peso das peças em cada quadro, e o programa procura até onde dá para ir sem tombar. Roda sem motor aparece como "gira solta".
+- Documento do robô em Word (`oficina_mecanica/documento.py` e `web/estudio/documento.js`): fotos, camadas, circuitos, 3 GIFs, peças, cabos, programa e conferência. Em projeto próprio só libera depois de "Concluir etapa de circuitos" e trava de novo se o circuito mudar. Sai em `SAIDA/documentos`; os do catálogo vêm prontos em `PROGRAMA/web/documentos` e abrem pelo ícone no cartão do Hub.
+- Loona: conferido na loja da KEYi que são 2 motores de roda e 4 no corpo e nas orelhas. Roda da frente sem motor; um motor de ombro por perna.
+- Limites: placas, peças internas e lógica dos robôs comerciais são proposta, porque os fabricantes não publicam. Dentes, fios e tecido são conferidos só parados. Nada foi impresso nem montado.
+- Testes: `PROGRAMA/testes/test_oficina_mecanica.py` e `PROGRAMA/testes/test_documento.py`.
 
 ## Execução 29/12/2026 (versão 0.6.0)
 

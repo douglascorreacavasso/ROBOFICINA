@@ -5,7 +5,11 @@
   "pacotes": [
     "pywebview>=5,<7",
     "numpy",
-    "onnxruntime"
+    "onnxruntime",
+    "scipy",
+    "manifold3d==4.0.0",
+    "scikit-image",
+    "pillow"
   ],
   "incluir": [
     "PROGRAMA"
@@ -18,7 +22,12 @@
   ],
   "importar": [
     "webview",
-    "numpy"
+    "numpy",
+    "scipy.ndimage",
+    "manifold3d",
+    "skimage.measure",
+    "skimage.graph",
+    "PIL.Image"
   ],
   "nome_dados": "ROBOFICINA"
 }

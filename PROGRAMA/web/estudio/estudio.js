@@ -17,7 +17,7 @@ const TELAS = {
   hub: ['Hub de Projetos', 'hub', () => import('./hub.js')], visao: ['Visão Geral', 'estrela', () => import('./visao.js')],
   m1: ['1. Corpo', 'cubo', () => import('./mesa1.js')], m2: ['2. Mecânica', 'chave', () => import('./mesa2.js')], m3: ['3. Sensores', 'radar', () => import('./mesa3.js')],
   m4: ['4. Circuitos', 'chip', () => import('./mesa4.js')], m5: ['5. Programação', 'codigo', () => import('./mesa5.js')], m6: ['6. Bancada 3D', 'arena', () => import('./mesa6.js')],
-  fab: ['7. Fabricação', 'impressora', () => import('./fabrica.js')], elab: ['Bancada E-Lab', 'multimetro', () => import('./elab/tela.js')], bib: ['Biblioteca', 'livro', () => import('./biblioteca.js')], pcb: ['Placa do zero', 'placa', () => import('./pcb.js')], gerar: ['Gerador de robô', 'varinha', () => import('./gerador.js')], mot: ['Desenho e mecânica', 'regua', () => import('./motores.js')], criar: ['Criar robô', 'mais', () => import('./criar.js')],
+  fab: ['7. Fabricação', 'impressora', () => import('./fabrica.js')], elab: ['Bancada E-Lab', 'multimetro', () => import('./elab/tela.js')], bib: ['Biblioteca', 'livro', () => import('./biblioteca.js')], pcb: ['Placa do zero', 'placa', () => import('./pcb.js')], gerar: ['Gerador de robô', 'varinha', () => import('./gerador.js')], ofi: ['Oficina mecânica', 'chave', () => import('./oficina.js')], mot: ['Desenho e mecânica', 'regua', () => import('./motores.js')], criar: ['Criar robô', 'mais', () => import('./criar.js')],
 };
 const LIVRES = ['hub', 'criar', 'elab', 'bib', 'pcb', 'gerar', 'mot'];   // telas que abrem sem robô
 const TRILHA = ['visao', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'fab'], DOMINIO = { m1: ['malhas'], m2: ['mec'], m3: ['sens'], m4: ['elet'], m5: ['firm'], fab: ['malhas'] };

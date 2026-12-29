@@ -10,6 +10,7 @@ import { MEDIDAS_EMO, zVidroEMO, apoioEMO } from './emo_fiel.js';
 import { aranhaAzul, aranhaMetal, hexapodePreto, mePedMadeira } from './robos_aranha.js';
 import { loona, kata, pophie, aibi, looi, ortomiUmi, linkiki, moflin, walle } from './robos_fiel.js';
 import { MEDIDAS_EILIK, telaDoEilik, letreiroEilik } from './eilik_fiel.js';
+import { aplicar as aplicarCorrecao } from './correcoes.js';
 import { Rosto } from '/nucleo/rosto.js';
 import { CORES, mat, peca, caixa, cilindro, esfera, torno, grupo, pos, rot, parafuso, porca, ima, engrenagem, placa, servo, servoEM3,
   motorN20, bateriaLipo, altoFalante, camera, tela, fioCurvo, tubo, barra, esteira, rodaDentada, barraPinos, pecaModelo, pendentes, correnteRolos, catraca, pelucia } from '/nucleo/pecas.js';
@@ -83,9 +84,9 @@ function emo(variante = 'gohome') {
   const CAB_Y0 = 43.7, CY = E.aro.y, FRENTE = E.vidro.topo;
   const corpo = R.corpo;
   if (!branco) {                                      // skate de carga (EMO original): fica embaixo, o EMO pisa nos encaixes
-    add(R, pecaModelo(M('skate_tabua'), plast(0x2a2b35), null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Skate de carga (tábua)', imprimivel: true, material: 'PLA/ABS', explode: [0, -25, 0], spec: '148 × 66 mm, uma ponta levantada; 2 encaixes com ímã + bobina Qi (medido na foto)' });
-    add(R, pecaModelo(M('skate_borda'), cromo, null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Borda cromada do skate', imprimivel: true, material: 'PLA prata', explode: [0, -35, 0] });
-    add(R, pecaModelo(M('skate_almofadas'), plast(0x2f3138), null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Encaixes magnéticos do skate', categoria: 'fixacao', spec: '2 placas de aço + bobina Qi 5 V', explode: [0, -15, 0] });
+    add(R, pecaModelo(M('skate_tabua'), plast(0x2a2b35), null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Skate de carga (tábua)', imprimivel: true, material: 'PLA/ABS', acessorio: true, explode: [0, -25, 0], spec: '148 × 66 mm, uma ponta levantada; 2 encaixes com ímã + bobina Qi (medido na foto)' });
+    add(R, pecaModelo(M('skate_borda'), cromo, null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Borda cromada do skate', acessorio: true, imprimivel: true, material: 'PLA prata', explode: [0, -35, 0] });
+    add(R, pecaModelo(M('skate_almofadas'), plast(0x2f3138), null, [0, E.skate.fundo, 0]), R.grupo, 0, { nome: 'Encaixes magnéticos do skate', acessorio: true, categoria: 'fixacao', spec: '2 placas de aço + bobina Qi 5 V', explode: [0, -15, 0] });
     corpo.position.y = -E.skate.fundo;
   }
   // pernas e pés: a perna é um arco que abraça o pé (placa na frente e atrás); o pé gira de lado num pino que vai de placa a placa
@@ -112,7 +113,7 @@ function emo(variante = 'gohome') {
     R.juntas[`tornozelo_${L}`].pe = t; pes[L] = t;
   }
   // cabeça
-  const cab = junta(R, 'cabeca', corpo, 0, CAB_Y0, 0, 'z', -12, 12, 120, 'balanço do corpo (vem das pernas)');
+  const cab = junta(R, 'cabeca', corpo, 0, CAB_Y0, 0, 'z', -12, 12, 120, 'balanço do corpo (vem das pernas)'); R.juntas.cabeca.virtual = true;   // não é junta de verdade: o corpo balança porque os tornozelos giram
   R.apoioMesa = () => apoioEMO(R, bacia, cab);
   const D = [0, CAB_Y0, 0];
   const f1 = v => v.toFixed(1).replace('.', ','), cb = E.cabeca;
@@ -243,6 +244,9 @@ function eilik(variante = 'branco') {
     if (dq) {
       add(R, pecaModelo(M('desgaste_ombro_' + L), tinta(0xb3a89c, 0.7), null, T), cintura, 1, { nome: `Pintura gasta na borda do ombro ${nl}`, categoria: 'casca', spec: 'acabamento' });
       add(R, pecaModelo(M('desgaste_braco_' + L), tinta(0xa89c90, 0.7), null, P1), o, 3, { nome: `Pintura gasta na emenda do braço ${nl}`, categoria: 'casca', spec: 'acabamento' });
+      const prata = mat(0xd9d2ca, { metal: 0.55, rugosidade: 0.3 });
+      add(R, pecaModelo(M('prata_ombro_' + L), prata, null, T), cintura, 1, { nome: `Filete prateado da boca do ombro ${nl}`, categoria: 'casca', spec: 'acabamento' });
+      add(R, pecaModelo(M('prata_braco_' + L), prata, null, P1), o, 3, { nome: `Filete prateado da emenda do braço ${nl}`, categoria: 'casca', spec: 'acabamento' });
       const F = L === 'e'
         ? [['laranja_bico', 'Bocal da parafusadeira'], ['laranja_luva', 'Anel laranja do bocal'], ['marrom_gola', 'Anel marrom do bocal'], ['laranja_bloco', 'Corpo da parafusadeira'], ['laranja_barril', 'Motor da parafusadeira'], ['marrom_pescoco', 'Pescoço do motor'], ['laranja_punho', 'Cotovelo da parafusadeira'], ['marrom_placa1', 'Placa do motor'], ['preto_marcas', 'Letrinhas do motor (pintura)'], ['marrom_placa2', 'Placa do bocal'], ['marrom_placa3', 'Presilhas da parafusadeira']]
         : [['laranja_punho', 'Cotovelo da garra'], ['laranja_aro', 'Trava da junta'], ['laranja_antebraco', 'Antebraço da garra'], ['marrom_junta', 'Junta da garra'], ['laranja_garra', 'Garra'], ['marrom_mordente', 'Mordente da garra'], ['preto_simbolo', 'Símbolos do antebraço (pintura)']];
@@ -256,6 +260,7 @@ function eilik(variante = 'branco') {
     }
     const gasto = tinta(0xa89c90, 0.7);
     add(R, pecaModelo(M('desgaste_gola'), gasto, null, T), cintura, 1, { nome: 'Pintura gasta na borda da gola', categoria: 'casca', spec: 'acabamento' });
+    add(R, pecaModelo(M('prata_gola'), mat(0xd9d2ca, { metal: 0.55, rugosidade: 0.3 }), null, T), cintura, 1, { nome: 'Filete prateado da gola', categoria: 'casca', spec: 'acabamento' });
     add(R, pecaModelo(M('desgaste_base'), gasto), R.corpo, 1, { nome: 'Pintura gasta no aro da base', categoria: 'casca', spec: 'acabamento' });
     add(R, pecaModelo(M('vermelho_botao'), mat(0xd01212, { rugosidade: 0.3 }), null, T), cintura, 4, { nome: 'Botão vermelho da alça', imprimivel: true, material: 'PLA vermelho', explode: [-14, 10, 24], spec: 'Ø7,4 mm' });
     for (const n of [1, 2]) add(R, pecaModelo(M('preto_risco_' + n), tinta(0x2c160a, 0.8), null, T), cintura, 1, { nome: `Risco ${n} do peito (pintura)`, categoria: 'casca', spec: 'acabamento' });
@@ -604,5 +609,10 @@ export const CATALOGO = [
 ];
 // versões do mesmo robô: a principal primeiro, depois as alternativas
 export function versoesDe(id) { const c = CATALOGO.find(x => x.id === id); if (!c) return []; const p = c.alternativaDe || c.id, l = CATALOGO.filter(x => x.id === p || x.alternativaDe === p).sort((a, b) => !!a.alternativaDe - !!b.alternativaDe); return l.length > 1 ? l : []; }
-export function criarRobo(id) { const c = CATALOGO.find(x => x.id === id) || CATALOGO[0]; return c.criar(); }
+const CRU = typeof location !== 'undefined' && new URLSearchParams(location.search).has('cru');   // ?cru=1: robô antes da oficina mecânica (para comparar)
+export function criarRobo(id, cru = CRU) {
+  const c = CATALOGO.find(x => x.id === id) || CATALOGO[0], R = c.criar();
+  if (!cru) aplicarCorrecao(R, c.id, add);   // o que a oficina mecânica do programa corrigiu
+  return R;
+}
 export { novoRobo, junta, add, sensorToque, rostoEm };

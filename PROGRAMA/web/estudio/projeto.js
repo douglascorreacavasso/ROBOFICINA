@@ -129,5 +129,5 @@ export function saude(R, id, projeto) {
 export const nivelGeral = l => l.some(x => x.n === 'er') ? 'er' : l.some(x => x.n === 'at') ? 'at' : l.every(x => x.n === 'ok') ? 'ok' : 'nd';
 
 // procedência de cada peça: a ficha diz "proposta/não divulgada" quando o fabricante não publica
-export const procedencia = x => /proposta|não divulgad|estimad|a confirmar/i.test(x.spec + ' ' + x.nome) ? 'inferida' : 'observada';
+export const procedencia = x => /proposta|não divulgad|estimad|a confirmar|prováve/i.test(x.spec + ' ' + x.nome) ? 'inferida' : 'observada';
 export { CATALOGO, versoesDe, CIRCUITOS, auditarCircuito };

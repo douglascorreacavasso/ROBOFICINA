@@ -50,7 +50,7 @@ PONTE_XODO = r'E:\PROJETOS NERAEL\32 - XODÓ – bichinho virtual que evolui\PRO
 NOME_SEGURO = re.compile(r'^[A-Za-z0-9_\-. ÀÁÂÃÇÉÊÍÓÔÕÚàáâãçéêíóôõú/]{1,180}$')
 
 
-MOTORES = ('kirchhoff', 'testpilot', 'scanpcb', 'prancheta', 'aferidor', 'engrenar', 'biela', 'came')
+MOTORES = ('kirchhoff', 'testpilot', 'scanpcb', 'prancheta', 'aferidor', 'engrenar', 'biela', 'came', 'encaixe', 'paquimetro')
 _TRAVA_MOTOR = threading.Lock()
 
 
@@ -249,7 +249,7 @@ class Programa:
             def do_POST(self):
                 try:
                     n = int(self.headers.get('Content-Length') or 0)
-                    if n < 0 or n > (LIMITE_SALVAR if self.path.split('?')[0] == '/api/salvar' else LIMITE_CORPO):
+                    if n < 0 or n > (LIMITE_SALVAR if self.path.split('?')[0] in ('/api/salvar', '/api/oficina/corrigir', '/api/oficina/conferir', '/api/oficina/fiar', '/api/oficina/ficha') else LIMITE_CORPO):
                         return self._responder(413, {'erro': 'pedido grande demais'})
                     corpo = self.rfile.read(n) if n else b'{}'
                     try:
@@ -317,6 +317,11 @@ class Programa:
                 return {'ok': True}
             wav, taxa, fon, faltou = mod.sintetizar(str(d.get('texto', '')), float(d.get('velocidade', 1.0) or 1.0))
             return {'wav_base64': base64.b64encode(wav).decode('ascii'), 'taxa': taxa, 'fonemas': fon}
+        if rota.startswith('/api/oficina/'):   # oficina mecânica: o próprio programa confere e corrige os robôs
+            import importlib
+            if self.pasta not in sys.path:
+                sys.path.insert(0, self.pasta)
+            return importlib.import_module('oficina_mecanica.servico').atender(self, rota.rsplit('/', 1)[1], d)
         if rota == '/api/motor':       # motores de cálculo da Bancada E-Lab (nucleo/motores, vindos do MOTRIZ)
             nome = str(d.get('nome', ''))
             if nome not in MOTORES:
