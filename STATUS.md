@@ -56,7 +56,7 @@ Fecha o produto antes de gastar horas varrendo arquivo.
 - Fabricação mostra a lista de peças desde o início, com o andamento da conferência; nome de cada peça em cima dela.
 - Mecânica avisa quando o servo não aguenta; lados escritos como (esq.) e (dir.).
 - Bancada 3D enquadra a arena inteira em qualquer tamanho de janela.
-- Instalador sem o atualizador em PowerShell oculto, acusado pelo Kaspersky. O gerador central ainda o inclui: não publicar Release antes de trocá-lo.
+- Instalador sem o atualizador em PowerShell oculto, acusado pelo Kaspersky. Desde a 0.7.0 a Release é montada pelo gerador deste repositório (`ferramentas_instalador`), que não o inclui; o gerador central não é mais usado aqui.
 
 ## Execução 22/12/2026 (versão 0.2.0)
 
@@ -69,6 +69,11 @@ Fecha o produto antes de gastar horas varrendo arquivo.
 Plano mestre: `DOCUMENTA-O-BASE/PLANO-MELHORIAS-2026-12.md`
 
 ## Execução 29/12/2026 (versão 0.7.0)
+
+- Publicação: `.github/workflows/instalador.yml` constrói, instala por cima de uma versão anterior, abre, confere os documentos, confere que não sobrou atualizador e desinstala, tudo no Windows do GitHub. Só publica na `main`.
+- Corretor: põe prato no eixo do motor que não alcança a peça, tenta outro lugar quando o apoio fica sem caminho, faz guia redonda quando o centro está ocupado, abre mais espaço na junta que quase não gira e escreve qual peça segura cada junta.
+- Projeto próprio (robô do Gerador): GIFs, circuitos com fios e Word provados de ponta a ponta; liberados ao concluir a etapa 4.
+- Em aberto: aranha azul com 1 peça solta (anel do giro da cabeça); aranha azul melhorada e aranha de metal ainda sem correção aplicada; WALL-E com rodas dentadas a 12 mm uma da outra e Ø23 (redesenhar); interior dos robôs é provável, nada foi impresso.
 
 - Oficina mecânica: o próprio programa confere e corrige cada robô (`PROGRAMA/oficina_mecanica/corrigir.py`). Abre folga, põe eixo e mancal, muda placa e motor de lugar, prende o que está solto e limita o giro que bate. Se uma medida do desenho for impossível, avisa em vez de esconder.
 - Motores ENCAIXE (nada atravessa nada, tudo gira num eixo, nada solto) e PAQUÍMETRO (peça desenhada comparada com a peça real), os mesmos do MOTRIZ.
