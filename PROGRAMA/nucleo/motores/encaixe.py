@@ -55,7 +55,7 @@ def calcular(e, p):
             if r: parado.add((a, b)); prob.append(dict(tipo="atravessa", pecas=[A["nome"], B["nome"]], entra_mm=round(r[1], 2), volume_mm3=round(r[0], 1), ponto=arr(r[2]), junta=None, angulo=0))
     PT = [None] * n; pt = lambda i: PT[i] if PT[i] is not None else PT.__setitem__(i, S.pontos(P[i]["T"])) or PT[i]; juntas = []
     for nome, j in J.items():
-        G = [i for i in range(n) if nome in cadeia(P[i]["j"])]; O = [i for i in range(n) if i not in G]; pres = {}
+        prim = {}; G = [i for i in range(n) if nome in cadeia(P[i]["j"])]; O = [i for i in range(n) if i not in G]; pres = {}
         inteiro = j["hi"] - j["lo"] > 359.9; perfil = {}; livres = {True: float(j["lo"]), False: float(j["hi"])}
         def per(i):
             # raio e altura em volta do eixo: se os perfis não se cruzam, as duas peças nunca se tocam em giro nenhum
@@ -80,8 +80,9 @@ def calcular(e, p):
                 for k, b in al:
                     r = testa(X, P[b]["X"])
                     if r and not inteiro: livres[g < 0] = (max if g < 0 else min)(livres[g < 0], float(max((x for x in ang if x < g), default=g) if g > 0 else min((x for x in ang if x > g), default=g) if g < 0 else 0))
+                    if r and abs(g) < abs(prim.get(k, 999.)): prim[k] = float(g)
                     if r and r[1] > pres.get(k, (0,))[0]: pres[k] = (r[1], r[0], r[2], g)
-        for (a, b), r in pres.items(): prob.append(dict(tipo="bate ao girar", pecas=[P[a]["nome"], P[b]["nome"]], entra_mm=round(r[0], 2), volume_mm3=round(r[1], 1), ponto=arr(r[2]), junta=nome, angulo=round(float(r[3]), 1)))
+        for (a, b), r in pres.items(): prob.append(dict(tipo="bate ao girar", pecas=[P[a]["nome"], P[b]["nome"]], entra_mm=round(r[0], 2), volume_mm3=round(r[1], 1), ponto=arr(r[2]), junta=nome, angulo=round(float(r[3]), 1), desde=round(prim[a, b], 1)))
         livre = None if inteiro else [round(min(livres[True], 0.), 1), round(max(livres[False], 0.), 1)]
         mel = None
         for a in G:

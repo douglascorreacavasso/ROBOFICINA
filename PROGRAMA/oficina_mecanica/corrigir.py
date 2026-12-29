@@ -9,7 +9,7 @@ O que o corretor sabe fazer, nesta ordem:
  6. limita o giro da junta até onde ela anda sem bater;
  7. confere tudo de novo com o motor ENCAIXE e conta o que não conseguiu.
 O lado de fora da casca não muda."""
-import base64, itertools, json, os, re, sys, time
+import unicodedata, base64, itertools, json, os, re, sys, time
 import numpy as np
 import manifold3d as m3
 AQ = os.path.dirname(os.path.abspath(__file__))
@@ -189,8 +189,9 @@ def usina(P, J, op, est, rel, fala):
                 corpo = varrido(b, a, mov)
                 if corpo is None: continue
                 v = (corpo ^ a['s']).volume()
-                if v > max(400, min(.03 * max(a['v0'], 0), 2500)):   # corte grande demais: abre só uma parte do giro, ou só o lugar de repouso, e deixa o resto para o limite
-                    corpo = soma([x.translate(t) for x in b['ms_v'] for t in ((0, 0, 0), (.3, 0, 0), (-.3, 0, 0), (0, .3, 0), (0, -.3, 0), (0, 0, .3), (0, 0, -.3))]); v = (corpo ^ a['s']).volume(); lim = max(400, min(.03 * max(a['v0'], 0), 2500), 1.5 * v)
+                teto = max(400, min(.03 * max(a['v0'], 0), 2500), .35 * a['v0'] if any(k in op.get('abre_mais', ()) for k in mov) else 0)
+                if v > teto:   # corte grande demais: abre só uma parte do giro, ou só o lugar de repouso, e deixa o resto para o limite
+                    corpo = soma([x.translate(t) for x in b['ms_v'] for t in ((0, 0, 0), (.3, 0, 0), (-.3, 0, 0), (0, .3, 0), (0, -.3, 0), (0, 0, .3), (0, 0, -.3))]); v = (corpo ^ a['s']).volume(); lim = max(teto, 1.5 * v)
                     for f in (.6, .35, .15) if not any(J[k]['roda'] for k in mov) else ():
                         c = varrido(b, a, mov, f)
                         if c is not None and (c ^ a['s']).volume() <= lim: corpo = c + corpo; v = (corpo ^ a['s']).volume(); break
@@ -248,7 +249,7 @@ def alinha_motores(P, J, op, rel):
         if any(q['junta'] in (n, j['pai']) and perto(q) and (anel_no_eixo(q, j) or giro_do_motor(q, j)) for q in mot): continue
         e = np.array(j['eixo'], float); e /= np.linalg.norm(e); mel = None
         for q in mot:
-            if q['ip'] in usado or q['junta'] not in (n, j['pai']): continue
+            if q['ip'] in usado or q['junta'] not in (n, j['pai']) or not combina(q, j): continue
             w = q['V'] - j['ponto']; z = w @ e; pontas = (z.min(), z.max())
             for s in q['ms']:
                 if s is None or s.is_empty(): continue
@@ -259,7 +260,7 @@ def alinha_motores(P, J, op, rel):
         if not mel:   # eixo do motor apontando para outro lado: vira o motor inteiro até o eixo dele ficar na linha da junta, virado para a peça que ele move
             alvo = [x['V'] for x in P if x['junta'] == n and x['mole'] and len(x['V'])]
             for q in mot:
-                if j['roda'] or not alvo or q['ip'] in usado or q['junta'] not in (n, j['pai']): continue
+                if j['roda'] or not alvo or q['ip'] in usado or q['junta'] not in (n, j['pai']) or not combina(q, j): continue
                 meio = (q['V'].min(0) + q['V'].max(0)) / 2
                 if np.linalg.norm(np.cross(meio - j['ponto'], e)) > 14 or not perto(q): continue
                 achou = None
@@ -426,9 +427,14 @@ def olho(P):
             k = ((x + D[:, None] * T[:, None] - lo) / h).astype(int); f = ((k < 0) | (k >= n)).any(2); k = np.clip(k, 0, n - 1); b = G[tuple(np.moveaxis(k, 2, 0))] & ~f; out.append(1 - b.any(1).mean())
         return np.array(out)
     return ve
+PARTES = [re.compile(x) for x in ('braco|bracinho|cotovelo', 'perna|quadril|coxa|joelho|pata', 'cabeca|pescoco', 'cintura|tronco', 'orelha', r'tornozelo|\bpes?\b')]
+def combina(q, j):
+    """o motor dos braços não vira motor da cabeça só porque está perto: vale o que o nome diz"""
+    p = lambda t: {i for i, r in enumerate(PARTES) if r.search(''.join(c for c in unicodedata.normalize('NFD', str(t).lower()) if not unicodedata.combining(c)).replace('_', ' '))}
+    a, b = p(q['nome']), p(f"{j.get('nome')} {j.get('rotulo')}"); return not a or not b or bool(a & b)
 def giro_do_motor(q, j):
     """malhas do motor que giram com a junta (eixo e braço do servo): o eixo é redondo, fino, centrado na linha da junta e fica numa ponta"""
-    if q['aberta'] or len(q['ms']) < 2 or not len(q['F']): return None
+    if q['aberta'] or len(q['ms']) < 2 or not len(q['F']) or not combina(q, j): return None
     e = np.array(j['eixo'], float); e /= np.linalg.norm(e); z = (q['V'] - j['ponto']) @ e; za, zb = z.min(), z.max()
     if za > 25 or zb < -25: return None   # motor da outra ponta da mesma linha
     d = []
@@ -476,6 +482,13 @@ def poe_eixos(P, J, op, est, rel, antes):
             if anel_no_eixo(q, j): w = q['V'] - j['ponto']; z = w @ e; rr = np.linalg.norm(w - z[:, None] * e, axis=1); pinos.append((q, z, rr))
         if any(q['junta'] == pai and any(x['junta'] == nome and TRANSM.search(x['nome']) for x in G) for q, *_ in pinos): continue   # engrenagem direto no eixo do motor
         if nome in mt: rel.append(dict(o='usa o eixo do motor', peca=mt[nome][0]['nome'], quanto=j.get('rotulo') or nome)); continue
+        sv = next(((q, g) for q in P if q['categoria'] == 'motor' and q['junta'] in (nome, pai) and not TRANSM.search(q['nome']) for g in [giro_do_motor(q, j)] if g), None)
+        if sv:   # o eixo do motor já está na linha da junta, só não chega na peça: um prato no eixo dele faz a ligação
+            q, g = sv; hj = nome if q['junta'] == pai else pai; e = np.array(j['eixo'], float); e /= np.linalg.norm(e); z = g['ponta'] + .05 * g['sg']; disco = lambda c, r=4.2: cilindro(j['ponto'], e, *sorted((z, z + c * g['sg'])), r)
+            bate = lambda c: any(x is not q and not x['mole'] and x['categoria'] != 'parafuso' and any(x['ms']) and toca(x['s'], c) and (x['s'] ^ c).volume() > .5 for x in P)
+            alvo = [x for x in P if x['mole'] and x['junta'] == hj and any(x['ms'])]; comp = next((float(c) for c in np.arange(1.8, 8.1, .4) if any(toca(x['s'], disco(c)) and (x['s'] ^ disco(c)).volume() > 1 for x in alvo)), 1.8)
+            comp = comp if not bate(disco(comp)) else 1.8
+            if alvo and not bate(disco(comp)): c = disco(comp); x = dict(ip=950 + len(P), nome=f"Prato do servo: {j.get('rotulo') or nome}", categoria='estrutura', classe='estrutura', conjunto=None, imprimivel=True, junta=hj, malhas=[dict(i=0)], ms=[c], s=c, mole=True, aberta=0, nova=True); refaz(x); x['V0'] = x['V']; P.append(x); rel.append(dict(o='pôs prato no motor', peca=q['nome'], outra=j.get('rotulo') or nome, quanto=f'{comp:.1f} mm')); continue
         pinos = [t for t in pinos if t[0]['junta'] == nome and t[0]['categoria'] != 'motor']
         if pinos:
             q, z, rr = pinos[0]; rp = float(rr.max()); X = [(x, S.pontos(x['V'][x['F']], .8)) for x in P if x is not q and len(x['F'])]; mel = None
@@ -505,13 +518,15 @@ def poe_eixos(P, J, op, est, rel, antes):
                 if mel is None or c < mel[0]: mel = (c, a, b)
         e = np.array(j['eixo'], float); e /= np.linalg.norm(e); S_ = lambda i: s[0] - .125 + i * .25
         def tubo(q, a, b): est['buchas'].append((q, cilindro(j['ponto'], e, a, b, r + 2.1)))
+        if op.get('evita', {}).get(nome): mel = None
         if mel:
-            _, a, b = mel; cima = b[0] >= a[1] or (b[0] + b[1]) > (a[0] + a[1])
+            op.setdefault('lugar_eixo', {})[nome] = float(s[mel[2][0]]); _, a, b = mel; cima = b[0] >= a[1] or (b[0] + b[1]) > (a[0] + a[1])
             if cima: z0, z1 = max(S_(a[0]) + .6, S_(a[1]) - 8), min(S_(b[1]), S_(b[0]) + 8); mg, mo = (z0 - .8, S_(a[1])), (S_(b[0]), max(z1, S_(b[0]) + 3))
             else: z0, z1 = max(S_(b[0]), S_(b[1]) - 8), min(S_(a[1]) - .6, S_(a[0]) + 8); mg, mo = (S_(a[0]), z1 + .8), (min(z0, S_(b[1]) - 3), S_(b[1]))
             qg = Gm[int(np.argmax(cg[:, :, a[0]:a[1]].sum((1, 2))))]; qo = Om[int(np.argmax(co[:, :, b[0]:b[1]].sum((1, 2))))]
             if qg['categoria'] == 'casca': tubo(qg, *mg)
             if qo['categoria'] == 'casca': tubo(qo, *mo)
+        elif op.get('evita', {}).get(nome) and guia_redonda(P, J, nome, Gm, Om, op, rel): continue
         else:   # não há peça dos dois lados na linha do eixo: faz um cubo na peça que gira e um mancal na outra, ligados por ponte
             livre = ~dur; cen = (np.concatenate([q['V'] for q in Gm]) - j['ponto']) @ e; lados = []; oca = lambda q: q['categoria'] == 'casca' and float(np.ptp(q['V'], axis=0).min()) > 14 and q['s'].volume() > 1200; (fg2, KG2), (fo2, KO2) = ((ao_longo([q for q in ps if not oca(q)], j, r + .8)[1].all(1).any(0) if not all(map(oca, ps)) else np.zeros(len(s), bool), cKDTree(np.concatenate([pts(q) for q in ps if oca(q)])) if any(map(oca, ps)) else None) for ps in (Gm, Om)); KG, KO = (cKDTree(np.concatenate([pts(q) for q in ps])) for ps in (Gm, Om))
             for a, b in corridas(livre):
@@ -521,12 +536,31 @@ def poe_eixos(P, J, op, est, rel, antes):
                 lin = lambda k, d: np.minimum(k.query(np.array(j['ponto']) + e * (t + d)[:, None])[0], 60); base_ = np.abs(t - np.median(cen)) * .1
                 for g in (1, -1): lados += list(zip(base_ + lin(KG, -1.9 * g) + lin(KO, 1.9 * g), t, [g] * len(t), lin(KG2, 1.9 * g) if KG2 else 99 + 0 * t, lin(KO2, -1.9 * g) if KO2 else 99 + 0 * t))
             ff = lambda m, a, b: bool(m[(s > a) & (s < b)].any()); lados = [(c + (60 if ff(fg if lg < 5.8 else fg2, *((t + .3, t + 3.6) if g > 0 else (t - 3.6, t - .3))) else 0) + (60 if ff(fo if lo_ < 5.8 else fo2, *((t - 3.6, t - .3) if g > 0 else (t + .3, t + 3.6))) else 0), t, g) for c, t, g, lg, lo_ in lados]   # lugar que a casca oca deixa livre não conta como ocupado
+            lados = [x for x in lados if all(abs(x[1] - v) > 6 for v in op.get('evita', {}).get(nome, ()))]
             if not lados: rel.append(dict(o='não conseguiu', peca=nome, quanto='não há lugar livre na linha do eixo')); continue
             lados = sorted(lados)[:160]; vs = ve(np.array([np.array(j['ponto']) + e * t for _, t, _ in lados])); lados = [(c + 80 * float(v), t, g) for (c, t, g), v in zip(lados, vs)]   # de preferência onde não aparece por fora
-            _, t, sg = min(lados); z0, z1 = t - 3.4, t + 3.4; ig = (t - 3.6, t - .3) if sg > 0 else (t + .3, t + 3.6); io = (t + .3, t + 3.6) if sg > 0 else (t - 3.6, t - .3)
+            _, t, sg = min(lados); op.setdefault('lugar_eixo', {})[nome] = float(t); z0, z1 = t - 3.4, t + 3.4; ig = (t - 3.6, t - .3) if sg > 0 else (t + .3, t + 3.6); io = (t + .3, t + 3.6) if sg > 0 else (t - 3.6, t - .3)
             for ps, (a, b), jt, nm in ((Gm, ig, nome, 'Cubo'), (Om, io, pai, 'Mancal')):   # a ponte até o resto sai na hora de prender, desviando do que houver no caminho
                 c = cilindro(j['ponto'], e, a, b, r + 2.1); q = dict(ip=950 + len(P), nome=f"{nm} do eixo: {j.get('rotulo') or nome}", categoria='estrutura', classe='estrutura', conjunto=None, imprimivel=True, junta=jt, malhas=[dict(i=0)], ms=[c], s=c, mole=True, aberta=0, nova=True); refaz(q); q['V0'] = q['V']; P.append(q)
         cil = cilindro(j['ponto'], e, z0, z1, r); q = dict(ip=-1 - len(novos), nome=f"Eixo de aço Ø{2 * r:g} mm: {j.get('rotulo') or nome}", categoria='mecanica', classe='mecanismo', conjunto=None, imprimivel=False, junta=nome, malhas=[dict(i=0)], ms=[cil], s=cil, mole=False, aberta=0); refaz(q); q['V0'] = q['V']; q['eixo'] = dict(junta=nome, de=round(z0, 3), ate=round(z1, 3), r=r, preso='dentro', nome=q['nome']); novos.append(q); rel.append(dict(o='pôs eixo', peca=q['nome'], quanto=f'{z1 - z0:.0f} mm')); P.append(q)
+
+def guia_redonda(P, J, nome, Gm, Om, op, rel):
+    """não cabe eixo no meio (há pilha ou motor ali): um anel gira dentro do outro, em volta do que ocupa o centro"""
+    from scipy.spatial import cKDTree
+    j = J[nome]; p, e = np.array(j['ponto'], float), np.array(j['eixo'], float); e /= np.linalg.norm(e); pai = j['pai']; H = 4.
+    def rz(q): w = S.pontos(q['V'][q['F']], .7) - p; z = w @ e; return z, np.linalg.norm(w - z[:, None] * e, axis=1)
+    duro = [rz(q) for q in P if not q['mole'] and len(q['F']) and q['categoria'] != 'cabo']; Z, R = (np.concatenate(x) for x in zip(*duro)) if duro else (np.zeros(0), np.zeros(0))
+    zg, rg = (np.concatenate(x) for x in zip(*map(rz, Gm))); zo, ro = (np.concatenate(x) for x in zip(*map(rz, Om))); KG, KO = cKDTree(np.c_[zg, rg]), cKDTree(np.c_[zo, ro]); mel = None
+    for r in np.arange(8., min(rg.max(), ro.max(), 58.), 1.):
+        for z in np.arange(max(zo.min(), zg.min() - 14), min(zo.max() + 10, zg.max()) - H, .5):
+            if len(Z) and ((Z > z - .4) & (Z < z + H + .4) & (R > r - 2.1) & (R < r + 2.3)).any(): continue
+            c = float(KG.query([[z + H / 2, r - .8]])[0][0] + KO.query([[z + H / 2, r + 1.1]])[0][0]) - .05 * r   # quanto mais larga, mais firme
+            if mel is None or c < mel[0]: mel = (c, r, z)
+    if mel is None: return False
+    _, r, z = mel; tubo = lambda a, b: cilindro(p, e, z, z + H, b, 72) - cilindro(p, e, z - 1, z + H + 1, a, 72)
+    for c, jt, nm in ((tubo(r - 1.7, r), nome, 'Anel de giro'), (tubo(r + .2, r + 2.), pai, 'Guia do anel')):
+        q = dict(ip=950 + len(P), nome=f"{nm}: {j.get('rotulo') or nome}", categoria='estrutura', classe='estrutura', conjunto=None, imprimivel=True, junta=jt, malhas=[dict(i=0)], ms=[c], s=c, mole=True, aberta=0, nova=True); refaz(q); q['V0'] = q['V']; P.append(q)
+    rel.append(dict(o='pôs guia redonda', peca=j.get('rotulo') or nome, quanto=f'Ø{2 * r:.0f} mm: no centro não cabe eixo')); return True
 
 # conjunto só com peças compradas (sem nada impresso): a oficina desenha um suporte
 def esqueleto(P, J, est, rel):
@@ -549,21 +583,28 @@ def esqueleto(P, J, est, rel):
         q = dict(ip=ip, nome='Suporte interno' + (f": {J[jt].get('rotulo') or jt}" if jt else ''), categoria='estrutura', classe='estrutura', conjunto=None, imprimivel=True, junta=jt, malhas=[dict(i=0)], ms=[s], s=s, mole=True, aberta=0, nova=True); refaz(q); q['V0'] = q['V']; P.append(q); ip += 1; rel.append(dict(o='desenhou', peca=q['nome'], quanto='suporte impresso'))
 
 # ---------------------------------------------------------------- 5. pontes para o que ficou solto
-def rota(P, J, a, b, h=1.):
+def cheio(guarda, q, h, k=None, j=None, g=0.):
+    """casas da grade ocupadas pela peça (girada ou não), contadas uma vez só e guardadas"""
+    c = (q['ip'], id(q['V']), h, k, round(g, 3), j and (j['min'], j['max']))
+    if c not in guarda:
+        T = q['V'] if k is None else S.girar(q['V'], j['ponto'], j['eixo'], g); o = np.floor(T.min(0) / h).astype(int) - 1; n = np.ceil(T.max(0) / h).astype(int) - o + 2; guarda[c] = (q['V'], (np.argwhere(encher(T[q['F']], o * h, n, h)) + o).astype(np.int32))
+    return guarda[c][1]
+def rota(P, J, a, b, h=1., guarda=None):
     """caminho mais curto entre duas peças sem encostar em mais nada, nem no que gira"""
     from scipy.ndimage import binary_dilation
     from skimage.graph import MCP_Geometric
-    cad = lambda j: ([] if j is None else [j] + cad(J[j]['pai'])); lo = np.minimum(a['V'].min(0), b['V'].min(0)) - 15; hi = np.maximum(a['V'].max(0), b['V'].max(0)) + 15; h = max(h, float((np.prod(hi - lo) / 4e6) ** (1 / 3))); n = np.ceil((hi - lo) / h).astype(int) + 1; O = np.zeros(n, bool); meu = cad(a['junta'])
+    cad = lambda j: ([] if j is None else [j] + cad(J[j]['pai'])); lo = np.minimum(a['V'].min(0), b['V'].min(0)) - 15; hi = np.maximum(a['V'].max(0), b['V'].max(0)) + 15; h = float(np.ceil(max(h, float((np.prod(hi - lo) / 4e6) ** (1 / 3))) * 20) / 20); guarda = {} if guarda is None else guarda; base = np.floor(lo / h).astype(int); lo = base * h; n = np.ceil((hi - lo) / h).astype(int) + 1; O = np.zeros(n, bool); meu = cad(a['junta'])
+    def marca(G, x): x = x - base; x = x[((x >= 0) & (x < n)).all(1)]; G[tuple(x.T)] = True
     for q in P:
         if not len(q['F']): continue
-        mv = [k for k in cad(q['junta']) if k not in meu]; mv2 = [k for k in meu if k not in cad(q['junta'])]; T = q['V']
-        if q is not a and q is not b: O |= encher(T[q['F']], lo, n, h)
+        mv = [k for k in cad(q['junta']) if k not in meu]; mv2 = [k for k in meu if k not in cad(q['junta'])]
+        if q is not a and q is not b: marca(O, cheio(guarda, q, h))
         for k in mv[-1:] + mv2[:1]:
             j = J[k]
             if j['roda'] and q['mole']: continue
-            for g in np.linspace(j['min'], j['max'], 7): O |= encher(S.girar(T, j['ponto'], j['eixo'], g if k in mv else -g)[q['F']], lo, n, h)
+            for g in np.linspace(j['min'], j['max'], 7): marca(O, cheio(guarda, q, h, k, j, g if k in mv else -g))
     O0 = O; O = binary_dilation(O, iterations=int(np.ceil(1.6 / h))); fora = np.ones(n, bool); cas = [q for q in P if q['mole'] and q['categoria'] == 'casca' and cad(q['junta']) == meu]
-    A, B = encher(a['V'][a['F']], lo, n, h), encher(b['V'][b['F']], lo, n, h); O &= ~((A | B) & ~O0); cust = np.where(O, -1., 1.); cust[(A | B) & ~O] = .3; ini, fim = np.argwhere(A & ~O), np.argwhere(B & ~O)   # dentro das duas pontas pode andar
+    A, B = np.zeros(n, bool), np.zeros(n, bool); marca(A, cheio(guarda, a, h)); marca(B, cheio(guarda, b, h)); O &= ~((A | B) & ~O0); cust = np.where(O, -1., 1.); cust[(A | B) & ~O] = .3; ini, fim = np.argwhere(A & ~O), np.argwhere(B & ~O)   # dentro das duas pontas pode andar
     if not len(ini) or not len(fim): return None
     m = MCP_Geometric(cust); C, _ = m.find_costs(ini[:: max(1, len(ini) // 4000)], fim[:: max(1, len(fim) // 4000)]); v = C[tuple(fim.T)]; k = int(np.argmin(v))
     if not np.isfinite(v[k]) or v[k] * h > 160: return None
@@ -578,7 +619,7 @@ def rota(P, J, a, b, h=1.):
     p = p[keep]; bola = lambda c: M.sphere(1.25, 14).translate(c); return soma([M.batch_hull([bola(p[i]), bola(p[i + 1])]) for i in range(len(p) - 1)]) if len(p) > 1 else bola(p[0])
 def prende(P, J, op, est, rel):
     from scipy.spatial import cKDTree
-    kt = {}; mt = {q['ip']: (g, hj) for q, g, hj in motores(P, J).values()}; P2 = []
+    kt = {}; gd = {}; mt = {q['ip']: (g, hj) for q, g, hj in motores(P, J).values()}; P2 = []
     for q in P:   # do motor, o corpo se prende de um lado e o eixo do outro: contam separados
         if q['ip'] not in mt or q['mole'] or any(x is None for x in q['ms']): P2.append(q); continue
         g, hj = mt[q['ip']]
@@ -628,7 +669,7 @@ def prende(P, J, op, est, rel):
             if not fez:
                 for a in sorted(alvo, key=lambda q: (not q['mole'], -float(np.prod(np.ptp(q['V'], axis=0)))))[:3]:
                     for b in sorted(base, key=lambda q: vao(q, a))[:3]:
-                        t = rota(P, J, a, b)
+                        t = rota(P, J, a, b, guarda=gd)
                         if t is None: continue
                         t = t - soma([folgado([x for x in q['ms'] if x and not x.is_empty()], .15) for q in P if q is not b and (q is not a or not a['mole']) and any(q['ms']) and toca(q['s'], t, .3)]); vivos = [i for i in range(len(b['ms'])) if b['ms'][i] and not b['ms'][i].is_empty()]; i = max(vivos, key=lambda i: (b['ms'][i] ^ t).volume()); ts = [x for x in t.decompose() if (x ^ b['ms'][i]).volume() > .3]
                         if not ts: continue
@@ -739,6 +780,11 @@ def corrigir(d, op=None, fala=lambda *_: None):
     for q in P:
         if q['mole']: q['s'] = soma(q['ms']); refaz(q)
     fala('Prendendo o que ficou solto'); prende(P, J, op, est, rel)
+    preso = {n: v for n, v in op.get('lugar_eixo', {}).items() if any(x['o'] == 'não conseguiu' and re.search('^(Mancal|Cubo) do eixo|^Eixo de aço', x['peca']) and x['peca'].endswith(f": {J[n].get('rotulo') or n}") for x in rel)}
+    if preso and ped.get('tentou', 0) < 3:
+        fala('Um apoio do eixo ficou sem caminho: tentando em outro lugar da mesma linha'); ev = {k: list(v) for k, v in ped.get('evita', {}).items()}
+        for n, v in preso.items(): ev.setdefault(n, []).append(v)
+        return corrigir(d, dict(ped, antes=antes, evita=ev, tentou=ped.get('tentou', 0) + 1), fala)
     for volta in range(5):
         fala('Conferindo de novo' if not volta else 'Acertando o giro das juntas'); r = conferir(P, J, op['ignorar'])
         perdeu = {x['junta'] for x in r['problemas'] if x['tipo'] == 'sem eixo'} - set(ped.get('perdeu_eixo', ())) if not volta else ()
@@ -752,13 +798,19 @@ def corrigir(d, op=None, fala=lambda *_: None):
             rel.append(dict(o='limitou o giro', peca=j.get('rotulo') or x['nome'], quanto=f"{a:.0f}° a {b:.0f}° (era {j['min']:.0f}° a {j['max']:.0f}°)")); j['min'], j['max'] = a, b; lim[x['nome']] = [round(a, 1), round(b, 1)]; mexeu = True
         if not mexeu: break
     if lim: r = reabre(P, J, J0, op, lim, rel, r, fala, est)
+    preso = [n for n in lim if not J[n]['roda'] and J[n]['max'] - J[n]['min'] < .25 * (J0[n][1] - J0[n][0])]
+    if preso and not ped.get('abre_mais'):   # quase não gira: vale cavar mais a peça impressa que segura, desde que o resultado não piore
+        fala('Uma junta quase não gira: abrindo mais espaço nela'); novo = corrigir(d, dict(ped, antes=antes, abre_mais=preso), fala); g = lambda l: sum(l[n][1] - l[n][0] if n in l else J0[n][1] - J0[n][0] for n in preso)
+        if len(novo['depois']['problemas']) <= len(r['problemas']) and g(novo['limites']) > g(lim) + 1: return novo
     gastas(P, v0, op); mov = {str(q['ip']): dict(nome=q['nome'], m=np.round(q['T'], 5).ravel().tolist(), **({'solta': True} if q.get('parou') else {})) for q in P if 'T' in q}
     return volta_chao(dict(trocas=trocas(P, est['mudou']), mudancas=mov, novas=[dict(n=q['nome'], junta=q['junta'], **quant(soma(q['ms']))) for q in P if q.get('nova') and not soma(q['ms']).is_empty()], eixos=[q['eixo'] for q in P if 'eixo' in q], limites=lim, juntas=op['novas_juntas'], avisos=op.get('avisos', []), relato=rel, antes=resumo(antes), depois=resumo(r)), op)
 def reabre(P, J, J0, op, lim, rel, r, fala, est=None):
     """o giro foi limitado enquanto ainda havia peça no caminho: com tudo no lugar, mede de novo e devolve o que ficou livre"""
     fala('Medindo quanto cada junta gira'); velho = {n: (J[n]['min'], J[n]['max']) for n in lim}
     for n in lim: J[n]['min'], J[n]['max'] = J0[n]
-    livre = {x['nome']: x.get('livre_graus') for x in conferir(P, J, op['ignorar'])['juntas']}; c = lambda x: float(np.trunc(x * 10) / 10)
+    aberto = conferir(P, J, op['ignorar']); segura = {}
+    for x in sorted((x for x in aberto['problemas'] if x['tipo'] == 'bate ao girar' and x['junta'] in velho), key=lambda x: abs(x.get('desde', x['angulo']))): segura.setdefault(x['junta'], []).append(' com '.join(x['pecas']) + f" a {x.get('desde', x['angulo']):.0f}° ({x['volume_mm3']:.0f} mm³)")
+    livre = {x['nome']: x.get('livre_graus') for x in aberto['juntas']}; c = lambda x: float(np.trunc(x * 10) / 10)
     for n, (a, b) in velho.items(): l, h = livre.get(n) or (a, b); (lo, hi) = J0[n]; J[n]['min'], J[n]['max'] = min(a, c(max(lo, l + (.5 if l > lo + .01 else 0)))), max(b, c(min(hi, h - (.5 if h < hi - .01 else 0))))
     antes = {x['junta'] for x in r['problemas'] if x['tipo'] == 'bate ao girar'}
     for volta in range(7):   # raspão de até 40 mm³ é aparado; se ainda encosta no fim do curso, recua um pouco e confere de novo; só no último caso volta ao limite antigo
@@ -776,7 +828,7 @@ def reabre(P, J, J0, op, lim, rel, r, fala, est=None):
     for n in list(lim):
         (a, b), (lo, hi), nm = (J[n]['min'], J[n]['max']), J0[n], J[n].get('rotulo') or n
         if a <= lo + .01 and b >= hi - .01: del lim[n]; continue
-        lim[n] = [round(a, 1), round(b, 1)]; rel.append(dict(o='limitou o giro', peca=nm, quanto=f'{a:.0f}° a {b:.0f}° (era {lo:.0f}° a {hi:.0f}°)'))
+        lim[n] = [round(a, 1), round(b, 1)]; rel.append(dict(o='limitou o giro', peca=nm, outra='; '.join(segura.get(n, [])[:3]), quanto=f'{a:.0f}° a {b:.0f}° (era {lo:.0f}° a {hi:.0f}°)'))
         if b - a < .4 * (hi - lo): op.setdefault('avisos', []).append(f'{nm}: gira só de {a:.0f}° a {b:.0f}°; no desenho era de {lo:.0f}° a {hi:.0f}°')
     return nova
 def retoca(P, J, r, op, est, rel):
@@ -791,6 +843,8 @@ def retoca(P, J, r, op, est, rel):
         if not b['mole'] or a['mole'] and a['s'].volume() > b['s'].volume(): a, b = b, a
         if not b['mole']: continue
         fa = [s for s in a['ms'] if s and not s.is_empty()]
+        if not fa and x['tipo'] == 'atravessa' and len(a['F']):   # fio de malha aberta: abre a passagem em volta dele
+            X = S.pontos(a['V'][a['F']], .6); X = X[np.linalg.norm(X - np.array(x['ponto']), axis=1) < 8]; fa = [soma([M.sphere(.6, 10).translate(tuple(p)) for p in X[:: max(1, len(X) // 250)]])] if len(X) else []
         if not fa: continue
         c = soma([soma(fa).translate(t) for t in ((0, 0, 0), (.3, 0, 0), (-.3, 0, 0), (0, .3, 0), (0, -.3, 0), (0, 0, .3), (0, 0, -.3))]) if a['mole'] else folgado(fa, .3); g = [0.]
         if x['junta']: k = J[x['junta']]; sg = 1 if x['junta'] in cad(a['junta']) else -1; g = [np.clip(x['angulo'] + d, k['min'], k['max']) * sg for d in (-6, -3, 0, 3, 6)] if not k['roda'] else list(np.arange(0, 360, 6)); c = soma([c.transform(giro(k, y)) for y in g])

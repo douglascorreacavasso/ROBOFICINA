@@ -35,6 +35,8 @@ export function foto(cam, w, h, chao = true, piso = null) {   // fundo transpare
 function grade(bx) { const t = bx.getSize(new THREE.Vector3()), c = bx.getCenter(new THREE.Vector3()), L = Math.max(t.x, t.z) * 1.5, g = new THREE.GridHelper(L, 10, 0xb4c1ca, 0xc6d1d8); g.position.set(c.x, -.3, c.z); return g; }
 const caixaDe = l => { const b = new THREE.Box3(); for (const o of l) if (o.visible) b.expandByObject(o); return b; };
 const visiveis = R => R.pecas.filter(o => o.visible && !o.userData.peca.acessorio);
+// robô peludo: em imagem pequena bastam algumas camadas de fio, e o filme sai várias vezes mais rápido. Devolve o desfazer.
+export function raleia(R, n) { const l = []; let i = 0; R.grupo.traverse(o => { if (o.userData.pelo && o.visible && i++ % n) { l.push(o); o.visible = false; } }); return () => { for (const o of l) o.visible = true; }; }
 // muda o material de cada peça e devolve o desfazer
 function pinta(R, fn) { const v = []; for (const o of R.pecas) { const m = fn(o, o.userData.peca); if (!m) continue; o.traverse(k => { if (k.isMesh && (k === o || !R.pecas.includes(k))) { if (m === 'some') { v.push([k, k.material, k.visible]); k.visible = false; } else { v.push([k, k.material, k.visible]); k.material = m; if (k.userData.pelo) k.visible = false; } } }); } return () => { for (const [k, m, s] of v.reverse()) { k.material = m; k.visible = s; } }; }
 
@@ -123,7 +125,7 @@ export function logica() {
 
 // ---------------------------------------------------------------- 4. movimento com a eletricidade
 export async function filme(aoQuadro, { quadros = 54, fps = 9, w = 460, h = 460 } = {}) {
-  const a = ator(), R = a.R, d = await carregaFios(), L = logicaDe(R), W = w * 2, H = h + 84; zero(R); const vel0 = Object.values(R.juntas).map(J => [J, J.vel]), p0 = a.pos.clone(), ang0 = a.ang, od0 = a.odometro || 0; a.cancelar(); a.ocupado = true; a.ang = 0; a.aplicarPosicao(); R.grupo.updateMatrixWorld(true);
+  const a = ator(), R = a.R, d = await carregaFios(), L = logicaDe(R), W = w * 2, H = h + 84, pelo = raleia(R, 3); zero(R); const vel0 = Object.values(R.juntas).map(J => [J, J.vel]), p0 = a.pos.clone(), ang0 = a.ang, od0 = a.odometro || 0; a.cancelar(); a.ocupado = true; a.ang = 0; a.aplicarPosicao(); R.grupo.updateMatrixWorld(true);
   const f = d.ligacoes?.length ? monta(R, d) : null, bx = caixaDe(visiveis(R)); bx.expandByScalar(bx.getSize(new THREE.Vector3()).length() * .04); const cam = camera(bx, [.6, .3, 1], w / h, .88), P = R.pecas, bola = new THREE.SphereGeometry(1, 10, 8), mB = { f: new THREE.MeshBasicMaterial({ color: 0xffe45c }), s: new THREE.MeshBasicMaterial({ color: 0x35d6ff }) }, pul = new THREE.Group(); E.A.M.cena.add(pul); if (f) f.g.visible = false;
   // junta que cada motor move: a de eixo mais perto dele
   const pj = Object.entries(R.juntas).filter(([, J]) => !J.virtual).map(([n, J]) => [n, J.obj.getWorldPosition(new THREE.Vector3())]), pr = R.rodas.map(o => (o.obj || o).getWorldPosition(new THREE.Vector3())), bb = new THREE.Box3(), dono = i => { const o = P[i], q = bb.makeEmpty().expandByObject(o).getCenter(new THREE.Vector3()); let m = null, k = 1e9; for (const [n, p] of pj) { const e = p.distanceTo(q); if (e < k) { k = e; m = n; } } for (const p of pr) if (p.distanceTo(q) < k) { k = p.distanceTo(q); m = '*roda'; } return m; };
@@ -138,6 +140,6 @@ export async function filme(aoQuadro, { quadros = 54, fps = 9, w = 460, h = 460 
     if (f) { volta = raioX(R); f.g.visible = true; f.atualiza(); pul.clear(); for (const c of f.cabos) { const on = c.motor ? at[c.motor] > .3 : c.toque ? sens.toque : c.som ? som > 0 : true, forte = on && (c.motor || c.toque || c.som), nb = Math.max(1, Math.round(c.len / (forte ? 22 : 44))); if (!on) continue; for (let i = 0; i < nb; i++) { let u = ((i + t * (forte ? 2.2 : .9)) / nb) % 1; if (c.toque) u = 1 - u; const m = new THREE.Mesh(bola, c.forca || c.motor ? mB.f : mB.s); m.position.copy(c.curva.getPointAt(u)); m.scale.setScalar(f.raio * (forte ? 4 : 2.5)); pul.add(m); } } x.drawImage(foto(cam, w, h), w, 44); pul.clear(); f.g.visible = false; volta(); }
     letra(x, nome(), 16, 30, 20, TX, 650); letra(x, 'corrente nos fios: amarelo é força, azul é sinal', W - 16, 30, 14, TX2, 400, 'right'); const cor = bloco ? CATS[DEF[bloco.t].c][1] : '#888', tb = bloco ? texto(bloco, R) : ''; x.font = `600 16px ${FT}`; caixa(x, 16, H - 34, Math.min(W - 32, x.measureText(tb).width + 24), 27, 6, cor); letra(x, tb, 28, H - 15, 16, '#fff', 600); await aoQuadro(c, n, quadros);
   }
-  pul.removeFromParent(); f?.fim(); bola.dispose(); for (const [J, v] of vel0) J.vel = v; a.andando = 0; a.pos.copy(p0); a.ang = ang0; a.odometro = od0; a.ocupado = false; zero(R); a.aplicarPosicao(); return { quadros, fps };
+  pul.removeFromParent(); f?.fim(); pelo(); bola.dispose(); for (const [J, v] of vel0) J.vel = v; a.andando = 0; a.pos.copy(p0); a.ang = ang0; a.odometro = od0; a.ocupado = false; zero(R); a.aplicarPosicao(); return { quadros, fps };
 }
 export const FOLHAS = { fora: ['Por fora', fora], camadas: ['Em camadas', camadas], circuitos: ['Circuitos e fios', circuitos], logica: ['Lógica', logica] };

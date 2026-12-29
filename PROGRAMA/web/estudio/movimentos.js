@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { E } from './nucleo.js';
 import { massas } from './engenharia.js';
-import { zero, foto, camera, tela, letra, caixa, cabe, linhas, lado, curto, nome } from './ficha.js';
+import { raleia, zero, foto, camera, tela, letra, caixa, cabe, linhas, lado, curto, nome } from './ficha.js';
 
 const G = 180 / Math.PI, V3 = THREE.Vector3, LAR = new THREE.Color(0xff7a1a), v = new V3(), TX = '#17222b', TX2 = '#566572';
 const DIR = Array.from({ length: 220 }, (_, i) => { const y = 1 - (i + .5) / 110, r = Math.sqrt(1 - y * y), a = i * 2.399963; return [r * Math.cos(a), y, r * Math.sin(a)]; });
@@ -37,7 +37,10 @@ const dentro = (o, pai) => { for (let p = o; p; p = p.parent) if (p === pai) ret
 const centro = o => new THREE.Box3().setFromObject(o).getCenter(new V3());
 /** motor que move a junta ou a roda: o que tem o corpo mais perto do eixo dela */
 const sem = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-function motorDe(R, obj, perto, n = '') { const p = obj.getWorldPosition(new V3()), ce = centro(obj); const pal = /(cintura|cabeca|pescoco|braco|orelha|quadril|tornozelo|coxa|joelho|perna|giro|inclina)/.exec(n)?.[1], ld = /_([ed])$/.exec(n)?.[1], casa = q => { const w = sem(q); return !!pal && w.includes(pal) && (!ld || new RegExp(`\\b${ld}(?:squerd[oa]|ireit[oa])?\\b`).test(w)); }, certo = R.pecas.some(o => o.userData.peca.categoria === 'motor' && casa(o.userData.peca.nome)); let m = null, k = certo ? 1e9 : perto; for (const o of R.pecas) { const d = o.userData.peca; if (d.categoria !== 'motor' || certo && !casa(d.nome) || /roda|esteira/i.test(d.nome) && perto > 20) continue; const e = new THREE.Box3().setFromObject(o).distanceToPoint(p) + .04 * centro(o).distanceTo(ce); if (e < k) { k = e; m = d.nome; } } return m; }
+const SINON = { pata: ['pata', 'ombro', 'perna', 'quadril'], perna: ['perna', 'quadril', 'coxa'], braco: ['braco', 'ombro'], cintura: ['cintura', 'tronco'], cabeca: ['cabeca', 'pescoco'], coxa: ['coxa', 'quadril', 'perna'], giro: ['giro', 'gira'], cotovelo: ['cotovelo'] }, MEMBRO = /ombro|braco|perna|quadril|cabeca|orelha|cintura|tornozelo|joelho|cotovelo/g;
+function motorDe(R, obj, perto, n = '') { const p = obj.getWorldPosition(new V3()), ce = centro(obj); const rt = sem(R.juntas[n]?.rotulo || ''), gira = /gira|giro/.test(n + rt), sobe = !gira && /levanta|abre e fecha|sobe/.test(rt) || /^coxa_/.test(n), mot = R.pecas.filter(o => o.userData.peca.categoria === 'motor').map(o => sem(o.userData.peca.nome)), pal = [...`${rt} ${n}`.matchAll(/(cintura|pata|cotovelo|cabeca|pescoco|braco|orelha|quadril|tornozelo|coxa|joelho|perna|giro|inclina)/g)].map(m => m[1]).reverse().find(x => mot.some(w => (SINON[x] || [x]).some(y => w.includes(y)))), ld = /_([ed])$/.exec(n)?.[1], casa = q => { const w = sem(q); return !!pal && !(sobe && /gira/.test(w)) && !(gira && /levanta/.test(w)) && (SINON[pal] || [pal]).some(x => w.includes(x)) && (!ld || new RegExp(`\\b${ld}(?:squerd[oa]|ireit[oa])?\\b`).test(w)); }, certo = R.pecas.some(o => o.userData.peca.categoria === 'motor' && casa(o.userData.peca.nome)); let m = null, k = certo ? 1e9 : perto; for (const o of R.pecas) { const d = o.userData.peca; if (d.categoria !== 'motor' || certo && !casa(d.nome) || /roda|esteira/i.test(d.nome) && perto > 20) continue; const e = new THREE.Box3().setFromObject(o).distanceToPoint(p) + .04 * centro(o).distanceTo(ce); if (e < k) { k = e; m = d.nome; } }
+  if (m && !certo) { const seus = [...`${rt} ${n}`.matchAll(/cintura|pata|cotovelo|cabeca|pescoco|braco|orelha|quadril|tornozelo|coxa|joelho|perna/g)].flatMap(x => SINON[x[0]] || [x[0]]), dele = sem(m).match(MEMBRO); if (seus.length && dele && !dele.some(x => seus.includes(x)) || sobe && /gira/.test(sem(m)) || dele && Object.entries(R.juntas).some(([k, j]) => k !== n && !j.virtual && dele.some(x => sem(`${k} ${j.rotulo || ''}`).includes(x)) && !dele.some(x => `${rt} ${n}`.includes(x)))) return null; }
+  return m; }
 const rot = (R, n) => { const s = lado(R.juntas[n].rotulo || n).replace(/\s*\([^)]*\)/g, '').split(';')[0].replace(/ (no eixo|sobre a|para os lados).*/, '').trim(); return s[0].toUpperCase() + s.slice(1); };
 const mais = (R, n) => /\(([^;)]*)/.exec(R.juntas[n].rotulo || '')?.[1] || '';
 
@@ -45,7 +48,7 @@ export function cenasMotores(R) {
   const L = [], J = Object.entries(R.juntas).filter(([, j]) => !j.virtual && j.max - j.min > .02), fam = {}; for (const [n] of J) (fam[n.replace(/_?\d+$/, '')] ||= []).push(n);
   for (const [f, l] of Object.entries(fam)) for (const n of l.length > 2 && /_?\d+$/.test(l[0]) ? l.slice(0, 1) : l) {
     const j = R.juntas[n], m = /balan/.test(n) ? null : motorDe(R, j.obj, 45, n), iguais = l.length > 2 && /\d$/.test(n) ? ` · mais ${l.length - 1} iguais` : '';
-    const ombros = n === 'corpo_inclina' && R.juntas.pata_ed; L.push({ t: ombros ? 'Corpo e cabeça' : rot(R, n), s: ombros ? `os dois motores do ombro juntos · ${graus(j.min)} a ${graus(j.max)}` : `${m ? curto(m) : /balan/.test(n) ? 'balanço do corpo' : 'motor dentro do corpo'} · ${graus(j.min)} a ${graus(j.max)}${iguais}`, alvo: [j.obj], x: j.obj.getWorldPosition(new V3()).x, eixo: j.eixo, pose: u => ({ [n]: (sen(u) > 0 ? sen(u) * j.max : -sen(u) * j.min) }), extra: mais(R, n) });
+    const ombros = n === 'corpo_inclina' && R.juntas.pata_ed; L.push({ t: ombros ? 'Corpo e cabeça' : rot(R, n), s: ombros ? `os dois motores do ombro juntos · ${graus(j.min)} a ${graus(j.max)}` : `${m ? curto(m) : /balan/.test(n) ? 'balanço do corpo' : 'sem motor desenhado'} · ${graus(j.min)} a ${graus(j.max)}${iguais}`, alvo: [j.obj], x: j.obj.getWorldPosition(new V3()).x, eixo: j.eixo, pose: u => ({ [n]: (sen(u) > 0 ? sen(u) * j.max : -sen(u) * j.min) }), extra: mais(R, n) });
   }
   const rd = {}; for (const r of R.rodas) { const p = (r.obj || r).getWorldPosition(new V3()); (rd[`${Math.round(p.y / 6)}_${Math.round(p.z / 6)}`] ||= []).push([r, p]); }
   if (R.esteiras.length && R.rodas.length) { L.push({ t: 'Rodas dentadas', s: 'a esteira leva todas juntas', alvo: R.rodas, x: 1, eixo: 'x', anda: 1, marca: 1, pose: () => ({}) }); for (const k in rd) delete rd[k]; }
@@ -87,11 +90,11 @@ export function cenasAcoes(R) {
 const LADO = 270, TXT = 62;
 export async function filme(tipo, aoQuadro, { quadros = 28, fps = 9, max = 9 } = {}) {
   const a = E.A.ator, R = a.R, g = R.grupo; a.cancelar(); a.ocupado = true; const p0 = a.pos.clone(), ang0 = a.ang, od0 = a.odometro || 0, vel0 = Object.values(R.juntas).map(J => [J, J.vel]), larg = R.medidas.l; a.pos.set(0, 0); a.ang = 0; zero(R); a.aplicarPosicao();
-  const K = corpoDe(R), cenas = (tipo === 'motores' ? cenasMotores : cenasAcoes)(R).slice(0, max), aviso = []; if (!cenas.length) { fim(); return null; }
+  const pelo = raleia(R, 3), K = corpoDe(R), cenas = (tipo === 'motores' ? cenasMotores : cenasAcoes)(R).slice(0, max), aviso = []; if (!cenas.length) { fim(); return null; }
   const n_ = cenas.length, col = n_ > 6 && n_ < 9 || n_ > 9 ? 4 : n_ === 4 ? 2 : Math.min(3, n_), lin = Math.ceil(cenas.length / col), W = col * LADO, H = 44 + lin * (LADO + TXT), fotos = [], bolas = [];
   for (const [ci, c] of cenas.entries()) {
     if (c.marca) for (const r of c.alvo) { const bx = new THREE.Box3().setFromObject(r), t = bx.getSize(new V3()), p = r.getWorldPosition(new V3()), m = new THREE.Mesh(new THREE.SphereGeometry(t.y * .1, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); m.position.copy(r.worldToLocal(new V3(p.x > 0 ? bx.max.x : bx.min.x, p.y + t.y * .36, p.z))); r.add(m); bolas.push(m); }
-    const tinta = []; for (const o of R.pecas) if (c.alvo.some(t => dentro(o, t))) o.traverse(k => { if (k.isMesh && k.material && !Array.isArray(k.material) && k.material.color && (k === o || !R.pecas.includes(k))) { const m = k.material.clone(); if (!m.color?.lerp) { m.dispose(); return; } m.color.lerp(LAR, .6); tinta.push([k, k.material]); k.material = m; } });
+    const tinta = []; for (const o of R.pecas) if (c.alvo.some(t => dentro(o, t))) o.traverse(k => { if (k.isMesh && k.material && !Array.isArray(k.material) && k.material.color && (k === o || !R.pecas.includes(k))) { if (k.material.isShaderMaterial) { const c = k.material.color, v0 = c.clone?.(); if (v0) { c.lerp(LAR, .5); tinta.push([k, null, () => c.copy(v0)]); } return; } const m = k.material.clone(); m.color.lerp(LAR, .6); tinta.push([k, k.material]); k.material = m; } });
     const passo = Math.min(1.1 * Math.max(R.medidas.p, 60), 130), poe = i => {
       const u = i / quadros; g.quaternion.identity(); a.andando = 0;
       if (c.marcha) { for (const [J] of vel0) J.vel = Math.max(J.vel, 6); a.andando = c.vira ? .6 : 1; for (let k = 0; k < 5; k++) { a.odometro = 0; a.tick(1 / fps / 5, performance.now()); a.andando = c.vira ? .6 : 1; } }
@@ -110,7 +113,7 @@ export async function filme(tipo, aoQuadro, { quadros = 28, fps = 9, max = 9 } =
     const bx = new THREE.Box3(); let tomba = 0; for (let k = 0; k < 8; k++) { tomba = Math.max(tomba, poe(Math.round(k * quadros / 8))); for (const p of pontos(K)) bx.expandByPoint(p); } if (tomba > 25) aviso.push(`${c.t}: ele tomba (${tomba.toFixed(0)}°)`);
     const s = (c.x || 1) < -5 || c.x === -1 ? -1 : 1, dir = c.vira ? [.5, .5, 1] : c.eixo === 'x' || c.anda ? [s, .32, .5] : c.x === -.4 ? [-.55, .3, 1] : [s * .5, .32, 1], cam = camera(bx, dir, 1, 1.08), q = [];
     if (c.marcha) a.fase = 0; for (let i = 0; i < quadros; i++) { poe(i); q.push(foto(cam, LADO, LADO, true, chaoDe(cam, bx))); if (i % 4 === 3) await new Promise(r => setTimeout(r, 0)); }
-    for (const [k, m] of tinta) { k.material.dispose(); k.material = m; } for (const m of bolas.splice(0)) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } fotos.push(q); if (aoQuadro.passo) aoQuadro.passo(ci + 1, cenas.length);
+    for (const [k, m, volta] of tinta) { if (volta) { volta(); continue; } k.material.dispose(); k.material = m; } for (const m of bolas.splice(0)) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } fotos.push(q); if (aoQuadro.passo) aoQuadro.passo(ci + 1, cenas.length);
   }
   fim(); for (let n = 0; n < quadros; n++) {
     const [c, x] = tela(W, H); x.fillStyle = '#e3eaee'; x.fillRect(0, 0, W, H); const sub = tipo === 'motores' ? 'cada motor sozinho; laranja é o que ele move' : 'motores trabalhando juntos'; x.font = '400 15px "Segoe UI", "Noto Sans", Arial, sans-serif'; const ws = x.measureText(sub).width; x.font = '650 20px "Segoe UI", "Noto Sans", Arial, sans-serif'; const nm = cabe(x, nome().replace(/ [—–-] .*\)$/, ')'), W - 28), junto = x.measureText(nm).width + ws + 44 < W; letra(x, nm, 14, 29, 20, TX, 650); if (junto) letra(x, sub, W - 14, 29, 15, TX2, 400, 'right');
@@ -118,6 +121,6 @@ export async function filme(tipo, aoQuadro, { quadros = 28, fps = 9, max = 9 } =
     await aoQuadro(c, n, quadros);
   }
   return { cenas: cenas.map(c => [c.t, c.s]), aviso };
-  function fim() { for (const [J, x] of vel0) J.vel = x; g.quaternion.identity(); a.andando = 0; a.pos.copy(p0); a.ang = ang0; a.odometro = od0; a.fase = 0; zero(R); for (const r of R.rodas) r.rotation.x = od0 / 13; for (const e of R.esteiras) e.userData.posicionar(od0 * .9); a.ocupado = false; a.aplicarPosicao(); }
+  function fim() { pelo(); for (const [J, x] of vel0) J.vel = x; g.quaternion.identity(); a.andando = 0; a.pos.copy(p0); a.ang = ang0; a.odometro = od0; a.fase = 0; zero(R); for (const r of R.rodas) r.rotation.x = od0 / 13; for (const e of R.esteiras) e.userData.posicionar(od0 * .9); a.ocupado = false; a.aplicarPosicao(); }
 }
 const chaoDe = (cam, bx) => bx;

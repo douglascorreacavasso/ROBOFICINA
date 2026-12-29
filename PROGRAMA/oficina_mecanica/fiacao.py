@@ -42,6 +42,10 @@ def papel(q):
 def liga(P):
     """pares (de, para, fios): quem se liga em quem, só entre peças que existem no robô"""
     por = {}; [por.setdefault(q['papel'], []).append(q) for q in P if q.get('papel')]
+    if not por.get('cerebro'):   # projeto próprio: a placa pode ter qualquer nome conhecido
+        for r in (r'esp-?32|esp8266|xiao|arduino|raspberry|\bpico\b|teensy|stm32|nodemcu|micro:bit|\bmega\b|\buno\b|\bnano\b|jetson', r'controlador|placa'):
+            l = [q for q in P if q['categoria'] in ('eletronica', 'placa') and re.search(r, q['nome'], re.I) and q.get('papel') not in ('driver', 'forca', 'motor', 'amp', 'chave')]
+            if l: q = max(l, key=lambda q: float(np.prod(np.sort(np.ptp(q['V'], axis=0))[1:]))); q['papel'] = 'cerebro'; por = {}; [por.setdefault(x['papel'], []).append(x) for x in P if x.get('papel')]; break
     ce = sorted(por.get('cerebro', []), key=lambda q: -float(np.prod(np.sort(np.ptp(q['V'], axis=0))[1:])))
     if not ce: return [], None
     c = ce[0]; perto = lambda q, l: min(l, key=lambda x: float(np.linalg.norm(q['c'] - x['c']))); L = []; dr = por.get('driver', []); amp = por.get('amp', []); fo = por.get('forca', []); ch = por.get('chave', []); ba = por.get('bateria', [])

@@ -1,19 +1,82 @@
 name: Instalador Windows
-# Gera, homologa e publica o instalador com atualização automática.
-# Para lançar versão nova: aumente "versao" no instalador.json e faça push na main.
-# Detalhes: https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/tree/main/instalador-universal
+# Gera, testa e publica o instalador com o gerador deste repositório (ferramentas_instalador),
+# sem o atualizador oculto que o antivírus acusou em 22/12/2026.
+# Para lançar versão nova: aumente "versao" no instalador.json e junte na main.
 on:
   push:
     branches: [main]
     paths: ['instalador.json']
   pull_request:
-    paths: ['instalador.json', '.github/workflows/instalador.yml']
+    paths: ['instalador.json', '.github/workflows/instalador.yml', 'ferramentas_instalador/**']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  instalador:
-    uses: douglascorreacavasso/DOCUMENTA-O-BASE/.github/workflows/instalador-windows.yml@14c64307148e30866dcea2457375d168713e9808
-    with:
-      ref_central: 14c64307148e30866dcea2457375d168713e9808
-      publicar: ${{ github.event_name != 'pull_request' }}
+  construir:
+    runs-on: windows-2022
+    timeout-minutes: 75
+    defaults: { run: { shell: pwsh } }
+    outputs:
+      versao: ${{ steps.cfg.outputs.versao }}
+      tag: ${{ steps.cfg.outputs.tag }}
+      instalador: ${{ steps.cfg.outputs.instalador }}
+    steps:
+      - run: git config --system core.longpaths true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', architecture: x64 }
+      - name: Ler instalador.json
+        id: cfg
+        run: python ferramentas_instalador/configuracao.py instalador.json --github-output --salvar _build/config.json
+      - name: Construir o programa
+        id: build
+        run: python ferramentas_instalador/construir.py --projeto . --saida _build
+      - name: Inno Setup
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          if (-not (Test-Path $iscc)) { throw 'ISCC ausente' }
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+      - name: Gerar os instaladores (atual e um anterior, para testar a troca de versão)
+        run: |
+          $comum = @('--projeto', '.', '--payload', '${{ steps.build.outputs.payload }}', '--repo', '${{ github.repository }}', '--saida', '_build/instalador')
+          foreach ($v in @(@('atual'), @('anterior', '--versao', '0.0.0'))) {
+            $extra = @($v | Select-Object -Skip 1)
+            $iss = python ferramentas_instalador/gerar_iss.py @comum --iss "_build/iss/$($v[0]).iss" @extra
+            if ($LASTEXITCODE -ne 0) { throw 'gerar_iss falhou' }
+            & $env:ISCC $iss; if ($LASTEXITCODE -ne 0) { throw 'ISCC falhou' }
+          }
+      - name: Testar (anterior, atualização, abrir, responder, desinstalar)
+        run: ./ferramentas_instalador/testar_instalador.ps1 -Atual "_build/instalador/${{ steps.cfg.outputs.instalador }}" -Anterior "_build/instalador/anterior-0.0.0.exe" -Versao '${{ steps.cfg.outputs.versao }}'
+      - name: SHA256
+        run: |
+          $nome = '${{ steps.cfg.outputs.instalador }}'; $pub = New-Item -ItemType Directory -Force _build/publicar
+          Copy-Item "_build/instalador/$nome" $pub
+          Set-Content "$pub/SHA256.txt" "$((Get-FileHash "$pub/$nome" -Algorithm SHA256).Hash.ToLowerInvariant())  $nome" -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with: { name: instalador-windows, path: _build/publicar/, if-no-files-found: error }
+  publicar:
+    needs: construir
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: instalador-windows, path: publicar }
+      - name: Criar a Release (nunca sobrescreve)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.construir.outputs.tag }}
+          VERSAO: ${{ needs.construir.outputs.versao }}
+          INSTALADOR: ${{ needs.construir.outputs.instalador }}
+        run: |
+          set -euo pipefail
+          cd publicar; tr -d '\r' < SHA256.txt | sha256sum -c -
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "::notice::$TAG já existe"; exit 0; fi
+          {
+            echo "Instalador Windows x64 do ROBOFICINA $VERSAO."; echo
+            echo "- Baixe **$INSTALADOR** e execute. Instala sem administrador e por cima da versão antiga, sem apagar os seus projetos."
+            echo "- Esta versão não traz mais o atualizador automático oculto e apaga o que as versões antigas deixaram. Versão nova: baixe aqui."
+            echo "- Sem assinatura digital: o Windows pode pedir \"Mais informações > Executar assim mesmo\"."
+          } > notas.md
+          gh release create "$TAG" "$INSTALADOR" SHA256.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ROBOFICINA $VERSAO — Windows x64" --notes-file notas.md --latest

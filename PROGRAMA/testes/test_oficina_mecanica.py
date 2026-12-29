@@ -24,6 +24,15 @@ class TOficina(unittest.TestCase):
         junta = lambda k, t: base64.b64encode(np.concatenate([np.frombuffer(base64.b64decode(x[k]), t) + (len(base64.b64decode(q['v'])) // 12 if k == 'f' and x is e else 0) for x in (q, e)]).astype(t).tobytes()).decode()
         q['v'], q['f'], q['malhas'] = junta('v', '<f4'), junta('f', '<u4'), [q['malhas'][0], dict(e['malhas'][0], i=1)]; d['pecas'].append(q); P, J, op, rel = C.le(d); C.alinha_motores(P, J, op, rel); s = P[1]['ms'][1]; (a, b, c), (x, y, z) = C.cx(s)
         self.assertEqual([r['o'] for r in rel], ['virou o motor para a junta']); self.assertAlmostEqual(b + y, 0, 2); self.assertAlmostEqual(c + z, 0, 2); self.assertGreater(x, 25)
+    def test_fios_de_projeto_proprio(self):   # placa com nome fora do catálogo também comanda
+        import fiacao
+        d = dict(juntas=[], ignorar=[], pecas=[peca(0, 'Casca', cubo(60, 60, 60, (0, 0, 0)) - cubo(54, 54, 54, (0, 0, 0))), peca(1, 'XIAO ESP32-S3', cubo(21, 18, 2, (-10, 0, 0)), 'eletronica', imprimivel=False), peca(2, 'Servo do braço', cubo(12, 20, 12, (15, 0, 0)), 'motor', imprimivel=False)])
+        r = fiacao.fiar(d); self.assertEqual([(l['de'], l['para']) for l in r['ligacoes']], [('XIAO ESP32-S3', 'Servo do braço')])
+    def test_nome_do_motor(self):   # motor dos braços não vira motor da cabeça
+        self.assertFalse(C.combina(dict(nome='Motor dos braços'), dict(nome='cabeca', rotulo='giro da cabeça'))); self.assertTrue(C.combina(dict(nome='Servo do quadril 1'), dict(nome='coxa_1', rotulo='perna: levanta')))
+    def test_malha_aberta_nao_inventa_batida(self):   # fio de malha aberta: o que os dois ocupam nunca passa da caixa de cada um
+        import p_solido as S
+        a = C.tri(cubo(4, 4, 4, (0, 0, 0))); a = a[a[:, :, 2].min(1) < 1.9]; r = S.comum(S.Tri(a), S.Tri(C.tri(cubo(4, 4, 40, (0, 0, 21)))), .4); self.assertTrue(r is None or r[2][2] <= 2.01, r)
     def test_torno(self):
         s = cubo(4, 20, 6, (0, 0, 0)); j = dict(ponto=[0, 0, 0], eixo=[1, 0, 0]); t = C.torneado([s], j, .15); g = C.soma([s.transform(C.giro(j, a)) for a in range(0, 180, 15)]); self.assertLess((g - t).volume(), .5); self.assertLess(t.volume(), 1.35 * np.pi * (10 ** 2 + 3 ** 2) * 4)
     def test_malha_furada(self):

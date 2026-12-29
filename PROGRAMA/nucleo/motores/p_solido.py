@@ -31,7 +31,8 @@ def comum(A, B, h=.4):
     if not len(c): return None
     r = np.lexsort((z, c)); c, z, s, q = c[r], z[r], s[r], q[r]; nova = np.r_[True, c[1:] != c[:-1]]; ini = np.maximum.accumulate(np.where(nova, np.arange(len(c)), 0))
     def soma(v): t = np.cumsum(v); return t - (t[ini] - v[ini])
-    a, b = soma(np.where(q == 0, s, 0)), soma(np.where(q == 1, s, 0)); d = np.r_[z[1:] - z[:-1], 0]; m = (a > 0) & (b > 0) & np.r_[~nova[1:], False] & (d > 1e-6)
+    # o comum nunca passa das caixas das duas: coluna de malha aberta é cortada ali
+    a, b = soma(np.where(q == 0, s, 0)), soma(np.where(q == 1, s, 0)); d = np.r_[z[1:] - z[:-1], 0]; f = np.minimum(z + d, hi[2]); z = np.maximum(z, lo[2]); d = f - z; m = (a > 0) & (b > 0) & np.r_[~nova[1:], False] & (d > 1e-6)
     if not m.any(): return None
     c, z, d = c[m], z[m], d[m]; vol = float(d.sum() * h * h); x, y = o[0] + c // n[1] * h, o[1] + c % n[1] * h; ce = np.array([(x * d).sum(), (y * d).sum(), ((z + d / 2) * d).sum()]) / d.sum()
     # grossura: quantas vezes dá para descascar a região comum
