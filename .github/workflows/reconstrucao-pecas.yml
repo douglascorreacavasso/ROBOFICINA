@@ -16,5 +16,6 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy scipy manifold3d==4.0.0 scikit-image pillow playwright
       - run: python -m playwright install --with-deps chromium
+      - run: python PROGRAMA/testes/test_guia_envelope.py
       - run: python PROGRAMA/testes/test_reconstrucao_rotas.py
       - run: python PROGRAMA/testes/qa_reconstrucao_ui.py
