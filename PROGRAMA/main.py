@@ -13,6 +13,11 @@ from preflight import diagnosticar
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
+DEPS = os.path.join(AQUI, 'dependencias_oficina')
+if os.path.isdir(DEPS):
+    sys.path.insert(0, DEPS)
+    os.environ['PYTHONPATH'] = os.pathsep.join(filter(None, [DEPS, os.getenv('PYTHONPATH')]))
+
 def falha(msg):
     print(msg, file=sys.stderr)
     if os.name == 'nt' and '--sem-janela' not in sys.argv:
@@ -48,4 +53,5 @@ if __name__ == '__main__':
         threading.Thread(target=cliente_motor3d.garantir_aberto, daemon=True).start()
     except Exception:
         pass
-    Programa('roboficina', 'ROBOFICINA — Estúdio de Engenharia Robótica e Eletrônica', AQUI, PORTA, versao='0.7.0').rodar(sem_janela='--sem-janela' in sys.argv)
+    Programa('roboficina', 'ROBOFICINA — Estúdio de Engenharia Robótica e Eletrônica', AQUI, PORTA, versao='0.7.1').rodar(sem_janela='--sem-janela' in sys.argv)
+

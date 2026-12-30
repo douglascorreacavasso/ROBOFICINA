@@ -43,7 +43,7 @@ export function aranhaAzul(v = 'original') {
       : { l: 142, p: 142, a: 160, peso: 330, fonte: 'altura de 16 cm informada pelo Douglas; largura tirada das proporções da foto. Um brinquedo parecido é vendido com 12,8 × 13,5 × 18 cm' },
     locomocao: 'pernas', estiloRosto: 'aranha_azul', voz: 'emo', personalidade: 'brincalhao',
     resumo: mais ? 'As 6 pernas do robô azul com um corpo de robozinho: tronco mais alto, cabeça menor e braços mais longos com cotovelo. Cada perna ganha 2 servos (gira e levanta), então ela anda para qualquer lado.'
-      : 'Cabeça grande com visor preto e olhos em anel, dois canhões de luz que sobem e descem, base redonda e 6 pernas em casca. Anda com um motor só, que mexe as pernas em grupos de três.',
+      : 'Cabeça grande com visor preto e olhos em anel, dois canhões de luz que sobem e descem, base redonda e 6 pernas em casca. O original usa um único motor para movimentar as pernas (confirmado por desmontagem); a transmissão e o acionamento dos braços ainda não foram verificados. A marcha mostrada é ilustrativa.',
   });
   const az = mat(AZUL, { rugosidade: 0.24, metal: 0.1, corViva: true, reflexo: 1.1 }), pt = mat(PRETO, { rugosidade: 0.35 }), cr = mat(0x8d8a88, { metal: 0.9, rugosidade: 0.28 }), li = luz(CIANO);
   const pm = (url, m, d = [0, 0, 0]) => { const g = new THREE.Group(); g.add(pecaModelo(url, m, null, d.map(v => v * E))); return g; };
@@ -73,15 +73,15 @@ export function aranhaAzul(v = 'original') {
   if (!mais) {
     add(R, pos(rot(motorN20(100), -Math.PI / 2, 0, 0), 0, 39.5 * E, 0), R.corpo, 3, { nome: 'Motor das pernas com redução (provável)', spec: 'motor DC pequeno com caixa de redução, 3 a 4,5 V; provável: brinquedos desta família andam com um motor só', explode: [0, -34, 0] });
     const came = grupo(pos(cilindro(12.5 * E, 12.5 * E, 2.2, mat(0xe8e2d0), 48), 0, 0, 0), ...[0, 120, 240].map(a => pos(cilindro(3, 3, 3.4, mat(0xe8e2d0), 18), Math.sin(a * G) * 9.4 * E, 2.4, Math.cos(a * G) * 9.4 * E)));
-    add(R, pos(came, 0, 30.5 * E, 0), R.corpo, 3, { nome: 'Disco de cames: empurra as pernas 3 a 3 (provável)', categoria: 'engrenagem', imprimivel: true, material: 'PETG ou nylon', spec: 'uma volta = um passo de cada trio', explode: [0, -26, 0] });
+    add(R, pos(came, 0, 30.5 * E, 0), R.corpo, 3, { nome: 'Disco de cames: hipótese visual não homologada', categoria: 'engrenagem', imprimivel: true, material: 'PETG ou nylon', spec: 'relação real entre rotação e passos não medida', explode: [0, -26, 0] });
   } else for (let k = 0; k < 6; k++) {
     const q = new THREE.Group(); q.rotation.y = (30 + 60 * k) * G; R.corpo.add(q);
     const s = servoSeco('Servo que gira a perna', 'SG90, 23 × 12,2 × 22,7 mm, 9 g'); s.rotation.set(0, -Math.PI / 2, 0); s.position.set(0, 32.5, 27.5); add(R, s, q, 3, { explode: [0, -34, 10] });
     const l = servoSeco('Micro servo que levanta a perna', 'servo de 3,7 g (cerca de 18 × 9 × 20 mm), dentro da casca; haste curta até o pivô', 0.78); l.rotation.set(0, 0, -Math.PI / 2); l.position.set(-2.6, -15, 16.5); add(R, l, pernas[k].pai, 3, { explode: [0, 0, 12] });
   }
   // tronco
-  const y0 = 69, cint = mais ? new THREE.Group() : junta(R, 'cintura', R.corpo, 0, y0 * E, 0, 'y', -60, 60, 160, 'giro da cintura'), D = [0, y0, 0];
-  if (mais) { cint.position.y = y0 * E; R.corpo.add(cint); }
+  const y0=69, cint=new THREE.Group(), D=[0,y0,0];
+  cint.position.y=y0*E; R.corpo.add(cint);
   const tr = add(R, pm(Q('tronco'), az, D), cint, 4, { nome: 'Tronco (casca)', ...casca, explode: [0, 14, -30] }); sensorToque(R, 'barriga', [tr]);
   add(R, pm(Q('painel'), mat(0x0b0d11, { rugosidade: 0.18 }), D), cint, 4, { nome: 'Painel preto do peito', imprimivel: true, material: 'PLA preto brilhante', explode: [0, 14, 30] });
   add(R, pm(Q('pescoco'), pt, D), cint, 4, { nome: 'Pescoço', imprimivel: true, material: 'PLA preto', explode: [0, 26, 0] });
@@ -113,8 +113,8 @@ export function aranhaAzul(v = 'original') {
   // por dentro do tronco
   const yb = (mais ? 80 : 77.5) - y0;
   if (!mais) {
-    for (const z of [-15, 0, 15]) add(R, pos(pilhaAA(), 0, yb * E, z), cint, 3, { nome: 'Pilha AA', categoria: 'bateria', spec: 'pilha alcalina 1,5 V, 3 em série = 4,5 V 2000 mAh (um brinquedo parecido usa 3 AA)', explode: [0, 0, -44] });
-    add(R, pos(motorN20(60), 0, (T.y - y0) * E, -4), cint, 3, { nome: 'Motor dos braços com redução (provável)', spec: 'motor DC com manivela que sobe e desce os dois braços; provável', explode: [0, 16, -20] });
+
+    add(R, pos(motorN20(60), 0, (T.y - y0) * E, -4), cint, 3, { nome: 'Hipótese antiga de atuador dos braços (não confirmado)', spec: 'não representa um segundo motor comprovado; transmissão dos braços não verificada', explode: [0, 16, -20] });
     add(R, pos(rot(altoFalante(28, 5, 'Alto-falante (provável)', '8 Ω 0,5 W, atrás do tronco'), Math.PI / 2, 0, 0), 0, (92 - y0) * E, -22), cint, 3, { explode: [0, 10, -54] });
   } else {
     add(R, pos(caixa(38, 37, 19, mat(CORES.bateria, { metal: 0.3 }), 2), 0, (91 - y0) * E, 2), cint, 3, { nome: 'Bateria 2S (2 × 18350)', categoria: 'bateria', spec: 'Li-ion 7,4 V 1200 mAh, com proteção; conversor de 5 V e 6 A para os servos', explode: [0, 0, -44] });
@@ -124,7 +124,17 @@ export function aranhaAzul(v = 'original') {
     add(R, pos(rot(altoFalante(20, 4, 'Alto-falante', '8 Ω 1 W com MAX98357A'), Math.PI / 2, 0, 0), 0, (88 - y0) * E, -21), cint, 3, { explode: [0, -4, 40] });
   }
   // cabeça
-  const yp = 109, cab = junta(R, 'cabeca', cint, 0, (yp + T.dyCab - y0) * E, 0, 'y', -40, 40, 200, 'giro da cabeça'), C0 = [0, yp, 0], hc = new THREE.Group(); hc.scale.setScalar(T.ec); cab.add(hc);
+  const yp = 109, cab = mais ? junta(R, 'cabeca', cint, 0, (yp + T.dyCab - y0) * E, 0, 'y', -40, 40, 200, 'giro da cabeça') : new THREE.Group(), C0 = [0, yp, 0], hc = new THREE.Group(); hc.scale.setScalar(T.ec); cab.add(hc);
+  if(!mais){
+    cab.position.y=(yp-y0)*E; cint.add(cab);
+    const h=137-yp*E;
+    for(const z of [-16,0,16]) add(R,pos(pilhaAA(),0,h,z),hc,6,{nome:'Pilha AA da cabeça',categoria:'bateria',spec:'3 AA em série, removíveis. Sem recarga interna.',explode:[0,50,z]});
+    add(R,pos(caixa(54,1.5,48,pt),0,h-8.4,0),hc,6,{nome:'Bandeja das pilhas da cabeça',categoria:'estrutura',explode:[0,30,0]});
+    for(const x of [-26,27])add(R,pos(caixa(1,12,46,pt),x,h,0),hc,6,{nome:'Retentor do suporte AA',categoria:'estrutura',explode:[0,42,0]});
+    const marcha=R.marcha, came=R.pecas.find(o=>o.userData.peca.nome.startsWith('Disco de cames'));
+    R.marcha=(a,f,on)=>{came.rotation.y=on?f:0;marcha(a,f,on)};
+    R.semDirecao=true;
+  }
   const cm = add(R, pm(P('cabeca'), az, C0), hc, 6, { nome: 'Cabeça (casca)', ...casca, explode: [0, 40, -10] }); sensorToque(R, 'cabeca', [cm]);
   add(R, pm(P('bloco_topo'), az, C0), hc, 6, { nome: 'Bloco do topo', ...casca, explode: [0, 60, 10] });
   add(R, pm(P('aro_visor'), mat(0x05070c, { rugosidade: 0.3 }), C0), hc, 6, { nome: 'Aro preto do visor', imprimivel: true, material: 'PLA preto', explode: [0, 40, 24] });
@@ -146,9 +156,9 @@ export function aranhaAzul(v = 'original') {
   else { const s = servoSeco('Servo da cabeça', 'SG90'); s.rotation.z = Math.PI; s.position.set(5.5, 15, -2); add(R, s, cab, 3, { explode: [0, 24, -30] }); }
   R.capacidades = [['dancar', 'Dança com música e luzes', 'embalagem'], ['andar', 'Anda com as 6 pernas', 'foto'], ['acenar', 'Sobe e desce os canhões', 'foto'], ['carinho', 'Carinho na cabeça', 'ROBOFICINA'], ['dormir', 'Dormir', 'ROBOFICINA'], ...(mais ? [['bola', 'Correr atrás da bolinha', 'ROBOFICINA'], ['piada', 'Conta piada', 'ROBOFICINA']] : [])];
   R.passos = mais ? [['Base e pernas', 'Imprima 6 pernas iguais; prenda um servo SG90 na raiz de cada uma e o chassi preto.'], ['Tronco', 'Bateria atrás, placa na frente, PCA9685 no meio; os 2 servos dos ombros ficam deitados no alto.'], ['Braços', 'Ombro, braço, cotovelo e canhão; passe o fio do LED por dentro.'], ['Cabeça', 'Servo do pescoço, tela atrás do visor, friso e fones.'], ['Programa', 'Calibre os servos em 90° antes de fechar e grave o programa pela mesa 5.']]
-    : [['Base', 'Chassi preto com o motor e o disco de cames; o disco empurra três pernas de cada vez.'], ['Pernas', 'Encaixe as 6 alavancas nas colunas e depois as cascas.'], ['Tronco', '3 pilhas AA no fundo, motor dos braços no alto, alto-falante atrás.'], ['Braços', 'Ombro na manivela do motor, canhão com os bicos transparentes.'], ['Cabeça', 'Placa de som e luz, máscara do rosto, visor, friso cromado e fones.']];
+    : [['Base', 'Um motor movimenta as pernas; transmissão real pendente de levantamento físico. O disco apresentado é hipótese, não instrução de montagem.'], ['Pernas', 'Encaixe as 6 alavancas nas colunas e depois as cascas.'], ['Tronco', 'Acionamento dos braços e posição dos componentes ainda não comprovados.'], ['Braços', 'Ligação mecânica dos ombros ainda não verificada; canhão com os bicos transparentes.'], ['Cabeça', '3 pilhas AA na bandeja superior, placa de som e luz, máscara do rosto, visor, friso cromado e fones.']];
   R.stlFicha = 'SAIDA\\STL_impressao\\' + id;
-  R.poseFoto = { cintura: -28.6, cabeca: -11.5, braco_e: -4, braco_d: 20 };
+  R.poseFoto = mais ? {cabeca:-11.5,braco_e:-4,braco_d:20} : {};
   return R;
 }
 

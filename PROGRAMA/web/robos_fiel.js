@@ -141,8 +141,8 @@ export function kata() {
   }
   add(R, pecaModelo(P('rodinha'), mat(0x4b4744, { rugosidade: 0.7 })), R.corpo, 1, { nome: 'Rodinha boba de trás', categoria: 'mecanica', spec: 'Ø16 mm', explode: [0, -35, -10] });
   add(R, pecaModelo(P('contato'), prt), R.corpo, 1, { nome: 'Janela de carga na cauda', categoria: 'eletronica', spec: 'contatos da base de carga (provável)', explode: [0, 0, -30] });
-  const giro = junta(R, 'balanco', R.corpo, ...pv, 'z', -9, 9, 60, 'balanço do corpo'), c = giro, dp = d => [d[0] - pv[0], d[1] - pv[1], d[2] - pv[2]];
-  const corpo = add(R, pl('corpo', br, pv, L4, { furos: [[0, 66.8, 14.5, 14.5], [0, 37.9, 13.4, 13.4], [-25.8, 171.6, 12, 12], [25.8, 171.6, 12, 12], [0, 166.4, 6, 6]] }), c, 3, { nome: 'Corpo de pelo (pera com orelhas)', ...casca('casca PLA oca + pelúcia branca'), spec: '151 × 202 × 154 mm', explode: [0, 40, -20] });
+  const giro = new THREE.Group(), c = giro, dp = d => [d[0] - pv[0], d[1] - pv[1], d[2] - pv[2]];
+  R.corpo.add(giro); giro.position.set(...pv); const corpo = add(R, pl('corpo', br, pv, L4, { furos: [[0, 66.8, 14.5, 14.5], [0, 37.9, 13.4, 13.4], [-25.8, 171.6, 12, 12], [25.8, 171.6, 12, 12], [0, 166.4, 6, 6]] }), c, 3, { nome: 'Corpo de pelo (pera com orelhas)', ...casca('casca PLA oca + pelúcia branca'), spec: '151 × 202 × 154 mm', explode: [0, 40, -20] });
   const ms = add(R, pl('mascara', 0xb7aaa0, pv, 3.4, { pente: [0, -0.9, 0.05], furos: [[-25.8, 171.6, 12, 12], [25.8, 171.6, 12, 12], [0, 166.4, 6, 6]] }), c, 4, { nome: 'Máscara cinza do rosto (pelo curto)', categoria: 'casca', material: 'pelúcia cinza de pelo curto', explode: [0, 45, 25] }); sensorToque(R, 'cabeca', [corpo, ms]);
   for (const i of [1, 2]) {
     add(R, pecaModelo(P('aro_' + i), mat(0xb3aba5, { rugosidade: 0.6 }), null, pv), c, 5, { nome: `Aro do ${i === 1 ? 'botão de cima' : 'botão de baixo'}`, ...casca(), explode: [0, 10, 40] });
@@ -178,7 +178,7 @@ export function pophie() {
   const P = n => M('pophie', n), pv = [0, 15, 0], dp = d => [d[0] - pv[0], d[1] - pv[1], d[2] - pv[2]], liso = (c, r = 0.42) => mat(c, { rugosidade: r });
   const bs = add(R, pecaModelo(P('base'), liso(0xe3dbd0, 0.55)), R.corpo, 1, { nome: 'Base redonda', ...casca('PLA bege'), spec: 'Ø76 × 15 mm', explode: [0, -30, 0] });
   add(R, pos(letreiro('pophie', 20, 7, '#a89d90', 38.1, '700 {}px "Arial Rounded MT Bold", "Trebuchet MS", sans-serif'), 0, 7, 0), R.corpo, 1, { nome: 'Nome na base', categoria: 'acabamento', explode: [0, -30, 0] });
-  const giro = junta(R, 'cabeca_giro', R.corpo, ...pv, 'y', -60, 60, 90, 'giro do corpo sobre a base'), bal = junta(R, 'balanco', giro, 0, 0, 0, 'z', -12, 12, 60, 'balanço para os lados'), c = junta(R, 'cabeca_inclina', bal, 0, 0, 0, 'x', -12, 14, 60, 'inclinação do corpo');
+  const giro = junta(R, 'cabeca_giro', R.corpo, ...pv, 'y', -60, 60, 90, 'giro do corpo sobre a base'), bal = (function(){const g=new THREE.Group(); giro.add(g); g.position.set(0, 0, 0); return g;})(), c = junta(R, 'cabeca_inclina', bal, 0, 0, 0, 'x', -12, 14, 60, 'inclinação do corpo');
   const pl = (n, cor, d, o) => pelagem(P(n), cor, { desloc: d, comprimento: 3.3, densidade: 2.2, camadas: 26, pente: [0, -0.9, 0.1], ...o });
   const cap = add(R, pl('capuz', 0xfdfbf8, pv, { furos: [[0, 90, 42, 29.8], ...[-1, 1].flatMap(k => [[k * 43.5, 130.5, 42, -4.6], [k * 40.5, 136.5, 43, -5.6], [k * 34, 138.4, 43, -4.6]])] }), c, 3, { nome: 'Capuz de pelo com orelhas', ...casca('casca PLA oca + pelúcia branca'), spec: '122 × 100 × 122 mm', explode: [0, 45, -10] });
   sensorToque(R, 'cabeca', [cap]);
@@ -358,7 +358,7 @@ export function ortomiUmi() {
     locomocao: 'fixo', estiloRosto: 'umi', voz: 'loona', personalidade: 'marrento',
     resumo: 'Caixinha azul de frente inclinada, quase toda de vidro preto, com duas orelhas redondas atrás: "o robô mais dramático do mundo", de reações exageradas e opinião própria.',
   });
-  const P = n => M('ortomi_umi', n), az = (c = 0x3fb2d3) => mat(c, { rugosidade: 0.48 }), b = junta(R, 'balanco', R.corpo, 0, 0, 0, 'z', -14, 14, 60, 'balanço do corpo');
+  const P = n => M('ortomi_umi', n), az = (c = 0x3fb2d3) => mat(c, { rugosidade: 0.48 }), b = R.corpo;
   add(R, pecaModelo(P('base'), mat(0x26282b, { rugosidade: 0.9 })), b, 1, { nome: 'Sapata de borracha', categoria: 'mecanica', material: 'TPU', explode: [0, -20, 0] });
   const cp = add(R, pecaModelo(P('corpo'), az()), b, 1, { nome: 'Corpo (caixa azul)', ...casca('PLA azul oca'), spec: '80 × 59 × 62 mm', explode: [0, 0, -20] }); sensorToque(R, 'cabeca', [cp]);
   add(R, pecaModelo(P('tela_vidro'), mat(0x04050b, { rugosidade: 0.05, metal: 0.3 })), b, 5, { nome: 'Vidro preto da frente', categoria: 'casca', material: 'acrílico preto de borda curva', spec: '74 × 45 mm', explode: [0, 0, 24] });
@@ -385,7 +385,7 @@ export function linkiki() {
     locomocao: 'fixo', estiloRosto: 'xodo', voz: 'aibi', personalidade: 'carinhoso',
     resumo: 'Bola de pelo verde-água comprido, com duas orelhinhas lisas e dois olhos redondos que acendem em branco; lembra das conversas e continua de onde parou.',
   });
-  const P = n => M('linkiki', n), b = junta(R, 'balanco', R.corpo, 0, 0, 0, 'z', -14, 14, 60, 'balanço do corpo');
+  const P = n => M('linkiki', n), b = R.corpo;
   const fur = [-1, 1].map(l => [l * 16.4, 32.4, 11.6, 11.6]);
   const cp = add(R, pelagem(P('corpo'), 0x74e8cb, { comprimento: 10.5, densidade: 2.1, camadas: 40, pente: [0, -0.75, 0.25], raiz: 0.6, ponta: 1.12, furos: fur }), b, 1, { nome: 'Corpo de pelo comprido', ...casca('casca PLA oca + pelúcia de 10 mm'), explode: [0, 30, -10] }); sensorToque(R, 'cabeca', [cp]);
   for (const lado of [-1, 1]) {
@@ -412,7 +412,7 @@ export function moflin() {
     locomocao: 'fixo', estiloRosto: 'xodo', voz: 'eilik', personalidade: 'timido',
     resumo: 'Bichinho de pelo cinza comprido, sem tela e sem aplicativo no corpo: aprende a personalidade pelo jeito que você segura; movimentos suaves, sons baixinhos e calor.',
   });
-  const P = n => M('moflin', n), b = junta(R, 'balanco', R.corpo, 0, 0, 0, 'z', -14, 14, 60, 'balanço do corpo'), c = junta(R, 'cabeca_inclina', b, 0, 30, -20, 'x', -5, 6, 40, 'levanta e abaixa a frente'), g = junta(R, 'cabeca_giro', c, 0, 0, 0, 'y', -8, 8, 40, 'vira a frente'), o = [0, 30, -20];
+  const P = n => M('moflin', n), b = R.corpo, c = junta(R, 'cabeca_inclina', b, 0, 30, -20, 'x', -5, 6, 40, 'levanta e abaixa a frente'), g = junta(R, 'cabeca_giro', c, 0, 0, 0, 'y', -8, 8, 40, 'vira a frente'), o = [0, 30, -20];
   const cp = add(R, pelagem(P('corpo'), 0xcfcecb, { desloc: o, comprimento: 15, densidade: 1.35, camadas: 44, pente: [0, -0.55, -0.75], raiz: 0.5, ponta: 1.12, falha: 0.1, furos: [-1, 1].map(l => [l * 30, 47.5, 72, -9.5]) }), g, 1, { nome: 'Corpo de pelo comprido', ...casca('casca PLA oca + pelúcia de 16 mm'), explode: [0, 40, 0] }); sensorToque(R, 'cabeca', [cp]);
   for (const lado of [-1, 1]) {
     const L = lado < 0 ? 'e' : 'd', N = L.toUpperCase();
@@ -461,13 +461,13 @@ export function walle() {
   add(R, es, c, 1, { nome: 'Estrutura de tubo de latão (2 lados + travessas de 3,2 cm)', categoria: 'casca', material: 'tubo de latão Ø1,5 mm soldado', spec: 'molde A4 em tamanho real (huyvector.org)', explode: [0, 0, 0] });
   for (const lado of [-1, 1]) {
     const L = lado < 0 ? 'e' : 'd', g = new THREE.Group(); g.position.set(lado * 24.4, 11.4, 6); c.add(g); R.rodas.push(g);
-    const est = correnteDeitada(12, 12, 9, 24, LT); g.add(est); R.esteiras.push(est);
-    peca(est, { nome: `Corrente ${L} (corrente de rolos do fidget spinner)`, categoria: 'motor', spec: '24 elos dourados, passo de 4,1 mm, em volta de 2 catracas', explode: [lado * 25, 0, 0] }); est.userData.peca.passo = 2; R.pecas.push(est); est.userData.posMontada = est.position.clone();
-    for (const z of [-6, 6]) add(R, pos(catracaLisa(11, 4.2, 18, LT), 0, 0, z), g, 2, { nome: `Catraca ${z < 0 ? 'de trás' : 'da frente'} ${L}`, categoria: 'motor', spec: 'latão, do próprio fidget spinner', explode: [lado * 14, 0, 0] });
-    for (const z of [-6, 6]) add(R, viga([-lado * 9.4, 0, z], [0, 0, z], 1.6), g, 2, { nome: `Eixo ${z < 0 ? 'de trás' : 'da frente'} da esteira ${L} (tubo de latão 4 mm)`, categoria: 'parafuso', spec: 'soldado na estrutura', explode: [lado * 8, 0, 0] });
+    const est = correnteDeitada(12, 24, 9, 30, LT); est.position.z=6; g.add(est); R.esteiras.push(est);
+    peca(est, { nome: `Corrente ${L} (corrente de rolos do fidget spinner)`, categoria: 'motor', spec: '30 elos dourados, passo de 4,1 mm, em volta de 2 catracas', explode: [lado * 25, 0, 0] }); est.userData.peca.passo = 2; R.pecas.push(est); est.userData.posMontada = est.position.clone();
+    for (const z of [-6, 18]) add(R, pos(catracaLisa(11, 4.2, 18, LT), 0, 0, z), g, 2, { nome: `Catraca ${z < 0 ? 'de trás' : 'da frente'} ${L}`, categoria: 'motor', spec: 'latão, do próprio fidget spinner', explode: [lado * 14, 0, 0] });
+    for (const z of [-6, 18]) add(R, viga([-lado * 9.4, 0, z], [0, 0, z], 1.6), g, 2, { nome: `Eixo ${z < 0 ? 'de trás' : 'da frente'} da esteira ${L} (tubo de latão 4 mm)`, categoria: 'parafuso', spec: 'soldado na estrutura', explode: [lado * 8, 0, 0] });
     // motores deitados, um de cada lado e em alturas diferentes (não cabem lado a lado em 32 mm)
-    const py = lado < 0 ? 0 : 9, pz = lado < 0 ? -15 : -6;
-    const e1 = engrenagem(0.5, 12, 2.4, LT, 1.5); e1.rotation.z = Math.PI / 2; add(R, pos(e1, -lado * 6.6, 0, -6), g, 3, null); const e2 = engrenagem(0.5, 24, 2.4, LT, 1.5); e2.rotation.z = Math.PI / 2; add(R, pos(e2, -lado * 6.6, py, pz), g, 3, null);
+    const py = lado < 0 ? 0 : 9.15, pz = lado < 0 ? -15.15 : -6;
+    const e1 = engrenagem(0.5, 12, 2.4, LT, 1.78); e1.rotation.z = Math.PI / 2; add(R, pos(e1, -lado * 6.6, 0, -6), g, 3, null); const e2 = engrenagem(0.5, 24, 2.4, LT, 1.5); e2.rotation.z = Math.PI / 2; e2.rotateY(Math.PI/48); add(R, pos(e2, -lado * 6.6, py, pz), g, 3, null);
     add(R, pos(rot(motorN20(68), 0, lado * Math.PI / 2, 0), -lado * 21, py, pz), g, 3, null);
   }
   const inc = -0.026, ro = telaRosto(R, 'walle', 28.4, 33.5, 14, { nome: 'Tela TFT 1,54" (rosto + legenda)', categoria: 'tela', spec: 'TFT 1,54" 240×240 ST7789 (PCB recortada)', explode: [0, 0, 32] }, c, 0, 20.6, 22.55, inc, 384); ro.legendaFixa = 'Ei, pessoal! O Wall-E está acenando o bracinho para vocês!';
@@ -512,3 +512,7 @@ export function walle() {
   ];
   return R;
 }
+
+
+
+

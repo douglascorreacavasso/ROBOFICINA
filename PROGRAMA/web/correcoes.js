@@ -56,7 +56,14 @@ export async function aplicar(R, id, add) {
     const minhas = {}, noDono = (obj, n) => { if (minhas[n]) return minhas[n]; const r = /^roda_(\d+)$/.exec(n || ''); return n == null ? null : r ? R.rodas[+r[1]].obj || R.rodas[+r[1]] : R.juntas[n]?.obj; };
     for (const k of c.juntas || []) {   // roda dentada que girava em volta do ponto errado ganha o eixo dela
       const de = noDono(null, k.de), g = new THREE.Group(); if (!de) continue; de.parent.add(g); g.quaternion.copy(de.quaternion); g.position.copy(de.parent.worldToLocal(new THREE.Vector3(...k.ponto).applyMatrix4(W))); g.updateMatrixWorld(true);
-      for (const ip of k.pecas) if (R.pecas[ip]) R.pecas[ip].userData.oficinaEixo = g; minhas[k.nome] = g; R.rodas.push(g);
+      for (const ip of k.pecas) if (R.pecas[ip]) R.pecas[ip].userData.oficinaEixo = g; minhas[k.nome] = g;
+      if(id==='walle'){
+        // O suporte da corrente e o motor permanecem no chassi. As duas catracas giram em eixos distintos.
+        de.userData.suporte=true;
+        g.userData.raioRoda=12;
+        g.userData.relacao=k.pecas.some(ip=>/Engrenagem 24/.test(R.pecas[ip]?.userData.peca.nome))?-.5:1;
+      }
+      R.rodas.push(g);
     }
     for (const [ip, m] of Object.entries(c.mudancas || {})) { const o = certa(+ip, m.nome); if (!o) continue; if (m.solta) R.corpo.attach(o); const w = new THREE.Matrix4().multiplyMatrices(W, new THREE.Matrix4().set(...m.m)).multiply(Wi).multiply(o.matrixWorld); w.premultiply(o.parent.matrixWorld.clone().invert()).decompose(o.position, o.quaternion, o.scale); o.userData.posMontada = o.position.clone(); o.updateMatrixWorld(true); }
     R.pecas.forEach(o => { const g = o.userData.oficinaEixo; if (g) { g.attach(o); o.userData.posMontada = o.position.clone(); o.updateMatrixWorld(true); } });

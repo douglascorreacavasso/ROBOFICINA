@@ -33,7 +33,7 @@ export async function capturar(diz = () => {}, parar = () => false) {
     if (e.fase === 'erro') throw Error(e.erro); if (e.fase === 'parado') return null;
   }
   F.esqueceFios(); for (const r of R().rostos) { for (let i = 0; i < 30; i++) r.passo(0.05); r.desenhar(); }
-  for (const [q, k] of [['1-fora', 'fora'], ['2-camadas', 'camadas'], ['3-circuitos', 'circuitos'], ['5-logica', 'logica']]) {
+  for (const [q, k] of [['1-fora', 'fora'], ['8-recarga','recarga'], ['2-camadas', 'camadas'], ['3-circuitos', 'circuitos'], ['5-logica', 'logica']]) {
     if (parar()) return null; diz(`Desenhando: ${F.FOLHAS[k][0].toLowerCase()}`); await dorme(30); const c = await F.FOLHAS[k][1](); if (!c) continue;
     im[k] = c.toDataURL('image/png'); await pedir('ficha', { robo: id, qual: q, png: im[k] });
   }
@@ -45,16 +45,18 @@ export async function capturar(diz = () => {}, parar = () => false) {
   } return im;
 }
 
-async function conteudo(im) {
+export async function conteudo(im) {
   const r = R(), p = pj(), nome = p?.nome || r.nome, C = circuito(), at = PJ.atuadores(r), en = PJ.energia(r, F.chaveCirc()), d = await F.carregaFios(), m = r.medidas, b = [], poe = (t, v, x = {}) => b.push({ t, v, ...x }), g = v => Math.round(v * 180 / Math.PI) + '°', comercial = r.tipo === 'comercial', criado = r.tipo === 'criado';
   const { fotosDe } = await import('./visao.js'), fotos = await fotosDe(), txt = v => lado(String(v ?? ''));
   poe('img', im.fora, { leg: 'O robô por fora: de lado, de frente e por trás.', alt: `${nome} por fora` });
+  if(r.energia){poe('h1','Energia e recarga');if(im.recarga)poe('img',im.recarga,{alt:'Alimentação'});poe('p',r.energia.via+' • '+r.energia.circuito);}
+  if(r.estacao)poe('nota','A estação fica independente do corpo. O corretor verifica o robô separadamente e não certifica o encaixe elétrico.');
   if (r.resumo) poe('p', r.resumo);
   poe('tabela', [['Dado', 'Valor'], ['Tamanho', `${num(m.l)} × ${num(m.p)} × ${num(m.a)} mm (largura × fundo × altura)`], ['Peso', m.peso ? `${num(m.peso, 0)} g` : 'não informado'], ['De onde vêm as medidas', m.fonte || 'projeto'], ['Peças', String(PJ.contarPecas(r).total)], ['Motores', at.texto + (at.modelos.length ? ` (${at.modelos.join(', ')})` : '')], ['Placa', C?.mcu || 'não definida'], ['Bateria', en.bateria ? `${en.bateria.nome}${en.bateria.mah ? `, ${num(en.bateria.mah, 0)} mAh` : ''}` : 'sem bateria'], ...(en.horas ? [['Duração da bateria', en.bateria?.publicado || `cerca de ${num(en.horas, 1)} h de uso típico (conta do programa)`]] : [])], { larg: [1, 2.6] });
   poe('nota', comercial ? 'O fabricante não publica o interior deste robô. Placas, motores internos, fios e programa são uma proposta da ROBOFICINA, feita pelo formato do corpo e por peças que existem à venda. Uso para estudo pessoal.' : criado ? 'Projeto feito na ROBOFICINA.' : 'Feito a partir do projeto aberto ou das fotos. O que nenhuma foto mostra é estimado.');
   if (fotos.length) { poe('h1', criado ? 'Fotos do projeto' : 'Fotos do original'); for (const f of fotos) { const x = { cm: 11, alto: 12, leg: `${f.nome}. Fonte: ${f.fonte}.`, alt: f.nome }; /^data:/.test(f.foto) ? poe('img', f.foto, x) : b.push({ t: 'img', foto: f.foto, ...x }); } }
   poe('h1', 'Movimento'); if (im.gif) b.push({ t: 'img', gif: '4-movimento', leg: 'GIF: à esquerda o robô, à direita a corrente passando nos fios. O Word do Microsoft 365 toca a animação; versões antigas mostram só o primeiro quadro.', alt: `${nome} em movimento` });
-  for (const [k, n, h, leg] of [['motores', '6-motores', 'Cada motor sozinho', 'GIF: um motor por quadrinho. Em laranja, tudo o que ele leva junto.'], ['acoes', '7-acoes', 'Movimentos do corpo', 'GIF: os motores trabalhando juntos. O robô é assentado no chão pelo peso das peças em cada quadro.']]) if (im[k]) { poe('h2', h); b.push({ t: 'img', gif: n, leg, alt: `${nome}: ${h.toLowerCase()}` }); poe('tabela', [['Movimento', 'O que faz'], ...im[k]], { larg: [1.4, 3] }); }
+  for (const [k, n, h, leg] of [['motores', '6-motores', 'Cada motor sozinho', 'GIF: um motor por quadrinho. Em laranja, tudo o que ele leva junto.'], ['acoes', '7-acoes', 'Movimentos do corpo', 'GIF: os motores trabalhando juntos. Apoio fixo ou calculado pela geometria das peças.']]) if (im[k]) { poe('h2', h); b.push({ t: 'img', gif: n, leg, alt: `${nome}: ${h.toLowerCase()}` }); poe('tabela', [['Movimento', 'O que faz'], ...im[k]], { larg: [1.4, 3] }); }
   poe('h2', 'Limites de cada junta'); const J = Object.entries(r.juntas).filter(([, j]) => !j.virtual); if (J.length) poe('tabela', [['Junta', 'Eixo', 'Giro'], ...J.map(([n, j]) => [txt(j.rotulo || n), { x: 'lado a lado', y: 'em pé', z: 'frente e trás' }[j.eixo] || j.eixo, `${g(j.min)} a ${g(j.max)}`])], { larg: [3, 1.2, 1.2] });
   poe('h1', 'Peças em camadas'); poe('img', im.camadas, { leg: 'Vista explodida e as peças separadas por camada.', alt: 'Peças em camadas' });
   poe('h2', 'Lista de peças'); const l = itens(); poe('tabela', [['Qtd', 'Peça', 'Especificação', 'Grupo', 'Dado'], ...l.map(x => [String(x.qtd), txt(x.nome), [x.spec, x.material].filter(Boolean).join(' · '), x.imp ? 'Impressa' : CATEG[x.cat] || x.cat, x.proc === 'observada' ? 'observado' : 'estimado'])], { larg: [0.5, 2.6, 3.4, 1.3, 1] });
@@ -82,3 +84,4 @@ export function ligarBotao(b, texto = 'Fazer documento (Word)') {
     try { const id = chaveDoc(); if (await fazer(t => { s.textContent = t; })) { avisar('Documento pronto, na pasta de saída, em documentos.', 'ok', 6000); await abrir(id); } } catch (e) { avisar(e.message, 'er', 7000); } finally { ocupado = false; if (b.isConnected) { b.disabled = false; s.textContent = texto; pinta(); } }
   }; return pinta;
 }
+
