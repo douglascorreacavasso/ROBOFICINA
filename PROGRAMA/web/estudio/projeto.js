@@ -81,6 +81,7 @@ const cache = new Map();
 export function robo(id) { if (!cache.has(id)) { pendentes.soDados = true; try { cache.set(id, criarRobo(id)); } finally { pendentes.soDados = false; } } return cache.get(id); }   // só para ler dados; a cena usa outra instância
 export function contarPecas(R) { const m = new Map(); for (const p of R.pecas) { const d = p.userData.peca, k = d.nome + '|' + d.spec, v = m.get(k) || { ...d, qtd: 0, objs: [] }; v.qtd += d.qtd || 1; v.objs.push(p); m.set(k, v); } const lista = [...m.values()]; return { lista, total: lista.reduce((s, x) => s + x.qtd, 0) }; }
 export function atuadores(R) {
+  if(R.evidencia?.fabricacao===false){const lista=contarPecas(R).lista.filter(x=>x.categoria==='motor'),motores=R.evidencia.motoresAtivosPropostos??R.evidencia.motorAtivo??lista.reduce((n,x)=>n+x.qtd,0);return {servos:0,motores,modelos:[],texto:motores+' motor(es) — evidência/proposta, não instalados',lista};}
   const a = contarPecas(R).lista.filter(x => x.categoria === 'motor' && /servo|motor|esteira.*N20/i.test(x.nome + ' ' + x.spec) && !/corrente|roda de trás|livre/i.test(x.nome + x.spec));
   const servos = a.filter(x => /servo/i.test(x.nome)).reduce((s, x) => s + x.qtd, 0), motores = a.filter(x => !/servo/i.test(x.nome)).reduce((s, x) => s + x.qtd, 0);
   const modelos = [...new Set(a.map(x => (/(MG996R|MG90S|MG90D|SG90|EM3|N20|brushless)/i.exec(x.nome + ' ' + x.spec) || [])[1]).filter(Boolean))];
@@ -110,6 +111,13 @@ export function fichaRapida(id) { const R = robo(id), c = contarPecas(R), at = a
 export const verificacoes = {};   // id -> { malhas:{ok,defeito,total}, colisao:[], firmware:{ok,bytes} } desta sessão + guardadas
 export function verif(chave) { return (indice.catalogo[chave] ||= {}); }
 export function saude(R, id, projeto) {
+  if(R.evidencia?.fabricacao===false){return [
+    {k:'malhas',nome:'Malhas 3D',n:'at',t:'envelopes conceituais, impressão bloqueada',mesa:'m2'},
+    {k:'mec',nome:'Mecânica',n:'er',t:'montagem reprovada; cinemática visual não homologa o projeto',mesa:'m2'},
+    {k:'sens',nome:'Sensores',n:'nd',t:'módulos apenas observados/propostos, sem instalação ou captura',mesa:'m3'},
+    {k:'elet',nome:'Eletrônica',n:'er',t:'circuito não validado, acionamento bloqueado',mesa:'visao'},
+    {k:'firm',nome:'Programa',n:'nd',t:'sem firmware homologado',mesa:'visao'},
+    {k:'lic',nome:'Licença',n:'at',t:'uso de estudo; fabricação/licença não confirmadas',mesa:'lic'}];}
   const chave = projeto?.id || id, v = verif(chave), lista = [], add = (k, nome, n, t, mesa) => lista.push({ k, nome, n, t, mesa });
   const imp = R.pecas.filter(p => p.userData.peca.imprimivel), def = imp.filter(p => p.userData.peca.auditoriaSTL);
   if (!imp.length && !projeto?.carcaca) add('malhas', 'Malhas 3D', 'nd', 'nenhuma peça impressa neste robô', 'fab');

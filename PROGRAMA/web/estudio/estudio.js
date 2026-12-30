@@ -14,13 +14,14 @@ import { roboGerado } from '../gerador.js';
 import { servo, motorN20, placa, camera, caixa, cilindro, mat, bateriaLipo } from '/nucleo/pecas.js';
 
 const TELAS = {
+  estudos: ['Estudos de referências', 'livro', () => import('./estudos-ui.js')],
   estacao: ['Estação / Célula', 'arena', () => import('./estacao-celula.js')],
   hub: ['Hub de Projetos', 'hub', () => import('./hub.js')], visao: ['Visão Geral', 'estrela', () => import('./visao.js')],
   m1: ['1. Corpo', 'cubo', () => import('./mesa1.js')], m2: ['2. Mecânica', 'chave', () => import('./mesa2.js')], m3: ['3. Sensores', 'radar', () => import('./mesa3.js')],
   m4: ['4. Circuitos', 'chip', () => import('./mesa4.js')], m5: ['5. Programação', 'codigo', () => import('./mesa5.js')], m6: ['6. Bancada 3D', 'arena', () => import('./mesa6.js')],
   fab: ['7. Fabricação', 'impressora', () => import('./fabrica.js')], elab: ['Bancada E-Lab', 'multimetro', () => import('./elab/tela.js')], bib: ['Biblioteca', 'livro', () => import('./biblioteca.js')], pcb: ['Placa do zero', 'placa', () => import('./pcb.js')], gerar: ['Gerador de robô', 'varinha', () => import('./gerador.js')], ofi: ['Oficina mecânica', 'chave', () => import('./oficina.js')], mot: ['Desenho e mecânica', 'regua', () => import('./motores.js')], criar: ['Criar robô', 'mais', () => import('./criar.js')],
 };
-const LIVRES = ['estacao', 'hub', 'criar', 'elab', 'bib', 'pcb', 'gerar', 'mot'];   // telas que abrem sem robô
+const LIVRES = ['estudos', 'estacao', 'hub', 'criar', 'elab', 'bib', 'pcb', 'gerar', 'mot'];   // telas que abrem sem robô
 const TRILHA = ['visao', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'fab'], DOMINIO = { m1: ['malhas'], m2: ['mec'], m3: ['sens'], m4: ['elet'], m5: ['firm'], fab: ['malhas'] };
 let limpar = null, pedido = 0, historico = [], refazer = [], ultimoJSON = '';
 
@@ -40,6 +41,7 @@ function aplicarAjustes() { const a = PJ.ajustes(); document.body.classList.togg
 
 // ---------------------------------------------------------------- telas
 async function ir(tela, op = {}) {
+  if(E.A?.ator?.R?.evidencia?.fabricacao===false && ['fab','m4','m5','pcb'].includes(tela)) { avisar('Estudo conceitual: fabricação, placa e programação real bloqueadas.', 'at'); return; }
   if (!TELAS[tela]) return; const n = ++pedido;
   if (!LIVRES.includes(tela) && !PJ.estado.projeto && !PJ.estado.catalogo) { avisar('Abra um robô no Hub primeiro.', 'at'); return ir('hub'); }
   if (PJ.estado.projeto?.tipo === 'eletronica' && !LIVRES.includes(tela)) { avisar('Este projeto é de eletrônica geral: ele vive na Bancada E-Lab. Para usar as mesas, abra um robô no Hub.', 'at'); return; }
@@ -75,7 +77,7 @@ export function topo() {
   const passo = k => { const x = DOMINIO[k]?.map(d => por[d]).find(Boolean), on = t === k, n = x?.n || 'nd'; const [rot] = TELAS[k], r = /^(\d\.)(.*)/.exec(rot);
     return `<button class="et ${k === 'visao' ? '' : n} ${on ? 'on' : ''}" data-ir="${k}" ${aberto && !eletr ? '' : 'disabled'} ${on ? 'aria-current="page"' : ''} title="${esc(rot)}${x ? ': ' + esc(x.t) : aberto ? '' : ': abra um projeto primeiro'}">${ic(k === 'visao' || k === 'm6' ? TELAS[k][1] : n === 'nd' ? TELAS[k][1] : NIVEL[n])}<span class="nome">${r ? `${r[1]}<i>${r[2]}</i>` : rot}</span>${on ? `<span class="tag ${pj && cheio && k !== 'visao' ? 'at' : 'ac'} selo">${pj && k !== 'visao' ? 'Em edição' : 'Ativo'}</span>` : ''}</button>`; };
   const novo = document.createElement('div'); novo.innerHTML = `<button class="logo" data-ir="hub" title="Hub de Projetos (H)"><img src="icone.png" alt=""><span><b>ROBOFICINA</b><small title="${esc(nome || '')}">${esc(nome || 'versão ' + E.versao)}</small></span></button>
-    <nav class="trilha" aria-label="Etapas do projeto"><button class="et ${t === 'hub' ? 'on' : ''}" data-ir="hub" title="Hub de Projetos (H)">${ic('hub')}<span class="nome">Hub</span></button>${TRILHA.map(k => '<span class="liga"></span>' + passo(k)).join('')}<span class="liga" style="width:18px;background:none"></span><button class="et ${t === 'elab' ? 'on' : ''}" data-ir="elab" title="Bancada E-Lab: eletrônica geral, foto de placa e diagnóstico (E)">${ic('multimetro')}<span class="nome">E-Lab</span></button><button class="et ${t === 'estacao' ? 'on' : ''}" data-ir="estacao" title="Estação / Célula — simulação">${ic('arena')}<span class="nome">Estação</span></button></nav>
+    <nav class="trilha" aria-label="Etapas do projeto"><button class="et ${t === 'hub' ? 'on' : ''}" data-ir="hub" title="Hub de Projetos (H)">${ic('hub')}<span class="nome">Hub</span></button>${TRILHA.map(k => '<span class="liga"></span>' + passo(k)).join('')}<span class="liga" style="width:18px;background:none"></span><button class="et ${t === 'elab' ? 'on' : ''}" data-ir="elab" title="Bancada E-Lab: eletrônica geral, foto de placa e diagnóstico (E)">${ic('multimetro')}<span class="nome">E-Lab</span></button><button class="et ${t === 'estudos' ? 'on' : ''}" data-ir="estudos" title="Estudos: referências, geometria e mecanismos">${ic('livro')}<span class="nome">Estudos</span></button><button class="et ${t === 'estacao' ? 'on' : ''}" data-ir="estacao" title="Estação / Célula — simulação">${ic('arena')}<span class="nome">Estação</span></button></nav>
     <div class="dir">${s.length && cheio ? `<button class="saude ${geral}" data-saude title="Saúde do projeto: ${s.filter(x => x.n === 'ok').length} de ${s.length} conferidos">${ic(NIVEL[geral])}<span class="txt">Saúde</span> ${s.filter(x => x.n === 'ok').length}/${s.length}</button>` : ''}${aberto && t !== 'hub' ? `<button class="ico" data-exp title="Exportar" aria-label="Exportar">${ic('exportar')}</button>` : ''}
     <button class="ico" data-aj title="Ajuda e atalhos (?)" aria-label="Ajuda">${ic('ajuda')}</button><button class="ico" data-cf title="Ajustes" aria-label="Ajustes">${ic('ajustes')}</button></div>`;
   igualar($('#topo'), novo); $('#topo').onclick = cliqueTopo; $('.trilha .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -125,6 +127,7 @@ export function aplicarMudancas(p) {
 E.aplicarMudancas = aplicarMudancas;
 // chama fn com um projeto editável; no catálogo oferece a cópia antes
 async function exigirEdicao(fn, oque = 'editar') {
+  if(E.A?.ator?.R?.evidencia?.fabricacao===false) { avisar('Estudo conceitual protegido: não converter em projeto homologado.', 'at'); return false; }
   if (PJ.estado.projeto) { await fn(PJ.estado.projeto); return true; }
   const id = PJ.estado.catalogo, R = E.A.ator.R; let nome = null;
   const j = janela({ titulo: 'Criar uma cópia para ' + oque, html: `<p style="margin-bottom:12px">${esc(R.nome)} é do catálogo e fica protegido. A cópia é sua: o original não muda.</p><label class="campo"><span>Nome da cópia</span><input type="text" id="nm" maxlength="80" value="${esc(R.nome.replace(/\s*\(.*\)/, ''))} (cópia)"></label>${R.licenca ? `<p class="dica">A licença do original continua valendo: ${esc(R.licenca)}</p>` : ''}`,
@@ -164,6 +167,7 @@ function snapshots() {
   lista(); $('#sg', j.el).onclick = () => { PJ.snapshot($('#sn', j.el).value.trim()); $('#sn', j.el).value = ''; lista(); };
 }
 function exportarMenu(b) {
+  if(E.A?.ator?.R?.evidencia?.fabricacao===false) { avisar('Exportação de fabricação bloqueada para este estudo.', 'at'); return; }
   const r = b.getBoundingClientRect(), pj = PJ.estado.projeto, el = pj?.tipo === 'eletronica';
   menu(r.left, r.bottom + 6, [
     ['exportar', 'Projeto (.rf)', async () => { const p = pj || PJ.remixar(PJ.estado.catalogo); salvar(`projetos/${arquivoSeguro(p.nome)}.rf`, PJ.exportarRF(p)); }],
@@ -172,6 +176,7 @@ function exportarMenu(b) {
     ['pasta', 'Abrir a pasta de saída', () => api('/api/abrir_pasta', { qual: 'saida' }).catch(e => avisar(e.message, 'er'))]]);
 }
 export async function preflight() {
+  if(E.A?.ator?.R?.evidencia?.acionamento===false) { avisar('Acionamento real bloqueado: estudo conceitual.', 'at'); return; }
   const R = E.A.ator.R, s = saudeAtual(), bat = PJ.bateria(R), pj = PJ.estado.projeto, v = PJ.verif(E.chave()), itens = [
     [v.firm?.n === 'ok' ? 'ok' : 'er', 'Programa compilado', v.firm?.t || 'compile na mesa 5 antes de enviar'], [s.find(x => x.k === 'elet').n === 'ok' ? 'ok' : 'er', 'Circuito sem conflito', s.find(x => x.k === 'elet').t],
     [s.find(x => x.k === 'mec').n === 'er' ? 'er' : s.find(x => x.k === 'mec').n, 'Juntas dentro dos limites', s.find(x => x.k === 'mec').t], [bat ? 'at' : 'nd', 'Bateria', bat ? `confira a tensão antes: ${bat.nome}, ${bat.v} V` : 'sem bateria cadastrada'], ['at', 'Servos na posição zero', 'solte os braços e pernas do servo antes do primeiro teste']], bloqueia = itens.some(x => x[0] === 'er');
