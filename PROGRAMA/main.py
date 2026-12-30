@@ -48,4 +48,10 @@ if __name__ == '__main__':
         threading.Thread(target=cliente_motor3d.garantir_aberto, daemon=True).start()
     except Exception:
         pass
-    Programa('roboficina', 'ROBOFICINA — Estúdio de Engenharia Robótica e Eletrônica', AQUI, PORTA, versao='0.7.0').rodar(sem_janela='--sem-janela' in sys.argv)
+    programa = Programa('roboficina', 'ROBOFICINA — Estúdio de Engenharia Robótica e Eletrônica', AQUI, PORTA, versao='0.7.0')
+    try:
+        from experiencia import aplicar_seed_embutido
+        aplicar_seed_embutido(programa)
+    except Exception as exc:
+        sys.exit(falha('Não foi possível restaurar a experiência da versão: ' + str(exc)))
+    programa.rodar(sem_janela='--sem-janela' in sys.argv)
