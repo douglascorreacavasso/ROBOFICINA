@@ -1,6 +1,6 @@
 # Referências RoboDK para Roboficina e Oficina de Fábrica
 
-Índice integral examinado: 1.543 robôs de 100 marcas, 171 ferramentas, 101 eixos externos e 351 estações. Seleção funcional de 61 itens distintos, 219.802.667 bytes baixados localmente e verificados por SHA-256. Nenhum arquivo de terceiro redistribuído neste repositório. [Biblioteca oficial](https://robodk.com/pt/library) · [Manifesto](robodk-referencias.json).
+Varredura do índice público: 1.543 robôs de 100 marcas, 171 ferramentas, 101 eixos externos, 351 estações, 39 mecanismos e 117 objetos. Seleção funcional de 91 itens distintos, 273.774.756 bytes baixados localmente e verificados por SHA-256. Nenhum arquivo de terceiro redistribuído neste repositório. [Biblioteca oficial](https://robodk.com/pt/library) · [Manifesto](robodk-referencias.json).
 
 ## Robôs
 
@@ -27,6 +27,8 @@
 - [RoboDK RDK-2200](https://cdn.robodk.com/downloads-library/library-robots/RoboDK-RDK-2200.robot) — Referência multicapacidade para usinagem, corte, perfuração, gravação e deposição.
 - [ABB IRB 760](https://cdn.robodk.com/downloads-library/library-robots/ABB-IRB-760.robot) — Empilhamento de volumes industriais com arquitetura de paletização.
 - [ABB IRB 7600-325/3.1](https://cdn.robodk.com/downloads-library/library-robots/ABB-IRB-7600-325-3-1.robot) — Braço de carga alta para estudar células industriais de grandes dimensões.
+- [UR10](https://cdn.robodk.com/downloads-library/library-robots/UR10.robot) — Braço colaborativo identificado no exemplo de polimento orbital real.
+- [RoboDK RDK-1100](https://cdn.robodk.com/downloads-library/library-robots/RoboDK-RDK-1100.robot) — Braço identificado na árvore do ambiente de simulação do vídeo.
 
 ## Ferramentas
 
@@ -52,6 +54,8 @@
 - [Zivid Two Camera](https://cdn.robodk.com/downloads-library/library-tools/Zivid-Two-Camera.tool) — Câmera 3D montada no braço para inspeção e percepção espacial.
 - [Creaform MetraSCAN](https://cdn.robodk.com/downloads-library/library-tools/Creaform-MetraSCAN.tool) — Scanner 3D para comparar geometria fabricada com o projeto.
 - [Calibration Plate Tool](https://cdn.robodk.com/downloads-library/library-tools/Calibration-Plate-Tool.tool) — Referência de alinhamento entre ferramenta, câmera, robô e bancada.
+- [ATI AOV-10 Sander](https://cdn.robodk.com/downloads-library/library-tools/ATI-AOV-10-Sander.tool) — Cabeçote orbital pneumático identificado no exemplo real de acabamento.
+- [Generic Dispenser](https://cdn.robodk.com/downloads-library/library-tools/Generic-Dispenser.tool) — Ferramenta de dosagem selecionada na interface do vídeo.
 
 ## Eixos
 
@@ -74,5 +78,37 @@
 - [Mixed Applications ABB](https://cdn.robodk.com/downloads-library/library-stations/Mixed-Applications-with-ABB-IRB-1300-7-1-4.rdk) — Troca de ferramentas, polimento, desbaste e tarefas combinadas.
 - [Mixed Applications Multiple Robots](https://cdn.robodk.com/downloads-library/library-stations/Mixed-Applications-with-Multiple-Robots.rdk) — Sincronização de estações, usinagem, esteiras, montagem, dosagem e aparafusamento.
 - [Curve Following and Taping UR10e](https://cdn.robodk.com/downloads-library/library-stations/Curve-Following-and-Taping-with-UR10e.rdk) — Aplicação de fita ao longo de curvas e superfícies.
+- [Conveying](https://cdn.robodk.com/downloads-library/library-stations/Conveying.rdk) — Estação básica com três mecanismos e programas para movimentar objetos.
+- [Conveying #02](https://cdn.robodk.com/downloads-library/library-stations/Conveying-02.rdk) — Esteira larga de 2 m e sensor SICK WL4S; simular presença e sincronização.
+- [Conveying #03](https://cdn.robodk.com/downloads-library/library-stations/Conveying-03.rdk) — Exemplo de esteira com múltiplos objetos e scripts.
+- [Conveying #04](https://cdn.robodk.com/downloads-library/library-stations/Conveying-04.rdk) — Exemplo de transporte com mecanismo e programa.
+- [Conveying and Dispensing Estun](https://cdn.robodk.com/downloads-library/library-stations/Conveying-and-Dispensing-with-Estun-S20-180-Eco.rdk) — Dosagem sincronizada com correia e braço.
 
-Os arquivos .robot, .rdka, .tool e .rdk são referências de simulação; não equivalem a CAD de fabricação, BOM, firmware ou prova de segurança. Validar compatibilidade/licença antes de integração ou publicação de qualquer conteúdo de terceiros.
+## Mecanismos
+
+- [Conveyor Belt (2m)](https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-2m.robot) — Correia transportadora padrão, 2 m, um eixo.
+- [Conveyor Belt (4.5m)](https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-4-5m.robot) — Correia longa para conectar várias estações.
+- [Conveyor Belt Assembly (2m)](https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-Assembly-2m.rdka) — Conjunto de esteira de montagem como referência estrutural.
+- [Conveyor Belt Wide (2m)](https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-Wide-2m.robot) — Esteira larga para caixas e peças volumosas.
+- [Conveyor Roller (2m)](https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Roller-2m.robot) — Roletes para transporte de caixas e bandejas.
+- [Conveyor Niryo Ned 2](https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Niryo-Ned-2.robot) — Miniesteira de bancada compatível com o ecossistema educacional Niryo.
+- [MiR100](https://cdn.robodk.com/downloads-library/library-tools/MiR100.robot) — Robô móvel para transporte autônomo de itens leves.
+- [Omron HD-1500](https://cdn.robodk.com/downloads-library/library-tools/Omron-HD-1500.robot) — Referência de robô móvel industrial para fluxo de materiais pesados.
+- [PI H-811.I2](https://cdn.robodk.com/downloads-library/library-tools/PI-H-811-I2.robot) — Hexápode de precisão para posicionamento fino.
+- [Exechon PKM XMINI](https://cdn.robodk.com/downloads-library/library-tools/Exechon-PKM-XMINI.robot) — Tricept paralelo com geometria distinta de braço serial.
+- [Brooks PreciseFlex 100XZ-685](https://cdn.robodk.com/downloads-library/library-tools/Brooks-PreciseFlex-100XZ-685.robot) — Eixos cartesianos XZ para alimentação e manipulação em linha.
+- [Ewellix LIFTKIT](https://cdn.robodk.com/downloads-library/library-tools/Ewellix-LIFTKIT-Vertical-Axis.rdka) — Elevação vertical de braço ou objeto para trabalhar em alturas diferentes.
+- [Generic small turntable](https://cdn.robodk.com/downloads-library/library-tools/Generic-small-turntable.robot) — Mesa rotativa compacta para inspeção ou trabalho em múltiplas faces.
+- [Haas UMC-500](https://cdn.robodk.com/downloads-library/library-tools/Haas-UMC-500.rdka) — Referência de célula CNC para usinagem multieixos simulada.
+- [Mazak i200](https://cdn.robodk.com/downloads-library/library-tools/Mazak-i200.robot) — Referência de torno/máquina multifunção na fábrica.
+- [Generic Quadcopter Drone](https://cdn.robodk.com/downloads-library/library-tools/Generic-Quadcopter-Drone.robot) — Geometria genérica de quadricóptero para simulação civil; não contém projeto de fabricação.
+
+## Objetos
+
+- [Table 1400x800x800mm](https://cdn.robodk.com/downloads-library/library-tools/Table-1400x800x800mm.sld) — Mesa de trabalho que aparece no vídeo e permite estabelecer referência de bancada.
+- [SICK WL4S Laser Sensor](https://cdn.robodk.com/downloads-library/library-tools/SICK-WL4S-Laser-Sensor.sld) — Referência de sensor de passagem em esteira.
+- [Pallet 1200x800mm](https://cdn.robodk.com/downloads-library/library-tools/Pallet-1200x800mm.sld) — Pallet para testar organização, ocupação e transferência de carga.
+- [Intel RealSense D435](https://cdn.robodk.com/downloads-library/library-tools/Intel-RealSense-D435-Camera.sld) — Referência de câmera de profundidade para bancada e robô móvel.
+- [DIY Robotics Comet-33](https://cdn.robodk.com/downloads-library/library-tools/DIY-Robotics-Comet-33.rdka) — Célula modular cercada para estudo de layout e separação de operação.
+
+Os arquivos .robot, .rdka, .tool, .sld e .rdk são referências de simulação; não equivalem a CAD de fabricação, BOM, firmware ou prova de segurança. Validar compatibilidade/licença antes de integração ou publicação de qualquer conteúdo de terceiros.
