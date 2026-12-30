@@ -48,6 +48,9 @@ def _roda(modo, i, ent, sai, est):
             try: os.remove(f)
             except OSError: pass
 def atender(prog, acao, d):
+    if acao in ('foto_calibrar','foto_reconstruir','foto_montagem'):
+        from . import reconstrucao
+        return reconstrucao.atender(acao,d)
     i = _id(d); pasta = os.path.join(prog.dados, 'oficina'); meu = os.path.join(pasta, i + '.json'); fab = os.path.join(prog.web, 'modelos', 'corrigido', i + '.json'); conf = os.path.join(pasta, i + '.conferido.json')
     if acao == 'ler':
         r = _le(meu); r = r if r is not None else _le(fab); return r or {}
