@@ -40,6 +40,9 @@ def _roda(modo, i, ent, sai, est):
             try: os.remove(f)
             except OSError: pass
 def atender(prog, acao, d):
+    if acao == 'replanejamento':
+        from .planejador_apoio import executar
+        return executar(d.get('entrada'), d.get('parametros') or {})
     if acao == 'biomecanica':
         from .biomecanica import executar
         return executar(d.get('entrada'), d.get('parametros') or {})
