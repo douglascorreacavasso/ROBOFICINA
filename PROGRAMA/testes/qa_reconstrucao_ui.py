@@ -1,4 +1,4 @@
-import base64,io,json,pathlib,sys,threading,unittest
+import base64,io,json,pathlib,sys,threading,unittest,struct
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from urllib.parse import urlparse,unquote
 from PIL import Image,ImageDraw
@@ -49,6 +49,18 @@ class UI(unittest.TestCase):
     n.locator('#importarEstudo').set_input_files({'name':'estudo.json','mimeType':'application/json','buffer':raw})
     n.wait_for_function("document.querySelector('#montstat').textContent.includes('2 peças do estudo')")
     n.locator('#remontar').click();n.wait_for_function("document.querySelector('#montstat').textContent.includes('Remontagem não aplicada')")
+    n2=b.new_page(viewport={'width':1200,'height':900});n2.goto(f'http://127.0.0.1:{s.server_port}/qa');n2.locator('#importarEstudo').wait_for()
+    pose=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
+    enc=lambda fmt,*v:base64.b64encode(struct.pack(fmt,*v)).decode()
+    vv={'posicoes':enc('<12f',0,0,0,1,0,0,0,1,0,0,0,1),'indices':enc('<12I',0,1,2,0,2,3,0,3,1,1,3,2)}
+    comp=[{'visor':vv,'cor':0xff7f00,'opacidade':1},{'visor':vv,'cor':0x112233,'opacidade':.3,'dobradica':'A','pivo':[0,0,0]}]
+    estudo={'pecas':[{'id':'A','pai':None,'pose':pose,'resultado':{'componentes':comp,'meta':{'unidade':'mm','escala_confirmada':True}},'movimento':{'tipo':'passivo_evento'}}]}
+    n2.locator('#importarEstudo').set_input_files({'name':'composto.json','mimeType':'application/json','buffer':json.dumps(estudo).encode()})
+    n2.wait_for_function("document.querySelector('#montstat').textContent.includes('1 ')")
+    n2.locator('#ilustrar').click();n2.wait_for_function("document.querySelector('#montstat').textContent.includes('REMONTAGEM ILUSTRATIVA')")
+    self.assertEqual(n2.locator('#visor canvas').count(),1)
+    n2.locator('#baixo').click();n2.locator('#simular').click();self.assertIn('simulada',n2.locator('#montstat').inner_text())
+    n2.locator('#inverter').click();n2.locator('#simular').click();n2.locator('#remontar').click();n2.wait_for_function("document.querySelector('#montstat').textContent.includes('Remontagem não aplicada')")
     b.close()
   finally:s.shutdown()
 if __name__=='__main__':unittest.main()
