@@ -1,0 +1,26 @@
+{
+  "primeira_importacao": {
+    "novos_eventos": 676,
+    "eventos_preservados": 0,
+    "fichas": 91,
+    "grafo": {
+      "estados": 164,
+      "acoes": 9,
+      "arestas": 676,
+      "eventos": 676
+    }
+  },
+  "repeticao": {
+    "novos_eventos": 0,
+    "eventos_preservados": 676,
+    "fichas": 91,
+    "grafo": {
+      "estados": 164,
+      "acoes": 9,
+      "arestas": 676,
+      "eventos": 676
+    }
+  },
+  "projetos_estado_preservados": true,
+  "seed_blob": "4924812540aff4598fa278a08cabb5b25d5a7bb8"
+}
