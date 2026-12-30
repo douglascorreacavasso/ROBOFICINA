@@ -40,6 +40,9 @@ def _roda(modo, i, ent, sai, est):
             try: os.remove(f)
             except OSError: pass
 def atender(prog, acao, d):
+    if acao == 'grafo_estudos':
+        from .consulta_grafo_privado import executar
+        return executar(d.get('entrada'))
     if acao == 'conhecimento':
         from nucleo.conhecimento_mecanico_r3 import executar
         return executar(d.get('entrada'))
