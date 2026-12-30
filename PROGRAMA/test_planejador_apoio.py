@@ -61,6 +61,24 @@ class Replanejamento(unittest.TestCase):
     def test_aceita_topologia_3r_ideal(self):
         r=consultar(eixos_das_pernas={k:[[1,0,0],[0,1,0],[0,1,0]] for k in ("AE","AD","PE","PD")})
         self.assertEqual(r["estado"],"candidato_quase_estatico")
+    def test_geometria_offset_neutro_e_sinal(self):
+        from oficina_mecanica.planejador_apoio import modelos_geometricos, ik3_deslocado
+        nomes=("AE","AD","PE","PD")
+        g={k:{"pivo_lateral_m":[0,0,0.1],"pivo_anca_m":[0,.013,.1],"pivo_joelho_m":[.01,.013,.06],"ponto_pe_m":[.005,.013,.02],"limites_rad":[[-.3,.3],[-.4,.4],[-.6,.6]]} for k in nomes}
+        eixo={k:[[1,0,0],[0,-1,0],[0,1,0]] for k in nomes}
+        m=modelos_geometricos({"pernas_geometricas":g,"eixos_das_pernas":eixo})
+        q=ik3_deslocado(g["AE"]["ponto_pe_m"],g["AE"]["pivo_lateral_m"],m["AE"])
+        self.assertIsNotNone(q)
+        self.assertLess(max(abs(x) for x in q["q_rad"]),1e-9)
+        self.assertLess(q["residuo_fk_m"],1e-9)
+    def test_com_minimo(self):
+        r=consultar(estrategia_com="minimo")
+        self.assertEqual(r["estado"],"candidato_quase_estatico")
+        q=r["candidatos"][1]["quadros"]
+        self.assertGreaterEqual(min(x["margem_m"] for x in q),.002)
+    def test_geometria_sem_eixo_rejeita(self):
+        r=consultar(pernas_geometricas={})
+        self.assertEqual(r["estado"],"entrada_rejeitada")
     def test_serializacao(self):
         r=consultar(); self.assertIn("passo_lento",json.dumps(r,allow_nan=False))
 
