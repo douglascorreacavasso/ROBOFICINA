@@ -14,12 +14,13 @@ import { roboGerado } from '../gerador.js';
 import { servo, motorN20, placa, camera, caixa, cilindro, mat, bateriaLipo } from '/nucleo/pecas.js';
 
 const TELAS = {
+  estacao: ['Estação / Célula', 'arena', () => import('./estacao-celula.js')],
   hub: ['Hub de Projetos', 'hub', () => import('./hub.js')], visao: ['Visão Geral', 'estrela', () => import('./visao.js')],
   m1: ['1. Corpo', 'cubo', () => import('./mesa1.js')], m2: ['2. Mecânica', 'chave', () => import('./mesa2.js')], m3: ['3. Sensores', 'radar', () => import('./mesa3.js')],
   m4: ['4. Circuitos', 'chip', () => import('./mesa4.js')], m5: ['5. Programação', 'codigo', () => import('./mesa5.js')], m6: ['6. Bancada 3D', 'arena', () => import('./mesa6.js')],
   fab: ['7. Fabricação', 'impressora', () => import('./fabrica.js')], elab: ['Bancada E-Lab', 'multimetro', () => import('./elab/tela.js')], bib: ['Biblioteca', 'livro', () => import('./biblioteca.js')], pcb: ['Placa do zero', 'placa', () => import('./pcb.js')], gerar: ['Gerador de robô', 'varinha', () => import('./gerador.js')], ofi: ['Oficina mecânica', 'chave', () => import('./oficina.js')], mot: ['Desenho e mecânica', 'regua', () => import('./motores.js')], criar: ['Criar robô', 'mais', () => import('./criar.js')],
 };
-const LIVRES = ['hub', 'criar', 'elab', 'bib', 'pcb', 'gerar', 'mot'];   // telas que abrem sem robô
+const LIVRES = ['estacao', 'hub', 'criar', 'elab', 'bib', 'pcb', 'gerar', 'mot'];   // telas que abrem sem robô
 const TRILHA = ['visao', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'fab'], DOMINIO = { m1: ['malhas'], m2: ['mec'], m3: ['sens'], m4: ['elet'], m5: ['firm'], fab: ['malhas'] };
 let limpar = null, pedido = 0, historico = [], refazer = [], ultimoJSON = '';
 
@@ -74,7 +75,7 @@ export function topo() {
   const passo = k => { const x = DOMINIO[k]?.map(d => por[d]).find(Boolean), on = t === k, n = x?.n || 'nd'; const [rot] = TELAS[k], r = /^(\d\.)(.*)/.exec(rot);
     return `<button class="et ${k === 'visao' ? '' : n} ${on ? 'on' : ''}" data-ir="${k}" ${aberto && !eletr ? '' : 'disabled'} ${on ? 'aria-current="page"' : ''} title="${esc(rot)}${x ? ': ' + esc(x.t) : aberto ? '' : ': abra um projeto primeiro'}">${ic(k === 'visao' || k === 'm6' ? TELAS[k][1] : n === 'nd' ? TELAS[k][1] : NIVEL[n])}<span class="nome">${r ? `${r[1]}<i>${r[2]}</i>` : rot}</span>${on ? `<span class="tag ${pj && cheio && k !== 'visao' ? 'at' : 'ac'} selo">${pj && k !== 'visao' ? 'Em edição' : 'Ativo'}</span>` : ''}</button>`; };
   const novo = document.createElement('div'); novo.innerHTML = `<button class="logo" data-ir="hub" title="Hub de Projetos (H)"><img src="icone.png" alt=""><span><b>ROBOFICINA</b><small title="${esc(nome || '')}">${esc(nome || 'versão ' + E.versao)}</small></span></button>
-    <nav class="trilha" aria-label="Etapas do projeto"><button class="et ${t === 'hub' ? 'on' : ''}" data-ir="hub" title="Hub de Projetos (H)">${ic('hub')}<span class="nome">Hub</span></button>${TRILHA.map(k => '<span class="liga"></span>' + passo(k)).join('')}<span class="liga" style="width:18px;background:none"></span><button class="et ${t === 'elab' ? 'on' : ''}" data-ir="elab" title="Bancada E-Lab: eletrônica geral, foto de placa e diagnóstico (E)">${ic('multimetro')}<span class="nome">E-Lab</span></button></nav>
+    <nav class="trilha" aria-label="Etapas do projeto"><button class="et ${t === 'hub' ? 'on' : ''}" data-ir="hub" title="Hub de Projetos (H)">${ic('hub')}<span class="nome">Hub</span></button>${TRILHA.map(k => '<span class="liga"></span>' + passo(k)).join('')}<span class="liga" style="width:18px;background:none"></span><button class="et ${t === 'elab' ? 'on' : ''}" data-ir="elab" title="Bancada E-Lab: eletrônica geral, foto de placa e diagnóstico (E)">${ic('multimetro')}<span class="nome">E-Lab</span></button><button class="et ${t === 'estacao' ? 'on' : ''}" data-ir="estacao" title="Estação / Célula — simulação">${ic('arena')}<span class="nome">Estação</span></button></nav>
     <div class="dir">${s.length && cheio ? `<button class="saude ${geral}" data-saude title="Saúde do projeto: ${s.filter(x => x.n === 'ok').length} de ${s.length} conferidos">${ic(NIVEL[geral])}<span class="txt">Saúde</span> ${s.filter(x => x.n === 'ok').length}/${s.length}</button>` : ''}${aberto && t !== 'hub' ? `<button class="ico" data-exp title="Exportar" aria-label="Exportar">${ic('exportar')}</button>` : ''}
     <button class="ico" data-aj title="Ajuda e atalhos (?)" aria-label="Ajuda">${ic('ajuda')}</button><button class="ico" data-cf title="Ajustes" aria-label="Ajustes">${ic('ajustes')}</button></div>`;
   igualar($('#topo'), novo); $('#topo').onclick = cliqueTopo; $('.trilha .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
