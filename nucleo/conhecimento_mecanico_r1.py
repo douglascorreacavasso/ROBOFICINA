@@ -127,3 +127,30 @@ def ligar_figuras(grafo, indices):
  assert abs(m["juntas"][2][0]-30)<1e-8 and abs(m["juntas"][2][1]-20)<1e-8
  for o,a,d in [("formula:theta","exemplo","simulacao:2R-FK"),("simulacao:2R-FK","gera","modelo:2R-esqueleto")]:
   grafo.registrar(o,a,d,True,contexto={"tipo":"sintetico_matematico","modelo":m,"fisico":False},evento_id=ident("modelo-r1",o,a,d))
+
+def treino_ml_supervisionado():
+ """Separate learned logistic model. Formula labels not document claims. No deployment."""
+ from sklearn.linear_model import LogisticRegression
+ from sklearn.preprocessing import StandardScaler
+ from sklearn.pipeline import make_pipeline
+ def gerar(seed,n,holdout=False):
+  r=random.Random(seed); X=[]; y=[]
+  for _ in range(n):
+   # Holdout includes ratios unseen in training, different parameter ranges.
+   t=r.uniform(.1,.9) if holdout else r.uniform(.15,.8)
+   ratio=r.choice((3,5,7)) if holdout else r.choice((2,4,6))
+   eta=r.uniform(.55,.98) if holdout else r.uniform(.65,.95)
+   load=r.uniform(.4,3.5) if holdout else r.uniform(.5,3)
+   X.append([t,ratio,eta,load]);y.append(int(torque_ok(t,ratio,eta,load)))
+  return X,y
+ X,y=gerar(900,2000); Xt,yt=gerar(901,500,True)
+ model=make_pipeline(StandardScaler(),LogisticRegression(max_iter=100,random_state=11))
+ model.fit(X,y); probs=model.predict_proba(Xt)[:,1]; pred=model.predict(Xt)
+ confident=[(float(p),z) for p,z in zip(probs,yt) if p<=.1 or p>=.9]
+ s=model.steps[0][1]; lr=model.steps[1][1]
+ return {"escopo":"sintetico_matematico","train":len(y),"holdout":len(yt),"ratios_treino":[2,4,6],"ratios_holdout":[3,5,7],
+         "acertos":sum(int(a==b) for a,b in zip(pred,yt)),"baseline_formula_acertos":len(yt),
+         "decisoes_confiantes":len(confident),"erros_confiantes":sum((p>=.9)!=bool(z) for p,z in confident),
+         "falsos_positivos":sum(int(a==1 and b==0) for a,b in zip(pred,yt)),"abstencoes":len(yt)-len(confident),
+         "pesos":{"media":s.mean_.tolist(),"escala":s.scale_.tolist(),"coef":lr.coef_.tolist(),"intercepto":lr.intercept_.tolist()},
+         "promover":False,"validacao_fisica":False}
