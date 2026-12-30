@@ -1,0 +1,7 @@
+# Distribuir experiência do Roboficina em cada versão
+
+**Implementado no candidato:** `PROGRAMA` agora inclui `experiencia/seed-experiencia-20261230.json`, `experiencia/reaplicar_seed.py` e `experiencia/__init__.py`. O `main.py` chama o bootstrap antes de abrir o app, verifica a integridade canônica do seed e restaura o grafo nativo. Não é necessário comando manual. Preserve essa pasta quando construir a distribuição Windows, Linux ou macOS; o release deve falhar na validação se qualquer arquivo faltar. Se o seed não validar, a inicialização informa o erro em vez de abrir silenciosamente sem conhecimento. Não substitua o banco ou os projetos no upgrade.
+
+O teste real criou um ZIP overlay e o extraiu sobre uma cópia isolada do programa, núcleo e web. `main.py --sem-janela` abriu o servidor HTTP nativo e serviu o índice. Primeiro boot: 91 fichas, 676 novos eventos, 164 estados e 9 ações. Segundo boot após incluir evento independente e dados de projetos/configuração: zero eventos duplicados, 677 registros preservados e hashes dos dados pré-existentes iguais. Veja `PROVA-BOOT-SEED-R50.json`.
+
+Esse PR cobre automaticamente o boot do aplicativo distribuído. Não afirma que um instalador público completo foi gerado/homologado: o projeto não expõe pipeline de instalador certificado. A próxima release deve incluir todo `PROGRAMA/experiencia` e repetir o teste de boot. O seed contém fatos técnicos próprios e referências oficiais; não compartilha modelos, malhas, scripts, firmware, BOM, dados privados ou treinamento de pesos.
