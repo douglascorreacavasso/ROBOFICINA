@@ -1,0 +1,5 @@
+# Estação/Célula R49
+Bancada de simulação independente, livre no menu. Itens e referenciais em mm, rotação Z e poses hierárquicas. Vincula fichas SHA-256 do slot acervo_robodk somente para consulta; não executa .robot/.rdk nem scripts e não contém arquivos proprietários. Estado independente estacao_celula_v1, gravação explícita. Anexa e solta objeto em TCP preservando pose mundial, alvos ordenados, planta XY, interseção de segmentos pontuais com caixas esquemáticas. Não valida cinemática de braços reais, colisão volumétrica, fabricação, trajetória industrial, elétrica, programa ou comando de controlador. Sem comunicação com hardware.
+QA local: 14 casos Node; teste navegador entrypoint real com APIs mock, 91 referências autorizadas, 6 itens, vínculo SHA real, 2 alvos, persistência por reload, interferência observada, zero pageerrors. Apenas estado da estação aceito no mock. Não são testes de dispositivo.
+Executar teste unitário: node DISTRIBUICAO/test_estacao_core.mjs
+Integração incremental: adicionar dois módulos e inserir apenas registro em TELAS, LIVRES e botão na nav de estudio.js. Preserve os demais menus/alterações.
