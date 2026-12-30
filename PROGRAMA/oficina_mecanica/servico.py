@@ -40,6 +40,12 @@ def _roda(modo, i, ent, sai, est):
             try: os.remove(f)
             except OSError: pass
 def atender(prog, acao, d):
+    if acao == 'replanejamento':
+        from .planejador_apoio import executar
+        return executar(d.get('entrada'), d.get('parametros') or {})
+    if acao == 'biomecanica':
+        from .biomecanica import executar
+        return executar(d.get('entrada'), d.get('parametros') or {})
     i = _id(d); pasta = os.path.join(prog.dados, 'oficina'); meu = os.path.join(pasta, i + '.json'); fab = os.path.join(prog.web, 'modelos', 'corrigido', i + '.json'); conf = os.path.join(pasta, i + '.conferido.json')
     if acao == 'ler':
         r = _le(meu); r = r if r is not None else _le(fab); return r or {}
