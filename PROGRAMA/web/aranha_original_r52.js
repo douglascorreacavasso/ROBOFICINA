@@ -8,7 +8,7 @@ export const evidenciasR52 = Object.freeze({
   cicloDiscoSegundosObservado:[1.2,1.4],
   medidas:'mm de proposta visual; capa de perna ~50 mm nas fotos; disco estimado ~55-65 mm, sem retificacao de perspectiva',
   incertezas:['perfil e fase exatos do came','relacao da reducao e dentes','eixos internos ocultos','materiais','curso medido','folgas e sequencia exata','torque e alimentacao nominal'],
-  fabricacao:false,acionamento:false
+  fabricacao:false,acionamento:false,encaixe:{estado:'reprovado',pecas:53,atravessa:58,sem_eixo:14,solta:8}
 });
 const TAU=2*Math.PI;
 const normalize=t=>((t%TAU)+TAU)%TAU;
