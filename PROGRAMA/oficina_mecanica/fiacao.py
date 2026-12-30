@@ -12,7 +12,12 @@ b2 = lambda s, t: np.frombuffer(base64.b64decode(s), t)
 VM, PT, LA, AM, VD, AZ, BR, RX, CZ = '#e5383b', '#23262b', '#ff9f1c', '#ffd60a', '#38b000', '#2f80ed', '#f1f3f5', '#9b5de5', '#8d99ae'
 PWR = [('+', VM), ('−', PT)]
 # papel de cada peça: (padrão no nome, papel, fios). A primeira que casar vale.
-PAPEL = [(r'^vidro|catraca|corrente|esteira|contatos|janela preta|janela de carga|^tela oled do rosto|cooler do processador|painel da tela|fiação|furos', None, None),
+PAPEL = [
+    (r'^placa de carga e proteção', 'forca', PWR),
+    (r'^porta usb-c|^bobina de recarga|^contato de peito|^contato inferior|^conector de bateria', 'entrada', PWR),
+    (r'^controlador de carga', None, None),
+    (r'^placa da base e driver', 'base', PWR),
+    (r'^vidro|catraca|corrente|esteira|contatos|janela preta|janela de carga|^tela oled do rosto|cooler do processador|painel da tela|fiação|furos', None, None),
     (r'^(placa principal|placa de controle|placa de som|placa com|arduino uno|esp32|seeed xiao|raspberry pi 5|placa-mãe)', 'cerebro', None),
     (r'^celular', 'radio', None),
     (r'placa das costas|pca9685|ponte h|l298', 'driver', [('+', VM), ('−', PT), ('SDA', AZ), ('SCL', VD)]),
@@ -49,10 +54,23 @@ def liga(P):
     ce = sorted(por.get('cerebro', []), key=lambda q: -float(np.prod(np.sort(np.ptp(q['V'], axis=0))[1:])))
     if not ce: return [], None
     c = ce[0]; perto = lambda q, l: min(l, key=lambda x: float(np.linalg.norm(q['c'] - x['c']))); L = []; dr = por.get('driver', []); amp = por.get('amp', []); fo = por.get('forca', []); ch = por.get('chave', []); ba = por.get('bateria', [])
+    base = por.get('base', [])
+    for q in por.get('entrada', []):
+        dest = base if base and 'USB' in q['nome'] else fo or dr or ba or [c]
+        fios = PWR
+        if 'de peito' in q['nome'] or 'inferior do AIBI' in q['nome']:
+            fios = [PWR[int(q['c'][0] > 0)]]
+        L.append((q, perto(q,dest), fios))
+    for q in base:
+        for t in P:
+            if 'Contatos e ímã da base' in t['nome']: L.append((q,t,PWR))
     for q in ce[1:]: L.append((c, q, [('D+', VD), ('D−', BR), ('+', VM), ('−', PT)]))
     for q in dr: L.append((c, q, q['fios']))
     vez = {id(d): 0 for d in dr}
     for q in por.get('motor', []):
+        if base and 'Motor de giro da base' in q['nome']:
+            L.append((base[0],q,q['fios']))
+            continue
         livres = [d for d in dr if not re.search('pca', d['nome'], re.I) or vez[id(d)] < 16]; so_dc = [d for d in livres if re.search('ponte h|l298', d['nome'], re.I)]
         servo = q['fios'][0][0] == 'sinal'; l = [d for d in livres if d not in so_dc] if servo else so_dc or livres
         d = perto(q, l) if l else c; vez[id(d)] = vez.get(id(d), 0) + 1; L.append((d, q, q['fios']))

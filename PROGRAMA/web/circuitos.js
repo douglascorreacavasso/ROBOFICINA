@@ -46,10 +46,6 @@ export const CIRCUITOS = {
     { peca: 'Geekworm X1203 (UPS 5 V)', bus: 'pot', i2c: true, end: '0x36', fios: [['pogo pins 5V/GND', 'alimenta o Pi'], ['GPIO2 (SDA)', 'SDA — nível da bateria (I2C 0x36)'], ['GPIO3 (SCL)', 'SCL — nível da bateria']] },
     { peca: 'Servos dos braços e pernas (versão do doug) via PCA9685', bus: 'i2c', fios: [['GPIO2 (SDA)', 'SDA'], ['GPIO3 (SCL)', 'SCL']], end: '0x40', saidas: [['CH0', 'ombro E'], ['CH1', 'ombro D'], ['CH2', 'quadril E (MG996R)'], ['CH3', 'quadril D (MG996R)']] }],
     logica: [['aquecer', 'carrega os modelos na memória (warmup)'], ['esperando', 'Open Wake Word ouve "Ei, BMO" ou botão vermelho'], ['ouvindo', 'grava e transcreve (Whisper)'], ['pensando', 'modelo decide: responder ou usar ferramenta (foto/pesquisa); frases de espera'], ['falando', 'voz Piper (BMO afinado) + rosto falando'], ['erro', 'rosto de erro + som de erro']] },
-  bmo_brux: { mcu: 'Placa de notebook Intel i7-1280P + Iris Xe, 32 GB DDR4 (projeto do Brux)', blocos: [
-    { peca: 'Tela 1200×980 90 Hz', bus: 'dsi', fios: [['eDP', 'cabo flat eDP']] }, { peca: 'Placa de botões (Arduino Pro Micro como controle)', bus: 'usb', fios: [['USB', 'controle HID']] },
-    { peca: 'Bateria 5,4 Ah + carregador USB-C PD', bus: 'pot', fios: [['DC-IN', '20 V PD']] }, { peca: 'SSD NVMe Crucial', bus: 'usb', fios: [['M.2', 'PCIe']] }],
-    logica: [['ligar', 'Windows/SteamOS'], ['jogar', 'botões viram controle; joystick externo'], ['rosto', 'imagem do BMO quando ocioso']] },
   walle: { mcu: 'Seeed XIAO ESP32-S3 Sense (câmera OV3660 e microfone já na placa) — projeto do HVT Lab', blocos: [
     { peca: 'TFT 1,54" ST7789 240×240 (PCB recortada)', bus: 'spi', fios: [['D8 (GPIO7)', 'SCL'], ['D10 (GPIO9)', 'SDA'], ['D7 (GPIO44)', 'CS'], ['D6 (GPIO43)', 'DC'], ['3V3', 'RST (preso no 3V3)'], ['3V3', 'BL']] },
     { peca: 'MAX98357A + alto-falante 20×14 mm', bus: 'i2s', fios: [['D0 (GPIO1)', 'BCLK'], ['D1 (GPIO2)', 'LRC'], ['D2 (GPIO3)', 'DIN']] },
@@ -74,7 +70,7 @@ CIRCUITOS.emo_original = CIRCUITOS.emo; CIRCUITOS.eilik_dq = CIRCUITOS.eilik;
 const pca2 = (n, end) => ({ peca: `PCA9685 nº 2 (16 canais) — ${n} servos`, bus: 'i2c', fios: [['GPIO1', 'SDA'], ['GPIO2', 'SCL']], end, saidas: Array.from({ length: n }, (_, i) => [`CH${i}`, `servo ${i + 17} (sinal)`]) });
 const forca = (bat, v) => ({ peca: `${bat} → chave → conversor de ${v} dos servos e 3,3 V do ESP32`, bus: 'pot', fios: [['5V', 'saída do conversor'], ['GND', 'terra comum']] });
 Object.assign(CIRCUITOS, {
-  aranha_azul: { mcu: 'Placa de som e luz com chip sob resina (provável; o brinquedo não divulga)', blocos: [{ peca: '3 pilhas AA → chave liga/desliga', bus: 'pot', fios: [['VCC', '4,5 V'], ['GND', 'terra']] }, { peca: 'Motor das pernas com redução (came)', bus: 'pwm', fios: [['M1 (transistor)', 'motor +']] }, { peca: 'Motor dos braços com redução', bus: 'pwm', fios: [['M2 (transistor)', 'motor +']] }, { peca: 'LEDs azuis: olhos, painel, orelhas, bicos e pés', bus: 'gpio', fios: [['LED1', 'olhos e boca'], ['LED2', 'corpo e pés']] }, { peca: 'Alto-falante 8 Ω 0,5 W', bus: 'gpio', fios: [['SPK+', '+'], ['SPK-', '−']] }],
+  aranha_azul: { mcu: 'Placa de som e luz com chip sob resina (provável; o brinquedo não divulga)', blocos: [{ peca: '3 pilhas AA na cabeça → chave liga/desliga', bus: 'pot', fios: [['VCC', '4,5 V'], ['GND', 'terra']] }, { peca: 'Motor das pernas com redução (came)', bus: 'pwm', fios: [['M1 (transistor)', 'motor +']] }, { peca: 'Motor dos braços com redução', bus: 'pwm', fios: [['M2 (transistor)', 'motor +']] }, { peca: 'LEDs azuis: olhos, painel, orelhas, bicos e pés', bus: 'gpio', fios: [['LED1', 'olhos e boca'], ['LED2', 'corpo e pés']] }, { peca: 'Alto-falante 8 Ω 0,5 W', bus: 'gpio', fios: [['SPK+', '+'], ['SPK-', '−']] }],
     logica: [['ligar', 'chave: som, luzes e motores juntos'], ['andar', 'o came ergue 3 pernas de cada vez'], ['dançar', 'braços vão e voltam com a música']] },
   aranha_azul_plus: { mcu: 'ESP32-S3-WROOM-1 N16R8 (proposta)', blocos: [B.pca(15), B.tela_spi('Tela IPS 2" ST7789 (rosto)'), B.imu(), B.alto('1 W'), B.mic1(), B.toque(1, 'cabeça'), B.leds(12), forca('2 × 18350 (7,4 V)', '5 V e 6 A')],
     logica: [['andar', 'tripé: 3 pernas apoiam enquanto 3 avançam'], ['equilíbrio', 'IMU corrige a altura do corpo'], ['conversar', 'microfone e alto-falante com o rosto animado'], ['bateria baixa', 'abaixa o corpo e avisa']] },
@@ -178,4 +174,26 @@ export function textoCircuito(id) {
     : '\nAlimentação: bateria → proteção (DW01) → regulador 3,3 V para a lógica; servos e motores na tensão da bateria (ou 5 V por conversor boost) com capacitor de 470–1000 µF perto deles; terra comum a todas as peças.\n';
   t += '\nLógica (estados):\n' + C.logica.map(([e, d]) => `  ${e}: ${d}`).join('\n');
   return t;
+}
+
+// Topologia proposta, com os dois lados de cada interface separados.
+for(const [id,origem,receptor] of [
+  ['emo','Home Station • USB-C e transmissor','Bobina no pé esquerdo'],
+  ['emo_original','Skate fixo • USB-C e transmissor','Bobina no pé esquerdo'],
+  ['loona','Base USB-C • par de pinos de mola','Dois contatos no peito'],
+  ['aibi','Base USB-C • driver do prato e contatos','Contatos inferiores do AIBI'],
+  ['moflin','Ninho de carga','Contatos inferiores'],
+  ['kata','Ninho KATA','Acoplador da cauda'],
+  ['pophie','Base de carga','Entrada do corpo']
+]){
+ const c=CIRCUITOS[id]=structuredClone(CIRCUITOS[id]);
+ for(const b of c.blocos){
+   if(b.bus==='pot'&&/TP4056/.test(b.peca)){
+     const pack=b.peca.split(' → ').at(-1);
+     b.peca=receptor+' → controle e proteção '+(id==='loona'?'para pack 2S':'do pack')+' → '+pack;
+   }
+ }
+ c.blocos.push({peca:origem,bus:'pot',fios:[['BASE+','alimentação da estação'],['BASE−','retorno da estação']]},
+ {peca:receptor+' → gerenciamento de carga',bus:'pot',fios:[['BAT+','bateria protegida'],['BAT−','retorno']]});
+ c.logica.push(['recarga','Confirmar o acoplamento antes de sinalizar carga. Interromper ao desconectar.']);
 }

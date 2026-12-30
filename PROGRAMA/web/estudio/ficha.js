@@ -1,3 +1,4 @@
+import {perfis} from '../reacoes.js';
 // ficha.js: Ficha em imagens. O próprio programa desenha o robô por fora, em camadas, com os fios nos lugares certos, em movimento e com a lógica.
 // Os fios vêm de oficina_mecanica/fiacao.py: cada um sai da superfície da placa e termina na superfície da peça de verdade.
 import * as THREE from 'three';
@@ -107,10 +108,19 @@ export function logicaDe(R) {
   const mv = (l, k, inv = false) => l.map((j, i) => N('servo', { j, g: Math.round(g(j)[inv && i % 2 ? 1 - k : k]) })), esp = s => N('esperar', { seg: s });
   const normal = [N('expr', { e: 'curioso' }), ...(anda ? [N('andar', { mm: 60 })] : []), ...(olha.length ? [...mv(olha, 1), esp(.7), ...mv(olha, 0), esp(.7)] : pernas.length ? [...mv(pernas, 1, true), esp(.6), ...mv(pernas, 0, true), esp(.6)] : gesto.length ? [...mv(gesto, 1), esp(.6)] : [N('ledPulso', { cor: '#2ab7a3' }), esp(1)])], festa = [N('expr', { e: 'muito_feliz' }), N('bipe', { e: 'feliz' }), ...(gesto.length || pernas.length || olha.length ? [N('repetir', { n: 2, c: [...mv(gesto.length ? gesto : olha.length ? olha : pernas, 1), esp(.45), ...mv(gesto.length ? gesto : olha.length ? olha : pernas, 0), esp(.45)] })] : [N('led', { cor: '#ff5ca8' }), esp(1.4)])];
   const toque = /toque/.test(bl) || R.pecas.some(o => o.userData.peca.sensor), dist = anda && (/hc-sr04|tof|vl53|ir |infraverm|borda|dist/.test(bl) || R.pecas.some(o => /dist[âa]ncia|obst[áa]culo|borda/i.test(o.userData.peca.nome))), cam = /câmera/.test(bl);
-  const meio = dist ? [N('seDist', { cm: 15, c: [N('expr', { e: 'surpreso' }), N('andar', { mm: -30 }), N('virar', { g: 60 })], s: normal })] : normal, gat = toque ? 'seToque' : cam ? 'seRosto' : null;
+  const perfil=perfis[R.id];
+  if(perfil){
+    const [e,f,j,g,n,ms]=perfil;
+    normal[0]=N('expr',{e});festa[0]=N('expr',{e:f});
+    if(js.includes(j)){
+      const alvo=v=>N('servo',{j,g:Math.round(THREE.MathUtils.clamp(v,J[j].min*G,J[j].max*G))});
+      festa.splice(2,1,N('repetir',{n,c:[alvo(g),esp(ms/1000),alvo(-g),esp(ms/1000)]}),alvo(0));
+    }
+  }
+  const meio = dist && anda && !R.semDirecao ? [N('seDist', { cm: 15, c: [N('expr', { e: 'surpreso' }), N('andar', { mm: -30 }), N('virar', { g: 60 })], s: normal })] : normal, gat = toque ? 'seToque' : cam ? 'seRosto' : null;
   // só entra bloco que o robô consegue fazer: sem tela não há expressão, sem LED não há luz, sem alto-falante não há bipe
   const nomes = R.pecas.map(o => o.userData.peca.nome).join(' | ').toLowerCase(), tela_ = R.rostos.length || R.telas.length || /oled|tft|tela/.test(bl), led = /\bleds?\b|ws2812|neopixel/.test(bl + nomes) || /anel de luz|olho que acende|barra de luz/.test(nomes), som = /alto-falante|buzzer|max98/.test(bl + nomes);
-  const pode = b => !(b.t === 'expr' && !tela_ || /^led/.test(b.t) && !led || b.t === 'bipe' && !som), poda = l => l.filter(pode).map(b => b.c ? { ...b, c: poda(b.c), ...(b.s ? { s: poda(b.s) } : {}) } : b), F = poda(festa), so = F.every(b => b.t === 'esperar') ? (anda ? [N('virar', { g: 90 }), esp(1)] : F) : F, Mm = poda(meio);
+  const pode = b => !(b.t === 'expr' && !tela_ || /^led/.test(b.t) && !led || b.t === 'bipe' && !som), poda = l => l.filter(pode).map(b => b.c ? { ...b, c: poda(b.c), ...(b.s ? { s: poda(b.s) } : {}) } : b), F = poda(festa), so = F.every(b => b.t === 'esperar') ? (anda && !R.semDirecao ? [N('virar', { g: 90 }), esp(1)] : F) : F, Mm = poda(meio);
   return { blocos: [N('iniciar'), ...(anda ? [N('vel', { v: 80 })] : []), N('sempre', { c: gat ? [N(gat, { c: so, s: Mm })] : [...Mm, ...so] })], gatilho: gat, dist, circuito: C };
 }
 const texto = (b, R) => DEF[b.t].f.map(f => typeof f === 'string' ? f : f[1] === 'junta' ? lado(R.juntas[b[f[0]]]?.rotulo || b[f[0]]).replace(/\s*\([^)]*\)/g, '').split(';')[0] : f[1] === 'expr' ? `"${{ muito_feliz: 'muito feliz' }[b[f[0]]] || b[f[0]]}"` : String(b[f[0]]).replace('.', ',')).join(' ').replace(/ ([%°])/g, '$1');
@@ -142,4 +152,36 @@ export async function filme(aoQuadro, { quadros = 54, fps = 9, w = 460, h = 460 
   }
   pul.removeFromParent(); f?.fim(); pelo(); bola.dispose(); for (const [J, v] of vel0) J.vel = v; a.andando = 0; a.pos.copy(p0); a.ang = ang0; a.odometro = od0; a.ocupado = false; zero(R); a.aplicarPosicao(); return { quadros, fps };
 }
-export const FOLHAS = { fora: ['Por fora', fora], camadas: ['Em camadas', camadas], circuitos: ['Circuitos e fios', circuitos], logica: ['Lógica', logica] };
+export function recarga(){
+  const R=ator().R,[c,x]=tela(1400,870), e=R.energia,d=R.estacao;
+  x.fillStyle='#e3eaee';x.fillRect(0,0,c.width,c.height);
+  const relevante=/carga|usb-c|contato|bobina de recarga|pilha|berço|bateria|controlador de carga|retentor|pino de mola|acoplador/i;
+  const robo=R.pecas.filter(o=>!o.userData.peca.acessorio);
+  const lista=robo.filter(o=>relevante.test(o.userData.peca.nome));
+  const mostra=(b,dir,X,folga)=>x.drawImage(foto(camera(b,dir,660/465,folga),660,465),X,146);
+  const antes=d?.visible,opacity=fantasma(),volta=pinta(R,(o,n)=>n.acessorio||relevante.test(n.nome)?null:opacity);
+  try{
+    if(d)d.visible=false;
+    R.grupo.updateMatrixWorld(true);
+    mostra(caixaDe(robo),[.52,.28,1],22,1.01);
+    if(d){
+      d.visible=true;
+      const oculta=pinta(R,(o,n)=>n.acessorio?null:'some');
+      try{mostra(new THREE.Box3().setFromObject(d),[.55,.67,-1],716,1.02)}finally{oculta()}
+    }else{
+      const oculta=pinta(R,(o,n)=>relevante.test(n.nome)?null:'some');
+      try{mostra(caixaDe(lista.length?lista:robo),[.55,.68,-1],716,1.12)}finally{oculta()}
+    }
+  }finally{volta();opacity.dispose();if(d)d.visible=antes}
+  letra(x,nome(),44,52,31,TX,700);
+  letra(x,e?.via||'Alimentação do projeto',44,96,26,'#106e6b',650);
+  letra(x,'Posição no corpo',352,625,22,TX,650,'center');
+  letra(x,d?'Estação independente':'Conjunto de alimentação',1046,625,22,TX,650,'center');
+  x.font='22px Segoe UI';
+  linhas(x,e?.circuito||'Consulte a placa do projeto',1290,2).forEach((s,i)=>letra(x,s,44,682+i*31,22));
+  x.font='18px Segoe UI';
+  linhas(x,[...new Set(lista.map(o=>o.userData.peca.nome))].join(' · '),1280,3).forEach((s,i)=>letra(x,s,44,750+i*25,18,TX2));
+  letra(x,'Modelo de estudo • topologia e medidas internas estimadas',44,845,16,TX2);
+  return c;
+}
+export const FOLHAS = { recarga:['Recarga',recarga], fora: ['Por fora', fora], camadas: ['Em camadas', camadas], circuitos: ['Circuitos e fios', circuitos], logica: ['Lógica', logica] };

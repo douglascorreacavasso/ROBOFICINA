@@ -4,6 +4,7 @@ import { E } from './nucleo.js';
 import * as PJ from './projeto.js';
 import { montar, barraVista, ligarBarra } from './palco.js';
 import { PADRAO } from '../criador.js';
+import { abrirReconstrucao } from './reconstrucao.js';
 
 export async function abrir(el, op) {
   const A = E.A, imagem = op.modo === 'imagem'; let fotos = [], id = novoId();
@@ -11,9 +12,10 @@ export async function abrir(el, op) {
   if (!A.criador) A.irPara('criar'); const C = A.criador; C.p = { ...PADRAO, ...(op.inicial || {}), id }; C.img = null; C.analise = null; C.modo = imagem ? 'imagem' : 'zero';
   el.innerHTML = `<div class="mesa sem-esq" style="--dir:420px"><section class="palco" id="pc">${barraVista('', { foto: false })}</section>
     <aside class="pn"><header>${imagem ? 'Clone por imagem' : 'Novo do zero'}</header><div class="co">
-    ${imagem ? `<div class="tt">Fotos de referência (1 a 6)</div><div id="fts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px"></div><p class="dica">A primeira foto dá a forma. As outras ficam guardadas para comparar com o modelo. Uma foto só não mostra a profundidade.</p>
+    ${imagem ? `<div class="tt">Fotos de referência (1 a 6)</div><div id="fts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px"></div><p class="dica">Clone rápido: a primeira foto dá a forma aproximada. Para trabalhar com componentes e múltiplas vistas, use a oficina abaixo.</p><button class="btn larga" id="reconstruirPeca">Reconstruir peça por vistas</button>
     <label class="campo" style="margin-top:8px"><span>Altura real do robô em mm (dá a escala)</span><input type="number" id="alt" min="20" max="600" placeholder="ex.: 120"></label>` : ''}<div id="alvo"></div></div>
     <footer class="fila nq"><button class="btn s" id="cn">Cancelar</button><button class="btn larga" id="sv">${ic('ok')}Salvar como projeto</button></footer></aside></div>`;
+  if ($('#reconstruirPeca')) $('#reconstruirPeca').onclick = () => abrirReconstrucao();
   montar($('#pc')); ligarBarra(el); $('#alvo').append($('#painel')); A.irPara('criar'); C.reconstruir(imagem ? 'clone por imagem' : 'do zero');
   const esconder = () => { $('#painel').querySelector('h3')?.remove(); $$('#painel [data-modo]').forEach(b => b.closest('.chips')?.remove()); $('#painel #bAprovar')?.closest('.linha')?.setAttribute('hidden', ''); }; esconder(); const ob = new MutationObserver(esconder); ob.observe($('#painel'), { childList: true });
   const mostrar = () => { const f = $('#fts'); if (!f) return; const N = ['Frente', 'Lado', 'Trás', '3/4', 'Cima', 'Detalhe']; f.innerHTML = N.map((n, i) => `<button class="lib" data-f="${i}" style="height:84px;margin:0;padding:0;display:grid;place-items:center;overflow:hidden" title="${n}">${fotos[i] ? `<img src="${fotos[i].url}" alt="${n}" style="width:100%;height:84px;object-fit:cover">` : `<small style="text-align:center">${ic('camera')}<br>${n}</small>`}</button>`).join('');

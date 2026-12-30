@@ -1,3 +1,4 @@
+import {energia} from './recarga.js';
 // robos.js — os 7 robôs dos vídeos montados em 3D, peça por peça, em milímetros.
 // Escrito pelo Claude em 16/11/2026 a pedido do doug (infraestrutura do ROBOFICINA).
 // Medidas: ficha do fabricante / FCC quando existe (EMO 95×67×118 mm 248 g; Eilik 108×105×133 mm 230 g;
@@ -67,7 +68,7 @@ function emo(variante = 'gohome') {
   // o fundo da FCC (modelagem/emo_fiel). O pé gira de lado (eixo de frente para trás), como nos quadros do vídeo, e não para cima e para baixo.
   const branco = variante !== 'original';
   const R = novoRobo('emo', {
-    nome: branco ? 'EMO Go Home (branco)' : 'EMO (original, no skate)', fabricante: 'Living.AI', tipo: 'comercial',
+    nome: branco ? 'EMO Go Home (branco)' : 'EMO original • skate de carga', fabricante: 'Living.AI', tipo: 'comercial',
     medidas: { l: 95, p: 67, a: 118, peso: 248, fonte: 'FCC / manual (95×67×118 mm), 248 g; forma ajustada sobre 5 fotos do EMO real' },
     locomocao: 'pernas', estiloRosto: 'emo', voz: 'emo', personalidade: 'marrento',
     resumo: 'Cabeça-tela com aro cromado e vidro curvo (câmera embutida no topo), fone de ouvido com LED, duas pernas presas em bases retas que grudam por ímã no skate; 4 servos (2 giram as pernas, 2 tombam os pés de lado).',
@@ -103,8 +104,8 @@ function emo(variante = 'gohome') {
     add(R, pecaModelo(M('pe_base_' + L), plast(C.base), null, P2), t, 4, { nome: `Pé ${nomeL}o (bloco do motor + aba)`, imprimivel: true, material: 'PLA/ABS oco 1,6 mm', explode: [lado * 30, -25, 10], spec: `aba de ${(E.pe.fora - E.pe.dentro).toFixed(1)} × ${(E.pe.frente - E.pe.tras).toFixed(1)} mm, bloco até ${E.bloco.topo.toFixed(1)} mm de altura (medido nas fotos)` });
     add(R, pecaModelo(M('pe_sola_' + L), plast(C.sola), null, P2), t, 4, { nome: `Sola ${nomeL}a (borracha + ímã)`, imprimivel: true, material: 'TPU 95A', explode: [lado * 30, -40, 10], spec: 'com 2 ímãs 6×2 mm que grudam no skate' });
     add(R, pos(caixa(4, 1.2, 4, 0x111111), lado * 4, 0.7 - P2[1], E.pe.frente - zp - 6), t, 4, { nome: `Sensor de borda (IR) no pé ${L}`, categoria: 'sensor', spec: 'infravermelho reflexivo ITR8307 (anti-queda)', explode: [lado * 30, -40, 20], sensor: 'borda' });
-    if (lado > 0) add(R, pos(rot(new THREE.Mesh(new THREE.TorusGeometry(7, 0.5, 8, 24), mat(CORES.cobre, { metal: 0.8 })), Math.PI / 2, 0, 0), 8, 1.8 - P2[1], 0), t, 4,
-      { nome: 'Bobina de recarga sem fio (Qi) no pé', categoria: 'eletronica', spec: 'receptor Qi 5 V — carrega no skate', explode: [40, -45, 6] });
+    if (lado < 0) add(R, pos(rot(new THREE.Mesh(new THREE.TorusGeometry(7, 0.5, 8, 24), mat(CORES.cobre, { metal: 0.8 })), Math.PI / 2, 0, 0), -8, 1.8 - P2[1], 0), t, 4,
+      { nome: 'Bobina de recarga sem fio no pé esquerdo', categoria: 'eletronica', spec: 'receptor Qi 5 V — carrega no skate', explode: [40, -45, 6] });
     // por dentro (proposta ROBOFICINA): servo do quadril na cabeça com o eixo para baixo; servo do tornozelo deitado no bloco do pé, com o eixo para a frente
     const sq = servo(`Servo do quadril ${L}`, CORES.servo_preto, 'SG90/MG90D 23 × 12,2 × 22,7 mm, dentro da cabeça, eixo para baixo'); sq.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0), new THREE.Vector3(-1, 0, 0))); sq.position.set(P1[0], P1[1] - CAB_Y0 + 20.4, P1[2] + 5.5); add(R, sq, bacia, 2, null);
     const st = servo(`Servo do tornozelo ${L}`, CORES.servo_preto, 'SG90/MG90D 23 × 12,2 × 22,7 mm, deitado no bloco do pé, eixo para a frente'); st.remove(st.children[4], st.children[5]); st.scale.setScalar(0.92);
@@ -595,7 +596,6 @@ export const CATALOGO = [
   { id: 'looi', nome: 'LOOI', criar: looi },
   { id: 'bmo', nome: 'BMO (Bren Poly, modelo aberto)', criar: bmoOficial },
   { id: 'walle', nome: 'Mini WALL-E', criar: walle },
-  { id: 'bmo_brux', nome: 'BMO portátil (Brux)', criar: bmoBrux, alternativaDe: 'bmo' },   // versão alternativa do mesmo robô (escolha do Douglas, 23/12)
   { id: 'moflin', nome: 'Casio Moflin', criar: moflin },
   { id: 'ortomi_umi', nome: 'Ortomi Umi', criar: ortomiUmi },
   { id: 'linkiki', nome: 'Linkiki', criar: linkiki },
@@ -611,7 +611,9 @@ export const CATALOGO = [
 export function versoesDe(id) { const c = CATALOGO.find(x => x.id === id); if (!c) return []; const p = c.alternativaDe || c.id, l = CATALOGO.filter(x => x.id === p || x.alternativaDe === p).sort((a, b) => !!a.alternativaDe - !!b.alternativaDe); return l.length > 1 ? l : []; }
 const CRU = typeof location !== 'undefined' && new URLSearchParams(location.search).has('cru');   // ?cru=1: robô antes da oficina mecânica (para comparar)
 export function criarRobo(id, cru = CRU) {
+  if(id==='bmo_brux') id='bmo';
   const c = CATALOGO.find(x => x.id === id) || CATALOGO[0], R = c.criar();
+  energia(R,add,junta);
   if (!cru) aplicarCorrecao(R, c.id, add);   // o que a oficina mecânica do programa corrigiu
   return R;
 }

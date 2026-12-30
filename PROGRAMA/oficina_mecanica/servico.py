@@ -30,7 +30,15 @@ def _roda(modo, i, ent, sai, est):
         for l in p.stdout:
             if l.startswith('PASSO '): est['passo'] = l[6:].strip()
             else: fim = (fim + [l.strip()])[-6:]
-        if p.wait() == 0 and os.path.exists(sai + '.novo'): os.replace(sai + '.novo', sai); est['fase'] = 'pronto'
+        if p.wait() == 0 and os.path.exists(sai + '.novo'):
+            if modo == 'corrigir':
+                from .guia_envelope import verifica_promocao
+                r = _le(sai + '.novo')
+                ok, motivo = verifica_promocao(r or {})
+                if not ok:
+                    est['fase'] = 'erro'; est['erro'] = 'Correção não aplicada: ' + motivo
+                    return
+            os.replace(sai + '.novo', sai); est['fase'] = 'pronto'
         elif est.get('parar'): est['fase'] = 'parado'
         else: est['fase'] = 'erro'; est['erro'] = next((x for x in reversed(fim) if x), 'o corretor parou sem dizer por quê')
     except Exception as x: est['fase'] = 'erro'; est['erro'] = str(x)
@@ -40,6 +48,9 @@ def _roda(modo, i, ent, sai, est):
             try: os.remove(f)
             except OSError: pass
 def atender(prog, acao, d):
+    if acao in ('foto_calibrar','foto_reconstruir','foto_montagem'):
+        from . import reconstrucao
+        return reconstrucao.atender(acao,d)
     i = _id(d); pasta = os.path.join(prog.dados, 'oficina'); meu = os.path.join(pasta, i + '.json'); fab = os.path.join(prog.web, 'modelos', 'corrigido', i + '.json'); conf = os.path.join(pasta, i + '.conferido.json')
     if acao == 'ler':
         r = _le(meu); r = r if r is not None else _le(fab); return r or {}
@@ -79,7 +90,7 @@ def atender(prog, acao, d):
         return {'arquivo': meu_}
     if acao == 'ficha':   # imagens da ficha e quadros do GIF, sempre dentro de SAIDA/fichas/<robô>
         sai = os.path.join(prog.saida, 'fichas', i); os.makedirs(sai, exist_ok=True); q = str(d.get('qual', ''))
-        if q in ('1-fora', '2-camadas', '3-circuitos', '5-logica'):
+        if q in ('1-fora', '2-camadas', '3-circuitos', '5-logica', '8-recarga'):
             with open(os.path.join(sai, f'{i}-{q}.png'), 'wb') as f: f.write(_foto(d))
         elif q == 'quadro':
             from PIL import Image

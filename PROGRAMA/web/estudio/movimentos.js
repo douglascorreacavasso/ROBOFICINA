@@ -44,13 +44,26 @@ function motorDe(R, obj, perto, n = '') { const p = obj.getWorldPosition(new V3(
 const rot = (R, n) => { const s = lado(R.juntas[n].rotulo || n).replace(/\s*\([^)]*\)/g, '').split(';')[0].replace(/ (no eixo|sobre a|para os lados).*/, '').trim(); return s[0].toUpperCase() + s.slice(1); };
 const mais = (R, n) => /\(([^;)]*)/.exec(R.juntas[n].rotulo || '')?.[1] || '';
 
+function cenasCame(R){
+ const pernas=Object.keys(R.juntas).filter(n=>/^perna_/.test(n));
+ const bracos=['braco_e','braco_d'];
+ const alvos=ns=>ns.map(n=>R.juntas[n].obj);
+ const veio=R.pecas.find(o=>o.userData.peca.nome.startsWith('Disco de cames'));
+ const patas=u=>Object.fromEntries(pernas.map((n,i)=>[n,Math.max(0,Math.cos(u*2*Math.PI+i*Math.PI))*Math.min(.175,R.juntas[n].max)]));
+ const gesto=u=>Object.fromEntries(bracos.map(n=>[n,sen(u)*(sen(u)>0?R.juntas[n].max:-R.juntas[n].min)*.9]));
+ return [
+   {t:'Pernas em dois trios',s:'Um motor confirmado; disco e marcha ilustrativos, não homologados',alvo:[veio,...alvos(pernas)],pose:patas,came:veio},
+   {t:'Braços sincronizados',s:'Manivela comum • melhoria proposta',alvo:alvos(bracos),pose:gesto}
+ ];
+}
 export function cenasMotores(R) {
+  if(R.semDirecao)return cenasCame(R);
   const L = [], J = Object.entries(R.juntas).filter(([, j]) => !j.virtual && j.max - j.min > .02), fam = {}; for (const [n] of J) (fam[n.replace(/_?\d+$/, '')] ||= []).push(n);
   for (const [f, l] of Object.entries(fam)) for (const n of l.length > 2 && /_?\d+$/.test(l[0]) ? l.slice(0, 1) : l) {
     const j = R.juntas[n], m = /balan/.test(n) ? null : motorDe(R, j.obj, 45, n), iguais = l.length > 2 && /\d$/.test(n) ? ` · mais ${l.length - 1} iguais` : '';
     const ombros = n === 'corpo_inclina' && R.juntas.pata_ed; L.push({ t: ombros ? 'Corpo e cabeça' : rot(R, n), s: ombros ? `os dois motores do ombro juntos · ${graus(j.min)} a ${graus(j.max)}` : `${m ? curto(m) : /balan/.test(n) ? 'balanço do corpo' : 'sem motor desenhado'} · ${graus(j.min)} a ${graus(j.max)}${iguais}`, alvo: [j.obj], x: j.obj.getWorldPosition(new V3()).x, eixo: j.eixo, pose: u => ({ [n]: (sen(u) > 0 ? sen(u) * j.max : -sen(u) * j.min) }), extra: mais(R, n) });
   }
-  const rd = {}; for (const r of R.rodas) { const p = (r.obj || r).getWorldPosition(new V3()); (rd[`${Math.round(p.y / 6)}_${Math.round(p.z / 6)}`] ||= []).push([r, p]); }
+  const rd = {}; for (const r of R.rodas) { if(r.userData?.suporte)continue; const p = (r.obj || r).getWorldPosition(new V3()); (rd[`${Math.round(p.y / 6)}_${Math.round(p.z / 6)}`] ||= []).push([r, p]); }
   if (R.esteiras.length && R.rodas.length) { L.push({ t: 'Rodas dentadas', s: 'a esteira leva todas juntas', alvo: R.rodas, x: 1, eixo: 'x', anda: 1, marca: 1, pose: () => ({}) }); for (const k in rd) delete rd[k]; }
   const E2 = Object.values(rd).sort((a, b) => b[0][1].z - a[0][1].z); E2.forEach((l, i) => { const m = motorDe(R, l[0][0], 14) || motorDe(R, l[0][0], 40), nm = E2.length < 2 ? 'Rodas' : i === 0 ? 'Rodas da frente' : i === E2.length - 1 ? 'Rodas de trás' : 'Rodas do meio'; L.push({ t: nm, s: m ? `${curto(m).replace(/^Estator do m/, 'M').replace(/ (esquerd|direit)[oa]$/, '')} em cada uma` : 'sem motor: giram soltas quando ele anda', alvo: l.map(x => x[0]), x: 1, eixo: 'x', anda: 1, marca: 1, pose: () => ({}) }); });
   if (R.esteiras.length) L.push({ t: 'Esteiras', s: 'um motor de cada lado', alvo: R.esteiras, x: 1, eixo: 'x', anda: 1, pose: () => ({}) });
@@ -58,8 +71,13 @@ export function cenasMotores(R) {
 }
 
 export function cenasAcoes(R) {
+  if(R.semDirecao){
+    const [p,b]=cenasCame(R);
+    return [{...p,t:'Avança em linha reta',marcha:1,anda:1},{...b,t:'Saudação'},{...p,t:'Dança',s:'Animação ilustrativa; transmissão real pendente de verificação',pose:u=>({...p.pose(u),...b.pose(u*2)})}];
+  }
   const js = Object.keys(R.juntas).filter(n => !R.juntas[n].virtual), tem = n => js.includes(n), acha = r => js.filter(n => r.test(n)), L = [], lim = (n, k) => k > 0 ? R.juntas[n].max * k : -R.juntas[n].min * k, sobe = u => Math.max(0, Math.min(1, (u < .5 ? u : 1 - u) * 5)), roda = ['rodas', 'esteira'].includes(R.locomocao) && (R.rodas.length || R.esteiras.length);
   const C = (t, s, pose, x = {}) => L.push({ t, s, pose, alvo: [], ...x });
+  if(tem('giro_base')) C('Giro na base','Motor do prato • base imóvel',u=>({giro_base:lim('giro_base',sen(u))}));
   const pt = acha(/^pata_[ed]d$/), or = acha(/orelha/), br = acha(/^braco/), cb = acha(/cabeca_giro|pescoco_giro|^cabeca$|cintura/), inc = acha(/cabeca_inclina|^pescoco$|prato|corpo_inclina/), pe = acha(/^perna_[ed]$/);
   if (pt.length === 2) {   // duas pernas, cada uma com o seu motor de ombro
     const [e, d] = pt, ci = tem('corpo_inclina'), sorte = n => (u, f = 1, t = 1) => { const k = sobe(u); return { [n]: lim(n, -1) * k * f, ...(ci ? { corpo_inclina: lim('corpo_inclina', -1) * Math.min(1, sobe(u) * 1.6) * t } : {}) }; };
@@ -79,7 +97,7 @@ export function cenasAcoes(R) {
     C('Tira um pé do chão', 'o motor do pé de apoio joga o peso para o lado', u => ({ [tz[0]]: lim(tz[0], -.6) * Math.max(0, sen(u)), [tz[1]]: lim(tz[1], -.6) * Math.max(0, -sen(u)) }));
     C('Dança', 'os quatro motores ao mesmo tempo', u => ({ [qd[0]]: lim(qd[0], .85 * sen(u * 2)), [qd[1]]: lim(qd[1], .85 * sen(u * 2)), [tz[0]]: lim(tz[0], .6 * sen(u)), [tz[1]]: lim(tz[1], .6 * sen(u)) }));
   }
-  if (R.locomocao === 'pernas') { const g = acha(/^coxa_1$|^perna_1$/)[0]; if (g) C('Levanta só uma perna', curto(rot(R, g)), u => ({ [g]: lim(g, (Math.abs(R.juntas[g].min) > R.juntas[g].max ? -1 : 1) * sobe(u)) }), { alvo: [R.juntas[g].obj] }); C('Anda para a frente', 'as pernas trabalham juntas', null, { anda: 1, marcha: 1 }); C('Vira no lugar', 'as pernas trabalham juntas', null, { vira: 1, marcha: 1 }); }
+  if (R.locomocao === 'pernas') { const g = acha(/^coxa_1$|^perna_1$/)[0]; if (g && !R.semDirecao) C('Levanta só uma perna', curto(rot(R, g)), u => ({ [g]: lim(g, (Math.abs(R.juntas[g].min) > R.juntas[g].max ? -1 : 1) * sobe(u)) }), { alvo: [R.juntas[g].obj] }); C('Anda para a frente', 'as pernas trabalham juntas', null, { anda: 1, marcha: 1 }); if(!R.semDirecao) C('Vira no lugar', 'as pernas trabalham juntas', null, { vira: 1, marcha: 1 }); }
   if (roda) { C('Anda para a frente e volta', 'rodas dos dois lados no mesmo sentido', () => ({}), { anda: 1 }); C('Vira no lugar', 'um lado vai, o outro volta', () => ({}), { vira: 1 }); }
   const bl = js.filter(n => /balan/.test(n)); if (bl.length) C('Balança', 'peso embaixo: ele volta sozinho', u => Object.fromEntries(bl.map(n => [n, lim(n, .95 * sen(u * 2))])));
   const dn = [...cb, ...br, ...or, ...inc, ...pt, ...bl]; if (dn.length > 1) C('Dança', `${dn.length} movimentos ao mesmo tempo`, u => Object.fromEntries(dn.map((n, i) => [n, lim(n, (pt.includes(n) ? .5 : .75) * sen(u * 2 + (i % 2 ? .5 : 0)))])), roda ? { giro: .35 } : {});
@@ -99,10 +117,11 @@ export async function filme(tipo, aoQuadro, { quadros = 28, fps = 9, max = 9 } =
       const u = i / quadros; g.quaternion.identity(); a.andando = 0;
       if (c.marcha) { for (const [J] of vel0) J.vel = Math.max(J.vel, 6); a.andando = c.vira ? .6 : 1; for (let k = 0; k < 5; k++) { a.odometro = 0; a.tick(1 / fps / 5, performance.now()); a.andando = c.vira ? .6 : 1; } }
       else { zero(R); for (const [n, x] of Object.entries(c.pose(u))) { const J = R.juntas[n]; J.valor = J.alvo = THREE.MathUtils.clamp(x, J.min, J.max); J.obj.rotation[J.eixo] = J.base + J.valor * (J.sinal || 1); } }
+      if(c.came&&!c.marcha)c.came.rotation.y=u*Math.PI*2;
       const z = c.anda ? (c.marcha ? (u - .5) * passo : passo / 2 * sen(u)) : 0; a.pos.set(0, 0); a.ang = c.vira ? 2 * Math.PI * u : c.giro ? c.giro * sen(u) : 0; a.aplicarPosicao();
-      if (R.rodas.length) for (const r of R.rodas) { const p = r.getWorldPosition(new V3()), raio = Math.max(4, r.userData.raioRoda ||= new THREE.Box3().setFromObject(r).getSize(new V3()).y / 2); r.rotation.x = c.vira ? -Math.sign(g.worldToLocal(p.clone()).x) * a.ang * Math.abs(larg / 2) / raio : z / raio; }
-      for (const e of R.esteiras) e.userData.posicionar(z);
-      const s = R.apoioMesa ? 0 : assenta(R, K); g.position.z += z; g.updateMatrixWorld(true); return s; };
+      if (R.rodas.length) for (const r of R.rodas) { if(r.userData?.suporte)continue; const p = r.getWorldPosition(new V3()), raio = Math.max(4, r.userData.raioRoda ||= new THREE.Box3().setFromObject(r).getSize(new V3()).y / 2); r.rotation.x=(z-g.worldToLocal(p.clone()).x*a.ang)*(r.userData.relacao??1)/raio; }
+      for (const e of R.esteiras) e.userData.posicionar(z-a.ang*g.worldToLocal(e.getWorldPosition(new V3())).x);
+      const s = R.apoioMesa || !a.velMax || R.semDirecao ? 0 : assenta(R, K); g.position.z += z; R.sincronizarBase?.(); g.updateMatrixWorld(true); return s; };
     // procura até onde dá para ir sem o robô tombar
     if (!c.marcha && !c.anda && !c.vira) {
       const p = c.pose, frente = n => R.rodas.filter(r => dentro(r, R.juntas[n].obj)).sort((a, b) => b.getWorldPosition(new V3()).z - a.getWorldPosition(new V3()).z)[0], roda = c.levanta && frente(c.levanta), Kr = roda ? K.filter(k => dentro(k.o, roda)) : [], pos = (f, t) => c.levanta ? u => p(u, f, t) : u => Object.fromEntries(Object.entries(p(u)).map(([n, x]) => [n, x * f]));
@@ -113,6 +132,7 @@ export async function filme(tipo, aoQuadro, { quadros = 28, fps = 9, max = 9 } =
     const bx = new THREE.Box3(); let tomba = 0; for (let k = 0; k < 8; k++) { tomba = Math.max(tomba, poe(Math.round(k * quadros / 8))); for (const p of pontos(K)) bx.expandByPoint(p); } if (tomba > 25) aviso.push(`${c.t}: ele tomba (${tomba.toFixed(0)}°)`);
     const s = (c.x || 1) < -5 || c.x === -1 ? -1 : 1, dir = c.vira ? [.5, .5, 1] : c.eixo === 'x' || c.anda ? [s, .32, .5] : c.x === -.4 ? [-.55, .3, 1] : [s * .5, .32, 1], cam = camera(bx, dir, 1, 1.08), q = [];
     if (c.marcha) a.fase = 0; for (let i = 0; i < quadros; i++) { poe(i); q.push(foto(cam, LADO, LADO, true, chaoDe(cam, bx))); if (i % 4 === 3) await new Promise(r => setTimeout(r, 0)); }
+    if(c.came)c.came.rotation.y=0;
     for (const [k, m, volta] of tinta) { if (volta) { volta(); continue; } k.material.dispose(); k.material = m; } for (const m of bolas.splice(0)) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } fotos.push(q); if (aoQuadro.passo) aoQuadro.passo(ci + 1, cenas.length);
   }
   fim(); for (let n = 0; n < quadros; n++) {
@@ -121,6 +141,6 @@ export async function filme(tipo, aoQuadro, { quadros = 28, fps = 9, max = 9 } =
     await aoQuadro(c, n, quadros);
   }
   return { cenas: cenas.map(c => [c.t, c.s]), aviso };
-  function fim() { pelo(); for (const [J, x] of vel0) J.vel = x; g.quaternion.identity(); a.andando = 0; a.pos.copy(p0); a.ang = ang0; a.odometro = od0; a.fase = 0; zero(R); for (const r of R.rodas) r.rotation.x = od0 / 13; for (const e of R.esteiras) e.userData.posicionar(od0 * .9); a.ocupado = false; a.aplicarPosicao(); }
+  function fim() { pelo(); for (const [J, x] of vel0) J.vel = x; g.quaternion.identity(); a.andando = 0; a.pos.copy(p0); a.ang = ang0; a.odometro = od0; a.fase = 0; zero(R); for (const r of R.rodas) if(!r.userData.suporte)r.rotation.x=od0*(r.userData.relacao??1)/(r.userData.raioRoda||13); for (const e of R.esteiras) e.userData.posicionar(od0 * .9); a.ocupado = false; a.aplicarPosicao(); }
 }
 const chaoDe = (cam, bx) => bx;
