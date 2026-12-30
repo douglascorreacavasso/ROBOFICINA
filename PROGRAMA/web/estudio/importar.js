@@ -6,6 +6,7 @@ import { novoRobo, junta, add } from '../robos.js';
 import { mat } from '/nucleo/pecas.js';
 import { stlBinario } from './engenharia.js';
 import { E } from './nucleo.js';
+import { conjunto, inspecionarArquivo, MAX_PREVIEW_TRI } from './estudos-core.js';
 
 export function lerSTL(buf) {
   const d = new DataView(buf), n = buf.byteLength >= 84 ? d.getUint32(80, true) : -1;
@@ -28,14 +29,14 @@ export function lerURDF(txt) {
 }
 // monta o robô de um projeto importado
 export async function roboImportado(p) {
-  const I = p.importado, R = novoRobo('meu_' + p.id, { nome: p.nome, fabricante: 'arquivo importado', tipo: 'criado', medidas: { ...(I.medidas || { l: 100, p: 100, a: 100 }), peso: I.massa || 0, fonte: 'medido no arquivo importado' }, locomocao: 'fixo', estiloRosto: 'emo', voz: 'emo', personalidade: 'brincalhao', resumo: 'Projeto importado de ' + I.origem + '.', capacidades: [], passos: I.malhas.map(m => [m.nome, 'Peça importada.']) });
+  const I = p.importado, R = novoRobo('meu_' + p.id, { nome: p.nome, fabricante: 'arquivo importado', tipo: 'criado', medidas: { ...(I.medidas || { l: 100, p: 100, a: 100 }), peso: I.massa || 0, fonte: 'medido no arquivo importado' }, locomocao: 'fixo', estiloRosto: 'emo', voz: 'emo', personalidade: 'brincalhao', resumo: I.estudo ? 'Estudo de geometria estática; posição relativa, juntas, montagem, materiais e fabricação não validados.' : 'Projeto importado de ' + I.origem + '.', capacidades: [], passos: I.malhas.map(m => [m.nome, I.estudo ? 'Geometria de referência, não homologada para fabricação.' : 'Peça importada.']) });
   const geo = async m => { const r = await fetch('/saida/' + m.arquivo); if (!r.ok) throw Error('a malha ' + m.nome + ' não está mais na pasta SAIDA'); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(lerSTL(await r.arrayBuffer()), 3)); g.computeVertexNormals(); return g; };
   const malha = (g, cor) => new THREE.Mesh(g, mat(cor ? parseInt(cor, 16) : 0xb9c8d2, { rugosidade: 0.5, duplo: true }));
   if (I.urdf) {
     const base = new THREE.Group(); base.rotation.x = -Math.PI / 2; R.corpo.add(base); const nos = {}, U = I.urdf, filhos = new Set(U.juntas.map(j => j.filho)); for (const l of U.links) if (!filhos.has(l.nome)) { nos[l.nome] = new THREE.Group(); base.add(nos[l.nome]); }
     let falta = [...U.juntas], g = 0; while (falta.length && g++ < 500) { const j = falta.shift(); if (!nos[j.pai]) { falta.push(j); continue; } const o = new THREE.Group(); o.position.set(...j.xyz); o.rotation.set(...j.rpy, 'ZYX'); nos[j.pai].add(o); const k = j.eixo.map(Math.abs), ax = k[0] >= k[1] && k[0] >= k[2] ? 'x' : k[1] >= k[2] ? 'y' : 'z'; if (/revolute|continuous/.test(j.tipo)) { const n = arquivoSeguro(j.nome).toLowerCase(); junta(R, n, o, 0, 0, 0, ax, j.min * 57.2958, j.max * 57.2958, 180, j.nome); if (j.eixo['xyz'.indexOf(ax)] < 0) R.juntas[n].sinal = -1; nos[j.filho] = R.juntas[n].obj; } else nos[j.filho] = o; }
     for (const l of U.links) for (const [i, v] of l.vis.entries()) { let ms; if (v.tipo === 'box') ms = new THREE.Mesh(new THREE.BoxGeometry(...v.dim), mat(0xb9c8d2)); else if (v.tipo === 'cylinder') { ms = new THREE.Mesh(new THREE.CylinderGeometry(v.dim[0], v.dim[0], v.dim[1], 32).rotateX(Math.PI / 2), mat(0xb9c8d2)); } else if (v.tipo === 'sphere') ms = new THREE.Mesh(new THREE.SphereGeometry(v.dim[0], 24, 16), mat(0xb9c8d2)); else { const m = I.malhas.find(m => m.ref === v.arquivo); if (!m) continue; ms = malha(await geo(m)); ms.scale.set(...v.escala); } const gr = new THREE.Group(); gr.add(ms); gr.position.set(...v.xyz); gr.rotation.set(...v.rpy, 'ZYX'); add(R, gr, nos[l.nome] || base, 1, { nome: l.nome + (i ? ' ' + (i + 1) : ''), imprimivel: v.tipo === 'mesh', material: 'PLA', explode: [0, 20, 0] }); }
-  } else for (const [i, m] of I.malhas.entries()) { const g = await geo(m), o = malha(g, m.cor), gr = new THREE.Group(); if (I.zParaCima) o.rotation.x = -Math.PI / 2; gr.add(o); const an = i / I.malhas.length * 6.283; add(R, gr, R.corpo, i + 1, { nome: m.nome, imprimivel: true, material: 'PLA', explode: I.malhas.length > 1 ? [Math.cos(an) * 40, 10, Math.sin(an) * 40] : [0, 0, 0] }); }
+  } else for (const [i, m] of I.malhas.entries()) { const g = await geo(m), o = malha(g, m.cor), gr = new THREE.Group(); if (I.zParaCima) o.rotation.x = -Math.PI / 2; gr.add(o); const an = i / I.malhas.length * 6.283; add(R, gr, R.corpo, i + 1, { nome: m.nome, imprimivel: !I.estudo, material: I.estudo ? 'não informado' : 'PLA', explode: I.malhas.length > 1 ? [Math.cos(an) * 40, 10, Math.sin(an) * 40] : [0, 0, 0] }); }
   R.grupo.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(R.corpo); if (!b.isEmpty()) { const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()); R.corpo.position.set(-c.x, -b.min.y, -c.z); Object.assign(R.medidas, { l: Math.round(s.x), p: Math.round(s.z), a: Math.round(s.y) }); }
   return R;
 }
@@ -58,4 +59,28 @@ export async function importarArquivos(arqs) {
     if (!op) return; if (op.k !== 1) { const ps = posicoes.map(p => p.map(v => v * op.k)), ms = malhas.splice(0); for (const [i, p] of ps.entries()) await guardar(ms[i].nome, p, { ref: ms[i].ref, cor: ms[i].cor }); }
     const p = PJ.novoProjeto({ id, nome, importado: { origem: arqs.map(f => ext(f).toUpperCase())[0], malhas, zParaCima: op.z }, desc: 'Importado de ' + ext(arqs[0]).toUpperCase() }); await PJ.gravarProjeto(p); avisar('Importado: ' + nome); return E.abrirNovo(p);
   } catch (e) { avisar('Não consegui importar: ' + e.message, 'er'); }
+}
+
+// Somente o botão explícito do estudo usa este fluxo. Sem inferência de articulação.
+// Preflight completo antes de gravar; arquivos únicos por ID; a ordem não define montagem.
+export async function importarEstudoSTL(arqs,dados) {
+  const c=conjunto(dados),k={mm:1,cm:10,m:1000,pol:25.4}[c.unidade];
+  if(!k||c.triangulos>MAX_PREVIEW_TRI||arqs.length!==c.pecas.length)throw Error('Confirme unidade e limite de prévia');
+  for(let i=0;i<arqs.length;i++){
+    const m=await inspecionarArquivo(arqs[i]);if(m.sha256!==c.pecas[i].sha256||m.bytes!==c.pecas[i].bytes)throw Error('Arquivo difere do preflight');
+  }
+  const id=novoId(),malhas=[];
+  for(let i=0;i<arqs.length;i++){
+    // Reutiliza leitor e escrita STL nativos; nomes de saída não vêm de arquivo.
+    const pos=lerSTL(await arqs[i].arrayBuffer());
+    if(k!==1)for(let j=0;j<pos.length;j++)pos[j]*=k;
+    if(pos.some(v=>!Number.isFinite(v)||Math.abs(v)>1e8))throw Error('Escala excede limite da geometria');
+    const idx=Uint32Array.from({length:pos.length/3},(_,j)=>j);
+    const arquivo='projetos/malhas/'+id+'_'+i+'.stl',r=await salvar(arquivo,stlBinario({pos,idx}),true);
+    if(!r)throw Error('Falha ao salvar malha de estudo');
+    malhas.push({nome:c.pecas[i].nome,arquivo,triangulos:c.pecas[i].triangulos,shaOrigem:c.pecas[i].sha256});
+  }
+  const p=PJ.novoProjeto({id,nome:c.nome+' — estudo',desc:'Referência geométrica privada (não homologada)',notas:'Unidade confirmada: '+c.unidade+'. Arranjo de peças não é montagem; sem inferir atuadores. '+c.licenca,importado:{origem:'STL de estudo',malhas,zParaCima:true,estudo:true,proveniencia:c}});
+  if(!(await PJ.gravarProjeto(p)))throw Error('Projeto não gravado');
+  return E.abrirNovo(p);
 }
