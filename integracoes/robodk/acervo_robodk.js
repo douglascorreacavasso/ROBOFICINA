@@ -19,12 +19,12 @@ export async function abrir(el) {
     contador.textContent=rows.length+' referências exibidas';
     rows.forEach(r=>{
       const card=node('details',null,'cartao');card.style.cssText='margin:8px 0;padding:10px;border:1px solid #7778;border-radius:8px';
-      card.append(node('summary',r.nome+' · '+r.grupo+' · '+(r.evidencia_api.status==='lido'?'API lida':'API pendente')));
+      card.append(node('summary',r.nome+' · '+r.grupo+' · '+(r.evidencia_api.status==='lido'?'API lida':r.evidencia_api.status==='falha'?'API falhou':'API pendente')));
       card.append(node('p',r.finalidade),node('p','Fabricante: '+(r.fabricante||'não informado')+' | formato: '+r.formato+' | tamanho: '+r.bytes+' bytes'),node('p','SHA-256: '+r.sha256));
       const a=node('a','Fonte oficial RoboDK');a.href=r.fonte;a.target='_blank';a.rel='noopener noreferrer';card.append(a);
       const metrics=Object.entries(r.ficha_catalogo).filter(([,v])=>v!==null&&v!==undefined).map(([k,v])=>k+': '+v).join(' | ');card.append(node('p',metrics||'Sem dimensões de catálogo'));
       if(r.evidencia_api.status==='lido'){const t=node('ul');r.evidencia_api.arvore.forEach(x=>t.append(node('li',x.nome+' ('+x.tipo+')'+(x.graus_liberdade!=null?' · '+x.graus_liberdade+' GDL':'')+(x.links_geometricos_validos!=null?' · '+x.links_geometricos_validos+' links geométricos':'') )));card.append(t)}
-      else card.append(node('p','Leitura de juntas/geometria ainda não confirmada.'));
+      else card.append(node('p','Leitura de juntas/geometria ainda não confirmada.'+(r.evidencia_api.erro?' Motivo registrado: '+r.evidencia_api.erro:'')));
       card.append(node('p','BOM, firmware e CAD de fabricação: não validados. '+r.licenca));
       conteudo.append(card);
     });
