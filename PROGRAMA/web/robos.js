@@ -6,6 +6,7 @@
 // comerciais) está marcado como "proposta ROBOFICINA" na lista de materiais: é a nossa forma de construir igual.
 import * as THREE from 'three';
 import { criarAranhaOriginalR52 } from './aranha_original_r52.js';
+import { criarAranhaMaxR53 } from './aranha_max_r53.js';
 import { apoioBMO } from './bmo_apoio.js';
 import { MEDIDAS_EMO, zVidroEMO, apoioEMO } from './emo_fiel.js';
 import { aranhaAzul, aranhaMetal, hexapodePreto, mePedMadeira } from './robos_aranha.js';
@@ -588,6 +589,7 @@ function cantosRedondos(w, h, r) {
 }
 export const CATALOGO = [
   { id: 'aranha_original_r52_estudo', nome: 'Aranha original laranja - Estudo R52 (montagem reprovada)', criar: criarAranhaOriginalR52 },
+  { id: 'aranha_max_r53_estudo', nome: 'Aranha Max - Estudo R53 (montagem reprovada)', criar: criarAranhaMaxR53 },
   { id: 'emo', nome: 'EMO Go Home', criar: () => emo('gohome') },
   { id: 'emo_original', nome: 'EMO original', criar: () => { const r = emo('original'); r.id = 'emo_original'; return r; } },
   { id: 'eilik', nome: 'Eilik', criar: () => eilik('branco') },
