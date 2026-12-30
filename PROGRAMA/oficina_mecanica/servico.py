@@ -40,6 +40,15 @@ def _roda(modo, i, ent, sai, est):
             try: os.remove(f)
             except OSError: pass
 def atender(prog, acao, d):
+    if acao == 'conhecimento':
+        from nucleo.conhecimento_mecanico_r3 import executar
+        return executar(d.get('entrada'))
+    if acao == 'circuito':
+        from .integracao_mecanica import executar
+        return executar(d.get('entrada'), d.get('parametros') or {})
+    if acao == 'mecanismos':
+        from .mecanismos_parametricos import executar
+        return executar(d.get('entrada'), d.get('parametros') or {})
     if acao == 'replanejamento':
         from .planejador_apoio import executar
         return executar(d.get('entrada'), d.get('parametros') or {})
