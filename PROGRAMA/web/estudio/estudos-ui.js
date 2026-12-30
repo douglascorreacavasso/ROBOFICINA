@@ -1,5 +1,6 @@
 // Tela livre nativa. Documentação consultiva e inventários privados, sem hardware.
 import {REFERENCIAS} from './estudos-referencias.js';
+import {montarLabMecanico} from './lab-mecanico.js';
 import {catalogo,validar,vazio,SLOT,unir,desafio,conjunto,inspecionarArquivo,dimensoes,MAX_PREVIEW_TRI} from './estudos-core.js';
 import {api,avisar,novoId,salvar} from './base.js';
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n};
@@ -15,6 +16,7 @@ export async function abrir(el){
   el.append(node('h2','Estudos — referências, geometria e mecanismos'));
   el.append(node('p','As fichas são referências documentais. Malhas não comprovam juntas, motores, circuitos, montagem, impressão ou marcha. Nenhuma atividade de hardware é iniciada.'));
   const msg=node('p');msg.setAttribute('role','status');el.append(msg);
+  montarLabMecanico(el,guard);
   let estado=vazio(),ok=false;
   try{const r=await api('/api/estado/ler',{slot:SLOT});estado=r.estado===null||r.estado===undefined?vazio():validar(r.estado);ok=true}catch(e){msg.textContent='Dados privados indisponíveis: gravação bloqueada.'}
   if(!guard())return stop;
