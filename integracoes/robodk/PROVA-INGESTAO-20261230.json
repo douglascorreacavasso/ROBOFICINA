@@ -1,0 +1,40 @@
+{
+  "fichas": 91,
+  "hashes_verificados": 91,
+  "hashes_unicos": 91,
+  "api_lidos": 70,
+  "api_falhas": 21,
+  "formatos": {
+    ".robot:lido": 43,
+    ".rdka:falha": 4,
+    ".tool:lido": 21,
+    ".rdk:falha": 17,
+    ".rdka:lido": 2,
+    ".sld:lido": 4
+  },
+  "juntas_e_links_modelos": 44,
+  "grafo": {
+    "estados": 164,
+    "acoes": 9,
+    "arestas": 676,
+    "eventos": 676,
+    "eventos_existentes_preservados": 624
+  },
+  "testes": {
+    "roundtrip_estado": true,
+    "idempotencia": true,
+    "projetos_estado_preservados_sha256": true,
+    "sintaxe_node": true,
+    "menu_nativo": true,
+    "busca_esteiras": 6,
+    "ajuda_seis": 6,
+    "retorno_hub": true,
+    "erros_js": []
+  },
+  "restricoes": [
+    "Metadados e leitura estática de simulação; CAD/BOM/firmware não validados",
+    "API RoboDK retornou conexão perdida para 17 estações .rdk e 4 conjuntos .rdka",
+    "Nenhum programa de modelo executado; nenhum movimento comandado",
+    "Nenhum arquivo binário de terceiros redistribuído"
+  ]
+}
