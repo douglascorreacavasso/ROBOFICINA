@@ -1,0 +1,6057 @@
+{
+  "schema": "roboficina-acervo-robodk-experiencia-v1",
+  "metodo_id": "sha256(UTF-8(origem + NUL + acao + NUL + destino))",
+  "origem": "robodk-<sha256_do_arquivo>",
+  "nota": "Fatos tecnicos proprios; nao sao feedback humano ou treino de pesos de IA. Sem modelos, malhas, limites de juntas, scripts de terceiros ou BOM/firmware.",
+  "total_fichas": 91,
+  "total_eventos": 676,
+  "fichas": [
+    {
+      "sha256": "6fe93a771ed59bc000e8d283b5916e8677849ecbe32cde2ff47350809d002d21",
+      "nome": "Niryo Ned2",
+      "grupo": "Bancada doméstica",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Niryo-Ned2.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Niryo Ned2",
+        "fabricante": "Niryo",
+        "modelo": "Ned2",
+        "finalidade": "Robô educacional compacto para manipular objetos pequenos e desenvolver interfaces simples.",
+        "bytes": 6184843,
+        "aplicacoes": [
+          "Assembly",
+          "Collaborative",
+          "Inspection",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 490,
+          "carga_kg": 0.3,
+          "massa_kg": 7,
+          "repetibilidade_mm": 0.5
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Inspection",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Bancada doméstica",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "1e5a4a8aa7e112d799adef1e83b085ae51013565d5e018d8133d38b7d976b9f1",
+      "nome": "Annin AR4",
+      "grupo": "Bancada doméstica",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Annin-Robotics-AR4.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Annin Robotics AR4",
+        "fabricante": "Annin Robotics",
+        "modelo": "AR4",
+        "finalidade": "Referência de braço fabricável de seis eixos, reparo e montagem de componentes.",
+        "bytes": 527835,
+        "aplicacoes": [
+          "Assembly",
+          "Inspection",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 600,
+          "carga_kg": 1,
+          "massa_kg": 10,
+          "repetibilidade_mm": 0.2
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Inspection",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Bancada doméstica",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "0a3a9c44ee16c9a81892143d57222dc9c16525edf7541d46ca4b78bc15130fe5",
+      "nome": "Dobot Magician E6",
+      "grupo": "Bancada doméstica",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Dobot-Magician-E6.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Dobot Magician E6",
+        "fabricante": "Dobot",
+        "modelo": "Magician E6",
+        "finalidade": "Braço leve de bancada para desenho, dosagem, montagem e experimentação.",
+        "bytes": 514715,
+        "aplicacoes": [
+          "Assembly",
+          "Collaborative",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 450,
+          "carga_kg": 0.5,
+          "massa_kg": 7.2,
+          "repetibilidade_mm": 0.01
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Bancada doméstica",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "83b99403627e592aeb8bc5ee3f05fea7531934ab7f06dc348d82cc5ba6a7d026",
+      "nome": "uFactory Lite6",
+      "grupo": "Bancada doméstica",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/uFactory-Lite6.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "uFactory Lite6",
+        "fabricante": "uFactory",
+        "modelo": "Lite6",
+        "finalidade": "Modelo compacto para explorar automação em mesas e espaços estreitos.",
+        "bytes": 249408,
+        "aplicacoes": [
+          "Assembly",
+          "Collaborative",
+          "Inspection",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 440,
+          "carga_kg": 0.6,
+          "massa_kg": 8,
+          "repetibilidade_mm": 0.5
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Inspection",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Bancada doméstica",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "bf52fe5c3b470c817d8b015b208047a4791ee5ba5f0fab002be9be757b7b4a4f",
+      "nome": "UR5e",
+      "grupo": "Bancada doméstica",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/UR5e.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "UR5e",
+        "fabricante": "Universal Robots",
+        "modelo": "UR5e",
+        "finalidade": "Modelo colaborativo de alcance intermediário para organizar itens, ferramentas e trabalhar em bancada.",
+        "bytes": 3214427,
+        "aplicacoes": [
+          "Assembly",
+          "Collaborative",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 850,
+          "carga_kg": 5,
+          "massa_kg": 18.4,
+          "repetibilidade_mm": 0.03
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Bancada doméstica",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "9eb78ce7ee3a9a5c5b329d3a7bb14fbda45885a49662ddb28cfd487a49a80cb4",
+      "nome": "Kinova Gen3",
+      "grupo": "Bancada doméstica",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Kinova-Gen3.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Kinova Gen3",
+        "fabricante": "Kinova",
+        "modelo": "Gen3",
+        "finalidade": "Referência de mobilidade de braço e adaptação de trajetórias em espaços ocupados; não certifica uso em casa.",
+        "bytes": 1057251,
+        "aplicacoes": [
+          "Assembly",
+          "Collaborative",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "7 DOF",
+          "eixos": 7,
+          "alcance_mm": 735.1,
+          "carga_kg": 14,
+          "massa_kg": 29.9,
+          "repetibilidade_mm": 0.15
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Bancada doméstica",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:7",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "074e3995853ad4be03aa9031787f60a1ce9f41c63e80d52f5b88c9e17878b63b",
+      "nome": "Franka Emika Panda",
+      "grupo": "Bancada doméstica",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Franka-Emika-Panda.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Franka Emika Panda",
+        "fabricante": "Franka",
+        "modelo": "Emika Panda",
+        "finalidade": "Sete graus de liberdade permitem estudar trajetórias redundantes e manipulação delicada.",
+        "bytes": 23006888,
+        "aplicacoes": [
+          "Assembly",
+          "Collaborative",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "7 DOF",
+          "eixos": 7,
+          "alcance_mm": 850,
+          "carga_kg": 3,
+          "massa_kg": 18,
+          "repetibilidade_mm": 0.1
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Bancada doméstica",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:7",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "26e59996cfaa6b82c7e287ad9d5fd89ec1ce9319d59c58cc6c88c9fdfdde7e8e",
+      "nome": "ABB YuMi IRB 14000 Dual-Arm",
+      "grupo": "Bancada doméstica",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/ABB-YuMi-IRB-14000-Dual-Arm.rdka",
+      "formato": ".rdka",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "ABB YuMi IRB 14000 Dual-Arm",
+        "fabricante": "ABB",
+        "modelo": "YuMi IRB 14000 Dual-Arm",
+        "finalidade": "Dois braços coordenados para segurar, alinhar e montar um objeto simultaneamente.",
+        "bytes": 4776533,
+        "aplicacoes": [
+          "Assembly",
+          "Collaborative",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "7 DOF",
+          "eixos": 7,
+          "alcance_mm": 559,
+          "carga_kg": 0.5,
+          "massa_kg": 38,
+          "repetibilidade_mm": 0.02
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Bancada doméstica",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "dd0e3b9d332a6aa7a921053ba8483dd6768d10e73a1b65048ffbf12ae1046366",
+      "nome": "KUKA youBot",
+      "grupo": "Mobilidade",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/KUKA-youBot.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "KUKA youBot",
+        "fabricante": "KUKA",
+        "modelo": "youBot",
+        "finalidade": "Referência de braço montável em plataforma móvel; verificar se modelo inclui base.",
+        "bytes": 610114,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "5 DOF",
+          "eixos": 5,
+          "alcance_mm": 901,
+          "carga_kg": 10,
+          "massa_kg": 52,
+          "repetibilidade_mm": 0.03
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mobilidade",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "04de030d0eb6310bf323e5eef880d41ae68984c92603698bba342e3306a0c30c",
+      "nome": "Mecademic Meca500 R4",
+      "grupo": "Precisão",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Mecademic-Meca500-R4.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Mecademic Meca500 R4",
+        "fabricante": "Mecademic",
+        "modelo": "Meca500 R4",
+        "finalidade": "Micro-montagem e manuseio de peças pequenas em área reduzida.",
+        "bytes": 1184117,
+        "aplicacoes": [
+          "Assembly",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 330,
+          "carga_kg": 0.5,
+          "massa_kg": 4.5,
+          "repetibilidade_mm": 0.005
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Precisão",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "7e248294c3a8eeae32ec74bfe624319d9ef7578449457cc533afa46d36702ceb",
+      "nome": "ABB IRB 910SC",
+      "grupo": "Produção rápida",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/ABB-IRB-910SC-3-0-65.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ABB IRB 910SC-3/0.65",
+        "fabricante": "ABB",
+        "modelo": "IRB 910SC-3/0.65",
+        "finalidade": "SCARA para inserção vertical, montagem e transferência repetitiva.",
+        "bytes": 634714,
+        "aplicacoes": [
+          "Assembly",
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "SCARA",
+          "eixos": 4,
+          "alcance_mm": 650,
+          "carga_kg": 3,
+          "massa_kg": 25.5,
+          "repetibilidade_mm": 0.018
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Produção rápida",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:4",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "e28d8549908e30c8c52d7bbbbf95facf5c4715b2b229e32434bce50998f0568a",
+      "nome": "ABB IRB 360 Delta",
+      "grupo": "Produção rápida",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/ABB-IRB-360-1-800-4D.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ABB IRB 360-1/800 4D",
+        "fabricante": "ABB",
+        "modelo": "IRB 360-1/800 4D",
+        "finalidade": "Mecanismo paralelo para triagem veloz, separação de objetos e atuação sobre esteira.",
+        "bytes": 761769,
+        "aplicacoes": [
+          "Assembly",
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Delta",
+          "eixos": 4,
+          "alcance_mm": 400,
+          "carga_kg": 1,
+          "massa_kg": 120,
+          "repetibilidade_mm": 0.04
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Produção rápida",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:4",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "dd5cfa2d41a423af4d64fb4c9bf4903062d57879e4f694457b1202fde073574b",
+      "nome": "Dobot MG400",
+      "grupo": "Produção rápida",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Dobot-MG400.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Dobot MG400",
+        "fabricante": "Dobot",
+        "modelo": "MG400",
+        "finalidade": "Quatro eixos compactos para transferência, empilhamento e bancadas pequenas.",
+        "bytes": 695903,
+        "aplicacoes": [
+          "Palletizing"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Palletizing",
+          "eixos": 4,
+          "alcance_mm": 393.5,
+          "carga_kg": 0.5,
+          "massa_kg": 4,
+          "repetibilidade_mm": 0.2
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Palletizing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Produção rápida",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:4",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "4e3145d40f09aeb793bc7293a8dcc526db28ffee6def030dd9e9c376468d13fe",
+      "nome": "AUCTECH AN-12-16 3 eixos",
+      "grupo": "Mecanismos simples",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/AUCTECH-AN-12-16-0-95-3.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "AUCTECH AN-12-16-0.95-3",
+        "fabricante": "AUCTECH",
+        "modelo": "AN-12-16-0.95-3",
+        "finalidade": "Compara mecanismos simplificados de três eixos para tarefas com menor complexidade.",
+        "bytes": 1797662,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "3 DOF",
+          "eixos": 3,
+          "alcance_mm": 953,
+          "carga_kg": 16,
+          "massa_kg": 67,
+          "repetibilidade_mm": 0.03
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mecanismos simples",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "9b716ee14e0c3aa9d9830348e4cba9b33e1d8d34ac0375e1c59af7ce64bcb606",
+      "nome": "AUCTECH AN-12-16 4 eixos",
+      "grupo": "Mecanismos simples",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/AUCTECH-AN-12-16-0-95-4.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "AUCTECH AN-12-16-0.95-4",
+        "fabricante": "AUCTECH",
+        "modelo": "AN-12-16-0.95-4",
+        "finalidade": "Comparação com o 3-DOF para analisar ganho por orientação independente.",
+        "bytes": 1802229,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "4 DOF",
+          "eixos": 4,
+          "alcance_mm": 953,
+          "carga_kg": 16,
+          "massa_kg": 69,
+          "repetibilidade_mm": 0.03
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mecanismos simples",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "5dbfbefd0d59f718d1b501f5bee26fb8d677f32466b651070714f60352dd2814",
+      "nome": "uFactory xArm5",
+      "grupo": "Mecanismos simples",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/uFactory-xArm5.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "uFactory xArm5",
+        "fabricante": "uFactory",
+        "modelo": "xArm5",
+        "finalidade": "Cinco eixos para avaliar compromisso entre custo, mobilidade e alcance.",
+        "bytes": 1403106,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "5 DOF",
+          "eixos": 5,
+          "alcance_mm": 700,
+          "carga_kg": 3,
+          "massa_kg": 11.2,
+          "repetibilidade_mm": 0.1
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mecanismos simples",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "35886900fd5e445d6e02fe4ac3d2bff876017d23aeca213b98335fd7901619a1",
+      "nome": "Denso Cobotta PRO 1300 Touch",
+      "grupo": "Interação",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Denso-Cobotta-PRO-1300-Touch-sensing-soft-cover.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Denso Cobotta PRO 1300 Touch sensing soft cover",
+        "fabricante": "Denso",
+        "modelo": "Cobotta PRO 1300 Touch sensing soft cover",
+        "finalidade": "Referência de cobertura sensível ao toque e colaboração; só simulação não comprova segurança doméstica.",
+        "bytes": 1119445,
+        "aplicacoes": [
+          "Additive Manufacturing",
+          "Assembly",
+          "Collaborative",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP",
+          "Welding"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 1300,
+          "carga_kg": 12,
+          "massa_kg": 41,
+          "repetibilidade_mm": 0.04
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Additive Manufacturing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Welding",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Interação",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "7370ec00556201966bf7bad1d215482bf280011268f7b5f5bc5fd6a7fa506d7e",
+      "nome": "Flexiv Rizon 4",
+      "grupo": "Acabamento",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Flexiv-Rizon-4.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Flexiv Rizon 4",
+        "fabricante": "Flexiv",
+        "modelo": "Rizon 4",
+        "finalidade": "Referência para estudo de movimento adaptativo e contato controlado em lixamento/polimento.",
+        "bytes": 588820,
+        "aplicacoes": [
+          "Assembly",
+          "Collaborative",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "7 DOF",
+          "eixos": 7,
+          "alcance_mm": 780,
+          "carga_kg": 4,
+          "massa_kg": 20,
+          "repetibilidade_mm": 0.05
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Acabamento",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:7",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "e0ae8e65241d703e0387369dc4057b14bdc447e6537c179889e70c27cfc5aa52",
+      "nome": "ABB IRB 580/12S",
+      "grupo": "Produção especializada",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/ABB-IRB-580-12S.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ABB IRB 580/12S",
+        "fabricante": "ABB",
+        "modelo": "IRB 580/12S",
+        "finalidade": "Geometria de uso em pintura e revestimento de superfícies, não simples agarramento.",
+        "bytes": 279698,
+        "aplicacoes": [
+          "Additive Manufacturing",
+          "Assembly",
+          "Inspection",
+          "Material Handling",
+          "Painting",
+          "Palletizing",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 2200,
+          "carga_kg": 12,
+          "massa_kg": 630,
+          "repetibilidade_mm": 0.3
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Additive Manufacturing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Inspection",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Painting",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Palletizing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Produção especializada",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "50822fcdb47979e45b8a850f95c9e24a2e6a51ab3a3c5573da5e9b79b00e65c9",
+      "nome": "Fanuc ARC Mate 100iD",
+      "grupo": "Produção especializada",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Fanuc-ARC-Mate-100iD.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Fanuc ARC Mate 100iD",
+        "fabricante": "Fanuc",
+        "modelo": "ARC Mate 100iD",
+        "finalidade": "Referência industrial de soldagem de peças e acompanhamento de trajetórias, em célula protegida.",
+        "bytes": 1034887,
+        "aplicacoes": [
+          "Additive Manufacturing",
+          "Assembly",
+          "Dispensing",
+          "Material Handling",
+          "Remote TCP",
+          "Welding"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 1441,
+          "carga_kg": 12,
+          "massa_kg": 250,
+          "repetibilidade_mm": 0.08
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Additive Manufacturing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Welding",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Produção especializada",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "efbb495bcd3782f1db6ea22e664deb4aa00d14c2c682774762e136c73dfef999",
+      "nome": "RoboDK RDK-2200",
+      "grupo": "Produção especializada",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/RoboDK-RDK-2200.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "RoboDK RDK-2200",
+        "fabricante": "RoboDK",
+        "modelo": "RDK-2200",
+        "finalidade": "Referência multicapacidade para usinagem, corte, perfuração, gravação e deposição.",
+        "bytes": 4337530,
+        "aplicacoes": [
+          "Additive Manufacturing",
+          "Assembly",
+          "Cutting",
+          "Dispensing",
+          "Drilling",
+          "Engraving",
+          "Finishing",
+          "Machining",
+          "Material Handling",
+          "Palletizing",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 2200,
+          "carga_kg": 50,
+          "massa_kg": null,
+          "repetibilidade_mm": 0.05
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Additive Manufacturing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Cutting",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Drilling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Engraving",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Finishing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Machining",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Palletizing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Produção especializada",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "a631e47d18c5f6ceea538c82074e984fb721aa57a766d7c05aadfeaf738f37b4",
+      "nome": "ABB IRB 760",
+      "grupo": "Logística pesada",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/ABB-IRB-760.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ABB IRB 760",
+        "fabricante": "ABB",
+        "modelo": "IRB 760",
+        "finalidade": "Empilhamento de volumes industriais com arquitetura de paletização.",
+        "bytes": 1373951,
+        "aplicacoes": [
+          "Palletizing"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Palletizing",
+          "eixos": 4,
+          "alcance_mm": 3180,
+          "carga_kg": 450,
+          "massa_kg": 2310,
+          "repetibilidade_mm": 0.05
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Palletizing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Logística pesada",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:4",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "ddb018824f29f43f1182ee9860ad6fe5650424c37c544fd0a6d56218000485ce",
+      "nome": "ABB IRB 7600-325/3.1",
+      "grupo": "Logística pesada",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/ABB-IRB-7600-325-3-1.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ABB IRB 7600-325/3.1",
+        "fabricante": "ABB",
+        "modelo": "IRB 7600-325/3.1",
+        "finalidade": "Braço de carga alta para estudar células industriais de grandes dimensões.",
+        "bytes": 3084535,
+        "aplicacoes": [
+          "Additive Manufacturing",
+          "Assembly",
+          "Dispensing",
+          "Finishing",
+          "Material Handling",
+          "Palletizing",
+          "Remote TCP"
+        ],
+        "ficha_catalogo": {
+          "tipo": "6 DOF",
+          "eixos": 6,
+          "alcance_mm": 3100,
+          "carga_kg": 325,
+          "massa_kg": 2440,
+          "repetibilidade_mm": 0.1
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Additive Manufacturing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Finishing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Palletizing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Remote TCP",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Logística pesada",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "339d2030cbb731a7bb1f5ef0e01f6002ef34d8627fea087daa9a8ccae6a9f7c2",
+      "nome": "Alt-Bionics Robotic Hand",
+      "grupo": "Ferramentas domésticas",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Alt-Bionics-Robotic-Hand.rdka",
+      "formato": ".rdka",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Alt-Bionics Robotic Hand",
+        "fabricante": "Alt-Bionics",
+        "modelo": "Robotic Hand",
+        "finalidade": "Mão articulada para comparar preensão adaptável e múltiplos dedos.",
+        "bytes": 1335742,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 10,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Ferramentas domésticas",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "e022c6126d6794bf5acf1018cf3665e724f07335087a51c2734efdc6fb8af9bf",
+      "nome": "OnRobot SG-a Soft Gripper",
+      "grupo": "Ferramentas domésticas",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-SG-a-Soft-Gripper.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot SG-a Soft Gripper",
+        "fabricante": "OnRobot",
+        "modelo": "SG-a Soft Gripper",
+        "finalidade": "Garra macia para objetos frágeis e formas irregulares.",
+        "bytes": 2092363,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Ferramentas domésticas",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "f7aa30b0d56fadcc6e11043b1392c79d3d707028620181b74dcdaf8946d125bd",
+      "nome": "OnRobot VG10 Vacuum Gripper",
+      "grupo": "Ferramentas de manipulação",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-VG10-Vacuum-Gripper.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot VG10 Vacuum Gripper",
+        "fabricante": "OnRobot",
+        "modelo": "VG10 Vacuum Gripper",
+        "finalidade": "Ventosas para chapas planas, embalagens e superfícies lisas.",
+        "bytes": 7721473,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Ferramentas de manipulação",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "c9bcb550bc2ab05c0cfe74303a6b84dc3bc710f054ff6904e90bb6b354ae0193",
+      "nome": "OnRobot MG10 Magnetic Gripper",
+      "grupo": "Ferramentas de manipulação",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-MG10-Magnetic-Gripper.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot MG10 Magnetic Gripper",
+        "fabricante": "OnRobot",
+        "modelo": "MG10 Magnetic Gripper",
+        "finalidade": "Preensão magnética de peças ferromagnéticas.",
+        "bytes": 1399909,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Ferramentas de manipulação",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "ac46ef2fd359d4448612a30e8ee862e2a9312a26b134f90dde59f9944a57e4ba",
+      "nome": "RobotiQ 2F-85 mecanismo",
+      "grupo": "Ferramentas de manipulação",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/RobotiQ-2F-85-Gripper-Mechanism.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "RobotiQ 2F-85 Gripper (Mechanism)",
+        "fabricante": "RobotiQ",
+        "modelo": "2F-85 Gripper (Mechanism)",
+        "finalidade": "Mecanismo articulado de pinça, útil para estudar abertura e fechamento.",
+        "bytes": 461649,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 1,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Ferramentas de manipulação",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "c140cd923132862379542995b8b08cc06325b117b1c1b9fbf9e09e61bda42a18",
+      "nome": "OnRobot Gecko SP1",
+      "grupo": "Ferramentas de manipulação",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-Gecko-SP1-Single-Pad-Gripper.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot Gecko SP1 Single Pad Gripper",
+        "fabricante": "OnRobot",
+        "modelo": "Gecko SP1 Single Pad Gripper",
+        "finalidade": "Aderência sem garra convencional para objetos planos e delicados.",
+        "bytes": 723227,
+        "aplicacoes": [
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Ferramentas de manipulação",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "05d81bf799837278f0f31462ca1e1fd8a84e7863ed6bb3e1c3a8531a89a12d45",
+      "nome": "OnRobot Screwdriver",
+      "grupo": "Montagem",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-Screwdriver.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot Screwdriver",
+        "fabricante": "OnRobot",
+        "modelo": "Screwdriver",
+        "finalidade": "Interface de aparafusamento para automatizar fixação de componentes.",
+        "bytes": 1979823,
+        "aplicacoes": [
+          "Screwing"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Screwing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Montagem",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "ecbe18e96d4bfe1d7490a5e7e985c66ffe65247c2b8a81fcbfc2ec3aea24610c",
+      "nome": "Aim Robotics FD 310",
+      "grupo": "Dosagem",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Aim-Robotics-FD-310-Dispenser.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Aim Robotics FD 310 Dispenser",
+        "fabricante": "Aim Robotics",
+        "modelo": "FD 310 Dispenser",
+        "finalidade": "Dosagem de materiais em trajetórias controladas, como cola e selante.",
+        "bytes": 8625408,
+        "aplicacoes": [
+          "Dispensing"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Dosagem",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "a264c55dbec467492766c216f2a4a5480844e8df62ef38b0044d24057549a126",
+      "nome": "FerRobotics ATK 201",
+      "grupo": "Revestimento",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/FerRobotics-ATK-201-L-015-Taping-Tool.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "FerRobotics ATK 201-L-015 Taping Tool",
+        "fabricante": "FerRobotics",
+        "modelo": "ATK 201-L-015 Taping Tool",
+        "finalidade": "Aplicação de fita com mecanismo próprio e acompanhamento da superfície.",
+        "bytes": 852371,
+        "aplicacoes": [
+          "Taping"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 1,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Taping",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Revestimento",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "bf693b60a81c7503170ec60875c9daea59c1b433279af5eac5d7c6c915d69829",
+      "nome": "Generic Paint Sprayer",
+      "grupo": "Acabamento",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Generic-Paint-Sprayer.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Generic Paint Sprayer",
+        "fabricante": null,
+        "modelo": "Paint Sprayer",
+        "finalidade": "Cabeçote de pintura com distância e orientação em relação à superfície.",
+        "bytes": 87582,
+        "aplicacoes": [
+          "Painting"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": 4,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Painting",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Acabamento",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "06d60b677490ec69fc9ce3eabb610d5674cc7df5676fdcc19ef48809279fa271",
+      "nome": "OnRobot Sander",
+      "grupo": "Acabamento",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-Sander.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot Sander",
+        "fabricante": "OnRobot",
+        "modelo": "Sander",
+        "finalidade": "Referência de lixamento e polimento de superfícies.",
+        "bytes": 6221567,
+        "aplicacoes": [
+          "Sanding"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Sanding",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Acabamento",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "b6d3ec8c28d933baff0b94f4534b84e42dfda697552fbcddfd4e660cd50824e6",
+      "nome": "ATI RCE-230 Deburring",
+      "grupo": "Acabamento",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/ATI-RCE-230-Deburring-Tool-Electric.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ATI RCE-230 Deburring Tool (Electric)",
+        "fabricante": "ATI",
+        "modelo": "RCE-230 Deburring Tool (Electric)",
+        "finalidade": "Ferramenta elétrica de rebarbação para eliminar imperfeições em peças.",
+        "bytes": 3374418,
+        "aplicacoes": [
+          "Deburring"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Deburring",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Acabamento",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "acc569790847dbd5595c95ca254350ab8d7246b2188e2fa80c8e0c1db2737281",
+      "nome": "Spintech Spindle",
+      "grupo": "Usinagem",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Spintech-Spindle.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Spintech Spindle",
+        "fabricante": "Spintech",
+        "modelo": "Spindle",
+        "finalidade": "Cabeçote de usinagem para testar montagem, envelope e trajetórias virtuais.",
+        "bytes": 69642,
+        "aplicacoes": [
+          "Milling"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Milling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Usinagem",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "d117af8182467f48ccf35aeebd12ad962b48b94dad561d72867a6f329be763ea",
+      "nome": "3D Printer Extruder",
+      "grupo": "Fabricação aditiva",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/3D-Printer-Extruder-Tool.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "3D Printer Extruder Tool",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Cabeçote de impressão 3D adaptável a braço e orientações espaciais.",
+        "bytes": 3090576,
+        "aplicacoes": [
+          "Additive Manufacturing"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": 6,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Additive Manufacturing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Fabricação aditiva",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "86f12056b51837c34e47e271bd53e6bfb32f5d3ed990fae6c2246664e0b2d38d",
+      "nome": "CEAD Extruder E40",
+      "grupo": "Fabricação aditiva",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/CEAD-Extruder-E40.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "CEAD Extruder E40",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Extrusão industrial de grande formato, alternativa ao bico pequeno.",
+        "bytes": 3644658,
+        "aplicacoes": [
+          "Additive Manufacturing"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": 70,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Additive Manufacturing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Fabricação aditiva",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "6899d9ff485f73cd68e93ac3b5aa62c5388fe0cf4014e61c633a7e7f319db264",
+      "nome": "Fronius MTB500i",
+      "grupo": "União de peças",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Fronius-MTB500i-Welding-Gun.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Fronius MTB500i Welding Gun",
+        "fabricante": "Fronius",
+        "modelo": "MTB500i Welding Gun",
+        "finalidade": "Tocha de soldagem industrial para simular posição e trajetória em célula dedicada.",
+        "bytes": 1998774,
+        "aplicacoes": [
+          "Welding"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Welding",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:União de peças",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "4a66a2e5cc3a64d981300c0a7e4503801f2d6b1abc7be1909103aa9560f1352a",
+      "nome": "OnRobot Quick Tool Changer",
+      "grupo": "Modularidade",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-Quick-Tool-Changer-Robot.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot Quick Tool Changer (Robot)",
+        "fabricante": "OnRobot",
+        "modelo": "Quick Tool Changer (Robot)",
+        "finalidade": "Troca de ferramenta, evitando projetar um robô diferente para cada operação.",
+        "bytes": 343565,
+        "aplicacoes": [
+          "Tool Changing"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Tool Changing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Modularidade",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "dfe3e32bfef09654b64da8cb02d9672b8f741aa42c795a69b1a5303648d28dcf",
+      "nome": "OnRobot Dual Quick Tool Changer",
+      "grupo": "Modularidade",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-Dual-Quick-Tool-Changer.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot Dual Quick Tool Changer",
+        "fabricante": "OnRobot",
+        "modelo": "Dual Quick Tool Changer",
+        "finalidade": "Permite estudar duas ferramentas no mesmo punho e redução de ciclos.",
+        "bytes": 1041761,
+        "aplicacoes": [
+          "Tool Changing"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Tool Changing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Modularidade",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "98160cf7ffbf78135a3ea313e75a125b54b0bd2d9fd1e36252f071f2033268ee",
+      "nome": "OnRobot HEX Force/Torque",
+      "grupo": "Sensores",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/OnRobot-HEX-Force-Torque-Sensor.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "OnRobot HEX Force/Torque Sensor",
+        "fabricante": "OnRobot",
+        "modelo": "HEX Force/Torque Sensor",
+        "finalidade": "Referência de medição de contato, útil em encaixe, polimento e manipulação delicada.",
+        "bytes": 1227347,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Sensores",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "f2853ee9f132b966aa70fa88f945435476276d2d357eaa7e56f2c78f2315c8a8",
+      "nome": "Zivid Two Camera",
+      "grupo": "Visão",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Zivid-Two-Camera.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Zivid Two Camera",
+        "fabricante": "Zivid",
+        "modelo": "Two Camera",
+        "finalidade": "Câmera 3D montada no braço para inspeção e percepção espacial.",
+        "bytes": 2455374,
+        "aplicacoes": [
+          "Inspection"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Inspection",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Visão",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "2ebba7d250227b9d0d769c1ef9dd1bc3dbfd9d3efa52e796e2dbd94516cb06ec",
+      "nome": "Creaform MetraSCAN",
+      "grupo": "Inspeção",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Creaform-MetraSCAN.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Creaform MetraSCAN",
+        "fabricante": "Creaform",
+        "modelo": "MetraSCAN",
+        "finalidade": "Scanner 3D para comparar geometria fabricada com o projeto.",
+        "bytes": 4828241,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Inspeção",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "d381dba6fc1b9672afae46f9c7634906daec5c71fe4f32ad8e452cf72b83ee1e",
+      "nome": "Calibration Plate Tool",
+      "grupo": "Calibração",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Calibration-Plate-Tool.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Calibration Plate Tool",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Referência de alinhamento entre ferramenta, câmera, robô e bancada.",
+        "bytes": 688949,
+        "aplicacoes": [
+          "Calibration"
+        ],
+        "ficha_catalogo": {
+          "tipo": "Tool",
+          "eixos": 0,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": 8,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Calibration",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Calibração",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "98afd4c1681a082ea70a3515cc367228bab49875f2b3cd40b92a8c5a6d60db7f",
+      "nome": "ABB IRBT 6004 3.5m",
+      "grupo": "Eixos externos",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/ABB-IRBT-6004-Standard-3-5m.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ABB IRBT 6004 Standard 3.5m",
+        "fabricante": "ABB",
+        "modelo": "IRBT 6004 Standard 3.5m",
+        "finalidade": "Trilho industrial amplia área de trabalho de um braço sem duplicá-lo.",
+        "bytes": 84869,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": "Ext. axis",
+          "eixos": 1,
+          "alcance_mm": 3500,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": 0.1
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Eixos externos",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "cf78897e52af0267aa3e29342a72aa378e1b84536d7bee63b2a0f87583e9273b",
+      "nome": "Zaber LRQ450xL",
+      "grupo": "Eixos externos",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/Zaber-LRQ450xL-E01CT3A.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Zaber LRQ450xL-E01CT3A",
+        "fabricante": "Zaber",
+        "modelo": "LRQ450xL-E01CT3A",
+        "finalidade": "Eixo linear compacto para módulos de bancada e movimentação precisa.",
+        "bytes": 214231,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": "Ext. axis",
+          "eixos": 1,
+          "alcance_mm": 450,
+          "carga_kg": 100,
+          "massa_kg": null,
+          "repetibilidade_mm": 0.003
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Eixos externos",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "9b05dc4e4c6fc09c661d50f3df7338c9333f52d1cb8bfb56d0784624ab30a445",
+      "nome": "KUKA KP2-HV500",
+      "grupo": "Eixos externos",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/KUKA-KP2-HV500.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "KUKA KP2-HV500",
+        "fabricante": "KUKA",
+        "modelo": "KP2-HV500",
+        "finalidade": "Posicionador de peça com rotação, para acessar lados diferentes.",
+        "bytes": 191112,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": "Ext. axis",
+          "eixos": 2,
+          "alcance_mm": null,
+          "carga_kg": 500,
+          "massa_kg": 445,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Eixos externos",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:2",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "800330e6c6eb9ab24b17ab6a5af7388f740586842cac829f3daf185b802eb31c",
+      "nome": "ABB IRBP A250",
+      "grupo": "Eixos externos",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/ABB-IRBP-A250-D1000.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ABB IRBP A250 D1000",
+        "fabricante": "ABB",
+        "modelo": "IRBP A250 D1000",
+        "finalidade": "Referência de posicionamento de peça dentro da estação e sincronia com braço.",
+        "bytes": 342290,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": "Ext. axis",
+          "eixos": 2,
+          "alcance_mm": null,
+          "carga_kg": 250,
+          "massa_kg": null,
+          "repetibilidade_mm": 0.1
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Eixos externos",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:2",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "127027cc7f2089620d9de9d155f7a352b9f73cbad4e2082d713ef17f5eddb7c1",
+      "nome": "Additive Manufacturing and Machining ABB",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Additive-Manufacturing-and-Machining-with-ABB-IRB-120-3-0-6.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Additive Manufacturing and Machining with ABB IRB 120-3/0.6",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Integra deposição e usinagem, modelo de fábrica híbrida.",
+        "bytes": 4297976,
+        "aplicacoes": [
+          "Additive Manufacturing",
+          "Machining"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Additive Manufacturing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Machining",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "113b3a923d8a5c2e9aeec1873bcb9041a326ee2c16eebf61962f0b24234836c9",
+      "nome": "Conveying and Material Handling Delta",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-and-Material-Handling-with-ABB-IRB-360-1-1600-4D.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Conveying and Material Handling with ABB IRB 360-1/1600 4D",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Esteira e robô paralelo; triagem e transferência de fluxo.",
+        "bytes": 2006526,
+        "aplicacoes": [
+          "Conveying",
+          "Material Handling"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Conveying",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "776bb88a5d73441c7dea5868ee45e23e392376cd0bc9f11bfe6829051a911714",
+      "nome": "Assembly and Palletizing ABB Fanuc Operator",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Assembly-and-Palletizing-with-ABB-Fanuc-and-Operator.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Assembly and Palletizing with ABB, Fanuc and Operator",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Coordenação de robôs, estação de trabalho e operador virtual.",
+        "bytes": 12522244,
+        "aplicacoes": [
+          "Assembly",
+          "Palletizing"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Assembly",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Palletizing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "a9e10b77cfff261894fae889f404e07163090e29f2d4a4da826ef97d04f2f5bc",
+      "nome": "Calibration and Inspection UR5e",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Calibration-and-Inspection-with-UR5e.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Calibration and Inspection with UR5e",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Calibração para inspeção e controle de qualidade.",
+        "bytes": 6347604,
+        "aplicacoes": [
+          "Calibration",
+          "Collaborative",
+          "Inspection"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Calibration",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Inspection",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "edb6e30167c600da9bd71bf3ba09f3ba872aa70849b4f1cdb28a0dea2f55ea54",
+      "nome": "Dispensing UR5e",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Dispensing-with-UR5e.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Dispensing with UR5e",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Exemplo de aplicação de material, precisão de trajetória.",
+        "bytes": 3720734,
+        "aplicacoes": [
+          "Collaborative",
+          "Curve Following",
+          "Dispensing"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Curve Following",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "af52bbdfa1435492da88eb831d848b6a448269923c389beec05ae232633f6f38",
+      "nome": "Polishing and Sanding Flexiv",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Polishing-and-Sanding-with-Flexiv-Rizon-4.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Polishing and Sanding with Flexiv Rizon 4",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Acabamento de superfície e controle de aproximação.",
+        "bytes": 1091345,
+        "aplicacoes": [
+          "Collaborative",
+          "Curve Following",
+          "Polishing",
+          "Sanding"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Curve Following",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Polishing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Sanding",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "9cee87d8ea02def3417e3af87b91d0d11a35ce4420b8973771f0200818b407c0",
+      "nome": "Painting and Spraying ABB",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Painting-and-Spraying-with-ABB-IRB-2600-12-1-85.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Painting and Spraying with ABB IRB 2600-12/1.85",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Pintura distribuída em superfícies e orientação da ferramenta.",
+        "bytes": 2163918,
+        "aplicacoes": [
+          "Painting",
+          "Spraying"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Painting",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Spraying",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "6ba797095b9b3432f18deaf53990e380f295dc8f9a4bd0f4e284310d88a5753a",
+      "nome": "Welding Fanuc ARC Mate",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Welding-with-Fanuc-ARC-Mate-100iD.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Welding with Fanuc ARC Mate 100iD",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "União industrial e coordenação de trajetória, ambiente isolado.",
+        "bytes": 1350817,
+        "aplicacoes": [
+          "Welding"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Welding",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "99e7c99ab9fb56d95da85104f70ee7cfbba34708b556cf696f70d5fa7b51e4ae",
+      "nome": "Material Handling and Weighing UR5e",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Material-Handling-and-Weighing-with-UR5e.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Material-Handling-and-Weighing-with-UR5e",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Integra manuseio e balança, controle de processo e embalagem.",
+        "bytes": 10297298,
+        "aplicacoes": [
+          "Collaborative",
+          "Material Handling",
+          "Weighing"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Weighing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "fafa37397affcf245fd96f7f990392feccf31c3641bbf48e365558287d03dbe7",
+      "nome": "Mixed Applications ABB",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Mixed-Applications-with-ABB-IRB-1300-7-1-4.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Mixed Applications with ABB IRB 1300-7/1.4",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Troca de ferramentas, polimento, desbaste e tarefas combinadas.",
+        "bytes": 7029577,
+        "aplicacoes": [
+          "Curve Following",
+          "Deburring",
+          "Material Handling",
+          "Polishing",
+          "Sanding",
+          "Tool Changing"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Curve Following",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Deburring",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Polishing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Sanding",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Tool Changing",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "fb4b9ab7e9411ff6bb23a0395d3d527bc6823e49f784e09dfb4d488f940b2356",
+      "nome": "Mixed Applications Multiple Robots",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Mixed-Applications-with-Multiple-Robots.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Mixed Applications with Multiple Robots",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Sincronização de estações, usinagem, esteiras, montagem, dosagem e aparafusamento.",
+        "bytes": 49095775,
+        "aplicacoes": [
+          "Collaborative",
+          "Conveying",
+          "Curve Following",
+          "Dispensing",
+          "Machining",
+          "Material Handling",
+          "Milling",
+          "Palletizing",
+          "Screwing",
+          "Synchronization"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Conveying",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Curve Following",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Dispensing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Machining",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Material Handling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Milling",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Palletizing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Screwing",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Synchronization",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "6dfa492ea216af99153c92f71c1e415757e681120efa3f397aa51955776d94ff",
+      "nome": "Curve Following and Taping UR10e",
+      "grupo": "Estações",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Curve-Following-and-Taping-with-UR10e.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Curve Following and Taping with UR10e",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Aplicação de fita ao longo de curvas e superfícies.",
+        "bytes": 4541552,
+        "aplicacoes": [
+          "Collaborative",
+          "Curve Following",
+          "Taping"
+        ],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "aplicacao",
+          "aplicacao:Collaborative",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Curve Following",
+          true
+        ],
+        [
+          "aplicacao",
+          "aplicacao:Taping",
+          true
+        ],
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Estações",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "c7a693750be1b290ca01209f8889c35b71498adcd9a5279c2c9de6f4b00ed297",
+      "nome": "Conveyor Belt (2m)",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-2m.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Conveyor Belt (2m)",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Correia transportadora padrão, 2 m, um eixo.",
+        "bytes": 152237,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "9eddb153ca99e2ed2f2d355960140218fc499b957f395dcc761f22bd0b6d9889",
+      "nome": "Conveyor Belt (4.5m)",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-4-5m.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Conveyor Belt (4.5m)",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Correia longa para conectar várias estações.",
+        "bytes": 611985,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "cf1404f9f4f4a06eb7da545044b064c4a045771a4492ba03cb3c143dc80cb13b",
+      "nome": "Conveyor Belt Assembly (2m)",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-Assembly-2m.rdka",
+      "formato": ".rdka",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Conveyor Belt Assembly (2m)",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Conjunto de esteira de montagem como referência estrutural.",
+        "bytes": 158625,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "4d5de82949fb5f33b8e94fe3050998f41995908ef47fc9ae1ad56b1d2c6341e7",
+      "nome": "Conveyor Belt Wide (2m)",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-Wide-2m.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Conveyor Belt Wide (2m)",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Esteira larga para caixas e peças volumosas.",
+        "bytes": 69775,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "9e8da8044552c7751ba85d6521a16a844610e62b07c3b107d3902c6abd02a2c8",
+      "nome": "Conveyor Roller (2m)",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Roller-2m.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Conveyor Roller (2m)",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Roletes para transporte de caixas e bandejas.",
+        "bytes": 182518,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "eaf6a245955f859204c3163d733ee6573e1d8341e5ce951e37b57c2b452cb108",
+      "nome": "Conveyor Niryo Ned 2",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Niryo-Ned-2.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Conveyor Niryo Ned 2",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Miniesteira de bancada compatível com o ecossistema educacional Niryo.",
+        "bytes": 2686171,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "49ae2e9b7a914fef2ab8035124c3a3ecc5ce44780a36c730e7e44ec577fb9faf",
+      "nome": "Conveying",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Conveying.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Conveying",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Estação básica com três mecanismos e programas para movimentar objetos.",
+        "bytes": 320634,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "5629248dd20acf3372128d1846c84b7042ee38457f334094fb12ef714f54fcde",
+      "nome": "Conveying #02",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-02.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Conveying #02",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Esteira larga de 2 m e sensor SICK WL4S; simular presença e sincronização.",
+        "bytes": 462912,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "0200726cf077dab6840c9331cf7ea7ebe9e15639a975d741e5c02bd854d4c42a",
+      "nome": "Conveying #03",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-03.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Conveying #03",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Exemplo de esteira com múltiplos objetos e scripts.",
+        "bytes": 621278,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "b1015154e8799e371d7045b8bd63eee037d3c6e80f5bb296b8966f630d4ccbc0",
+      "nome": "Conveying #04",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-04.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Conveying #04",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Exemplo de transporte com mecanismo e programa.",
+        "bytes": 619935,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "39b9f07450f63bbc45f4502e598d857fd5a500eaa38fde10a9c546c242514c0c",
+      "nome": "Conveying and Dispensing Estun",
+      "grupo": "Esteiras",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-and-Dispensing-with-Estun-S20-180-Eco.rdk",
+      "formato": ".rdk",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Conveying and Dispensing with Estun S20-180 Eco",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Dosagem sincronizada com correia e braço.",
+        "bytes": 2296947,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Esteiras",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "473751d79ded5d628e1b3a95bb277925a221caec8843c980af7bf8bdf6543a2c",
+      "nome": "MiR100",
+      "grupo": "Mobilidade",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/MiR100.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "MiR100",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Robô móvel para transporte autônomo de itens leves.",
+        "bytes": 2302900,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mobilidade",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:4",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "08802bd406063542869193061be8b2036f70067e9c804065e9fdeb64fde8d8f8",
+      "nome": "Omron HD-1500",
+      "grupo": "Mobilidade",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Omron-HD-1500.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Omron HD-1500",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Referência de robô móvel industrial para fluxo de materiais pesados.",
+        "bytes": 15074105,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mobilidade",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:4",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "e7ada3b4e897b760fd760f88a6b4015336122d4ee6e9e386f61485591181c9aa",
+      "nome": "PI H-811.I2",
+      "grupo": "Mecanismos paralelos",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/PI-H-811-I2.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "PI H-811.I2",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Hexápode de precisão para posicionamento fino.",
+        "bytes": 310247,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mecanismos paralelos",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "0518707e166fc94f2a9cfab6dcaaccce9adca2c00e47eed5fd7722ea7ee4dbee",
+      "nome": "Exechon PKM XMINI",
+      "grupo": "Mecanismos paralelos",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Exechon-PKM-XMINI.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Exechon PKM XMINI",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Tricept paralelo com geometria distinta de braço serial.",
+        "bytes": 781532,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mecanismos paralelos",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:5",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "e8c6bf54e22198da9475c3d8733692e8770bf06b7eae2f8b08b541bb0a737816",
+      "nome": "Brooks PreciseFlex 100XZ-685",
+      "grupo": "Mecanismos lineares",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Brooks-PreciseFlex-100XZ-685.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Brooks PreciseFlex 100XZ-685",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Eixos cartesianos XZ para alimentação e manipulação em linha.",
+        "bytes": 1307405,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mecanismos lineares",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:2",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "acc8d0a1d7d8f5c3bb5f5e312075bfc1359035b780393ede2ff80f875c2a156e",
+      "nome": "Ewellix LIFTKIT",
+      "grupo": "Mecanismos lineares",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Ewellix-LIFTKIT-Vertical-Axis.rdka",
+      "formato": ".rdka",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Ewellix LIFTKIT Vertical Axis",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Elevação vertical de braço ou objeto para trabalhar em alturas diferentes.",
+        "bytes": 142601,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mecanismos lineares",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "27aef33e81bbe7463f6e4726dc8381b853d32e1c98f7ca022c22cdd886de652e",
+      "nome": "Generic small turntable",
+      "grupo": "Mecanismos",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Generic-small-turntable.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Generic small turntable",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Mesa rotativa compacta para inspeção ou trabalho em múltiplas faces.",
+        "bytes": 174792,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Mecanismos",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "1650621f8f108081366d06fb32d2dea46facf71802eb03d6d7350422072f00ca",
+      "nome": "Haas UMC-500",
+      "grupo": "CNC",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Haas-UMC-500.rdka",
+      "formato": ".rdka",
+      "status_api": "falha",
+      "metadados": {
+        "nome_oficial": "Haas-UMC-500",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Referência de célula CNC para usinagem multieixos simulada.",
+        "bytes": 2711440,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:CNC",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ],
+        [
+          "registrar_falha_tecnica",
+          "evidencia:api_falhou",
+          false
+        ]
+      ]
+    },
+    {
+      "sha256": "20518bcea908ed9da841a978e8e0ee74d05957eb2b1551dbda0df5d5d7bec041",
+      "nome": "Mazak i200",
+      "grupo": "CNC",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Mazak-i200.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Mazak i200",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Referência de torno/máquina multifunção na fábrica.",
+        "bytes": 245567,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:CNC",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:1",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "dac6fffac4b8bc2877e3576bdd9739b26e7fbd69e65a2685ea36e5fe33964b7e",
+      "nome": "Generic Quadcopter Drone",
+      "grupo": "Drones educacionais",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Generic-Quadcopter-Drone.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Generic Quadcopter Drone",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Geometria genérica de quadricóptero para simulação civil; não contém projeto de fabricação.",
+        "bytes": 4559603,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Drones educacionais",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "fc5be73efb981da19a664bf059e7aff3af7b6401c9df31550ae9b7b86b80d189",
+      "nome": "Table 1400x800x800mm",
+      "grupo": "Infraestrutura",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Table-1400x800x800mm.sld",
+      "formato": ".sld",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Table 1400x800x800mm",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Mesa de trabalho que aparece no vídeo e permite estabelecer referência de bancada.",
+        "bytes": 1256078,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Infraestrutura",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "62c563b0e7df1b851865e4e0c48e5b3b273fdfeee8bbd7087370be7c5fe17f80",
+      "nome": "SICK WL4S Laser Sensor",
+      "grupo": "Sensores",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/SICK-WL4S-Laser-Sensor.sld",
+      "formato": ".sld",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "SICK WL4S Laser Sensor",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Referência de sensor de passagem em esteira.",
+        "bytes": 259593,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Sensores",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "3d5cedf68ce9f62c0ac5e98b787e2ba0fd28420861dc5a1d0f7a93a433613cca",
+      "nome": "Pallet 1200x800mm",
+      "grupo": "Logística",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Pallet-1200x800mm.sld",
+      "formato": ".sld",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Pallet 1200x800mm",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Pallet para testar organização, ocupação e transferência de carga.",
+        "bytes": 25331,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Logística",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "0f3c3edf207499b3b1bc11edcfa1d485ded43a2c79a93b4e54983bc33ad072ca",
+      "nome": "Intel RealSense D435",
+      "grupo": "Visão",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Intel-RealSense-D435-Camera.sld",
+      "formato": ".sld",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Intel RealSense D435 Camera",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Referência de câmera de profundidade para bancada e robô móvel.",
+        "bytes": 3822149,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Visão",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "4fe77b1eedbdb973b09ef196609540ffddd8d65085cc39e66460124c4d0ff4b2",
+      "nome": "DIY Robotics Comet-33",
+      "grupo": "Infraestrutura",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/DIY-Robotics-Comet-33.rdka",
+      "formato": ".rdka",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "DIY Robotics Comet-33",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Célula modular cercada para estudo de layout e separação de operação.",
+        "bytes": 7277852,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Infraestrutura",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "5d7874bde029dc528d7e853fac06ec8f4bd738f8a3269a58e57b68dcdb81dcf9",
+      "nome": "UR10",
+      "grupo": "Vídeo enviado",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/UR10.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "UR10",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Braço colaborativo identificado no exemplo de polimento orbital real.",
+        "bytes": 2675076,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Vídeo enviado",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "bfcb68860fa807237820a879458f7c81e6fe2fc5a6c84516fcc9e8bc9ceff6f6",
+      "nome": "RoboDK RDK-1100",
+      "grupo": "Vídeo enviado",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-robots/RoboDK-RDK-1100.robot",
+      "formato": ".robot",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "RoboDK RDK-1100",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Braço identificado na árvore do ambiente de simulação do vídeo.",
+        "bytes": 408837,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Vídeo enviado",
+          true
+        ],
+        [
+          "classificar_gdl",
+          "gdl:6",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "688cea56c2c50eaa028585f3677c538a961297b347aa00d765eb0e06f40e061d",
+      "nome": "ATI AOV-10 Sander",
+      "grupo": "Vídeo enviado",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/ATI-AOV-10-Sander.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "ATI AOV-10 Sander",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Cabeçote orbital pneumático identificado no exemplo real de acabamento.",
+        "bytes": 2323722,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Vídeo enviado",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    },
+    {
+      "sha256": "97f4ebd1833b35cd36576039fe5a1c504ddbe438bc4575fe6c16e9770344ea54",
+      "nome": "Generic Dispenser",
+      "grupo": "Vídeo enviado",
+      "fonte": "https://cdn.robodk.com/downloads-library/library-tools/Generic-Dispenser.tool",
+      "formato": ".tool",
+      "status_api": "lido",
+      "metadados": {
+        "nome_oficial": "Generic Dispenser",
+        "fabricante": null,
+        "modelo": null,
+        "finalidade": "Ferramenta de dosagem selecionada na interface do vídeo.",
+        "bytes": 130242,
+        "aplicacoes": [],
+        "ficha_catalogo": {
+          "tipo": null,
+          "eixos": null,
+          "alcance_mm": null,
+          "carga_kg": null,
+          "massa_kg": null,
+          "repetibilidade_mm": null
+        },
+        "licenca": "Referência externa; não autoriza redistribuição; consultar licença da fonte."
+      },
+      "eventos": [
+        [
+          "avaliar_fabricabilidade",
+          "fabricacao:nao_validada",
+          true
+        ],
+        [
+          "classificar",
+          "familia:Vídeo enviado",
+          true
+        ],
+        [
+          "classificar_elemento",
+          "elemento:ferramenta",
+          true
+        ],
+        [
+          "hash_verificado",
+          "integridade:sha256",
+          true
+        ],
+        [
+          "leitura_api_oficial",
+          "evidencia:simulacao",
+          true
+        ],
+        [
+          "proveniencia",
+          "fonte:robodk",
+          true
+        ]
+      ]
+    }
+  ]
+}
