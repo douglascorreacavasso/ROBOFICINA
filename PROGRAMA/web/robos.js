@@ -5,6 +5,7 @@
 // mini WALL-E do HVT Lab) e quadros dos vídeos (REFERENCIAS\quadros). O que não é público (peças internas dos robôs
 // comerciais) está marcado como "proposta ROBOFICINA" na lista de materiais: é a nossa forma de construir igual.
 import * as THREE from 'three';
+import { criarAranhaOriginalR52 } from './aranha_original_r52.js';
 import { apoioBMO } from './bmo_apoio.js';
 import { MEDIDAS_EMO, zVidroEMO, apoioEMO } from './emo_fiel.js';
 import { aranhaAzul, aranhaMetal, hexapodePreto, mePedMadeira } from './robos_aranha.js';
@@ -586,6 +587,7 @@ function cantosRedondos(w, h, r) {
   const t = new THREE.CanvasTexture(c); return t;
 }
 export const CATALOGO = [
+  { id: 'aranha_original_r52_estudo', nome: 'Aranha original laranja - Estudo R52 (montagem reprovada)', criar: criarAranhaOriginalR52 },
   { id: 'emo', nome: 'EMO Go Home', criar: () => emo('gohome') },
   { id: 'emo_original', nome: 'EMO original', criar: () => { const r = emo('original'); r.id = 'emo_original'; return r; } },
   { id: 'eilik', nome: 'Eilik', criar: () => eilik('branco') },
