@@ -1,0 +1,309 @@
+{
+  "schema": "roboficina.biomecanica-conhecimento/1",
+  "licencia": "Fichas originais; nenhuma imagem, malha, código ou texto externo reproduzido. URLs para consulta.",
+  "fontes": {
+    "anatomia": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+    "fkik": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-2-of-2/",
+    "torque": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/",
+    "singularidade": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/",
+    "diferencial": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/",
+    "gato": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4644224/",
+    "quadrupedes": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7536050/",
+    "insetos": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7932689/",
+    "insetos_carga": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5740276/"
+  },
+  "perfis": {
+    "cao": {
+      "marcha": "passo-quatro-tempos",
+      "duty": 0.8,
+      "fases": {
+        "AE": 0,
+        "PE": 0.25,
+        "AD": 0.5,
+        "PD": 0.75
+      },
+      "anatomia": "Quadrúpede com membros anteriores e posteriores; modelar apoio, comprimentos, mobilidade e centro de massa do próprio projeto.",
+      "teste": "marcha lenta; trote diagonal exige avaliação dinâmica",
+      "fontes": [
+        "quadrupedes",
+        "fkik"
+      ]
+    },
+    "gato": {
+      "marcha": "passo-felino-candidato",
+      "duty": 0.8,
+      "fases": {
+        "AE": 0,
+        "PE": 0.25,
+        "AD": 0.5,
+        "PD": 0.75
+      },
+      "anatomia": "Quadrúpede distinto; flexibilidade axial, escápula e colocação precisa das patas são referências, não dimensões copiadas.",
+      "teste": "contatos estreitos, apoio e folga da coluna",
+      "fontes": [
+        "gato",
+        "quadrupedes"
+      ]
+    },
+    "quadrupede": {
+      "marcha": "passo-quatro-tempos",
+      "duty": 0.8,
+      "fases": {
+        "AE": 0,
+        "PE": 0.25,
+        "AD": 0.5,
+        "PD": 0.75
+      },
+      "anatomia": "Quatro apoios e cadeia de juntas.",
+      "teste": "polígono de apoio",
+      "fontes": [
+        "quadrupedes"
+      ]
+    },
+    "humanoide": {
+      "marcha": "alternada-bipede-candidata",
+      "duty": 0.65,
+      "fases": {
+        "E": 0,
+        "D": 0.5
+      },
+      "anatomia": "Quadril, joelho, tornozelo, tronco e braço compensador; equilíbrio dinâmico requer validação própria.",
+      "teste": "área de apoio real dos pés, centro de massa, controle dinâmico",
+      "fontes": [
+        "anatomia",
+        "fkik"
+      ]
+    },
+    "hexapode": {
+      "marcha": "tripode-alternado",
+      "duty": 0.55,
+      "fases": {
+        "AE": 0,
+        "MD": 0,
+        "PE": 0,
+        "AD": 0.5,
+        "ME": 0.5,
+        "PD": 0.5
+      },
+      "anatomia": "Dois trios opostos; fases são propostas, não reconstrução de uma transmissão escondida.",
+      "teste": "alternância, contato, interferência e parada",
+      "fontes": [
+        "insetos",
+        "insetos_carga"
+      ]
+    },
+    "inseto": {
+      "marcha": "tripode-hexapode-candidato",
+      "duty": 0.55,
+      "fases": {
+        "AE": 0,
+        "MD": 0,
+        "PE": 0,
+        "AD": 0.5,
+        "ME": 0.5,
+        "PD": 0.5
+      },
+      "anatomia": "Exemplo de seis pernas; não generalizar a todas espécies; padrões alternativos de onda e tetrápode.",
+      "teste": "feedback de carga e fase",
+      "fontes": [
+        "insetos",
+        "insetos_carga"
+      ]
+    },
+    "esteiras": {
+      "anatomia": "Duas esteiras com tração diferencial; modelo ideal sem escorregamento; largura efetiva não é necessariamente geométrica.",
+      "teste": "medir escorregamento, velocidade e corrente",
+      "fontes": [
+        "diferencial"
+      ]
+    },
+    "aspirador": {
+      "anatomia": "Tracionamento diferencial, rodízio passivo, escovas, coletor/filtro, ventilador, sensores de obstáculo e desnível.",
+      "teste": "parada, folga, cobertura, autonomia e ensaios de sucção/retorno; não inferir limpeza.",
+      "fontes": [
+        "diferencial"
+      ]
+    },
+    "braco": {
+      "anatomia": "Cadeia de juntas com posição e orientação; torque de carga e gravidade, cursos e colisões.",
+      "teste": "FK/IK e carga",
+      "fontes": [
+        "anatomia",
+        "fkik",
+        "torque",
+        "singularidade"
+      ]
+    },
+    "mao": {
+      "anatomia": "Dedos articulados, oposição do polegar, limites mecânicos e acoplamentos por tendão possíveis.",
+      "teste": "cursos, pinçamento e interferência",
+      "fontes": [
+        "anatomia",
+        "fkik"
+      ]
+    },
+    "garra": {
+      "anatomia": "Dedos opostos; força normal, atrito e abertura são restrições.",
+      "teste": "retenção de objeto inerte, limites e contato",
+      "fontes": [
+        "torque"
+      ]
+    }
+  },
+  "articulacoes": {
+    "ombro": {
+      "tipo": "esferica",
+      "dof": 3,
+      "eixos": [
+        "flexao/extensao",
+        "abducao/aducao",
+        "rotacao axial"
+      ]
+    },
+    "quadril": {
+      "tipo": "esferica",
+      "dof": 3,
+      "eixos": [
+        "flexao/extensao",
+        "abducao/aducao",
+        "rotacao axial"
+      ]
+    },
+    "joelho": {
+      "tipo": "dobradica-com-movimentos-acoplados",
+      "dof_ideal": 1,
+      "eixos": [
+        "flexao/extensao"
+      ]
+    },
+    "cotovelo": {
+      "tipo": "dobradica",
+      "dof_ideal": 1,
+      "eixos": [
+        "flexao/extensao"
+      ],
+      "nota": "Pronação/supinação envolve articulações radioulnares"
+    },
+    "punho": {
+      "tipo": "condilar",
+      "dof_ideal": 2,
+      "eixos": [
+        "flexao/extensao",
+        "desvio radial/ulnar"
+      ]
+    },
+    "dedo": {
+      "tipo": "dobradicas interfalangicas",
+      "dof_ideal": 1,
+      "eixos": [
+        "flexao/extensao"
+      ]
+    },
+    "polegar": {
+      "tipo": "selar na base",
+      "dof_ideal": 2,
+      "eixos": [
+        "flexao/extensao",
+        "abducao/aducao"
+      ],
+      "nota": "Oposição é movimento combinado"
+    },
+    "tornozelo": {
+      "tipo": "dobradica modelada",
+      "dof_ideal": 1,
+      "eixos": [
+        "dorsiflexao/flexao plantar"
+      ]
+    },
+    "eixo": {
+      "tipo": "revoluta",
+      "dof_ideal": 1,
+      "eixos": [
+        "rotacao"
+      ]
+    },
+    "guia": {
+      "tipo": "prismatica",
+      "dof_ideal": 1,
+      "eixos": [
+        "translacao"
+      ]
+    }
+  },
+  "mecanismos": {
+    "engrenagem": {
+      "motor": "ENGRENAR",
+      "estado": "nativo",
+      "entrada": [
+        "modulo",
+        "dentes_motor",
+        "dentes_movida",
+        "torque_motor_nmm"
+      ],
+      "criterio": "relação, centros, folga e resistência"
+    },
+    "biela": {
+      "motor": "BIELA",
+      "estado": "nativo",
+      "entrada": [
+        "caminho/posicoes",
+        "pinos"
+      ],
+      "criterio": "fechamento, extremos, interferência"
+    },
+    "came": {
+      "motor": "CAME",
+      "estado": "nativo",
+      "entrada": [
+        "trechos",
+        "seguidor",
+        "rpm"
+      ],
+      "criterio": "perfil, deslocamento e contato"
+    },
+    "paralelogramo": {
+      "motor": "BIELA",
+      "estado": "nativo",
+      "entrada": [
+        "caminho/posicoes",
+        "pinos"
+      ],
+      "criterio": "fechamento e orientação do elo"
+    },
+    "cabo": {
+      "motor": "TENSÃO/CABOS-TENDÕES",
+      "estado": "candidato",
+      "entrada": [
+        "raio",
+        "tensao",
+        "trajetoria"
+      ],
+      "criterio": "atrito, alongamento, contato, pré-tensão e retenção"
+    },
+    "polia": {
+      "motor": "TENSÃO/CABOS-TENDÕES",
+      "estado": "candidato",
+      "entrada": [
+        "raio",
+        "tensao",
+        "trajetoria"
+      ],
+      "criterio": "tangência, curso e perdas"
+    },
+    "ik3d": {
+      "motor": "TENDÃO",
+      "estado": "externo_motriz",
+      "entrada": [
+        "elos",
+        "alvo"
+      ],
+      "criterio": "resíduo IK, limites e colisão; não solver de cabo"
+    }
+  },
+  "notas": [
+    "Fases e duty cycles são candidatos sintéticos para começar testes; não são medidas biológicas.",
+    "Limites humanos não devem ser copiados para juntas artificiais. As juntas ideais abstraem anatomia.",
+    "As massas, dimensões, capacidade, atrito, curvas de ventilador, limites articulares e contatos reais devem vir do próprio projeto.",
+    "A opção de referência não comprova estado instalado, segurança, construção ou desempenho."
+  ]
+}
