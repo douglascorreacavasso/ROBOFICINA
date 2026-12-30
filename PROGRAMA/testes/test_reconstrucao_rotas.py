@@ -31,6 +31,9 @@ class Rota(unittest.TestCase):
  def test_montagem(self):
   r=atender(None,'foto_montagem',dict(raiz='base',pecas=[dict(id='base',pai=None,pose=np.eye(4).tolist()),dict(id='motor',pai='base')]))
   self.assertEqual(r['poses_pendentes'],['motor']);self.assertFalse(r['montagem_validada'])
+  parts=[dict(id='base',pai=None,pose=np.eye(4).tolist(),unidade='mm',escala_confirmada=True),dict(id='motor',pai='base',pose=np.eye(4).tolist(),unidade='relativa',escala_confirmada=False)]
+  r=atender(None,'foto_montagem',dict(raiz='base',pecas=parts));self.assertEqual(r['escalas_pendentes'],['motor']);self.assertFalse(r['montagem_validada'])
+  parts[1].update(unidade='mm',escala_confirmada=True);r=atender(None,'foto_montagem',dict(raiz='base',pecas=parts));self.assertTrue(r['montagem_validada']);self.assertFalse(r['homologado_fisicamente'])
  def test_calibra_nao_inventa_plano(self):
   with self.assertRaises(ValueError):atender(None,'foto_calibrar',dict(pontos_3d=[[i,j,0] for i in range(3) for j in range(2)],pontos_2d=[[i,j] for i in range(3) for j in range(2)],tamanho=[50,50]))
 if __name__=='__main__':unittest.main()

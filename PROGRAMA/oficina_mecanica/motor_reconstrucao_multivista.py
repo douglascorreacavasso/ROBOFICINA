@@ -71,4 +71,5 @@ def validar_montagem(pecas,raiz):
         if pose is None:pendentes.append(p['id']);continue
         a=np.asarray(pose,float)
         if a.shape!=(4,4) or not np.isfinite(a).all() or not np.allclose(a[3],[0,0,0,1]) or not np.allclose(a[:3,:3].T@a[:3,:3],np.eye(3),atol=1e-4) or np.linalg.det(a[:3,:3])<.99:raise ValueError('pose rígida inválida: '+p['id'])
-    return {'conectadas':len(ids),'poses_pendentes':pendentes,'montagem_validada':not pendentes}
+    escalas=[p['id'] for p in pecas if p.get('unidade')!='mm' or p.get('escala_confirmada') is not True]
+    return {'conectadas':len(ids),'poses_pendentes':pendentes,'escalas_pendentes':escalas,'montagem_validada':not pendentes and not escalas,'homologado_fisicamente':False}
