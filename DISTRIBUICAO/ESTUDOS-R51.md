@@ -10,3 +10,13 @@ A ficha de desafio `roboficina.desafio-mecanico/1` fornece fontes, lacunas, prop
 
 `node PROGRAMA/web/estudio/test_estudos.mjs`: 24/24 testes isolados sob Node 24. Validação da tela nativa e merge local são condições próprias de promoção; não confundir com prova física ou licença de redistribuição. Merge com PRs paralelos apenas por âncoras verificadas, preservar Acervo e Estação.
 
+
+### Recibo QA nativa (dados sintéticos/API isolada)
+
+- Entrada real do estúdio em Edge headless: 19 fichas, filtros e contrato.
+- Acervo e Estação permanecem na barra de navegação.
+- Registro por slot privado, repetição idempotente; unidade desconhecida bloqueia CAD.
+- Importação de STL sintético abre projeto de referência, sem juntas, imprimível=false e material não informado.
+- Nenhum erro JavaScript. Sem instalação ou operação física como requisito do teste.
+
+A prova valida comportamento de interface, não mecânica dos modelos de referência; nenhum arquivo externo foi redistribuído.
