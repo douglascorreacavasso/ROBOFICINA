@@ -1,24 +1,31 @@
 {
   "data": "2026-12-30",
   "origem": "https://robodk.com/pt/library",
-  "indice_publico": "https://cdn.robodk.com/library-robots/bundlerdklib.js",
+  "indice_publico": [
+    "https://cdn.robodk.com/library-robots/bundlerdklib.js",
+    "https://cdn.robodk.com/library-files/objects/bundlerdklib.js"
+  ],
   "escopo_indice": {
     "robos": 1543,
     "marcas": 100,
     "ferramentas": 171,
     "eixos": 101,
-    "estacoes": 351
+    "estacoes": 351,
+    "mecanismos": 39,
+    "objetos": 117
   },
   "selecao": {
-    "quantidade": 61,
-    "robos": 23,
-    "ferramentas": 22,
+    "quantidade": 91,
+    "robos": 25,
+    "ferramentas": 24,
     "eixos": 4,
-    "estacoes": 12,
-    "total_bytes": 219802667
+    "estacoes": 17,
+    "mecanismos": 16,
+    "objetos": 5,
+    "total_bytes": 273774756
   },
-  "estado": "downloads locais de simulacao conferidos por SHA-256; nenhum modelo fisico homologado ou redistribuido no GitHub",
-  "licenca": "Modelos de terceiros, uso e redistribuicao sujeitos as licencas respectivas. O repositorio contem somente metadados, links e hash de referencia. Abertura e importacao devem ser feitas em simulacao, sem conexao a hardware real.",
+  "estado": "downloads locais de simulacao conferidos por SHA-256 em 91 arquivos distintos; analise nativa em andamento; nenhum modelo fisico homologado ou redistribuido no GitHub",
+  "licenca": "Modelos de terceiros, uso e redistribuicao sujeitos as licencas respectivas. O repositorio contem somente metadados, links e hash de referencia. Abertura e importacao devem ser feitas em simulacao, sem conexao a hardware real nem execucao automatica de scripts externos.",
   "modelos": [
     {
       "file": "Niryo-Ned2.robot",
@@ -690,6 +697,336 @@
       "name": "Curve Following and Taping UR10e",
       "group": "Estações",
       "reason": "Aplicação de fita ao longo de curvas e superfícies."
+    },
+    {
+      "file": "Conveyor-Belt-2m.robot",
+      "official_name": "Conveyor Belt (2m)",
+      "kind": "M",
+      "bytes": 152237,
+      "sha256": "c7a693750be1b290ca01209f8889c35b71498adcd9a5279c2c9de6f4b00ed297",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-2m.robot",
+      "name": "Conveyor Belt (2m)",
+      "group": "Esteiras",
+      "reason": "Correia transportadora padrão, 2 m, um eixo."
+    },
+    {
+      "file": "Conveyor-Belt-4-5m.robot",
+      "official_name": "Conveyor Belt (4.5m)",
+      "kind": "M",
+      "bytes": 611985,
+      "sha256": "9eddb153ca99e2ed2f2d355960140218fc499b957f395dcc761f22bd0b6d9889",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-4-5m.robot",
+      "name": "Conveyor Belt (4.5m)",
+      "group": "Esteiras",
+      "reason": "Correia longa para conectar várias estações."
+    },
+    {
+      "file": "Conveyor-Belt-Assembly-2m.rdka",
+      "official_name": "Conveyor Belt Assembly (2m)",
+      "kind": "M",
+      "bytes": 158625,
+      "sha256": "cf1404f9f4f4a06eb7da545044b064c4a045771a4492ba03cb3c143dc80cb13b",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-Assembly-2m.rdka",
+      "name": "Conveyor Belt Assembly (2m)",
+      "group": "Esteiras",
+      "reason": "Conjunto de esteira de montagem como referência estrutural."
+    },
+    {
+      "file": "Conveyor-Belt-Wide-2m.robot",
+      "official_name": "Conveyor Belt Wide (2m)",
+      "kind": "M",
+      "bytes": 69775,
+      "sha256": "4d5de82949fb5f33b8e94fe3050998f41995908ef47fc9ae1ad56b1d2c6341e7",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Belt-Wide-2m.robot",
+      "name": "Conveyor Belt Wide (2m)",
+      "group": "Esteiras",
+      "reason": "Esteira larga para caixas e peças volumosas."
+    },
+    {
+      "file": "Conveyor-Roller-2m.robot",
+      "official_name": "Conveyor Roller (2m)",
+      "kind": "M",
+      "bytes": 182518,
+      "sha256": "9e8da8044552c7751ba85d6521a16a844610e62b07c3b107d3902c6abd02a2c8",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Roller-2m.robot",
+      "name": "Conveyor Roller (2m)",
+      "group": "Esteiras",
+      "reason": "Roletes para transporte de caixas e bandejas."
+    },
+    {
+      "file": "Conveyor-Niryo-Ned-2.robot",
+      "official_name": "Conveyor Niryo Ned 2",
+      "kind": "M",
+      "bytes": 2686171,
+      "sha256": "eaf6a245955f859204c3163d733ee6573e1d8341e5ce951e37b57c2b452cb108",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Conveyor-Niryo-Ned-2.robot",
+      "name": "Conveyor Niryo Ned 2",
+      "group": "Esteiras",
+      "reason": "Miniesteira de bancada compatível com o ecossistema educacional Niryo."
+    },
+    {
+      "file": "Conveying.rdk",
+      "official_name": "Conveying",
+      "kind": "S",
+      "bytes": 320634,
+      "sha256": "49ae2e9b7a914fef2ab8035124c3a3ecc5ce44780a36c730e7e44ec577fb9faf",
+      "url": "https://cdn.robodk.com/downloads-library/library-stations/Conveying.rdk",
+      "name": "Conveying",
+      "group": "Esteiras",
+      "reason": "Estação básica com três mecanismos e programas para movimentar objetos."
+    },
+    {
+      "file": "Conveying-02.rdk",
+      "official_name": "Conveying #02",
+      "kind": "S",
+      "bytes": 462912,
+      "sha256": "5629248dd20acf3372128d1846c84b7042ee38457f334094fb12ef714f54fcde",
+      "url": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-02.rdk",
+      "name": "Conveying #02",
+      "group": "Esteiras",
+      "reason": "Esteira larga de 2 m e sensor SICK WL4S; simular presença e sincronização."
+    },
+    {
+      "file": "Conveying-03.rdk",
+      "official_name": "Conveying #03",
+      "kind": "S",
+      "bytes": 621278,
+      "sha256": "0200726cf077dab6840c9331cf7ea7ebe9e15639a975d741e5c02bd854d4c42a",
+      "url": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-03.rdk",
+      "name": "Conveying #03",
+      "group": "Esteiras",
+      "reason": "Exemplo de esteira com múltiplos objetos e scripts."
+    },
+    {
+      "file": "Conveying-04.rdk",
+      "official_name": "Conveying #04",
+      "kind": "S",
+      "bytes": 619935,
+      "sha256": "b1015154e8799e371d7045b8bd63eee037d3c6e80f5bb296b8966f630d4ccbc0",
+      "url": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-04.rdk",
+      "name": "Conveying #04",
+      "group": "Esteiras",
+      "reason": "Exemplo de transporte com mecanismo e programa."
+    },
+    {
+      "file": "Conveying-and-Dispensing-with-Estun-S20-180-Eco.rdk",
+      "official_name": "Conveying and Dispensing with Estun S20-180 Eco",
+      "kind": "S",
+      "bytes": 2296947,
+      "sha256": "39b9f07450f63bbc45f4502e598d857fd5a500eaa38fde10a9c546c242514c0c",
+      "url": "https://cdn.robodk.com/downloads-library/library-stations/Conveying-and-Dispensing-with-Estun-S20-180-Eco.rdk",
+      "name": "Conveying and Dispensing Estun",
+      "group": "Esteiras",
+      "reason": "Dosagem sincronizada com correia e braço."
+    },
+    {
+      "file": "MiR100.robot",
+      "official_name": "MiR100",
+      "kind": "M",
+      "bytes": 2302900,
+      "sha256": "473751d79ded5d628e1b3a95bb277925a221caec8843c980af7bf8bdf6543a2c",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/MiR100.robot",
+      "name": "MiR100",
+      "group": "Mobilidade",
+      "reason": "Robô móvel para transporte autônomo de itens leves."
+    },
+    {
+      "file": "Omron-HD-1500.robot",
+      "official_name": "Omron HD-1500",
+      "kind": "M",
+      "bytes": 15074105,
+      "sha256": "08802bd406063542869193061be8b2036f70067e9c804065e9fdeb64fde8d8f8",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Omron-HD-1500.robot",
+      "name": "Omron HD-1500",
+      "group": "Mobilidade",
+      "reason": "Referência de robô móvel industrial para fluxo de materiais pesados."
+    },
+    {
+      "file": "PI-H-811-I2.robot",
+      "official_name": "PI H-811.I2",
+      "kind": "M",
+      "bytes": 310247,
+      "sha256": "e7ada3b4e897b760fd760f88a6b4015336122d4ee6e9e386f61485591181c9aa",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/PI-H-811-I2.robot",
+      "name": "PI H-811.I2",
+      "group": "Mecanismos paralelos",
+      "reason": "Hexápode de precisão para posicionamento fino."
+    },
+    {
+      "file": "Exechon-PKM-XMINI.robot",
+      "official_name": "Exechon PKM XMINI",
+      "kind": "M",
+      "bytes": 781532,
+      "sha256": "0518707e166fc94f2a9cfab6dcaaccce9adca2c00e47eed5fd7722ea7ee4dbee",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Exechon-PKM-XMINI.robot",
+      "name": "Exechon PKM XMINI",
+      "group": "Mecanismos paralelos",
+      "reason": "Tricept paralelo com geometria distinta de braço serial."
+    },
+    {
+      "file": "Brooks-PreciseFlex-100XZ-685.robot",
+      "official_name": "Brooks PreciseFlex 100XZ-685",
+      "kind": "M",
+      "bytes": 1307405,
+      "sha256": "e8c6bf54e22198da9475c3d8733692e8770bf06b7eae2f8b08b541bb0a737816",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Brooks-PreciseFlex-100XZ-685.robot",
+      "name": "Brooks PreciseFlex 100XZ-685",
+      "group": "Mecanismos lineares",
+      "reason": "Eixos cartesianos XZ para alimentação e manipulação em linha."
+    },
+    {
+      "file": "Ewellix-LIFTKIT-Vertical-Axis.rdka",
+      "official_name": "Ewellix LIFTKIT Vertical Axis",
+      "kind": "M",
+      "bytes": 142601,
+      "sha256": "acc8d0a1d7d8f5c3bb5f5e312075bfc1359035b780393ede2ff80f875c2a156e",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Ewellix-LIFTKIT-Vertical-Axis.rdka",
+      "name": "Ewellix LIFTKIT",
+      "group": "Mecanismos lineares",
+      "reason": "Elevação vertical de braço ou objeto para trabalhar em alturas diferentes."
+    },
+    {
+      "file": "Generic-small-turntable.robot",
+      "official_name": "Generic small turntable",
+      "kind": "M",
+      "bytes": 174792,
+      "sha256": "27aef33e81bbe7463f6e4726dc8381b853d32e1c98f7ca022c22cdd886de652e",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Generic-small-turntable.robot",
+      "name": "Generic small turntable",
+      "group": "Mecanismos",
+      "reason": "Mesa rotativa compacta para inspeção ou trabalho em múltiplas faces."
+    },
+    {
+      "file": "Haas-UMC-500.rdka",
+      "official_name": "Haas-UMC-500",
+      "kind": "M",
+      "bytes": 2711440,
+      "sha256": "1650621f8f108081366d06fb32d2dea46facf71802eb03d6d7350422072f00ca",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Haas-UMC-500.rdka",
+      "name": "Haas UMC-500",
+      "group": "CNC",
+      "reason": "Referência de célula CNC para usinagem multieixos simulada."
+    },
+    {
+      "file": "Mazak-i200.robot",
+      "official_name": "Mazak i200",
+      "kind": "M",
+      "bytes": 245567,
+      "sha256": "20518bcea908ed9da841a978e8e0ee74d05957eb2b1551dbda0df5d5d7bec041",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Mazak-i200.robot",
+      "name": "Mazak i200",
+      "group": "CNC",
+      "reason": "Referência de torno/máquina multifunção na fábrica."
+    },
+    {
+      "file": "Generic-Quadcopter-Drone.robot",
+      "official_name": "Generic Quadcopter Drone",
+      "kind": "M",
+      "bytes": 4559603,
+      "sha256": "dac6fffac4b8bc2877e3576bdd9739b26e7fbd69e65a2685ea36e5fe33964b7e",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Generic-Quadcopter-Drone.robot",
+      "name": "Generic Quadcopter Drone",
+      "group": "Drones educacionais",
+      "reason": "Geometria genérica de quadricóptero para simulação civil; não contém projeto de fabricação."
+    },
+    {
+      "file": "Table-1400x800x800mm.sld",
+      "official_name": "Table 1400x800x800mm",
+      "kind": "O",
+      "bytes": 1256078,
+      "sha256": "fc5be73efb981da19a664bf059e7aff3af7b6401c9df31550ae9b7b86b80d189",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Table-1400x800x800mm.sld",
+      "name": "Table 1400x800x800mm",
+      "group": "Infraestrutura",
+      "reason": "Mesa de trabalho que aparece no vídeo e permite estabelecer referência de bancada."
+    },
+    {
+      "file": "SICK-WL4S-Laser-Sensor.sld",
+      "official_name": "SICK WL4S Laser Sensor",
+      "kind": "O",
+      "bytes": 259593,
+      "sha256": "62c563b0e7df1b851865e4e0c48e5b3b273fdfeee8bbd7087370be7c5fe17f80",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/SICK-WL4S-Laser-Sensor.sld",
+      "name": "SICK WL4S Laser Sensor",
+      "group": "Sensores",
+      "reason": "Referência de sensor de passagem em esteira."
+    },
+    {
+      "file": "Pallet-1200x800mm.sld",
+      "official_name": "Pallet 1200x800mm",
+      "kind": "O",
+      "bytes": 25331,
+      "sha256": "3d5cedf68ce9f62c0ac5e98b787e2ba0fd28420861dc5a1d0f7a93a433613cca",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Pallet-1200x800mm.sld",
+      "name": "Pallet 1200x800mm",
+      "group": "Logística",
+      "reason": "Pallet para testar organização, ocupação e transferência de carga."
+    },
+    {
+      "file": "Intel-RealSense-D435-Camera.sld",
+      "official_name": "Intel RealSense D435 Camera",
+      "kind": "O",
+      "bytes": 3822149,
+      "sha256": "0f3c3edf207499b3b1bc11edcfa1d485ded43a2c79a93b4e54983bc33ad072ca",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Intel-RealSense-D435-Camera.sld",
+      "name": "Intel RealSense D435",
+      "group": "Visão",
+      "reason": "Referência de câmera de profundidade para bancada e robô móvel."
+    },
+    {
+      "file": "DIY-Robotics-Comet-33.rdka",
+      "official_name": "DIY Robotics Comet-33",
+      "kind": "O",
+      "bytes": 7277852,
+      "sha256": "4fe77b1eedbdb973b09ef196609540ffddd8d65085cc39e66460124c4d0ff4b2",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/DIY-Robotics-Comet-33.rdka",
+      "name": "DIY Robotics Comet-33",
+      "group": "Infraestrutura",
+      "reason": "Célula modular cercada para estudo de layout e separação de operação."
+    },
+    {
+      "file": "UR10.robot",
+      "official_name": "UR10",
+      "kind": "R",
+      "bytes": 2675076,
+      "sha256": "5d7874bde029dc528d7e853fac06ec8f4bd738f8a3269a58e57b68dcdb81dcf9",
+      "url": "https://cdn.robodk.com/downloads-library/library-robots/UR10.robot",
+      "name": "UR10",
+      "group": "Vídeo enviado",
+      "reason": "Braço colaborativo identificado no exemplo de polimento orbital real."
+    },
+    {
+      "file": "RoboDK-RDK-1100.robot",
+      "official_name": "RoboDK RDK-1100",
+      "kind": "R",
+      "bytes": 408837,
+      "sha256": "bfcb68860fa807237820a879458f7c81e6fe2fc5a6c84516fcc9e8bc9ceff6f6",
+      "url": "https://cdn.robodk.com/downloads-library/library-robots/RoboDK-RDK-1100.robot",
+      "name": "RoboDK RDK-1100",
+      "group": "Vídeo enviado",
+      "reason": "Braço identificado na árvore do ambiente de simulação do vídeo."
+    },
+    {
+      "file": "ATI-AOV-10-Sander.tool",
+      "official_name": "ATI AOV-10 Sander",
+      "kind": "T",
+      "bytes": 2323722,
+      "sha256": "688cea56c2c50eaa028585f3677c538a961297b347aa00d765eb0e06f40e061d",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/ATI-AOV-10-Sander.tool",
+      "name": "ATI AOV-10 Sander",
+      "group": "Vídeo enviado",
+      "reason": "Cabeçote orbital pneumático identificado no exemplo real de acabamento."
+    },
+    {
+      "file": "Generic-Dispenser.tool",
+      "official_name": "Generic Dispenser",
+      "kind": "T",
+      "bytes": 130242,
+      "sha256": "97f4ebd1833b35cd36576039fe5a1c504ddbe438bc4575fe6c16e9770344ea54",
+      "url": "https://cdn.robodk.com/downloads-library/library-tools/Generic-Dispenser.tool",
+      "name": "Generic Dispenser",
+      "group": "Vídeo enviado",
+      "reason": "Ferramenta de dosagem selecionada na interface do vídeo."
     }
   ]
 }
