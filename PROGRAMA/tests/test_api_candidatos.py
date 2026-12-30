@@ -33,6 +33,14 @@ class ApiCandidatos(unittest.TestCase):
     def test_replanejamento(self):
         r=self.post("replanejamento",{"desafio":{"schema":"roboficina.desafio-mecanico/1","id":"fixture-2r"},"modelo":{"perfil":"cao","eixos_das_pernas":{k:[[0,1,0],[0,1,0]] for k in ("AE","AD","PE","PD")}}})
         self.assertEqual(r["estado"],"bloqueado_topologia")
+    def test_grafo_privado(self):
+        r=self.post("grafo_estudos",{"revisao":"R54-integral","id":"reta"})
+        self.assertIn(r["estado"],("cadeia_completa","indisponivel","aguardar_checkpoint"))
+        if r["estado"]=="cadeia_completa":
+            self.assertFalse(r["grafo_alterado"])
+            self.assertEqual(len(r["cadeia"]),6)
+        neg=self.post("grafo_estudos",{"revisao":"../../dados","id":"reta"})
+        self.assertEqual(neg["estado"],"bloqueado")
     def test_circuito(self):
         r=self.post("circuito",{"perfil":"aspirador","consultar_cain":True})
         self.assertIn(r["cain"]["estado"],("proposta_reproduzida","indisponivel"))
