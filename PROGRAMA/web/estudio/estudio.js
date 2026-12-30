@@ -41,6 +41,7 @@ function aplicarAjustes() { const a = PJ.ajustes(); document.body.classList.togg
 
 // ---------------------------------------------------------------- telas
 async function ir(tela, op = {}) {
+  if(E.A?.ator?.R?.evidencia?.fabricacao===false && ['fab','m4','m5','pcb'].includes(tela)) { avisar('Estudo conceitual: fabricação, placa e programação real bloqueadas.', 'at'); return; }
   if (!TELAS[tela]) return; const n = ++pedido;
   if (!LIVRES.includes(tela) && !PJ.estado.projeto && !PJ.estado.catalogo) { avisar('Abra um robô no Hub primeiro.', 'at'); return ir('hub'); }
   if (PJ.estado.projeto?.tipo === 'eletronica' && !LIVRES.includes(tela)) { avisar('Este projeto é de eletrônica geral: ele vive na Bancada E-Lab. Para usar as mesas, abra um robô no Hub.', 'at'); return; }
@@ -126,6 +127,7 @@ export function aplicarMudancas(p) {
 E.aplicarMudancas = aplicarMudancas;
 // chama fn com um projeto editável; no catálogo oferece a cópia antes
 async function exigirEdicao(fn, oque = 'editar') {
+  if(E.A?.ator?.R?.evidencia?.fabricacao===false) { avisar('Estudo conceitual protegido: não converter em projeto homologado.', 'at'); return false; }
   if (PJ.estado.projeto) { await fn(PJ.estado.projeto); return true; }
   const id = PJ.estado.catalogo, R = E.A.ator.R; let nome = null;
   const j = janela({ titulo: 'Criar uma cópia para ' + oque, html: `<p style="margin-bottom:12px">${esc(R.nome)} é do catálogo e fica protegido. A cópia é sua: o original não muda.</p><label class="campo"><span>Nome da cópia</span><input type="text" id="nm" maxlength="80" value="${esc(R.nome.replace(/\s*\(.*\)/, ''))} (cópia)"></label>${R.licenca ? `<p class="dica">A licença do original continua valendo: ${esc(R.licenca)}</p>` : ''}`,
@@ -165,6 +167,7 @@ function snapshots() {
   lista(); $('#sg', j.el).onclick = () => { PJ.snapshot($('#sn', j.el).value.trim()); $('#sn', j.el).value = ''; lista(); };
 }
 function exportarMenu(b) {
+  if(E.A?.ator?.R?.evidencia?.fabricacao===false) { avisar('Exportação de fabricação bloqueada para este estudo.', 'at'); return; }
   const r = b.getBoundingClientRect(), pj = PJ.estado.projeto, el = pj?.tipo === 'eletronica';
   menu(r.left, r.bottom + 6, [
     ['exportar', 'Projeto (.rf)', async () => { const p = pj || PJ.remixar(PJ.estado.catalogo); salvar(`projetos/${arquivoSeguro(p.nome)}.rf`, PJ.exportarRF(p)); }],
@@ -173,6 +176,7 @@ function exportarMenu(b) {
     ['pasta', 'Abrir a pasta de saída', () => api('/api/abrir_pasta', { qual: 'saida' }).catch(e => avisar(e.message, 'er'))]]);
 }
 export async function preflight() {
+  if(E.A?.ator?.R?.evidencia?.acionamento===false) { avisar('Acionamento real bloqueado: estudo conceitual.', 'at'); return; }
   const R = E.A.ator.R, s = saudeAtual(), bat = PJ.bateria(R), pj = PJ.estado.projeto, v = PJ.verif(E.chave()), itens = [
     [v.firm?.n === 'ok' ? 'ok' : 'er', 'Programa compilado', v.firm?.t || 'compile na mesa 5 antes de enviar'], [s.find(x => x.k === 'elet').n === 'ok' ? 'ok' : 'er', 'Circuito sem conflito', s.find(x => x.k === 'elet').t],
     [s.find(x => x.k === 'mec').n === 'er' ? 'er' : s.find(x => x.k === 'mec').n, 'Juntas dentro dos limites', s.find(x => x.k === 'mec').t], [bat ? 'at' : 'nd', 'Bateria', bat ? `confira a tensão antes: ${bat.nome}, ${bat.v} V` : 'sem bateria cadastrada'], ['at', 'Servos na posição zero', 'solte os braços e pernas do servo antes do primeiro teste']], bloqueia = itens.some(x => x[0] === 'er');
