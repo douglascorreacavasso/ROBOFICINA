@@ -1,0 +1,32 @@
+{
+  "pacote_overlay": "ROBOFICINA-R50-EXPERIENCIA-OVERLAY-QA.zip",
+  "arquivos_incluidos": [
+    "PROGRAMA/main.py",
+    "PROGRAMA/experiencia/__init__.py",
+    "PROGRAMA/experiencia/reaplicar_seed.py",
+    "PROGRAMA/experiencia/seed-experiencia-20261230.json"
+  ],
+  "boot_real_main_py": true,
+  "http_ping_nativo": true,
+  "index_http_servido": true,
+  "perfil_limpo": {
+    "estados": 164,
+    "acoes": 9,
+    "arestas": 676,
+    "eventos": 676
+  },
+  "upgrade_grafo": {
+    "estados": 166,
+    "acoes": 10,
+    "arestas": 677,
+    "eventos": 677
+  },
+  "projetos_e_estado_preservados_sha256": true,
+  "bootstrap_automatico": true,
+  "idempotencia": true,
+  "logs_boot": [
+    "91 fichas, 676 novos eventos (0 preservados)",
+    "91 fichas, 0 novos eventos (677 preservados)"
+  ],
+  "escopo": "Overlay ZIP testado com cópia local do aplicativo e núcleo; não é instalador completo homologado. Instalação atual não alterada."
+}
