@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "purpose": "Catálogo incremental para futuras importações de projetos robóticos civis, educacionais e de pesquisa; não representa arquivos importados, modelos validados ou execução física.",
+  "existing_manifest": "biblioteca/material_base/manifesto.json",
+  "method": "Triagem de README e árvores públicas dos autores, sem baixar ou executar código. A lista de upstreams do manifesto existente foi comparada; OttoDIYLib é referência relacionada, não o conjunto completo. Licenças preliminares por componente; confirmar revisão e SHA antes de qualquer cópia.",
+  "projects": [
+    {
+      "id": "moveo",
+      "category": "Braços",
+      "name": "BCN3D Moveo",
+      "upstream": "BCN3D/BCN3D-Moveo",
+      "url": "https://github.com/BCN3D/BCN3D-Moveo",
+      "public_evidence": [
+        "CAD editável",
+        "STL",
+        "BOM",
+        "manual de montagem",
+        "firmware Marlin"
+      ],
+      "license_screening": "MIT no índice; firmware e dependências exigem licença própria",
+      "priority": "Alta",
+      "notes": "Detalhamento de conjunto e manual; conferir esquemas elétricos.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "motus",
+      "category": "Braços",
+      "name": "MOTUS",
+      "upstream": "ELISAVADevelopmentLab/MOTUS",
+      "url": "https://github.com/ELISAVADevelopmentLab/MOTUS",
+      "public_evidence": [
+        "CAD editável",
+        "STL",
+        "BOM",
+        "manual de montagem",
+        "firmware Arduino"
+      ],
+      "license_screening": "MIT no índice; conferir arquivos de terceiros",
+      "priority": "Alta",
+      "notes": "Braço de seis eixos; conferir esquemas elétricos.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "thor",
+      "category": "Braços",
+      "name": "Thor",
+      "upstream": "AngelLM/Thor",
+      "url": "https://github.com/AngelLM/Thor",
+      "public_evidence": [
+        "FreeCAD",
+        "STL",
+        "documentação de montagem",
+        "eletrônica",
+        "firmware",
+        "software de controle"
+      ],
+      "license_screening": "CC-BY-SA-4.0 declarada; conferir subcomponentes",
+      "priority": "Alta",
+      "notes": "Projeto de CAD e documentação de eletrônica.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "parol6",
+      "category": "Braços",
+      "name": "PAROL6",
+      "upstream": "Source-Robotics/PAROL6-Desktop-robot-arm",
+      "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm",
+      "public_evidence": [
+        "STL",
+        "BOM",
+        "montagem",
+        "modelos",
+        "firmware",
+        "código de teste"
+      ],
+      "license_screening": "CERN-OHL-S-2.0 hardware; GPL-3.0 firmware; bibliotecas próprias",
+      "priority": "Alta",
+      "notes": "Referência de juntas, transmissão e documentação de montagem.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "so101",
+      "category": "Braços",
+      "name": "SO-100/SO-101",
+      "upstream": "TheRobotStudio/SO-ARM100",
+      "url": "https://github.com/TheRobotStudio/SO-ARM100",
+      "public_evidence": [
+        "STEP",
+        "STL",
+        "BOM",
+        "instruções de montagem",
+        "simulação",
+        "software"
+      ],
+      "license_screening": "Apache-2.0 no índice; conferir dependências",
+      "priority": "Alta",
+      "notes": "Integração com LeRobot; montagem em documentação vinculada.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "faze4",
+      "category": "Braços",
+      "name": "Faze4",
+      "upstream": "Source-Robotics/Faze4-Robotic-arm",
+      "url": "https://github.com/Source-Robotics/Faze4-Robotic-arm",
+      "public_evidence": [
+        "montagem",
+        "modelos",
+        "esquemas",
+        "ROS/Matlab",
+        "placa de distribuição"
+      ],
+      "license_screening": "Conferir licença por arquivo antes de importar",
+      "priority": "Média",
+      "notes": "Transmissão e cabeamento interno; projeto experimental.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "pupper",
+      "category": "Quadrúpedes",
+      "name": "Stanford Pupper",
+      "upstream": "stanfordroboticsclub/Pupper",
+      "url": "https://github.com/stanfordroboticsclub/Pupper",
+      "public_evidence": [
+        "manual",
+        "BOM",
+        "referência CAD",
+        "montagem",
+        "documentação elétrica",
+        "código separado"
+      ],
+      "license_screening": "Licença do acervo de documentação/CAD ainda a conferir",
+      "priority": "Alta",
+      "notes": "Código: https://github.com/stanfordroboticsclub/StanfordQuadruped ; placa: https://github.com/stanfordroboticsclub/Pupper-Raspi-PDB . V1 legado.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "solo",
+      "category": "Quadrúpedes",
+      "name": "Solo8/Solo12 e Bolt",
+      "upstream": "open-dynamic-robot-initiative/open_robot_actuator_hardware",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware",
+      "public_evidence": [
+        "CAD",
+        "STL",
+        "BOM por módulo",
+        "eletrônica",
+        "cabos",
+        "montagem por etapa",
+        "referências de software"
+      ],
+      "license_screening": "BSD-3-Clause no repositório de hardware; conferir software associado",
+      "priority": "Alta",
+      "notes": "Pernas, articulações, módulos, documentação e componentes reais; inclui bípedes e dedos.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "barkour",
+      "category": "Quadrúpedes",
+      "name": "Barkour",
+      "upstream": "google-deepmind/barkour_robot",
+      "url": "https://github.com/google-deepmind/barkour_robot",
+      "public_evidence": [
+        "CAD",
+        "PCBA",
+        "montagem",
+        "esquemas",
+        "firmware",
+        "software de controle"
+      ],
+      "license_screening": "Apache-2.0 software; CC-BY-NC-4.0 demais materiais",
+      "priority": "Consulta",
+      "notes": "Referência de engenharia; não incorporar material não comercial em distribuição de uso indefinido.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "opencat",
+      "category": "Quadrúpedes",
+      "name": "OpenCat",
+      "upstream": "PetoiCamp/OpenCat-Quadruped-Robot",
+      "url": "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot",
+      "public_evidence": [
+        "código Arduino",
+        "comportamentos",
+        "firmware"
+      ],
+      "license_screening": "MIT observado no arquivo OpenCat.ino; verificar restante",
+      "priority": "Parcial",
+      "notes": "Ótimo para lógica de marcha; CAD/BOM completo não confirmado.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "otto",
+      "category": "Bípedes",
+      "name": "Otto DIY",
+      "upstream": "Open-Hardware-Leaders/OttoDIY",
+      "url": "https://github.com/Open-Hardware-Leaders/OttoDIY",
+      "public_evidence": [
+        "3D",
+        "arquivos de impressão",
+        "manual",
+        "código Arduino",
+        "bibliotecas"
+      ],
+      "license_screening": "GPL-3.0 software; CERN OHL v2 hardware (variante a verificar); CC-BY-SA-4.0 documentação",
+      "priority": "Alta",
+      "notes": "Já existe OttoDIYLib no manifesto anterior; verificar se peças/documentos acrescentam conteúdo sem duplicar.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "asimov",
+      "category": "Humanoides",
+      "name": "Asimov 1",
+      "upstream": "asimovinc/asimov-1",
+      "url": "https://github.com/asimovinc/asimov-1",
+      "public_evidence": [
+        "CAD mecânico",
+        "CAD elétrico",
+        "BOM",
+        "manual",
+        "simulação",
+        "software embarcado"
+      ],
+      "license_screening": "CERN-OHL-S-2.0 hardware; GPL-2.0 software indicados",
+      "priority": "Alta",
+      "notes": "Referência de detalhamento humanoide e separação de subsistemas; não homologado fisicamente pelo Roboficina.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "turtlebot",
+      "category": "Robôs móveis",
+      "name": "TurtleBot3 / OpenCR",
+      "upstream": "ROBOTIS-GIT/docs",
+      "url": "https://github.com/ROBOTIS-GIT/docs",
+      "public_evidence": [
+        "documentação",
+        "referência CAD",
+        "eletrônica",
+        "firmware",
+        "software ROS"
+      ],
+      "license_screening": "Licenças por subprojeto; verificar individualmente",
+      "priority": "Alta",
+      "notes": "Placa: https://github.com/ROBOTIS-GIT/OpenCR-Hardware ; referência de projeto modular móvel.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "mobile_manip",
+      "category": "Robôs móveis",
+      "name": "OpenMobileRoboticManipulator",
+      "upstream": "MilosRasic98/OpenMobileRoboticManipulator",
+      "url": "https://github.com/MilosRasic98/OpenMobileRoboticManipulator",
+      "public_evidence": [
+        "CAD",
+        "desenhos de montagem",
+        "software Python",
+        "firmware descrito"
+      ],
+      "license_screening": "GPL-3.0 no índice; conferir subcomponentes",
+      "priority": "Média",
+      "notes": "Modelo móvel com manipulador; confirmar disponibilidade real do firmware e BOM.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "crazyflie",
+      "category": "Microdrones educacionais",
+      "name": "Crazyflie 2.1",
+      "upstream": "bitcraze/hardware",
+      "url": "https://github.com/bitcraze/hardware",
+      "public_evidence": [
+        "documentação de hardware",
+        "montagem",
+        "firmware em repositório separado"
+      ],
+      "license_screening": "Licença de hardware pendente; firmware apresenta divergência GPL/LGPL no README e índice, verificar LICENSE de cada versão",
+      "priority": "Consulta",
+      "notes": "Projeto civil de bancada: https://github.com/bitcraze/crazyflie-firmware . Não presumir CAD completo nem integrar firmware antes da auditoria.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    },
+    {
+      "id": "espdrone",
+      "category": "Microdrones educacionais",
+      "name": "ESP-Drone",
+      "upstream": "espressif/esp-drone",
+      "url": "https://github.com/espressif/esp-drone",
+      "public_evidence": [
+        "hardware",
+        "esquemas",
+        "documentação",
+        "firmware",
+        "interfaces de controle"
+      ],
+      "license_screening": "GPL-3.0 no núcleo; conferir licenças de cada componente",
+      "priority": "Consulta",
+      "notes": "Microdrone STEAM; verificar BOM mecânico e arquivos CAD; não considerar conjunto integral confirmado.",
+      "status": "referencia_catalogada_sem_importacao",
+      "commit_sha": null,
+      "verified_build": false
+    }
+  ],
+  "quality_gate": [
+    "Registrar commit/tag, autor e licença para cada componente; preservar atribuição e SHA-256.",
+    "Separar CAD editável, malha de visualização, BOM, documentação de montagem, esquema e PCB, firmware e código de alto nível, modelo de simulação e provas.",
+    "Identificar lacunas explicitamente; nenhum arquivo descrito pelo README equivale a verificação de fabricação.",
+    "Deduplicar contra MATERIAL_BASE e biblioteca interna por proveniência e hashes.",
+    "Testar em ambiente isolado, sem executar firmware nem acionar dispositivo físico por padrão; importar apenas conteúdo licenciado e validado.",
+    "Gerar no Roboficina documentos com peças numeradas, dimensões, juntas, trajetórias demonstráveis, diagramas, lógica e código, distinguindo simulações de validação física."
+  ],
+  "references": [
+    {
+      "name": "RoboDK",
+      "url": "https://robodk.com/pt/",
+      "purpose": "Cinemática e simulação offline"
+    },
+    {
+      "name": "UR Studio",
+      "url": "https://www.universal-robots.com/br/produtos/ur-studio/",
+      "purpose": "Alcance virtual e ciclos"
+    },
+    {
+      "name": "stemOS",
+      "url": "https://docs.stemos.com.br/books/do-zero-a-um-robo",
+      "purpose": "Fluxo didático de eletrônica e programação"
+    }
+  ]
+}
