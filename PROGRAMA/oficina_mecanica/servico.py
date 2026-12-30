@@ -79,7 +79,7 @@ def atender(prog, acao, d):
         return {'arquivo': meu_}
     if acao == 'ficha':   # imagens da ficha e quadros do GIF, sempre dentro de SAIDA/fichas/<robô>
         sai = os.path.join(prog.saida, 'fichas', i); os.makedirs(sai, exist_ok=True); q = str(d.get('qual', ''))
-        if q in ('1-fora', '2-camadas', '3-circuitos', '5-logica'):
+        if q in ('1-fora', '2-camadas', '3-circuitos', '5-logica', '8-recarga'):
             with open(os.path.join(sai, f'{i}-{q}.png'), 'wb') as f: f.write(_foto(d))
         elif q == 'quadro':
             from PIL import Image

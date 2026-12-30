@@ -17,10 +17,11 @@ async function dancaGenerica(a, M, segundos = 6) {
   while (performance.now() - t0 < segundos * 1000) {
     const s = i % 2 ? 1 : -1;
     a.j('quadril_e', 25 * s); a.j('quadril_d', 25 * s); a.j('tornozelo_e', s > 0 ? ladoPe(a, 20) : 0); a.j('tornozelo_d', s < 0 ? 20 : 0);
-    a.j('braco_e', i % 4 < 2 ? 100 : 20); a.j('braco_d', i % 4 < 2 ? 20 : 100);
+    if(a.R.semDirecao){a.j('braco_e',12*s);a.R.marcha(a,i*Math.PI,true);}
+    else {a.j('braco_e', i % 4 < 2 ? 100 : 20); a.j('braco_d', i % 4 < 2 ? 20 : 100);}
     a.j('cintura', 30 * s); a.j('tronco', 8 * s); a.j('orelha_e', 30 * s); a.j('orelha_d', -30 * s);
     a.j('pescoco_giro', 40 * s); a.j('cabeca_inclina', 10 * s); a.j('cabeca_giro', 25 * s); a.j('pescoco', 12 * s); a.j('cabeca', 8 * s);
-    if (a.R.locomocao === 'rodas' || a.R.locomocao === 'esteira') { a.ang += 0.35 * s; a.odometro = (a.odometro || 0) + 6 * s; }
+    if (!a.estado.carregando&&(a.R.locomocao === 'rodas' || a.R.locomocao === 'esteira')) { a.ang += 0.35 * s; a.odometro = (a.odometro || 0) + 6 * s; }
     i++; await a.esperar(254);   // 118 BPM / 2
   }
   a.zerar();
@@ -67,12 +68,10 @@ export const ACOES = {
   },
   async velha(a, M) { M.abrirVelha(a); await a.falar('Bora! Você é o X, eu sou o O. Escolha a casa no painel.', 'determinado'); },
   async voltar_casa(a, M) {
-    const casa = M.mostrarCasa(); casa.userData.luz.material.emissive.setHex(0x2aff6a);
-    await a.falar(a.conversa.frase('casa'), 'carregando');
-    a.expr('carregando', 30); const alvo = new THREE.Vector2(casa.position.x + 10, casa.position.z);
-    if (!await a.andarPara(alvo.x, alvo.y)) { a.estado.carregando = false; await a.falar('Não consegui chegar à base.', 'preocupado'); return; }
-    a.estado.carregando = true; a.ang = Math.PI / 2; a.expr('carregando', 6);
-    await a.falar('Cheguei na base. Carregando a bateria!', 'carregando');
+    const alvo=a.encaixar?null:M.mostrarCasa().position;
+    const ok=a.encaixar?await a.encaixar():await a.andarPara(alvo.x,alvo.z);
+    a.estado.carregando=ok;
+    await a.falar(ok?'Alinhado com a base. Carregando!':'Não consegui alinhar com a base.',ok?'carregando':'preocupado');
   },
   async baleado(a) {             // cena do tiro do EMO (TikTok): marca de bala na tela, olhos caem, cambaleia e "morre" de brincadeira
     a.voz.bipes('surpreso'); a.expr('surpreso', 0.6); await a.esperar(500);
@@ -171,9 +170,9 @@ export const ACOES = {
   async acordar_aibi(a) { return ACOES.acordar(a); },
   async cantar(a, M) { await a.falar('Lá lá lá! Vou cantar e dançar!', 'musica'); await dancaGenerica(a, M, 5); },
   async passeio(a, M) {
-    await a.falar('Oba, passeio! Me põe no bolso!', 'muito_feliz'); a.alturaAlvo = 40;
+    await a.falar('Oba, passeio! Me põe no bolso!', 'muito_feliz'); if(a.R.unidadeAibi){a.estado.carregando=false;a.R.unidadeAibi.position.y=40;}else a.alturaAlvo = 40;
     for (let i = 0; i < 8; i++) { a.j('pescoco_giro', (i % 2 ? 1 : -1) * (40 + Math.random() * 40)); a.j('cabeca_inclina', -10 + Math.random() * 20); a.estado.passos += 50 + Math.floor(Math.random() * 30); a.expr(sorteio(['curioso', 'feliz']), 1); await a.esperar(700); }
-    a.alturaAlvo = 0; a.zerar(); M.atualizarMoedas(a); await a.falar(`Andamos ${a.estado.passos} passos no total!`, 'feliz');
+    if(a.R.unidadeAibi)a.R.unidadeAibi.position.y=0;a.alturaAlvo = 0; a.zerar(); M.atualizarMoedas(a); await a.falar(`Andamos ${a.estado.passos} passos no total!`, 'feliz');
   },
   async moedas(a, M) {
     const novas = Math.floor(a.estado.passos / 100); a.estado.passos -= novas * 100; a.estado.moedas += novas; M.atualizarMoedas(a);
@@ -205,7 +204,7 @@ export const ACOES = {
     if (a.velMax) await a.girar(360); a.j('orelha_e', 40); a.j('orelha_d', 40); a.j('pata_ed', -50); a.j('pata_dd', -50);
     await a.falar('Você voltou! Que saudade!', 'muito_feliz'); a.zerar();
   },
-  async carregar_loona(a) { a.zerar(); a.expr('carregando', 6); a.j('pata_ed', -20); a.j('pata_dd', -20); await a.falar('Sentadinha na base, carregando a bateria!', 'carregando'); },
+  async carregar_loona(a,M){ return a.encaixar(); },
   async orelhas(a) { for (let i = 0; i < 6; i++) { a.j('orelha_e', i % 2 ? 80 : -60); a.j('orelha_d', i % 2 ? -60 : 80); await a.esperar(300); } a.zerar(); },
   async conversa(a, M) { M.irPara('conversa'); await a.falar('Fala comigo! Escreve na caixa de conversa.', 'feliz'); },
   // ---------------- LOOI
@@ -214,7 +213,7 @@ export const ACOES = {
   async inclinar(a) { for (let i = 0; i < 4; i++) { a.j('pescoco', i % 2 ? 15 : -18); a.voz.motor(0.2, 160); await a.esperar(450); } a.zerar(); await a.falar('Sim, sim! Tô concordando com você.', 'feliz'); },
   async ronronar(a) { a.expr('apaixonado', 4); for (let i = 0; i < 6; i++) { a.j('balanco', i % 2 ? 4 : -4); a.voz.bipes('apaixonado', 300 + i * 10); await a.esperar(500); } a.zerar(); },
   async personalidade(a, M) { const n = a.aprendiz.contagem.notas; await a.falar(n ? `Já recebi ${n} notas suas: tô aprendendo seu jeito.` : 'Ainda tô conhecendo você… me faz carinho com jeitinho.', 'envergonhado'); },
-  async drama(a) { a.expr('surpreso', 0.8); a.voz.bipes('surpreso'); await a.esperar(600); a.expr('furioso', 1.2); a.tremor = 0.5; await a.falar('O QUÊ?! Ninguém me avisou?! Isso é um ESCÂNDALO!', 'furioso'); a.expr('triste', 2); await a.falar('…tá bom, eu perdoo. Dessa vez.', 'triste'); },
+  async drama(a) { a.expr('surpreso', 0.8); a.voz.bipes('surpreso'); await a.esperar(600); a.expr('furioso', 1.2); a.j('orelha_e',-28);a.j('orelha_d',16);await a.esperar(340);a.j('orelha_e',16);a.j('orelha_d',-28);await a.esperar(340);a.zerar();await a.falar('O QUÊ?! Ninguém me avisou?! Isso é um ESCÂNDALO!', 'furioso'); a.expr('triste', 2); await a.falar('…tá bom, eu perdoo. Dessa vez.', 'triste'); },
   async bravo_umi(a) { a.expr('desconfiado', 3); await a.falar('Hum. Não gostei disso. Não gostei NADA.', 'desconfiado'); },
   async lembrar(a) { const ens = Object.entries(a.conversa.ensinado), pal = Object.keys(a.conversa.palavrasNovas).slice(-3);
     await a.falar(ens.length ? `Lembro sim! Você me ensinou "${ens[ens.length - 1][0]}". Continuando de onde paramos…` : pal.length ? `Da última vez você falou de ${pal.join(', ')}. Quer continuar?` : 'Ainda não conversamos… me conta do seu dia?', 'feliz'); },

@@ -117,12 +117,19 @@ export class Ator {
   get nome() { return this.R.nome; }
   tem(j) { return Object.hasOwn(this.R.juntas, j) && !!this.R.juntas[j]; }
   j(nome, graus) {
+    if(this.estado?.carregando && (this.R.id.startsWith('emo')||this.R.id==='loona') && /quadril|tornozelo|corpo_inclina|pata/.test(nome))return false;
     if (!this.tem(nome) || !Number.isFinite(graus)) return false;
+    if(this.R.semDirecao && /^braco_[ed]$/.test(nome)){
+      for(const n of ['braco_e','braco_d']){
+        const j=this.R.juntas[n];j.alvo=THREE.MathUtils.clamp(THREE.MathUtils.degToRad(graus),j.min,j.max);
+      }
+      return true;
+    }
     const J = this.R.juntas[nome];
     J.alvo = THREE.MathUtils.clamp(THREE.MathUtils.degToRad(graus), J.min, J.max); return true;
   }
   zerar() { for (const J of Object.values(this.R.juntas)) J.alvo = THREE.MathUtils.clamp(0, J.min, J.max); }
-  cancelar() { this.token++; this._pedidoAndar = null; this.alvo = null; this.andando = 0; this.ocupado = false; }
+  cancelar() { if(this.R.unidadeAibi)this.R.unidadeAibi.position.y=0; this.token++; this._pedidoAndar = null; this.alvo = null; this.andando = 0; this.ocupado = false; }
   async esperar(ms, token = this.token) {
     const fim = performance.now() + ms;
     while (performance.now() < fim) { if (token !== this.token) throw new Cancelado(); await new Promise(r => setTimeout(r, Math.min(50, fim - performance.now()))); }
@@ -140,8 +147,47 @@ export class Ator {
     for (const ro of this.R.rostos) { const anterior = ro.alvo.falar; ro.alvo.falar = 1; setTimeout(() => { ro.alvo.falar = anterior || 0; }, Math.min(6000, 600 + texto.length * 55)); }
     return this.voz.falar(texto, { emocao: emocao || 'neutro', ...opcoes });
   }
+  async desencaixar(){
+    const R=this.R;
+    this.estado.carregando=false;
+    if(!R.doca||!this.velMax)return;
+    const token=this.token;
+    this.zerar();
+    for(let n=0;n<36;n++){
+      this.andando=1;
+      await this.esperar(R.id==='loona'?30:70,token);
+      const prox=this.frente(R.id==='kata'?3:-3);
+      if(this.mundo?.validarMovimento?.(this,prox)?.ok===false)break;
+      this.pos.copy(prox);this.odometro=(this.odometro||0)+(R.id==='kata'?3:-3);
+    }
+    this.andando=0;this.zerar();
+  }
+  async encaixar(){
+    const R=this.R,t=this.token;
+    if(!R.doca || !this.velMax)return false;
+    this.estado.carregando=false;
+    const z=R.doca.z-R.distDock;
+    const re=R.id==='kata';
+    if(!await this.andarPara(R.doca.x,z+(re?96:-76),t))return false;
+    const delta=Math.atan2(-Math.sin(this.ang),Math.cos(this.ang));
+    if(!await this.girar(delta*180/Math.PI,t))return false;
+    if(re){
+      while(this.pos.y>z+3){
+        await this.esperar(30,t);
+        const p=this.frente(-3);
+        if(this.mundo?.validarMovimento?.(this,p)?.ok===false)return false;
+        this.pos.copy(p);this.odometro=(this.odometro||0)-3;
+      }
+    }else if(!await this.andarPara(R.doca.x,z,t))return false;
+    if(this.pos.distanceTo(new THREE.Vector2(R.doca.x,z))>4)return false;
+    this.ang=0;this.pos.set(R.doca.x,z);this.zerar();
+    await this.esperar(500,t);
+    this.estado.carregando=true;this.expr('carregando',6);return true;
+  }
   andarPara(x, z, token = this.token) {
     if (token !== this.token) return Promise.reject(new Cancelado());
+    if(this.R.semDirecao && (Math.abs(x-this.pos.x)>.001 || z<this.pos.y))return Promise.resolve(false);
+    if(this.estado?.carregando)return Promise.resolve(false);
     if (!Number.isFinite(this.velMax) || this.velMax <= 0 || !Number.isFinite(x) || !Number.isFinite(z)) return Promise.resolve(false);
     const destino = new THREE.Vector2(x, z);
     const pedido = { destino, chegou: false };
@@ -160,6 +206,7 @@ export class Ator {
   }
   async girar(graus, token = this.token) {
     if (token !== this.token) throw new Cancelado();
+    if(!this.velMax || this.R.semDirecao || this.estado?.carregando)return false;
     if (!Number.isFinite(graus) || Math.abs(graus) > 3600 || !Number.isFinite(this.ang)) return false;
     const alvo = this.ang + THREE.MathUtils.degToRad(graus), passos = Math.max(1, Math.round(Math.abs(graus) / 6));
     const ini = this.ang;
@@ -177,6 +224,13 @@ export class Ator {
     if (this.virado) g.rotation.z = Math.PI * this.virado;
     if (this.tremor > 0) { g.position.x += (Math.random() - 0.5) * 14 * this.tremor; g.position.y += (Math.random() - 0.5) * 10 * this.tremor; g.rotation.z += (Math.random() - 0.5) * 0.5 * this.tremor; }
     if (this.virado > 0.5) g.position.y += this.R.medidas.a;
+    const R=this.R;
+    if(R.doca){
+      const dist=Math.hypot(g.position.x-R.doca.x,g.position.z-R.doca.z+R.distDock);
+      if(R.alturaDock)R.corpo.position.y=R.alturaDock*THREE.MathUtils.clamp((68-dist)/36,0,1);
+      if(dist>4||Math.abs(this.ang)>.06||this.altura>2)this.estado.carregando=false;
+      R.sincronizarBase();
+    }
   }
   // um passo de simulação (dt em segundos)
   tick(dt, agora) {
@@ -187,6 +241,11 @@ export class Ator {
       const d = J.alvo - J.valor, m = J.vel * dt;
       J.valor += Math.abs(d) <= m ? d : Math.sign(d) * m;
       J.obj.rotation[J.eixo] = J.base + J.valor * (J.sinal || 1);
+    }
+    if(this.estado && R.energia){
+      const b=this.estado.bateria;
+      this.estado.bateria=Math.min(1,Math.max(0,b+dt*(this.estado.carregando ? .025 : this.andando ? -.00035 : -.00006)));
+      if(b>.15 && this.estado.bateria<=.15)this.expr('preocupado',4);
     }
     // locomoção
     if (this.alvo && this.velMax) {
@@ -211,7 +270,7 @@ export class Ator {
             this.alvo=null;this.andando=0;this._chegou=false;
             if(c.motivo==='borda'&&this.aoBorda)this.aoBorda(this);
             if(this.aoColisao)this.aoColisao(this,c.motivo);
-          } else {this.pos.copy(prox);this.andando=1;this.odometro=(this.odometro||0)+passo;}
+          } else {this.pos.copy(prox);this.andando=passo>0?1:.6;this.odometro=(this.odometro||0)+passo;}
         }
       }
     }
@@ -231,8 +290,19 @@ export class Ator {
     if (R.juntas.corpo_inclina && !this.ocupadoPose) this.j('corpo_inclina', this.andando > 0 ? 55 : 0);   // Loona deita para andar
     this._andavaAntes = this.andando > 0;
     const od = this.odometro || 0;
-    for (const r of R.rodas) r.rotation.x = od / 13;
-    for (const e of R.esteiras) e.userData.posicionar(od * 0.9 + (this.giroEsteira || 0));
+    const angulo=this.anguloArena??this.ang, da=angulo-(this.angAnterior??angulo);
+    this.angAnterior=angulo;
+    for (const r of R.rodas){
+      if(r.userData?.suporte)continue;
+      if(!r.userData){r.rotation.x=od/13;continue}
+      if(!r.userData.rolagem){
+        const x=R.grupo.worldToLocal(r.getWorldPosition(new THREE.Vector3())).x;
+        const raio=r.userData.raioRoda||Math.max(4,new THREE.Box3().setFromObject(r).getSize(new THREE.Vector3()).y/2);
+        r.userData.rolagem={x,raio,curva:0};
+      }
+      const k=r.userData.rolagem;k.curva-=da*k.x;r.rotation.x=(od+k.curva)*(r.userData.relacao??1)/k.raio;
+    }
+    for (const e of R.esteiras) e.userData.posicionar(od - angulo * R.grupo.worldToLocal(e.getWorldPosition(new THREE.Vector3())).x);
     // altura (levantar) e queda suave
     this.altura += (this.alturaAlvo - this.altura) * Math.min(1, dt * 5);
     this.tremor = Math.max(0, this.tremor - dt * 0.9);
