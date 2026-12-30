@@ -17,6 +17,7 @@ for _p in (os.path.join(AQ, '..', 'nucleo', 'motores'),):
     if _p not in sys.path: sys.path.insert(0, _p)
 import p_solido as S
 import encaixe, paquimetro
+from guia_envelope import envelope_local, verifica_promocao, verifica_malha_guia
 M = m3.Manifold; PAREDE, FOLGA, NERV = 1.8, .3, 1.6
 b2 = lambda s, t: np.frombuffer(base64.b64decode(s), t)
 def solido(V, F):
@@ -551,15 +552,29 @@ def guia_redonda(P, J, nome, Gm, Om, op, rel):
     def rz(q): w = S.pontos(q['V'][q['F']], .7) - p; z = w @ e; return z, np.linalg.norm(w - z[:, None] * e, axis=1)
     duro = [rz(q) for q in P if not q['mole'] and len(q['F']) and q['categoria'] != 'cabo']; Z, R = (np.concatenate(x) for x in zip(*duro)) if duro else (np.zeros(0), np.zeros(0))
     zg, rg = (np.concatenate(x) for x in zip(*map(rz, Gm))); zo, ro = (np.concatenate(x) for x in zip(*map(rz, Om))); KG, KO = cKDTree(np.c_[zg, rg]), cKDTree(np.c_[zo, ro]); mel = None
-    for r in np.arange(8., min(rg.max(), ro.max(), 58.), 1.):
-        for z in np.arange(max(zo.min(), zg.min() - 14), min(zo.max() + 10, zg.max()) - H, .5):
+    envelope = envelope_local(j, (Gm, Om))
+    if envelope is None:
+        rel.append(dict(o='não conseguiu', peca=nome, quanto='guia sem envelope local verificável; manter junta pendente'))
+        return False
+    r_lim, z0, z1 = envelope
+    for r in np.arange(3.5, min(float(rg.max()), float(ro.max()), r_lim) + 1e-6, .5):
+        for z in np.arange(max(zo.min(), zg.min(), z0), min(zo.max(), zg.max(), z1) - H + 1e-6, .5):
             if len(Z) and ((Z > z - .4) & (Z < z + H + .4) & (R > r - 2.1) & (R < r + 2.3)).any(): continue
-            c = float(KG.query([[z + H / 2, r - .8]])[0][0] + KO.query([[z + H / 2, r + 1.1]])[0][0]) - .05 * r   # quanto mais larga, mais firme
+            dg = float(KG.query([[z + H / 2, r - .8]])[0][0])
+            do = float(KO.query([[z + H / 2, r + 1.1]])[0][0])
+            if max(dg, do) > 2.: continue  # contato local verificável dos dois lados
+            c = dg + do + .05 * r  # preferir a menor solução que cabe
             if mel is None or c < mel[0]: mel = (c, r, z)
     if mel is None: return False
     _, r, z = mel; tubo = lambda a, b: cilindro(p, e, z, z + H, b, 72) - cilindro(p, e, z - 1, z + H + 1, a, 72)
-    for c, jt, nm in ((tubo(r - 1.7, r), nome, 'Anel de giro'), (tubo(r + .2, r + 2.), pai, 'Guia do anel')):
-        q = dict(ip=950 + len(P), nome=f"{nm}: {j.get('rotulo') or nome}", categoria='estrutura', classe='estrutura', conjunto=None, imprimivel=True, junta=jt, malhas=[dict(i=0)], ms=[c], s=c, mole=True, aberta=0, nova=True); refaz(q); q['V0'] = q['V']; P.append(q)
+    aneis = ((tubo(r - 1.7, r), nome, 'Anel de giro'), (tubo(r + .2, r + 2.), pai, 'Guia do anel'))
+    # Conferência volumétrica real antes de modificar P: não cortar eletrônica
+    # ou motores para acomodar uma guia que sequer cabe na articulação.
+    for c, jt, _ in aneis:
+        if c.is_empty() or any(not q['mole'] and q['categoria'] != 'cabo' and q['s'] and toca(q['s'],c) and (q['s'] ^ c).volume() > .5 for q in P):
+            return False
+    for c, jt, nm in aneis:
+        q = dict(ip=950 + len(P), nome=f"{nm}: {j.get('rotulo') or nome}", categoria='estrutura', classe='estrutura', conjunto=None, imprimivel=True, junta=jt, malhas=[dict(i=0)], ms=[c], s=c, mole=True, aberta=0, nova=True); refaz(q); q['V0'] = q['V']; q['verifica_guia'] = dict(ponto=p.tolist(), eixo=e.tolist(), r_externo=float(r_lim+2.), z0=float(z0), z1=float(z1)); P.append(q)
     rel.append(dict(o='pôs guia redonda', peca=j.get('rotulo') or nome, quanto=f'Ø{2 * r:.0f} mm: no centro não cabe eixo')); return True
 
 # conjunto só com peças compradas (sem nada impresso): a oficina desenha um suporte
@@ -803,7 +818,14 @@ def corrigir(d, op=None, fala=lambda *_: None):
         fala('Uma junta quase não gira: abrindo mais espaço nela'); novo = corrigir(d, dict(ped, antes=antes, abre_mais=preso), fala); g = lambda l: sum(l[n][1] - l[n][0] if n in l else J0[n][1] - J0[n][0] for n in preso)
         if len(novo['depois']['problemas']) <= len(r['problemas']) and g(novo['limites']) > g(lim) + 1: return novo
     gastas(P, v0, op); mov = {str(q['ip']): dict(nome=q['nome'], m=np.round(q['T'], 5).ravel().tolist(), **({'solta': True} if q.get('parou') else {})) for q in P if 'T' in q}
-    return volta_chao(dict(trocas=trocas(P, est['mudou']), mudancas=mov, novas=[dict(n=q['nome'], junta=q['junta'], **quant(soma(q['ms']))) for q in P if q.get('nova') and not soma(q['ms']).is_empty()], eixos=[q['eixo'] for q in P if 'eixo' in q], limites=lim, juntas=op['novas_juntas'], avisos=op.get('avisos', []), relato=rel, antes=resumo(antes), depois=resumo(r)), op)
+    guias_reprovadas=[]
+    for q in P:
+        if 'verifica_guia' not in q: continue
+        malha=soma(q['ms'])
+        if not malha or malha.is_empty() or not verifica_malha_guia(np.asarray(malha.to_mesh().vert_properties)[:,:3],**q['verifica_guia']):
+            guias_reprovadas.append(q['nome'])
+    if guias_reprovadas: op.setdefault('avisos',[]).append('Guia deformada após usinagem/fixação; revisão não aplicável: '+', '.join(guias_reprovadas))
+    return volta_chao(dict(guia_verificacao=dict(versao=2, reprovada=bool(guias_reprovadas), pecas=guias_reprovadas), trocas=trocas(P, est['mudou']), mudancas=mov, novas=[dict(n=q['nome'], junta=q['junta'], **quant(soma(q['ms']))) for q in P if q.get('nova') and not soma(q['ms']).is_empty()], eixos=[q['eixo'] for q in P if 'eixo' in q], limites=lim, juntas=op['novas_juntas'], avisos=op.get('avisos', []), relato=rel, antes=resumo(antes), depois=resumo(r)), op)
 def reabre(P, J, J0, op, lim, rel, r, fala, est=None):
     """o giro foi limitado enquanto ainda havia peça no caminho: com tudo no lugar, mede de novo e devolve o que ficou livre"""
     fala('Medindo quanto cada junta gira'); velho = {n: (J[n]['min'], J[n]['max']) for n in lim}

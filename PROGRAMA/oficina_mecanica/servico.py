@@ -30,7 +30,15 @@ def _roda(modo, i, ent, sai, est):
         for l in p.stdout:
             if l.startswith('PASSO '): est['passo'] = l[6:].strip()
             else: fim = (fim + [l.strip()])[-6:]
-        if p.wait() == 0 and os.path.exists(sai + '.novo'): os.replace(sai + '.novo', sai); est['fase'] = 'pronto'
+        if p.wait() == 0 and os.path.exists(sai + '.novo'):
+            if modo == 'corrigir':
+                from .guia_envelope import verifica_promocao
+                r = _le(sai + '.novo')
+                ok, motivo = verifica_promocao(r or {})
+                if not ok:
+                    est['fase'] = 'erro'; est['erro'] = 'Correção não aplicada: ' + motivo
+                    return
+            os.replace(sai + '.novo', sai); est['fase'] = 'pronto'
         elif est.get('parar'): est['fase'] = 'parado'
         else: est['fase'] = 'erro'; est['erro'] = next((x for x in reversed(fim) if x), 'o corretor parou sem dizer por quê')
     except Exception as x: est['fase'] = 'erro'; est['erro'] = str(x)
