@@ -1,7 +1,7 @@
 """Biblioteca paramétrica R53, candidatos independentes e consultivos (SI).
 As dimensões são próprias e conceituais. Não gera G-code nem aciona atuadores.
 """
-import json, hashlib, math, sys, importlib
+import json, hashlib, math, sys, importlib, re
 from pathlib import Path
 from . import biomecanica as bio
 
@@ -39,23 +39,73 @@ def cilindro(id,centro,r,h,junta=None,rot=None):
 def junta(id,pai,pivo,eixo,limites):
     return {"id":id,"pai":pai,"pivo_m":pivo,"eixo":eixo,"limites_rad":limites,"tipo":"revoluta","dof":1}
 
+def _numero(v):
+    return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
+
+def _vetor(v,n):
+    return isinstance(v,(list,tuple)) and len(v)==n and all(_numero(x) for x in v)
+
+def _identificador(v):
+    return isinstance(v,str) and re.fullmatch(r"[a-zA-Z0-9_]{1,64}",v) is not None
+
 def validar_cad(p,juntas):
+    if not isinstance(p,list) or not p or not isinstance(juntas,list):
+        raise ValueError("coleções CAD inválidas")
+    for x in p+juntas:
+        if not isinstance(x,dict) or not _identificador(x.get("id")):
+            raise ValueError("identificador CAD inválido")
     ids={x["id"] for x in p}
     if len(ids)!=len(p): raise ValueError("peça duplicada")
     js={j["id"]:j for j in juntas}
     if len(js)!=len(juntas): raise ValueError("junta duplicada")
-    if any(j["pai"] is not None and j["pai"] not in js for j in juntas): raise ValueError("pai inexistente")
-    if any(x["junta"] is not None and x["junta"] not in js for x in p): raise ValueError("junta da peça ausente")
     for j in juntas:
-        if abs(math.hypot(*j["eixo"])-1)>1e-9 or j["limites_rad"][0]>j["limites_rad"][1]: raise ValueError("eixo ou curso inválido")
+        pai=j["pai"]
+        if pai is not None and (not _identificador(pai) or pai not in js): raise ValueError("pai inexistente")
+        if not _vetor(j["pivo_m"],3): raise ValueError("pivô não finito ou inválido")
+        if not _vetor(j["eixo"],3) or abs(math.hypot(*j["eixo"])-1)>1e-9: raise ValueError("eixo inválido")
+        lim=j["limites_rad"]
+        if not _vetor(lim,2) or not lim[0]<=0<=lim[1]: raise ValueError("curso inválido ou pose neutra fora do curso")
+        if j["tipo"]!="revoluta" or isinstance(j["dof"],bool) or j["dof"]!=1: raise ValueError("tipo ou DOF inválido")
+    for x in p:
+        jid=x["junta"]
+        if jid is not None and (not _identificador(jid) or jid not in js): raise ValueError("junta da peça ausente")
+        if not _vetor(x["centro_m"],3): raise ValueError("centro não finito ou inválido")
+        if x["tipo"]=="caixa":
+            dims=x["dim_m"]
+            if not _vetor(dims,3): raise ValueError("dimensão inválida")
+        elif x["tipo"]=="cilindro":
+            dims=[x["raio_m"],x["altura_m"]]
+            if not _vetor(dims,2) or not _vetor(x["rot_deg"],3): raise ValueError("dimensão ou rotação inválida")
+        else: raise ValueError("tipo de envelope desconhecido")
+        if any(d<=0 for d in dims): raise ValueError("dimensão inválida")
+    for j in juntas:
         vis=set(); a=j["id"]
         while a is not None:
             if a in vis: raise ValueError("ciclo de juntas")
             vis.add(a); a=js[a]["pai"]
+    return {"pecas":len(p),"juntas":len(juntas),"dof_decl":sum(j["dof"] for j in juntas),"arvore_sem_ciclo":True,"coordenadas_finitas_pivot_eixo_dimensoes":True,"pose_neutra_dentro_curso":True}
+
+def ficha_engenharia(p,juntas):
+    """Extrai a ficha do CAD conceitual, sem inventar peça, carga ou acionamento."""
+    qa=validar_cad(p,juntas)
+    pecas=[]
     for x in p:
-        dims=x["dim_m"] if x["tipo"]=="caixa" else [x["raio_m"],x["altura_m"]]
-        if any(not math.isfinite(d) or d<=0 for d in dims): raise ValueError("dimensão inválida")
-    return {"pecas":len(p),"juntas":len(juntas),"dof_decl":sum(j["dof"] for j in juntas),"arvore_sem_ciclo":True}
+        dimensoes=({"largura":x["dim_m"][0]*1000,"profundidade":x["dim_m"][1]*1000,"altura":x["dim_m"][2]*1000}
+                   if x["tipo"]=="caixa" else {"diametro":2*x["raio_m"]*1000,"altura":x["altura_m"]*1000})
+        pecas.append({"id":x["id"],"tipo_envelope":x["tipo"],"centro_mm":[v*1000 for v in x["centro_m"]],"dimensoes_mm":dimensoes,
+                      "rotacao_deg":x.get("rot_deg",[0,0,0]),"junta":x["junta"],"material":"não especificado","fixacao":"não especificada","origem":"CAD conceitual próprio"})
+    eixos=[]
+    for j in juntas:
+        eixos.append({"id":j["id"],"tipo":j["tipo"],"pai":j["pai"],"pivo_mm":[v*1000 for v in j["pivo_m"]],
+                      "eixo_unitario":j["eixo"],"limites_deg":[math.degrees(v) for v in j["limites_rad"]],
+                      "curso_deg":math.degrees(j["limites_rad"][1]-j["limites_rad"][0]),
+                      "dof_declarado":j["dof"],"pecas_diretas":[x["id"] for x in p if x["junta"]==j["id"]],
+                      "juntas_filhas":[x["id"] for x in juntas if x["pai"]==j["id"]],
+                      "acionador":"não especificado","prova_movimento_fisico":False})
+    return {"schema":"roboficina.ficha-cad-conceitual/1","estado":"consultivo_nao_homologado","pecas":pecas,"juntas":eixos,
+            "pecas_fixas":[x["id"] for x in p if x["junta"] is None],"verificacao_declarativa":qa,
+            "lacunas_obrigatorias":["material e resistência","tolerâncias e fixações","massa e centro de massa reais","atuadores, sensores, alimentação e controle","interferência, movimento completo e ensaios"],
+            "fabricacao_liberada":False,"hardware_acionado":False}
 
 def scad(p):
     # CAD original em milímetros, sem alegar encaixe ou fabricação.
@@ -134,7 +184,7 @@ def executar(entrada=None,parametros=None):
         if perfil not in FAMILIAS: raise ValueError("família desconhecida")
         p,j,r,l={"aspirador":asp,"humanoide":humanoide,"mao":mao,"inseto":inseto}[perfil]()
         g=validar_cad(p,j)
-        ret={"schema":SCHEMA,"id":perfil+"-r53-candidato","perfil":perfil,"estado":"envelope_cad_nao_homologado","unidades":"SI","cad":{"pecas":p,"juntas":j,"opencad_mm":scad(p),"verificacao_arvore":g},"provas":r,"lacunas":l,"hardware_acionado":False,"fabricacao_liberada":False}
+        ret={"schema":SCHEMA,"id":perfil+"-r53-candidato","perfil":perfil,"estado":"envelope_cad_nao_homologado","unidades":"SI","cad":{"pecas":p,"juntas":j,"opencad_mm":scad(p),"verificacao_arvore":g},"provas":r,"lacunas":l,"ficha_engenharia":ficha_engenharia(p,j),"hardware_acionado":False,"fabricacao_liberada":False}
         ret["sha256"]=hashlib.sha256(json.dumps(ret,sort_keys=True,allow_nan=False).encode()).hexdigest()
         return ret
     except (ValueError,TypeError,KeyError,OverflowError) as e:
