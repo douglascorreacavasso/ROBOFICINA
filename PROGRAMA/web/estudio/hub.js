@@ -9,7 +9,7 @@ const F = { busca: '', grupo: 'todos', placa: '', servos: '', loco: '', tabela: 
 let fichas = null;
 export async function abrir(el) {
   fichas ||= PJ.CATALOGO.map(c => PJ.fichaRapida(c.id)); const n = fichas.length;
-  const miniaturasN10 = await fetch('estudio/miniaturas/n10-gallery/manifest.json', {cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>m?.models||{}).catch(()=>({}));
+  const miniaturasN10 = await fetch('estudio/miniaturas/n10-gallery/manifest.json', {cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>m?.schema==='roboficina.n10-gallery/1' ? Object.fromEntries(Object.entries(m.models||{}).filter(([k,v])=>/^[a-zA-Z0-9_-]+$/.test(k) && v?.url===`estudio/miniaturas/n10-gallery/${k}.webp`)) : {}).catch(()=>({}));
   el.innerHTML = `<div class="hub" id="hub"><h1>Hub de Projetos e Catálogo</h1><p class="sub">Escolha um robô, comece um projeto ou leve uma placa para a bancada.</p>
     <div class="filtros"><div class="busca">${ic('buscar')}<input type="search" id="bq" placeholder="Buscar robô, peça ou componente (ESP32, MG90S, esteira…)" value="${esc(F.busca)}" aria-label="Buscar"></div>
     <div class="fila" id="gr">${[['todos', 'Todos'], ['meus', 'Meus Projetos'], ['replica', 'Réplicas'], ['aberto', 'Projeto aberto'], ['comport', 'Comportamentais'], ['imprime', 'Impressão 3D']].map(([k, t]) => `<button class="fch" data-g="${k}"></button>`).join('')}<button class="fch" id="mf" aria-expanded="false">${'Mais filtros'}</button></div></div>
