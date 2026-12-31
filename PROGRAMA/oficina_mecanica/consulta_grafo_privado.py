@@ -7,6 +7,9 @@ REVISOES={"R54":"grafo-R54-candidato.sqlite","R54-integral":"grafo-estudos-revis
 def executar(entrada=None,parametros=None):
     try:
         d=entrada if isinstance(entrada,dict) else {}
+        if d.get("operacao")=="design_conhecimento":
+            from .consulta_design_engenharia import executar as consultar_design
+            return consultar_design(d)
         rev=d.get("revisao","R54-integral"); ident=d.get("id","planetario")
         if rev not in REVISOES or not isinstance(ident,str) or not re.fullmatch("[a-z0-9_]{1,50}",ident): raise ValueError("revisão ou mecanismo inválido")
         p=Path.home()/"Downloads"/"ROBOFICINA-estudos-mecanicos-candidato-R1"/REVISOES[rev]

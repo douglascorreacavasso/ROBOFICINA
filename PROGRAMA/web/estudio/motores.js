@@ -41,10 +41,49 @@ export function silhueta(d, W, H, tol) {
 export async function abrir(el, op = {}) {
   if (op.aba) S.aba = op.aba; if (op.mec) S.mec = op.mec;
   const lab = cenaPropria({ raio: 400, passo: 10 }), R = E.A.ator?.R, roda = new THREE.Group(); roda.rotation.x = -Math.PI / 2; lab.cena.add(roda); let vivo = true, vez = 0, ult = null, gira = null, ocupado = false, ampl = 1, tm = 0;
-  el.innerHTML = `<div class="mesa" style="--esq:330px;--dir:320px"><aside class="pn"><header>Desenho e mecânica</header><div style="padding:10px 12px 0"><div class="fila" id="ma" style="gap:6px"></div></div><div class="co" id="mp"></div><footer id="mf"></footer></aside>
+  el.innerHTML = `<div class="mesa" style="--esq:330px;--dir:320px"><aside class="pn"><header>Desenho e mecânica</header><details open id="orientacao_engenharia" style="padding:8px 12px;border-bottom:1px solid var(--borda)"><summary class="dica" style="cursor:pointer">Orientações de engenharia (grafo próprio)</summary><div class="fila" style="margin-top:6px"><label class="campo" style="flex:1"><span>Regra consultiva</span><select id="ode_regra" aria-label="Regra consultiva de engenharia" disabled></select></label><button class="btn s" id="ode_consultar" disabled>Consultar</button></div><div id="ode_evidencia" role="status" class="dica" style="white-space:pre-wrap;max-height:160px;overflow:auto">Consultando somente o conhecimento de projeto…</div></details><div style="padding:10px 12px 0"><div class="fila" id="ma" style="gap:6px"></div></div><div class="co" id="mp"></div><footer id="mf"></footer></aside>
     <section class="palco" id="pc"><div id="fo" style="position:absolute;inset:0;z-index:6;overflow:auto;background:var(--f1);display:grid;grid-template:100% / 100%;place-items:center;padding:14px"></div><div class="flut" id="mz" style="right:12px;top:10px;z-index:7">${[['menos', 'Afastar', 0.8], ['mais', 'Aproximar', 1.25]].map(([i, t, k]) => `<button data-z="${k}" title="${t}" aria-label="${t}">${ic(i)}</button>`).join('')}</div></section>
     <aside class="pn"><header>Resultado</header><div class="co" id="mr"></div><footer class="fila nq" id="mb"></footer></aside></div>`;
   montar($('#pc'), { eixos: false }); lab.ligar();
+  // Consulta ao grafo próprio. Não altera S, a peça, a cena, o catálogo nem feedback.
+  const odSel = $('#ode_regra'), odBtn = $('#ode_consultar'), odTxt = $('#ode_evidencia');
+  const odMostra = r => {
+    if (!vivo) return;
+    if (r?.estado !== 'consultado' || r?.schema !== 'roboficina.design-conhecimento/1' || r.aplicacao_automatica !== false || r.grafo_alterado !== false) {
+      odTxt.textContent = 'Orientações indisponíveis ou aguardando checkpoint. Nenhuma alteração aplicada.'; return;
+    }
+    const f = r.regras?.[0];
+    if (!f) { odTxt.textContent = 'Sem evidência para esta regra. Nenhuma alteração aplicada.'; return; }
+    const fontes = (f.referencias || []).map(x => [x.fonte, x.hash ? 'SHA ' + String(x.hash).slice(0,12) : ''].filter(Boolean).join(' · '));
+    const alertas = (f.alertas || []).map(a => String(a.estado || 'revisar') + (a.linha ? ' · linha ' + a.linha : ''));
+    odTxt.textContent = [f.descricao, ...(f.condicoes || []), 'Nível: documental; não é aprovação física.',
+      'Referências: ' + (f.referencias_total || 0), ...fontes, ...alertas.map(a => 'Atenção: ' + a), 'Somente orientação. Nenhuma alteração aplicada.'].filter(Boolean).join('\n');
+  };
+  let odToken = 0;
+  async function odConsulta(id) {
+    const token = ++odToken; odBtn.disabled = true;
+    try {
+      const r = await api('/api/oficina/grafo_estudos', {entrada:{operacao:'design_conhecimento',revisao:'ativo',id,limite:8}});
+      if (vivo && token === odToken) odMostra(r);
+    } catch (_) { if (vivo && token === odToken) odTxt.textContent = 'Consulta indisponível. Nenhuma alteração aplicada.'; }
+    finally { if (vivo && token === odToken) odBtn.disabled = false; }
+  }
+  async function odCatalogo() {
+    const token = ++odToken;
+    try {
+      const r = await api('/api/oficina/grafo_estudos', {entrada:{operacao:'design_conhecimento',revisao:'ativo',limite:1}});
+      if (!vivo || token !== odToken) return;
+      if (r?.schema !== 'roboficina.design-conhecimento/1' || r.estado !== 'consultado' || r.aplicacao_automatica !== false || r.grafo_alterado !== false) { odMostra(r); return; }
+      odSel.replaceChildren(...(r.regras || []).map(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = String(f.id).replaceAll('_',' '); return o; }));
+      if (!odSel.options.length) { odTxt.textContent = 'Sem regras disponíveis.'; return; }
+      if ([...odSel.options].some(o => o.value === 'design_envelope')) odSel.value = 'design_envelope';
+      odSel.disabled = false; odBtn.disabled = false;
+      await odConsulta(odSel.value);
+    } catch (_) { if (vivo && token === odToken) odTxt.textContent = 'Consulta indisponível. Nenhuma alteração aplicada.'; }
+  }
+  odBtn.onclick = () => odConsulta(odSel.value);
+  odSel.onchange = () => odConsulta(odSel.value);
+  odCatalogo();
   const folha = (h, zoom = true) => { $('#fo').style.display = h ? 'grid' : 'none'; $('#fo').innerHTML = h || ''; $('#mz').hidden = !h || !zoom; ampl = 1; }, nada = t => { ult = null; gira = null; roda.clear(); folha(`<p class="dica" style="max-width:360px;text-align:center">${t}</p>`, false); $('#mr').innerHTML = '<p class="dica">O resultado aparece aqui.</p>'; $('#mb').innerHTML = ''; };
   $$('[data-z]').forEach(b => b.onclick = () => { ampl = lim(ampl * b.dataset.z, 1, 8); const x = $('#fo').firstElementChild; if (x) $("#fo").style.placeItems = ampl > 1 ? "start" : "center", x.style.width = x.style.height = ampl * 100 + '%'; });
   const linhas = l => l.filter(Boolean).map(([a, b]) => `<div class="par"><span>${a}</span><span>${b}</span></div>`).join(''), avisos = l => (l || []).map(t => `<div class="sem at" style="cursor:default">${ic('atencao')}<span>${esc(t)}</span></div>`).join(''), selo = (ok, s, n) => `<p style="margin:0 0 10px"><span class="tag ${ok ? 'ac' : 'at'}">${ok ? s : n}</span></p>`;
