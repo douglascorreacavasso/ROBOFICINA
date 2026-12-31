@@ -1,0 +1,213 @@
+{
+  "schema": "roboficina.R56.qa-local",
+  "claims": "Actual native frontend and candidate geometry, API writing blocked; no dynamic physical or fabrication validation",
+  "models": {
+    "cao_azul_grande": {
+      "parts": 166,
+      "joints": 22,
+      "poses": {
+        "neutra": {
+          "bounds": [
+            296,
+            522.1661867260933,
+            520.0931777073448
+          ],
+          "meshes": 166,
+          "triangles": 219048,
+          "finite": true
+        },
+        "atento": {
+          "bounds": [
+            296,
+            523.416830823989,
+            507
+          ],
+          "meshes": 166,
+          "triangles": 219048,
+          "finite": true
+        },
+        "curioso": {
+          "bounds": [
+            296,
+            522.1661867260933,
+            520.0931777073448
+          ],
+          "meshes": 166,
+          "triangles": 219048,
+          "finite": true
+        },
+        "apoio": {
+          "bounds": [
+            296,
+            522.1661867260933,
+            520.0931777073448
+          ],
+          "meshes": 166,
+          "triangles": 219048,
+          "finite": true
+        }
+      },
+      "legProof": null,
+      "javascript_errors": [],
+      "pageErrors": [],
+      "oldSkirt": false,
+      "oldSphere": false,
+      "fabricacao": false
+    },
+    "bailarina_22": {
+      "parts": 120,
+      "joints": 20,
+      "poses": {
+        "neutra": {
+          "bounds": [
+            60.582914783726984,
+            219.99999999999997,
+            25.017647978049432
+          ],
+          "meshes": 120,
+          "triangles": 72592,
+          "finite": true
+        },
+        "arabesque": {
+          "bounds": [
+            208.32547946550093,
+            223.06684277207611,
+            39.89548847091909
+          ],
+          "meshes": 120,
+          "triangles": 72592,
+          "finite": true
+        },
+        "bracosAltos": {
+          "bounds": [
+            135.30964745526896,
+            239.3513059490994,
+            25.017647978049432
+          ],
+          "meshes": 120,
+          "triangles": 72592,
+          "finite": true
+        },
+        "passe": {
+          "bounds": [
+            208.87186020352368,
+            219.99999999999997,
+            55.04119482385715
+          ],
+          "meshes": 120,
+          "triangles": 72592,
+          "finite": true
+        }
+      },
+      "legProof": null,
+      "javascript_errors": [],
+      "pageErrors": [],
+      "oldSkirt": false,
+      "oldSphere": false,
+      "fabricacao": false
+    },
+    "aranha_azul_pro": {
+      "parts": 122,
+      "joints": 20,
+      "poses": {
+        "neutra": {
+          "bounds": [
+            143.40235900878906,
+            185.8953024595976,
+            134.1178682749571
+          ],
+          "meshes": 122,
+          "triangles": 291580,
+          "finite": true
+        },
+        "inclinar": {
+          "bounds": [
+            143.40235900878906,
+            164.6985774762844,
+            142.22205115777012
+          ],
+          "meshes": 122,
+          "triangles": 291580,
+          "finite": true
+        },
+        "abrir": {
+          "bounds": [
+            143.40235900878906,
+            185.8953024595976,
+            148.7778652722684
+          ],
+          "meshes": 122,
+          "triangles": 291580,
+          "finite": true
+        },
+        "recolher": {
+          "bounds": [
+            143.40235900878906,
+            185.8953024595976,
+            134.1178682749571
+          ],
+          "meshes": 122,
+          "triangles": 291580,
+          "finite": true
+        }
+      },
+      "legProof": {
+        "mode": "exact numeric position attribute equality to installed original constructor",
+        "pieces": 36,
+        "rows": [
+          {
+            "part": "Alavanca da perna",
+            "exactCopies": 6
+          },
+          {
+            "part": "Casca de cima da perna",
+            "exactCopies": 6
+          },
+          {
+            "part": "Marca branca da perna (pintura)",
+            "exactCopies": 6
+          },
+          {
+            "part": "Casca de baixo da perna",
+            "exactCopies": 6
+          },
+          {
+            "part": "Sapata preta",
+            "exactCopies": 6
+          },
+          {
+            "part": "Luz do pé",
+            "exactCopies": 6
+          }
+        ]
+      },
+      "javascript_errors": [],
+      "pageErrors": [],
+      "oldSkirt": false,
+      "oldSphere": false,
+      "fabricacao": false
+    }
+  },
+  "errors": [],
+  "files": {
+    "app.js": "cee99d01994f64cd84d1908a81d095bc6e9ceda813d857dc26c4e8967b1c67ea",
+    "circuitos.js": "84f11397a432600cbd2205e4bb67931507a584a81bcd7d777a65a5c4de0496c2",
+    "robos.js": "9caa0540c774bf37fdf8a837e5d3a091c2fce5de1e531bc91d17f5d284e90154",
+    "robos_aranha.js": "4f8060dc3839a352eb3b1d55270c10fb9e3971f251bf6319f445f9ad5afb17c4",
+    "robos_revisao_visual.js": "291975d0e79daddde24d030098520c94c24c7ed6742734b018a947a7fc6d8cc2"
+  },
+  "renders": {
+    "aranha_azul_pro-front.png": "8e4ec99b0a119b4d1a249c6056ec56681282a26253c2c01c004ee542432ef7e4",
+    "aranha_azul_pro-neutral.png": "8490242ade4660189c2f19deec183cd095b912254cef1bf05ba3e799bed1beee",
+    "aranha_azul_pro-posed.png": "0635b38b90714c418db0dce53b52e5c234e720278baa87ae40ddc333bfa13d89",
+    "aranha_azul_pro-side.png": "f6fe56dd2ea272637a96ba8a04074364cd03c847cb964452d4b4d25b8d59b848",
+    "bailarina_22-front.png": "293c2b084aefbdc26e95d5fc70b9fd43473e530e5250009be5c2d538fb92e30a",
+    "bailarina_22-neutral.png": "04ff4f9037a86408618aa59037c1753fbdd799203419bb7424cb24a113edd5a7",
+    "bailarina_22-posed.png": "3131b5316a7a67d33a4579b0aafd3aa23c38ffc182af40d228ced1d77d0f7044",
+    "bailarina_22-side.png": "8ac7ecb4d64af0a7a0ba958e98b9bf1f453440c2ac257938a111f22443c991b5",
+    "cao_azul_grande-front.png": "cc911108f53a7e9dcbf517cc72b70ef975cced11f726a5d74004e2e6a55653b7",
+    "cao_azul_grande-neutral.png": "2aa4e282818aae6b267e48bd3b34acfc20001972e9212517f5e6794faff391cd",
+    "cao_azul_grande-posed.png": "a83fafc0798047282adaa507f8c3e558af85298c563e206272db0b0f0f2380b0",
+    "cao_azul_grande-side.png": "1a1bee1c9c2e966305bd052309bdb12921bb6c024d75fe5a21753c3fbf08888b"
+  }
+}
