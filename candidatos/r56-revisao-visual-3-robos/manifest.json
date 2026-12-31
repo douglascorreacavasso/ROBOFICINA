@@ -1,0 +1,34 @@
+{
+  "schema": "roboficina.visual.R56",
+  "base": "ROBOFICINA 0.7.0-revisao-local installation, verified preimages; newer than remote checkout",
+  "localOnlyVisualCandidate": true,
+  "fabrication": false,
+  "installed": false,
+  "files": [
+    {
+      "file": "robos.js",
+      "before": "89a6555ef71d3cfb43c30908c8324b225f8f028e34789792b7cae3fe33bd2952",
+      "after": "9caa0540c774bf37fdf8a837e5d3a091c2fce5de1e531bc91d17f5d284e90154"
+    },
+    {
+      "file": "robos_aranha.js",
+      "before": "a27eb91eb57af29f8164673decd4ddf185c7f0752b92d7d4d84980187c421ec4",
+      "after": "4f8060dc3839a352eb3b1d55270c10fb9e3971f251bf6319f445f9ad5afb17c4"
+    },
+    {
+      "file": "app.js",
+      "before": "e08a5197fcaf72abf0232e4921c25cbe504b7a7a58010d10933946019b4385d0",
+      "after": "cee99d01994f64cd84d1908a81d095bc6e9ceda813d857dc26c4e8967b1c67ea"
+    },
+    {
+      "file": "circuitos.js",
+      "before": "26264382f1faff38049eaf47cfcd6c400d281afa11a2552f1afc616e89a1faf7",
+      "after": "84f11397a432600cbd2205e4bb67931507a584a81bcd7d777a65a5c4de0496c2"
+    },
+    {
+      "file": "robos_revisao_visual.js",
+      "before": null,
+      "after": "291975d0e79daddde24d030098520c94c24c7ed6742734b018a947a7fc6d8cc2"
+    }
+  ]
+}
