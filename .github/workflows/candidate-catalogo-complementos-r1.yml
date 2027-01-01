@@ -33,3 +33,9 @@ jobs:
       - if: runner.os == 'Windows'
         run: npx playwright install chromium
       - run: node test-browser.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complementary-reference-browser-${{ matrix.os }}
+          path: candidate/catalogo-complementos/browser-artifacts/*.png
+          if-no-files-found: error
