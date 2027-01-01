@@ -1,0 +1,36 @@
+name: Candidate integrated reference catalogue and study focus
+on:
+  push:
+    branches: [candidate/catalogo-referencias-foco-r2]
+  pull_request:
+    paths:
+      - 'candidate/catalogo-referencias-foco-r2/**'
+      - '.github/workflows/candidate-catalogo-foco-r2.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: candidate/catalogo-referencias-foco-r2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node test-public.mjs
+      - run: python -B -m unittest -v test_patch
+      - run: npm install --no-save --no-package-lock playwright@1.62.1 three@0.160.0
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: npx playwright install chromium
+      - run: node test-browser.mjs

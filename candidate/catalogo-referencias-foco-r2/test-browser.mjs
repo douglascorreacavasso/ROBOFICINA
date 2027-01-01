@@ -1,0 +1,35 @@
+import {createRequire} from 'node:module';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url),{chromium}=require('playwright');
+const threeDir=process.env.THREE_DIR||path.resolve(path.dirname(require.resolve('three')),'..');
+const threeModule=process.env.THREE_DIR?path.join(threeDir,'three.module.min.js'):path.join(threeDir,'build','three.module.js');
+const orbit=process.env.THREE_DIR?path.join(threeDir,'addons/controls/OrbitControls.js'):path.join(threeDir,'examples/jsm/controls/OrbitControls.js');
+const code=fs.readFileSync(new URL('./catalogo-referencias-integradas.mjs',import.meta.url),'utf8'),focus=fs.readFileSync(new URL('./foco-estudo.mjs',import.meta.url),'utf8');
+const host=`import {projetarReferencias,buscarReferencias,anexarReferencias} from './catalogo-referencias-integradas.mjs';
+import {habilitarOrbitEstudo} from './foco-estudo.mjs';
+import * as THREE from 'three';import {OrbitControls} from './OrbitControls.js';
+let rows=Array.from({length:91},(_,i)=>{const h=i.toString(16).padStart(64,'0');return{id:'robodk-'+h,sha256:h,nome:'Referência '+i,formato:['.robot','.tool','.rdk','.sld','.rdka'][i%5],grupo:i%2?'Estação':'Braço',licenca:'Licença fixture',fonte:i===0?'javascript:alert(1)':'https://cdn.robodk.com/demo'}});
+const pr=projetarReferencias({fichas:rows});let table=false,group='todos',calls=0;const root=document.querySelector('#list');
+const open=opts=>{calls++;const dlg=document.querySelector('#modal');dlg.innerHTML=opts.html;return{el:dlg}};
+function render(){root.innerHTML=table?'<table><tbody></tbody></table>':'<div class="cartoes"></div>';anexarReferencias(root,buscarReferencias(pr,document.querySelector('#q').value,group),table,open);}
+document.querySelector('#q').oninput=render;document.querySelector('#table').onclick=()=>{table=!table;render()};document.querySelector('#refs').onclick=()=>{group='referencias';render()};render();
+const canvas=document.querySelector('#canvas'),camera=new THREE.PerspectiveCamera(45,1,1,2000);camera.position.set(400,200,400);
+const controls=new OrbitControls(camera,canvas);controls.target.set(0,150,0);controls.update();controls.enabled=false;
+const ponte={toque:true,proativo:true},A={M:{controles:controls}},R={focoEstudo:{heightMm:300,excluded:4}};
+window.before=camera.position.toArray();let intercepted=0;canvas.addEventListener('pointerdown',()=>{if(ponte.toque){intercepted++;controls.enabled=false}});
+habilitarOrbitEstudo({ponte,A,R,raiz:document,abrirScanner:()=>{window.scannerOpened=true}});window.focusState=()=>({camera:camera.position.toArray(),enabled:controls.enabled,toque:ponte.toque,intercepted,calls});window.ready=true;`;
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
+try{const page=await browser.newPage({viewport:{width:1100,height:800}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('http://fixture.invalid/**',async route=>{const n=new URL(route.request().url()).pathname;
+ const map={'/host.js':host,'/catalogo-referencias-integradas.mjs':code,'/foco-estudo.mjs':focus,'/three.js':fs.readFileSync(threeModule,'utf8'),'/OrbitControls.js':fs.readFileSync(orbit,'utf8')};
+ if(n==='/')return route.fulfill({contentType:'text/html',body:'<script type="importmap">{"imports":{"three":"/three.js"}}</script><input id="q"><button id="table">Tabela</button><button id="refs">Referências</button><div id="list"></div><div id="modal"></div><div data-barra></div><button id="mx">Mexer</button><button id="im">Imprimir</button><button id="pr">Placa</button><canvas id="canvas" style="width:400px;height:400px"></canvas><script type="module" src="/host.js"></script>'});
+ if(n in map)return route.fulfill({contentType:'text/javascript',body:map[n]});return route.fulfill({status:404});});
+ await page.goto('http://fixture.invalid/');await page.waitForFunction(()=>window.ready===true);
+ assert.equal(await page.locator('article[data-ref]').count(),91);assert.equal(await page.locator('[data-ab]').count(),0);
+ await page.locator('#q').fill('referencia 90');assert.equal(await page.locator('article[data-ref]').count(),1);await page.getByRole('button',{name:'Consultar referência',exact:true}).click();assert.ok(await page.getByText('Licença / direitos: Licença fixture').isVisible());
+ await page.locator('#q').fill('referencia 0');await page.locator('article').filter({has:page.getByRole('heading',{name:'Referência 0',exact:true})}).getByRole('button',{name:'Consultar referência',exact:true}).click();assert.equal(await page.locator('#modal a[href^="javascript:"]').count(),0);
+ await page.locator('#q').fill('');await page.locator('#table').click();assert.equal(await page.locator('tr[data-ref]').count(),91);
+ await page.locator('#refs').click();assert.equal(await page.locator('tr[data-ref]').count(),91);
+ assert.equal(await page.locator('#mx').isDisabled(),true);assert.equal(await page.locator('#im').isDisabled(),true);assert.equal(await page.locator('#pr').isDisabled(),true);
+ await page.locator('#canvas').scrollIntoViewIfNeeded();const box=await page.locator('#canvas').boundingBox();await page.mouse.move(box.x+100,box.y+100);await page.mouse.down();await page.mouse.move(box.x+240,box.y+160,{steps:8});await page.mouse.up();const state=await page.evaluate(()=>window.focusState());assert.equal(state.toque,false);assert.equal(state.enabled,true);assert.equal(state.intercepted,0);assert.notDeepEqual(state.camera,await page.evaluate(()=>window.before));await page.getByRole('button',{name:'Abrir Escaneamento — análise separada'}).click();assert.equal(await page.evaluate(()=>window.scannerOpened),true);
+ assert.deepEqual(errors,[]);console.log('PASS Chromium: 91 standard cards/table; search/filter; rights+safe links; actual OrbitControls pointer drag; unsafe buttons disabled; scanner navigation explicit');
+}finally{await browser.close();}
