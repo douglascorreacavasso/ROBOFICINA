@@ -1,0 +1,23 @@
+name: Actuator evidence candidate R1
+on:
+  push:
+    paths:
+      - 'candidates/actuator-evidence-r1/**'
+      - '.github/workflows/actuator-evidence-r1.yml'
+  pull_request:
+    paths:
+      - 'candidates/actuator-evidence-r1/**'
+      - '.github/workflows/actuator-evidence-r1.yml'
+jobs:
+  screen:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest -v
+        working-directory: candidates/actuator-evidence-r1
