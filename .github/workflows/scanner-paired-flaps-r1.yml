@@ -1,0 +1,22 @@
+name: ROBOFICINA paired-flaps preview
+on:
+  pull_request:
+    paths:
+      - 'candidate/scanner-paired-flaps-r1/**'
+      - '.github/workflows/scanner-paired-flaps-r1.yml'
+  push:
+    branches: ['candidate/scanner-paired-flaps-r1']
+jobs:
+  synthetic:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check candidate/scanner-paired-flaps-r1/paired-flaps-worker.mjs
+      - run: node --test candidate/scanner-paired-flaps-r1/paired-flaps-preview.test.mjs
+      - run: node --test candidate/scanner-paired-flaps-r1/native-repair-preview.test.mjs
