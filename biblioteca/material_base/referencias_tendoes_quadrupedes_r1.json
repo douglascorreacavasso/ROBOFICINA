@@ -1,0 +1,401 @@
+{
+  "schema": "roboficina.material_base.references/1",
+  "version": "R1",
+  "scope": "estudo civil consultivo; sem autorizacao de hardware, fabricacao, marcha ou treinamento",
+  "publication": "metadados publicos e sintese original; nenhum PDF, STL, codigo ou imagem de terceiros",
+  "sources": [
+    {
+      "id": "ieee-hand-2025",
+      "title": "Tendon Driven Assistive Hand for Mirror Based Robotic Therapy",
+      "url": "https://doi.org/10.1109/ICCMA67641.2025.11369672",
+      "rights": "IEEE copyright; only citation and original technical synthesis",
+      "evidence": "author paper, read six pages of provided copy"
+    },
+    {
+      "id": "goodboy",
+      "title": "GoodBoy - 3D Printed Arduino Robot Dog",
+      "url": "https://www.instructables.com/GoodBoy-3D-Printed-Arduino-Robot-Dog/",
+      "rights": "licenca de cada ativo nao verificada; somente referencia",
+      "evidence": "creator page indexed; corroborated by official Arduino blog"
+    },
+    {
+      "id": "arduino-goodboy",
+      "title": "GoodBoy is a robot dog that runs on Arduino",
+      "url": "https://blog.arduino.cc/2020/05/27/goodboy-is-a-robot-dog-that-runs-on-arduino/",
+      "rights": "link and original synthesis",
+      "evidence": "Arduino official project coverage"
+    },
+    {
+      "id": "spotmicro-cad",
+      "title": "SpotMicroESP32",
+      "url": "https://github.com/michaelkubina/SpotMicroESP32",
+      "rights": "repo declares GPL-3.0; individual assets not imported",
+      "evidence": "repository README and package layout inspected"
+    },
+    {
+      "id": "spotmicro-ik",
+      "title": "SpotMicro ESP32",
+      "url": "https://github.com/maartenweyn/SpotMicro_ESP32",
+      "rights": "repo declares Apache-2.0; dependencies and assets not imported",
+      "evidence": "author README; work in development"
+    },
+    {
+      "id": "spotmicro-web",
+      "title": "esp32_robot_dog_new",
+      "url": "https://github.com/jaysonragasa/esp32_robot_dog_new",
+      "rights": "license not verified; link only",
+      "evidence": "author README and history; derivative code, compatibility unproven"
+    },
+    {
+      "id": "spotmicro-web-history",
+      "title": "esp32_robot_dog_new History.md",
+      "url": "https://github.com/jaysonragasa/esp32_robot_dog_new/blob/main/History.md",
+      "rights": "link only",
+      "evidence": "reported I2C address conflict and lag fixes; not independently reproduced"
+    },
+    {
+      "id": "nus-sma",
+      "title": "NUS CDE researchers unlock dexterous soft-robot motion from a single artificial muscle",
+      "url": "https://cde.nus.edu.sg/news/nus-cde-researchers-unlock-dexterous-soft-robot-motion-from-a-single-artificial-muscle/",
+      "rights": "citation only",
+      "evidence": "research institution's primary report"
+    },
+    {
+      "id": "antihype",
+      "title": "Braco robotico inspirado no polvo",
+      "url": "https://antihype.com.br/c/futurismo/braco-robotico-polvo-musculo-artificial/",
+      "rights": "citation only",
+      "evidence": "secondary pointer to NUS; not primary engineering validation"
+    },
+    {
+      "id": "inmoov-hand",
+      "title": "InMoov New HAND - 2020",
+      "url": "https://inmoov.fr/inmoov-hand/",
+      "rights": "individual files not verified or copied",
+      "evidence": "creator page; flexible fingers and actuator arrangements"
+    },
+    {
+      "id": "inmoov-finger",
+      "title": "Finger Starter",
+      "url": "https://inmoov.fr/finger-starter/",
+      "rights": "reference only",
+      "evidence": "creator guide; external power recommendation"
+    },
+    {
+      "id": "arduino-servo",
+      "title": "Servo Motor Basics with Arduino",
+      "url": "https://docs.arduino.cc/learn/electronics/servo-motors",
+      "rights": "reference only",
+      "evidence": "official manufacturer guidance"
+    },
+    {
+      "id": "tower-sg90",
+      "title": "SG90 Analog",
+      "url": "https://towerpro.com.tw/product/sg90-analog/",
+      "rights": "reference only",
+      "evidence": "manufacturer product sheet; torque wording ambiguous"
+    },
+    {
+      "id": "tower-mg90s",
+      "title": "MG90S",
+      "url": "https://towerpro.com.tw/product/mg90s-3/",
+      "rights": "reference only",
+      "evidence": "manufacturer product sheet; voltage and gear type"
+    },
+    {
+      "id": "tower-digital",
+      "title": "SG90 Digital",
+      "url": "https://towerpro.com.tw/product/sg90-7/",
+      "rights": "reference only",
+      "evidence": "manufacturer product page; range depends on variant"
+    },
+    {
+      "id": "continuum-intro",
+      "title": "Tendon-driven Continuum Robots",
+      "url": "https://www.opencontinuumrobotics.com/101/2022/11/11/tdcr-intro.html",
+      "rights": "reference only",
+      "evidence": "research community educational primary explanation"
+    },
+    {
+      "id": "haru",
+      "title": "On vibration suppression of a tendon-driven soft robotic neck for the social robot HARU",
+      "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1698343/full",
+      "rights": "reference only",
+      "evidence": "primary study on two antagonistic pairs"
+    },
+    {
+      "id": "hybrid",
+      "title": "A hybrid tendon-driven continuum robot that avoids torsion under external load",
+      "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1576209/full",
+      "rights": "reference only",
+      "evidence": "primary study four tendons by independent servos"
+    },
+    {
+      "id": "tsa-kaist",
+      "title": "Twisted string actuation systems: A study of the mathematical model and a comparison of twisted strings",
+      "url": "https://pure.kaist.ac.kr/en/publications/twisted-string-actuation-systems-a-study-of-the-mathematical-mode/",
+      "rights": "citation only",
+      "evidence": "university research record, DOI 10.1109/TMECH.2013.2280964; experimental model reported"
+    },
+    {
+      "id": "tsa-friction",
+      "title": "Accurate dynamic modeling of twisted string actuators accounting for string compliance and friction",
+      "url": "https://pure.kaist.ac.kr/en/publications/accurate-dynamic-modeling-of-twisted-string-actuators-accounting-/",
+      "rights": "citation only",
+      "evidence": "primary academic repository record, DOI 10.1109/LRA.2020.2970651"
+    }
+  ],
+  "entries": [
+    {
+      "id": "rb-ref-goodboy",
+      "kind": "receita",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "goodboy",
+        "arduino-goodboy"
+      ],
+      "summary": "Modelo pequeno com dois eixos de atuacao por pata, Arduino e estrutura impressa. Evidencia de projeto educacional, nao de adequacao a qualquer cao.",
+      "facts": {
+        "legs": 4,
+        "servo_count": 8,
+        "actuated_axes_per_leg": 2
+      },
+      "hold": [
+        "licenca especifica CAD/firmware",
+        "torque e corrente reais",
+        "dimensoes do projeto destino"
+      ]
+    },
+    {
+      "id": "rb-ref-spotmicro",
+      "kind": "receita",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "spotmicro-cad",
+        "spotmicro-ik"
+      ],
+      "summary": "Projeto separado em CAD, montagem, eletronica, codigo e cinematica; ESP32 e PCA9685 como referencia. README registra trabalho incompleto em firmware/marcha.",
+      "facts": {
+        "pwm_driver": "PCA9685",
+        "controller": "ESP32-DevKitC",
+        "axis_count_user_claim": 12
+      },
+      "hold": [
+        "contagem de eixos por revisao",
+        "compatibilidade e licenca individual",
+        "marcha nao comprovada neste estudo"
+      ]
+    },
+    {
+      "id": "rb-ref-spotmicro-web",
+      "kind": "regra",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "spotmicro-web",
+        "spotmicro-web-history"
+      ],
+      "summary": "Firmware derivado declara 12 juntas; conflito de endereco I2C e espera de sensor relatados. Exigir inventario enderecos e verificar latencia no ambiente virtual isolado.",
+      "hold": [
+        "licenca do fork e dependencias",
+        "build e execucao nao testados"
+      ]
+    },
+    {
+      "id": "rb-ref-hand",
+      "kind": "receita",
+      "status": "source_reported_experiment",
+      "sources": [
+        "ieee-hand-2025",
+        "inmoov-hand",
+        "inmoov-finger"
+      ],
+      "summary": "Combinar segmentos rigidos e flexiveis, caminho de tendao com menor atrito e observacao de flexao/forca; artigo relata cinco atuadores de rotacao continua e resposta experimental para dedo, nao para cao.",
+      "facts": {
+        "flexible_material": "TPU85A",
+        "rigid_material": "PLA",
+        "actuator_count": 5,
+        "actuator_type": "continuous_rotation",
+        "force_feedback": true,
+        "flex_feedback": true
+      },
+      "hold": [
+        "camada impressao: texto 0,2 mm, tabela extraida 2 mm; nao adotar automaticamente",
+        "nao inferir desempenho clinico ou do cao",
+        "arquivo e figuras nao redistribuidos"
+      ]
+    },
+    {
+      "id": "rb-ref-pulley-ideal",
+      "kind": "formula",
+      "status": "existing_concept_extended",
+      "sources": [
+        "continuum-intro",
+        "inmoov-finger"
+      ],
+      "summary": "Modelo dimensional ideal de carretel: curso = raio vezes angulo em radianos; torque = forca vezes raio. O modelo mecanico local R3 ja tem esse conceito; nao duplicar motor.",
+      "formula": {
+        "expression": "s = r*theta; tau = F*r",
+        "units": {
+          "s": "m",
+          "r": "m",
+          "theta": "rad",
+          "tau": "N.m",
+          "F": "N"
+        }
+      },
+      "hold": [
+        "atrito",
+        "raio variavel no carretel",
+        "carga e torque continuo desconhecidos"
+      ]
+    },
+    {
+      "id": "rb-ref-four-tendon",
+      "kind": "regra",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "haru",
+        "hybrid",
+        "continuum-intro"
+      ],
+      "summary": "Quatro tendões em pares opostos podem fornecer flexao em duas direcoes independentes, com reversoes. Nao equivalem a quatro graus de liberdade; torcao do eixo e capacidade de carga exigem estudo separado.",
+      "facts": {
+        "tendons": 4,
+        "opposing_pairs": 2,
+        "independent_planar_bending_axes": 2,
+        "yaw_inferred": false
+      },
+      "hold": [
+        "tensao/folga",
+        "rigidez",
+        "limites mecanicos",
+        "contato e fadiga",
+        "sem controle real"
+      ]
+    },
+    {
+      "id": "rb-ref-twisted-string",
+      "kind": "regra",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "tsa-kaist",
+        "tsa-friction"
+      ],
+      "summary": "Corda torcida e arquitetura de tracao por contracao geometrica, diferente de carretel e SMA. Estudos experimentais tratam transmissao nao linear, atrito e elasticidade. Nao reutilizar formula ideal de carretel nem presumir ganho de forca.",
+      "hold": [
+        "desgaste e limite de torcao",
+        "modelo e carga do projeto nao identificados",
+        "nao presumir que dois fios ou determinada motorizaçao sirvam"
+      ]
+    },
+    {
+      "id": "rb-ref-sma",
+      "kind": "metacognicao",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "nus-sma",
+        "antihype"
+      ],
+      "summary": "A arquitetura NUS usa musculo SMA acionado termicamente e contatos seletivos. A materia de divulgacao nao confirma cabo torcido ou carretel. Nao transferir acionamento, quantidade de motores ou desempenho para outro mecanismo.",
+      "hold": [
+        "modelo original",
+        "resfriamento e energia",
+        "nenhuma execucao termica automatica"
+      ]
+    },
+    {
+      "id": "rb-ref-servo-power",
+      "kind": "regra",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "arduino-servo",
+        "tower-sg90",
+        "tower-mg90s",
+        "tower-digital"
+      ],
+      "summary": "Verificar modelo/variante, faixa e alimentacao externa conforme documentacao. Nao alimentar motor a partir do GPIO, nao pressupor 180 graus nem confundir servo posicional com rotacao continua.",
+      "hold": [
+        "corrente de pico simultanea",
+        "tensao admissivel",
+        "limite de torque continuo",
+        "protecao dos canais e fonte"
+      ]
+    },
+    {
+      "id": "rb-ref-servo-telemetry",
+      "kind": "metacognicao",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "arduino-servo",
+        "ieee-hand-2025"
+      ],
+      "summary": "Confirmar que comando e resposta medidos sao distintos. Pino PWM ou quantidade de motores nao provam deslocamento, amplitude, forca ou estabilidade.",
+      "hold": [
+        "calibracao",
+        "limites observados",
+        "evidencias independentes",
+        "nao usar em pessoas"
+      ]
+    },
+    {
+      "id": "rb-ref-branch-check",
+      "kind": "receita",
+      "status": "proposed_validation_workflow",
+      "sources": [
+        "spotmicro-cad",
+        "ieee-hand-2025",
+        "haru"
+      ],
+      "summary": "Preservar geometria neutra e fontes; selecionar arquitetura consultiva, verificar unidades, formular lacunas e comparar previsoes digitais. Nao promover a fabricacao sem evidencias correspondentes.",
+      "hold": [
+        "identidade do modelo",
+        "revalidacao da geometria destino",
+        "sem automacao de hardware"
+      ]
+    },
+    {
+      "id": "rb-ref-varying-evidence",
+      "kind": "metacognicao",
+      "status": "proposed_validation_workflow",
+      "sources": [
+        "goodboy",
+        "spotmicro-cad",
+        "spotmicro-ik",
+        "spotmicro-web"
+      ],
+      "summary": "Diferenciar referencia, prototipo relatado e reproducao independente; versao e licenca separadas por componente. Nao somar canais ou transferir resultados entre revisoes diferentes.",
+      "hold": [
+        "nao assumir equivalencia entre repositorios"
+      ]
+    },
+    {
+      "id": "rb-ref-servo-load",
+      "kind": "formula",
+      "status": "existing_concept_extended",
+      "sources": [
+        "arduino-servo"
+      ],
+      "summary": "Contabilidade de corrente prevista: a fonte deve comportar soma das correntes dos dispositivos no cenario simultaneo relevante, mais margem avaliada. Nao tomar corrente nominal de conversor como prova, nem inserir valores desconhecidos.",
+      "formula": {
+        "expression": "I_sum = sum(I_i)",
+        "units": {
+          "I_sum": "A",
+          "I_i": "A"
+        }
+      },
+      "hold": [
+        "corrente de pico medido ou datasheet",
+        "derating e limite termico",
+        "cabos e protecao"
+      ]
+    }
+  ],
+  "non_authority": {
+    "hardware": false,
+    "manufacturing": false,
+    "medical": false,
+    "training": false,
+    "public_source_assets_copied": false
+  },
+  "dedup_policy": "Identidade por ID e fonte; conceito de tendao ideal ja existente deve enriquecer referencia, nao novo motor. SpotMicro citado anteriormente em nota de estudo: fonte deve ser ligada, nao substituir a nota."
+}
