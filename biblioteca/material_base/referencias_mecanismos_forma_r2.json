@@ -1,0 +1,148 @@
+{
+  "schema": "roboficina.material_base.references/2",
+  "scope": "consultivo; suplemento R1 sem ativos de terceiros",
+  "source_links": [
+    {
+      "id": "emp-2026",
+      "url": "https://doi.org/10.1002/adfm.76397",
+      "evidence": "artigo de pesquisa, figura de bomba EMP/PneuNet; nao reproduzido",
+      "rights": "citacao e sintese propria; ativos de terceiros nao importados"
+    },
+    {
+      "id": "festo-bellows",
+      "url": "https://www.festo.com/us/en/e/about-festo/research-and-development/bionic-learning-network/bionic-grippers-and-soft-robots/bionicsoftarm-id_68209",
+      "evidence": "fabricante, foles pneumaticos modulares e revestimento textil",
+      "rights": "citacao e sintese propria; ativos de terceiros nao importados"
+    },
+    {
+      "id": "coillce-2026",
+      "url": "https://doi.org/10.1002/adfm.78054",
+      "evidence": "artigo primario, auto-observacao de estado de atuador LCE",
+      "rights": "citacao e sintese propria; ativos de terceiros nao importados"
+    },
+    {
+      "id": "belt-2016",
+      "url": "https://doi.org/10.3389/frobt.2016.00073",
+      "evidence": "artigo primario, figura 3, cinta flexivel/segmentos rigidos e tensao",
+      "rights": "citacao e sintese propria; ativos de terceiros nao importados"
+    }
+  ],
+  "entries": [
+    {
+      "id": "rb-r2-emp-pneunet-different",
+      "kind": "regra",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "emp-2026"
+      ],
+      "summary": "Classificar transducao EMP como fluida, alimentando atuador pneumatico, e nao como cabo, tecido, motor rotativo direto ou SMA. Nao transferir desempenho de uma classe a outra.",
+      "hold": [
+        "sem projeto fluido/material especifico",
+        "nao operar ou fabricar"
+      ]
+    },
+    {
+      "id": "rb-r2-modular-bellows",
+      "kind": "regra",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "festo-bellows"
+      ],
+      "summary": "Distinguir foles flexiveis, revestimento textil e juntas rotativas; criar papeis estruturais separados e manter rota de conexoes longe de interfaces moveis.",
+      "hold": [
+        "propriedade do tecido e limites desconhecidos",
+        "nao assumir atuacao equivalente ao tendao"
+      ]
+    },
+    {
+      "id": "rb-r2-coillce-feedback",
+      "kind": "metacognicao",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "coillce-2026"
+      ],
+      "summary": "Registrar separadamente estimulo, estado observado e contracao; estado do material nao e mesma medida que posicao ou forca do membro. Nao inferir robustez sem observacoes independentes.",
+      "hold": [
+        "sem acionamento eletrotermico",
+        "nao inferir torque de servos"
+      ]
+    },
+    {
+      "id": "rb-r2-belt-segments",
+      "kind": "receita",
+      "status": "source_verified_not_reproduced",
+      "sources": [
+        "belt-2016"
+      ],
+      "summary": "Separar suporte flexivel dos segmentos rigidos e definir limites de flexao assimetricos apenas quando geometria justificar. Considerar caminho do cabo e contato para o modelo digital.",
+      "hold": [
+        "adaptacao de modelo roda-perna para rabo/pescoco nao validada",
+        "limites e rigidez pendentes"
+      ]
+    },
+    {
+      "id": "rb-r2-body-neutral",
+      "kind": "regra",
+      "status": "proposed_validation_workflow",
+      "sources": [],
+      "summary": "Reconstruir forma corporal neutra, bilateral e com eixo longitudinal continuo antes de aplicar postura. Abster-se de fusao multivista se identidade de objeto nao comprovada; nao inferir internals da carcaca.",
+      "hold": [
+        "sem escala e vistas calibradas",
+        "nao declarar identidade/engenharia"
+      ]
+    },
+    {
+      "id": "rb-r2-projected-ratio",
+      "kind": "formula",
+      "status": "proposed_validation_workflow",
+      "sources": [],
+      "summary": "Proporcao projetada adimensional r=(distancia em pixels A)/(distancia em pixels B). Somente evidencia visual da mesma vista; nao recuperar dimensoes fisicas nem misturar objetos.",
+      "formula": {
+        "expression": "r = d_A / d_B",
+        "units": {
+          "d_A": "px",
+          "d_B": "px",
+          "r": "1"
+        }
+      },
+      "hold": [
+        "B deve ser maior que zero",
+        "oclusao e perspectiva desconhecidas"
+      ]
+    },
+    {
+      "id": "rb-r2-partial-overlap",
+      "kind": "metacognicao",
+      "status": "proposed_validation_workflow",
+      "sources": [],
+      "summary": "Hash identico implica igualdade de bytes; hash perceptual e correspondencias locais sao apenas indicios. Recorte da mesma figura nao constitui prova independente e deve compartilhar proveniencia sem apagar originais.",
+      "hold": [
+        "decisao humana em correspondencia ambigua",
+        "nao excluir dados automaticamente"
+      ]
+    },
+    {
+      "id": "rb-r2-medical-separation",
+      "kind": "metacognicao",
+      "status": "proposed_validation_workflow",
+      "sources": [],
+      "summary": "Diagrama de reabilitacao pode inspirar abstracao de sensor/estado/comando/feedback, mas nao e receita de estimulacao, tratamento ou interface medica. Nao inferir dispositivos, correntes ou aplicacao em pessoas.",
+      "hold": [
+        "fonte do diagrama nao identificada",
+        "nenhuma orientacao de procedimento medico"
+      ]
+    }
+  ],
+  "existing_evidence": [
+    "servo direto com tendao e segmentos flexiveis pertence ao estudo IEEE do R1, nao novo motor",
+    "modelo de quatro tendões pertence a R1, nao multiplicar canais comprovados"
+  ],
+  "no_authority": {
+    "physical": false,
+    "medical": false,
+    "training": false,
+    "identity": false,
+    "publish_originals": false
+  },
+  "publication": "Metadados de pesquisa e regras consultivas originais. Sem imagens, CAD, PDF, firmware ou dados privados."
+}
