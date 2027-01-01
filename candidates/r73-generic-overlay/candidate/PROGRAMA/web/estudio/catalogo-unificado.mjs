@@ -18,14 +18,14 @@ export function projetar(acervo,estudos,projetos,refs=[]){
  const linked=new Set([...links.values()].flat().map(r=>r.id));
  for(const r of array(acervo?.fichas)){
   if(!isRobot(r)||!SHA.test(r?.sha256||'')||r.id!=='robodk-'+r.sha256||seen.has(r.id)||active.has(r.id)||typeof r.nome!=='string')continue;
-  seen.add(r.id);rows.push({id:r.id,kind:'robodk',name:r.nome,badge:'Referência RoboDK · sem CAD editável',query:words(r.nome,r.nome_oficial,r.fabricante,r.finalidade,r.grupo,r.formato,r.id),data:r});
+  seen.add(r.id);rows.push({id:r.id,kind:'robodk',name:r.nome,badge:'Referência RoboDK · sem CAD editável',query:words(r.nome,r.nome_oficial,r.fabricante,r.finalidade,r.grupo,r.formato),data:r});
  }
  for(const r of array(refs)){if(!validRef(r)||r.id==='robocat-estendido'||linked.has(r.id)||seen.has(r.id)||active.has(r.id))continue;
   seen.add(r.id);rows.push({id:r.id,kind:'documental',name:r.nome,badge:'Referência documental · sem CAD editável',query:words(r.nome,r.grupo,r.origem,r.id),data:r});
  }
  return {rows,links,linkedCount:linked.size};
 }
-export function buscar(p,query,group,technical){if(technical||!['todos','referencias'].includes(group))return [];const q=norm(query).split(/\s+/).filter(Boolean);return p.rows.filter(r=>q.every(x=>r.query.includes(x)));}
+export function buscar(p,query,group,technical){if(technical||!['todos','referencias'].includes(group))return [];const q=norm(query).split(/\s+/).filter(Boolean);return p.rows.filter(r=>norm(query).trim()===norm(r.id)||q.every(x=>r.query.includes(x)));}
 export function matchesProject(p,id,q){const ds=p.links.get(id)||[],qs=norm(q).split(/\s+/).filter(Boolean);return ds.length>0&&qs.every(x=>words(ds.map(r=>[r.nome,r.id,r.grupo,r.origem])).includes(x));}
 const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!=null)e.textContent=String(t);if(cls)e.className=cls;return e};
 function doc(row){const a=el('a','Abrir ficha Word','btn s mini');a.href='documentos/'+(row.kind==='documental'?'estudo-':'')+row.id+'.docx';a.download=row.id+'.docx';return a}

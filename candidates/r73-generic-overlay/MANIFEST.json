@@ -4,6 +4,10 @@
   "integration": "HOLD base R73 unavailable remotely",
   "paths": [
     {
+      "path": "PROGRAMA/web/estudio/catalogo-unificado.mjs",
+      "sha256": "cc9df2deec3d4be7f77c9814490d11ed625cbc771ff2c582a82886474ed24845"
+    },
+    {
       "path": "PROGRAMA/web/estudio/motion-factory/experience-draft.mjs",
       "sha256": "6e309944fdd97aa23b1c26003a03799b84235efa2dad0b6e8d86d939cb7427ac"
     },
@@ -60,8 +64,8 @@
       "sha256": "e972c5e5991d5ad46b9ed2d2f844cf1fa60318c3fda640a0b47dd37222c5f184"
     },
     {
-      "path": "PROGRAMA/web/estudio/catalogo-unificado.mjs",
-      "sha256": "fecd6923d95b35eb3d83088fa64feaddfcc848e3a175e42b2c05f40b5827cb02"
+      "path": "PROGRAMA/web/estudio/r75/native-study-identity.mjs",
+      "sha256": "d8fa3ebdbd8b1e4dcdb7ade34861e28ccab98811f822382d186c18069ac03f20"
     }
   ],
   "required_host_preimages": [
@@ -107,5 +111,20 @@
     "PROGRAMA/nucleo/nucleo_app.py": "96a64d80bee1a62b027f2d6dd826adfa3d8a66d2587d2a99bf30f4d65fcf39ff",
     "PROGRAMA/web/estudio/estudos-referencias.js": "ef963b65e19b1f0d2a6609ff0d2d91aa8b0bcbf641203bc8c8589c887831fc4c",
     "PROGRAMA/web/estudio/estudos-ui.js": "92cdb9a386bbb482007517373f53876ce38f938a72f8d2e3700c9f7ca5f25b67"
+  },
+  "fixture_host_transformation": {
+    "status": "tested_cloud_only",
+    "inputs": "exact cumulative postimages, not R73 base or installed app",
+    "required_hosts": [
+      "robocat-scanner-r67.js",
+      "analise-estudo-r63.js"
+    ],
+    "native_backend": "private R67-R70 evidence remains outside repo; no generic backend verified",
+    "fixture_tests": {
+      "scanner_actual_transformed_host": 6,
+      "hub_actual_candidate_host": 4
+    },
+    "win_gui": "HOLD",
+    "no_install": true
   }
 }
