@@ -1,0 +1,130 @@
+{
+  "schema": "roboficina.public-overlay/1",
+  "scope": "generic independent modules; no host replacement",
+  "integration": "HOLD base R73 unavailable remotely",
+  "paths": [
+    {
+      "path": "PROGRAMA/web/estudio/catalogo-unificado.mjs",
+      "sha256": "cc9df2deec3d4be7f77c9814490d11ed625cbc771ff2c582a82886474ed24845"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/motion-factory/experience-draft.mjs",
+      "sha256": "6e309944fdd97aa23b1c26003a03799b84235efa2dad0b6e8d86d939cb7427ac"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/motion-factory/motion-factory.mjs",
+      "sha256": "6c2bdf6c208a25ae9419383ef280943f4775a428a38734813857562e77f95bab"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/motion-factory/native-mechanisms.mjs",
+      "sha256": "ed0942f97fabdcef9fab917ce9799df9f0af430690d8baa4d394d4de145ecd47"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/motion-factory/native-panel.mjs",
+      "sha256": "d736f43d047f98d91e7b977ddc2e50942922b4debc0bb4cfb856935a8e9a352c"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/cad-segment.mjs",
+      "sha256": "ad68d9f9ee71e5cf19fe7faf0d05260df8056a9570ece879dff2cd1c6d8d0375"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/cad-worker.mjs",
+      "sha256": "d7acefafdb22515519ce8e023916ec52be24a878beffda578b664fc2ddf630bc"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/chain.mjs",
+      "sha256": "536ba4dc48cd5fcfa04050a54ad3494969b6c03bf2eb4c8e35278b1bbd209982"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/index-worker.mjs",
+      "sha256": "a9bb9e4263c4f5ed96d2a257c4e68f96dfac23e3f12c6be4797f5297e82a7619"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/intake.mjs",
+      "sha256": "72517a35195ad95d029fd7aa3c30fb910afd412698cc35ce944471c2061e60b2"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/joint-native.mjs",
+      "sha256": "6e03aba04873632702638d7e9dd265b0b912398482e2682713822d7f815e2491"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/kinematic-plan.mjs",
+      "sha256": "1cecd8f89f192c65563ca91ddf6973dab34959436b337cc011b72139d3df58df"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/native-access.mjs",
+      "sha256": "37fc5b77b9b1ab96acef7bcd995d40fd33a929454738e2dd0fe39c5b1058298b"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/native-preview.mjs",
+      "sha256": "e3eb71297b7f0eb9150f23be7ba051029eae2ed7e57b865125f288429bd4a94e"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/native-scanner.mjs",
+      "sha256": "e972c5e5991d5ad46b9ed2d2f844cf1fa60318c3fda640a0b47dd37222c5f184"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/r75/native-study-identity.mjs",
+      "sha256": "d8fa3ebdbd8b1e4dcdb7ade34861e28ccab98811f822382d186c18069ac03f20"
+    }
+  ],
+  "required_host_preimages": [
+    {
+      "path": "PROGRAMA/web/estudio/analise-estudo-r63.js",
+      "sha256": "c956a072bba9d777a9c4d8011b8d89f205064813a9459f161f06096dbfb6d179"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/gerador.js",
+      "sha256": "9e0e00548c4b87718a6340272227afa89033f6626254db4c283aceac2149e067"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/mesa2.js",
+      "sha256": "e660c7e2bff1c51c7c9e882c5c7197686c9e29f9fe3b758fe8c1c722bdfc6d3f"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/motores.js",
+      "sha256": "493a29e09d597ee164b0349be95f537dc8cfb704c9ead2018c70e472f5c64d25"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/robocat-scanner-r67.js",
+      "sha256": "22afc26a5d5b60969e7b6765b31e0584896910d9e3630ba3c3a529c9493ed2df"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/hub.js",
+      "sha256": "121d74294bab9de9f0f5a1c32d2463b1fdc7cac4660f252adda4a29f6c9a56bb"
+    },
+    {
+      "path": "PROGRAMA/web/estudio/acervo_robodk.js",
+      "sha256": "15c88e749acb60f22e891e0f49f80037d054b78e8f952045558182ee7e78a092"
+    }
+  ],
+  "dependencies": {
+    "PROGRAMA/web/estudio/estudio.js": "5e6ddd065af51693ca0ebea763ce802fa71e9a43292769c052c8ec1d710d2018",
+    "PROGRAMA/web/estudio/projeto.js": "13c16e05b070a400c9bf4a16954c340807f43806764c2f19910ae4edb25f3b26",
+    "PROGRAMA/web/estudio/base.js": "f4a734299d900ee89fa0046bd4f6934f2a34a840a769d9ff97b3b422979fc99d",
+    "PROGRAMA/web/estudio/nucleo.js": "1a75faf32dbe0820b443ff8478788ab75378a81b6b7a65e3acadfb2989cf55a7",
+    "PROGRAMA/web/estudio/carcaca.js": "3137d860b9a50d8aa2c0a5a6a2ad57cce1c3f1dd3e32f43ca6c25cdee28b93d0",
+    "PROGRAMA/web/estudio/terceiros/manifold.js": "9219875177004a22843907ab8614dcc90f92e615f875a3d92d4ee928c0d6a56d",
+    "PROGRAMA/web/estudio/terceiros/manifold.wasm": "9d749c9e04e6c2af502f2748b4f2fc667e10ecb10ed04ecd63148d8a8f001695",
+    "PROGRAMA/nucleo/web/vendor/three/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+    "PROGRAMA/oficina_mecanica/consulta_design_engenharia.py": "27c091e2d5ee7722e3d7955afe1d717bb1149d03f7a3b58668ff4643aa5fe4c8",
+    "PROGRAMA/nucleo/nucleo_app.py": "96a64d80bee1a62b027f2d6dd826adfa3d8a66d2587d2a99bf30f4d65fcf39ff",
+    "PROGRAMA/web/estudio/estudos-referencias.js": "ef963b65e19b1f0d2a6609ff0d2d91aa8b0bcbf641203bc8c8589c887831fc4c",
+    "PROGRAMA/web/estudio/estudos-ui.js": "92cdb9a386bbb482007517373f53876ce38f938a72f8d2e3700c9f7ca5f25b67"
+  },
+  "fixture_host_transformation": {
+    "status": "tested_cloud_only",
+    "inputs": "exact cumulative postimages, not R73 base or installed app",
+    "required_hosts": [
+      "robocat-scanner-r67.js",
+      "analise-estudo-r63.js"
+    ],
+    "native_backend": "private R67-R70 evidence remains outside repo; no generic backend verified",
+    "fixture_tests": {
+      "scanner_actual_transformed_host": 6,
+      "hub_actual_candidate_host": 4
+    },
+    "win_gui": "HOLD",
+    "no_install": true
+  }
+}

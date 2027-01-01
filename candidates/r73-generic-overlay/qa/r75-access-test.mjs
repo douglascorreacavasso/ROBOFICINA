@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {indexSTL,digest,readActiveBase} from '../candidate/PROGRAMA/web/estudio/r75/native-access.mjs';
+const tri=(bad=false)=>{const b=new ArrayBuffer(134),d=new DataView(b);d.setUint32(80,1,true);
+ for(const [i,v] of [0,0,0,1,0,0,0,1,0].entries())d.setFloat32(96+4*i,bad&&i===0?NaN:v,true);
+ return b;};
+const buf=tri(),sha=await digest(buf),packageHash='b'.repeat(64), projectId='fixturebase', donor='fixturedonor';
+const make=()=>{const P={id:projectId,importado:{estudo:true,proveniencia:{privado:true,shaPacote:packageHash},malhas:[{arquivo:'projetos/malhas/'+projectId+'_0.stl',shaOrigem:sha,triangulos:1}]}};
+ const PJ={indice:{projetos:[{id:projectId}]},carregarIndice:async()=>{},lerProjeto:async()=>structuredClone(P)};
+ const request={role:'base',projectId,packageHash,meshIndex:0,unitConfirmed:true,measurementBasis:'régua fixture',mmPerRaw:2};
+ let count=0;
+ const fetcher=async(url,options)=>{assert.equal(url,'/saida/projetos/malhas/'+projectId+'_0.stl');assert.equal(options.method,'GET');count++;return {ok:true,headers:{get:()=>String(buf.byteLength)},arrayBuffer:async()=>buf.slice(0)}};
+ return {P,PJ,request,fetcher,count:()=>count};};
+let n=0;const t=async(s,f)=>{await f();console.log('PASS '+s);n++};
+await t('native accessor fixture shape, scale and hash',async()=>{const x=make(),r=await readActiveBase(x,x.request);assert.equal(r.expectedBaseHash,sha);assert.deepEqual([...r.source.vertices],[0,0,0,2,0,0,0,2,0]);assert.equal(x.count(),1);assert.equal(await digest(buf),sha)});
+await t('disallow donor role',async()=>{const x=make();await assert.rejects(()=>readActiveBase(x,{...x.request,role:'doador'}));assert.equal(x.count(),0)});
+await t('inactive donor not fetched',async()=>{const x=make();await assert.rejects(()=>readActiveBase(x,{...x.request,projectId:donor}));assert.equal(x.count(),0)});
+await t('unit gate',async()=>{const x=make();await assert.rejects(()=>readActiveBase(x,{...x.request,unitConfirmed:false}));assert.equal(x.count(),0)});
+await t('measurement basis gate',async()=>{const x=make();await assert.rejects(()=>readActiveBase(x,{...x.request,measurementBasis:''}));assert.equal(x.count(),0)});
+await t('path traversal denied',async()=>{const x=make();x.P.importado.malhas[0].arquivo='../out.stl';await assert.rejects(()=>readActiveBase(x,x.request));assert.equal(x.count(),0)});
+await t('hash mismatch after GET',async()=>{const x=make();x.P.importado.malhas[0].shaOrigem='c'.repeat(64);await assert.rejects(()=>readActiveBase(x,x.request));assert.equal(x.count(),1)});
+await t('stale slot after read',async()=>{const x=make();let calls=0;x.PJ.lerProjeto=async()=>{const p=structuredClone(x.P);if(++calls>1)p.importado.malhas[0].shaOrigem='c'.repeat(64);return p};await assert.rejects(()=>readActiveBase(x,x.request))});
+await t('verify only no re-index',async()=>{const x=make();const a=await readActiveBase({...x,indexer:()=>{throw Error('do not call')}},{...x.request,verifyOnly:true});assert.equal(a.source,null);assert.equal(a.expectedBaseHash,sha)});
+await t('invalid triangles rejected',()=>assert.throws(()=>indexSTL(buf.slice(0,-4),{mmPerRaw:1})));
+await t('non-finite rejected',()=>assert.throws(()=>indexSTL(tri(true),{mmPerRaw:1})));
+console.log(n+' access tests passed')

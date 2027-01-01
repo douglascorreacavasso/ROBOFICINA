@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import {readMovementGraph} from '../candidate/PROGRAMA/web/estudio/motion-factory/native-mechanisms.mjs';
+const h='a'.repeat(64),rule={id:'design_envelope',descricao:'eixo e curso',nivel:'documental',nao_e_aprovacao:true,referencias_total:2,referencias:[{fonte:'livro fixture',hash:h,localizador:{paginas:[1]}}]};
+const R=(rules=[rule])=>({schema:'roboficina.design-conhecimento/1',estado:'consultado',revisao:'ativo',aplicacao_automatica:false,feedback_alterado:false,grafo_alterado:false,fisico:false,sha256:h,regras:rules});
+let n=0;const t=async(s,f)=>{await f();console.log('PASS '+s);n++};
+await t('rule id not project id, strict native fields',async()=>{const calls=[];const x=await readMovementGraph((p,q)=>{calls.push(q.entrada);return R()},'fixture-cat');assert.equal(calls.length,2);assert(!('id' in calls[0]));assert.equal(calls[1].id,rule.id);assert(calls.every(c=>Object.keys(c).every(k=>['operacao','revisao','limite','id'].includes(k))));assert.equal(x.graphSha256,h);assert.equal(x.references[0].ruleId,rule.id)});
+await t('graph changes between receipts discard all',async()=>{let i=0;const r=await readMovementGraph(()=>({...R(),sha256:++i===1?h:'b'.repeat(64)}),'fixture-cat');assert.equal(r.status,'HOLD');assert.equal(r.references.length,0)});
+await t('checkpoint held no extra query',async()=>{let i=0;const x=await readMovementGraph(()=>{i++;return {...R(),estado:'aguardar_checkpoint'}},'fixture-cat');assert.equal(i,1);assert.equal(x.status,'HOLD')});
+await t('automatic application flag disallowed',async()=>assert.equal((await readMovementGraph(()=>({...R(),aplicacao_automatica:true}),'fixture-cat')).status,'HOLD'));
+await t('native rule must be documentary',async()=>assert.equal((await readMovementGraph(()=>R([{...rule,nao_e_aprovacao:false}]),'fixture-cat')).status,'HOLD'));
+await t('catalog capped to three rules and selected ids',async()=>{const arr=Array.from({length:8},(_,i)=>({...rule,id:'design_envelope_'+i}));let calls=0;const x=await readMovementGraph((p,q)=>{calls++;return R(q.entrada.id?arr.filter(i=>i.id===q.entrada.id):arr)},'contexto-geral');assert.equal(calls,4);assert.equal(x.ruleIds.length,3)});
+console.log(n+' tests passed')

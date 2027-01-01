@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';import {buildCatKinematicPlan,FELINE_SOURCES} from '../candidate/PROGRAMA/web/estudio/r75/kinematic-plan.mjs';
+const h='a'.repeat(64),landmarks=['shoulder_left','shoulder_right','front_elbow_left','front_elbow_right','hip_left','hip_right','rear_knee_left','rear_knee_right','neck_pitch_centre','head_yaw_centre','tail_base_centre'];
+const F=()=>({schema:'roboficina.robocat-adapted-review/1',active_variant:'seated',power_allowed:false,manufacture_allowed:false,mechanics_validated:false,evidence:{seated:{project_id:'fixturebase',meshes:[{sha256:h}]},extended:{project_id:'fixturedonor',meshes:[{sha256:h}]}},map:landmarks.map((id,i)=>({id,axis_inferred:id==='head_yaw_centre'?'Z':'X',seated:{center_raw:[i,0,0]},extended:{center_raw:[i,1,0]}}))});
+let n=0;const t=(s,f)=>{f();console.log('PASS '+s);n++};
+t('complete 24 region plan, 11 landmarks and 13 unknowns',()=>{const r=buildCatKinematicPlan(F());assert.deepEqual(r.counts,{roles:24,landmarks:11,unobserved:13,validatedJoints:0,dimensionedActuators:0})});
+t('base distinct and donor consultive',()=>{const r=buildCatKinematicPlan(F());assert.equal(r.baseProject,'fixturebase');assert.equal(r.donorProject,'fixturedonor');assert.equal(r.sourcePolicy.newProject,false);assert.equal(r.sourcePolicy.geometryChanged,false)});
+t('unobserved parts stay null',()=>{const r=buildCatKinematicPlan(F());for(const x of r.items.filter(x=>x.evidence.kind==='not_observed'))assert.equal(x.evidence.baseCenterRaw,null)});
+t('raw coordinates retained, no unit inference',()=>{const r=buildCatKinematicPlan(F());const x=r.items.find(x=>x.id==='ombro_esquerdo');assert.deepEqual(x.evidence.baseCenterRaw,[0,0,0]);assert.deepEqual(x.evidence.donorCenterRaw,[0,1,0]);assert.equal(x.evidence.unit,null);assert.equal(x.evidence.notJoint,true)});
+t('no dimensioned actuator/range/mass',()=>{for(const x of buildCatKinematicPlan(F()).items){assert(Object.values(x.construction).every(v=>v===null));assert.equal(x.status,'HOLD')}});
+t('all paws and limb chains',()=>{const r=buildCatKinematicPlan(F());assert.equal(r.items.filter(x=>x.id.includes('pata_')).length,4);assert.equal(r.items.filter(x=>x.id.startsWith('carpo_')).length,2);assert.equal(r.items.filter(x=>x.id.startsWith('tarso_')).length,2)});
+t('parent graph complete, acyclic',()=>{const r=buildCatKinematicPlan(F()),m=new Map(r.items.map(x=>[x.id,x.parent]));for(const x of r.items){const seen=new Set([x.id]);let p=x.parent;while(p){assert(m.has(p)&&!seen.has(p));seen.add(p);p=m.get(p)}}});
+t('tail hypotheses and no fake segment count',()=>{const p=buildCatKinematicPlan(F());const x=p.items.find(x=>x.id==='segmentos_cauda');assert(x.requirements.some(r=>r.includes('número de segmentos')));assert.equal(x.evidence.kind,'not_observed');assert.equal(x.construction.actuator,null)});
+t('movement gates no GIF claim',()=>{const r=buildCatKinematicPlan(F());assert.equal(r.poseGates.length,5);assert.equal(r.gif_allowed,false);assert.equal(r.power_allowed,false)});
+t('primary literature links used',()=>{const refs=new Set(buildCatKinematicPlan(F()).items.flatMap(x=>x.sourceRefs));assert(refs.has(FELINE_SOURCES.hindlimb));assert(refs.has(FELINE_SOURCES.forelimb));assert(refs.has(FELINE_SOURCES.tailRobot))});
+t('reject active donor',()=>assert.throws(()=>buildCatKinematicPlan({...F(),active_variant:'extended'})));
+t('reject same base and donor',()=>{const x=F();x.evidence.extended.project_id=x.evidence.seated.project_id;assert.throws(()=>buildCatKinematicPlan(x))});
+t('source stale malformed landmark rejected',()=>{const x=F();x.map[0].seated.center_raw=[0,NaN,0];assert.throws(()=>buildCatKinematicPlan(x))});
+console.log(n+' kinematic plan tests passed')

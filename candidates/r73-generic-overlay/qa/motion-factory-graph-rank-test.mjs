@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {creativeAlternatives} from '../candidate/PROGRAMA/web/estudio/motion-factory/motion-factory.mjs';import {associateGraph} from '../candidate/PROGRAMA/web/estudio/motion-factory/native-panel.mjs';
+const G={mode:'continuous',axis:[0,0,1]},h='a'.repeat(64),a=creativeAlternatives(G);
+assert.equal(a[0].kind,'direct');
+const graph={references:[{source:'Engrenagens, relação e dentes',hash:h,page:2},{source:'Came e seguidor',hash:h,page:3}]};
+const r=associateGraph(a,graph);assert.equal(r[0].kind,'gear');assert.equal(r.find(x=>x.kind==='cam').status,'rejected');assert(r.every(x=>!x.physicalValidated&&!x.gifAllowed));
+console.log('PASS graph references alter consultative ranking, not movement acceptance');
+const x=associateGraph(a,{references:[{source:'engrenagens',hash:null}]});assert.equal(x[0].kind,'direct');
+console.log('PASS unpinned reference does not alter ranking');
+const y=associateGraph(a,null);assert.deepEqual(y.map(x=>x.kind),a.map(x=>x.kind));
+console.log('PASS absent graph preserves hypothesis order');

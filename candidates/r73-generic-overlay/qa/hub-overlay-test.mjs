@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {projetar,buscar,matchesProject,anexar,detalhes,lerNativo,ehRoboDK} from '../candidate/PROGRAMA/web/estudio/catalogo-unificado.mjs';
+const REFERENCIAS=['cyberduck','quadbot-4','xgo-bd','xgo-duck','mao-mecanica',...Array.from({length:14},(_,i)=>'fixture-'+i)].map(id=>({id,nome:id==='mao-mecanica'?'Mão mecânica':id,grupo:'estudo',origem:'fixture'}));
+import {createHash} from 'node:crypto';
+import fs from 'node:fs';
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const nomes=['Niryo Ned2','Annin AR4','Dobot Magician E6','uFactory Lite6','UR5e','Kinova Gen3','Franka Emika Panda','ABB YuMi','KUKA youBot','Mecademic Meca500','ABB IRB 910SC','ABB IRB 360 Delta','Dobot MG400','AUCTECH 3 eixos','AUCTECH 4 eixos','uFactory xArm5','Denso Cobotta','Flexiv Rizon','ABB IRB 580','Fanuc ARC Mate','RoboDK RDK-2200','ABB IRB 760','ABB IRB 7600','UR10','RoboDK RDK-1100'];
+const robos=nomes.map((nome,i)=>({nome,sha256:hash(nome),id:'robodk-'+hash(nome),formato:i===7?'rdka':'robot',arquivo:nome+'.robot',fabricante:'fixture'}));
+const others=Array.from({length:66},(_,i)=>({nome:'ferramenta '+i,id:'tool-'+i,formato:'tool'}));
+const acervo={fichas:[...robos,...others]};
+const ids=['cyberduck','quadbot-4','xgo-bd','xgo-duck'];const estudos={conjuntos:ids.map(referencia=>({referencia,shaPacote:hash(referencia)}))};
+const projects=estudos.conjuntos.map(x=>({id:'imp'+x.shaPacote.slice(0,24)}));
+projects.push({id:'robocat-sentado'}, {id:'ph-mesa'},{id:'cao-modificado'});
+const p=()=>projetar(acervo,estudos,projects,REFERENCIAS);
+test('25 RoboDK and 19 documentary references, of which 4 folded into projects',()=>{assert.equal(REFERENCIAS.length,19);assert.equal(p().rows.filter(x=>x.kind==='robodk').length,25);assert.equal(p().rows.filter(x=>x.kind==='documental').length,15);assert.equal(p().linkedCount,4)});
+test('all 25 searchable independently',()=>{for(const n of nomes)assert.ok(buscar(p(),n,'todos',false).some(r=>r.name===n));});
+test('accent/case and multiword query',()=>assert.equal(buscar(p(),'MÃO mecânica','referencias',false).length,1));
+test('technical filters do not pretend refs have motors',()=>assert.equal(buscar(p(),'','todos',true).length,0));
+test('Meus projects excludes refs',()=>assert.equal(buscar(p(),'','meus',false).length,0));
+test('linked doc search is on corresponding native project',()=>{assert.ok(matchesProject(p(),projects[0].id,'cyberduck'));assert.ok(!matchesProject(p(),projects[1].id,'cyberduck'));});
+test('invalid identity/duplicate fails closed',()=>{const rows=projetar({fichas:[...robos,robos[0],{...robos[1],id:'wrong'}]},estudos,projects,REFERENCIAS).rows;assert.equal(rows.filter(x=>x.kind==='robodk').length,25)});
+test('non model references not duplicated in main list',()=>assert.equal(others.filter(ehRoboDK).length,0));
+test('donor never promoted',()=>assert.ok(!projetar(acervo,estudos,projects,[...REFERENCIAS,{id:'robocat-estendido',nome:'doador'}]).rows.some(r=>r.id==='robocat-estendido')));
+test('missing registration does not suppress reference',()=>assert.equal(projetar(acervo,estudos,[],REFERENCIAS).rows.filter(r=>r.kind==='documental').length,19));
+test('native reader read-only exact slots',async()=>{const calls=[];await lerNativo(async(...x)=>{calls.push(x);return{estado:{}}});assert.deepEqual(calls.map(x=>x[1].slot),['acervo_robodk','estudos_roboticos_v1']);assert.ok(calls.every(x=>x[0]==='/api/estado/ler'));});
+test('native reader degraded remains partial',async()=>{const r=await lerNativo(async(p,o)=>{if(o.slot==='acervo_robodk')throw Error();return{estado:estudos}});assert.equal(r.acervo,null);assert.equal(r.estudos,estudos)});
+class N{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.textContent='';}append(...x){this.children.push(...x)}appendChild(x){this.append(x);return x}querySelector(s){return this.sel?.[s]||null;}}
+global.document={createElement:t=>new N(t)};
+test('real projection DOM card uses consultation only, explicit native modal and doc link',()=>{const grid=new N('grid'),root=new N('root');root.sel={'.cartoes':grid};let modal;anexar(root,[p().rows[0]],false,(o)=>{modal=o;const body=new N('body');return{el:{querySelector:()=>body},body}});assert.equal(grid.children.length,1);const card=grid.children[0];assert.equal(card.dataset.ref,robos[0].id);const b=card.children.find(x=>x.tag==='button');b.onclick();assert.equal(modal.titulo,nomes[0]);assert.equal(b.textContent,'Consultar referência');assert.ok(!card.dataset.ab);});
+test('table rows have reference identity and no project action',()=>{const tbody=new N('tbody'),root=new N('root');root.sel={tbody};anexar(root,[p().rows[0]],true,()=>{});assert.equal(tbody.children[0].dataset.ref,robos[0].id);assert.equal(tbody.children[0].tag,'tr');});
+
+test('numeric name search does not match incidental SHA substrings',()=>{assert.equal(buscar(p(),'RDK-2200','todos',false).length,1);assert.equal(buscar(p(),robos[0].id,'todos',false)[0].id,robos[0].id);});
