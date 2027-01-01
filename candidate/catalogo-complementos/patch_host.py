@@ -43,8 +43,15 @@ def patch_catalogue(data,expected,relations):
   def anchor(id):
    return re.compile(r"(?m)^(?P<prefix>[ \t]*\{\s*id\s*:\s*(['\"])" + re.escape(id)+r"\2\s*,)(?P<tail>[^\r\n]*)")
   a=list(anchor(r.reference).finditer(text));b=list(anchor(r.primary).finditer(text))
-  if len(a)!=1 or len(b)!=1 or any(k in a[0].group("tail") or k in b[0].group("tail") for k in ("complementoDe","papelCatalogo")):raise Refused("catalogue identity missing/ambiguous/existing")
+  if len(a)!=1 or len(b)!=1 or any(k in a[0].group("tail") or k in b[0].group("tail") for k in ("alternativaDe","complementoDe","papelCatalogo","tipoReferencia")):raise Refused("catalogue identity missing/ambiguous/existing")
   # Only extend the exact reference row, preserving native id, name, geometry and constructor.
-  insertion=" complementoDe: '"+r.primary+"', papelCatalogo: 'referencia_complementar', tipoReferencia: '"+r.evidence_kind+"',"
+  insertion=" alternativaDe: '"+r.primary+"', complementoDe: '"+r.primary+"', papelCatalogo: 'referencia_complementar', tipoReferencia: '"+r.evidence_kind+"',"
   pos=a[0].end("prefix");text=text[:pos]+insertion+text[pos:]
  return text.encode("utf-8")
+
+def patch_detail(data,expected):
+ check(data,expected)
+ text=data.decode("utf-8")
+ old="v.alternativaDe ? 'Alternativa' : 'Principal'"
+ new="v.papelCatalogo==='referencia_complementar' && v.complementoDe ? 'Referência complementar' : "+old
+ return one(text,old,new).encode("utf-8")
