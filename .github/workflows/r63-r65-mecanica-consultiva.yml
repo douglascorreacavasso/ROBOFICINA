@@ -1,0 +1,28 @@
+name: R63-R65 mecanica consultiva
+on:
+  pull_request:
+    paths:
+      - 'PROGRAMA/oficina_mecanica/analise_estudo_r63.py'
+      - '.github/workflows/r63-r65-mecanica-consultiva.yml'
+  push:
+    branches: ['work/r63-r65-mecanica-consultiva']
+permissions:
+  contents: read
+jobs:
+  synthetic-evidence:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /PROGRAMA/oficina_mecanica/analise_estudo_r63.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install "numpy>=1.26,<3"
+      - run: python -B PROGRAMA/oficina_mecanica/analise_estudo_r63.py
