@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';
+const path=new URL('./PROGRAMA/web/estudio/acervo_robodk.js',import.meta.url);const api=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(path)).toString('base64'));
+const row=(ch,n,g)=>({id:'robodk-'+ch.repeat(64),sha256:ch.repeat(64),tipo:'referencia_simulacao',nome:n,grupo:g});
+const x=row('a','Mecanismo sintético','Mecânica'), y=row('b','Estação sintética','Estação');
+assert.deepEqual(api.referencias(null),[]);assert.deepEqual(api.referencias({fichas:[x,y,x,{...x,id:'bad'},{...y,tipo:'projeto'}]}),[x,y]);assert.deepEqual(api.filtrar([x,y],'mecanica'),[x]);assert.deepEqual(api.filtrar([x,y],'sintetica','Estação'),[y]);assert.equal(api.previewUrl(x,{url:'https://example.invalid/a',sha256:'f'.repeat(64)}),null);assert.equal(api.previewUrl(x,{url:'estudio/miniaturas/n10-gallery/'+x.id+'.webp',sha256:'f'.repeat(64)}),'estudio/miniaturas/n10-gallery/'+x.id+'.webp');console.log('6 assertions passed; synthetic data only');
