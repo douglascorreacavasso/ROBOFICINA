@@ -1,0 +1,41 @@
+name: Candidate catalogue complementary references
+on:
+  push:
+    branches: [candidate/catalogo-referencias-complementares-r1]
+  pull_request:
+    paths:
+      - 'candidate/catalogo-complementos/**'
+      - '.github/workflows/candidate-catalogo-complementos-r1.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: candidate/catalogo-complementos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test test-public.mjs
+      - run: python -B -m unittest -v test_patch
+      - run: npm install --no-save playwright@1.62.1
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: npx playwright install chromium
+      - run: node test-browser.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complementary-reference-browser-${{ matrix.os }}
+          path: candidate/catalogo-complementos/browser-artifacts/*.png
+          if-no-files-found: error
