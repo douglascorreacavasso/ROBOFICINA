@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict'; import {scannerReview,CAT_ROLES,DUCK_ROLES} from '../candidate/PROGRAMA/web/estudio/r75/chain.mjs';
+const h='a'.repeat(64), d='b'.repeat(64), P={id:'fixture-cat',hash:h};const F=()=>({schema:'roboficina.scanner.kinematic-chain/1',project_id:P.id,base_hash:h,family:'cat',references:[{role:'base',hash:h},{role:'doador',hash:d}],parts:[],unit:'unknown',tests:{}});
+const run=r=>scannerReview(r,P,()=>true);let n=0;const t=(name,fn)=>{fn();console.log('PASS '+name);n++};
+t('receipt missing',()=>assert.throws(()=>scannerReview(F(),P,()=>false)));
+t('foreign project',()=>assert.throws(()=>run({...F(),project_id:'foreign'})));
+t('revision change',()=>assert.throws(()=>run({...F(),base_hash:d})));
+t('duplicate donor',()=>assert.throws(()=>run({...F(),references:[{role:'base',hash:h},{role:'doador',hash:h}]})));
+t('base retained',()=>assert.throws(()=>run({...F(),references:[{role:'base',hash:d}]})));
+t('static cat hold',()=>{const r=run(F());assert.equal(r.status,'HOLD');assert.equal(r.gif_allowed,false);assert.equal(r.reasons.filter(x=>x.startsWith('Parte ausente:')).length,CAT_ROLES.length)});
+const part=(role,i)=>({id:'p'+i,role,source:'base',mesh_hash:h,segmented:true,segment_receipt:h,observation_receipt:h,fixed:true,fixed_receipt:h});
+t('donor mesh blocked',()=>assert.throws(()=>run({...F(),parts:[{...part('tronco',0),source:'doador'}]})));
+t('duplicate part',()=>assert.throws(()=>run({...F(),parts:[part('tronco',0),part('tronco',0)]})));
+t('unsupported role',()=>assert.throws(()=>run({...F(),parts:[part('invented',0)]})));
+t('units gate',()=>assert(run(F()).reasons.includes('Unidade física não confirmada')));
+t('false claim flags ignored',()=>{const r=run({...F(),power_allowed:true,mechanics_validated:true,gif_allowed:true});assert.equal(r.power_allowed,false);assert.equal(r.mechanics_validated,false);assert.equal(r.gif_allowed,false)});
+t('segmentation hold',()=>assert(run({...F(),parts:[{...part('tronco',0),segmented:false}]}).details[0].missing.includes('segmentação não provada')));
+t('cat completeness still no manufacture',()=>{const r=run({...F(),parts:CAT_ROLES.map(part),unit:'mm'});assert.equal(r.gif_allowed,false);assert(r.reasons.includes('Cauda segmentada insuficiente'))});
+t('duck independent hold',()=>assert(run({...F(),family:'duck',parts:DUCK_ROLES.map(part)}).reasons.includes('Rotação corpo/cabeça independente não demonstrada')));
+const joint=(id,parent)=>({id,parent,origin:[0,0,0],axis:[1,0,0],min:-1,max:1,course_receipt:h});
+t('parent cycle',()=>assert.throws(()=>run({...F(),parts:[{...part('tronco',0),fixed:false,joint:joint('j0','p1')},{...part('cabeca',1),fixed:false,joint:joint('j1','p0')}]})));
+t('duplicate joint',()=>assert.throws(()=>run({...F(),parts:[part('tronco',0),{...part('cabeca',1),fixed:false,joint:joint('same','p0')},{...part('pescoco',2),fixed:false,joint:joint('same','p0')}]})));
+t('axis wrong',()=>{const a=run({...F(),parts:[part('tronco',0),{...part('cabeca',1),fixed:false,joint:{...joint('j0','p0'),axis:[2,0,0]}}]});assert(a.details[1].missing.includes('junta/curso/eixo não validado'))});
+t('motor missing',()=>{const a=run({...F(),parts:[part('tronco',0),{...part('cabeca',1),fixed:false,joint:joint('j0','p0')}]});assert(a.details[1].missing.includes('motor/transmissão/encaixe/esforço não comprovados'))});
+console.log(n+' tests passed')
