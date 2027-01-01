@@ -259,6 +259,12 @@ class Programa:
                     if not isinstance(dados, dict):
                         return self._responder(400, {'erro': 'esperava um objeto JSON'})
                     rota = urlparse(self.path).path
+                    if rota == '/api/scanner/portatil':
+                        authority = f'127.0.0.1:{self.server.server_port}'
+                        if self.headers.get('Host') != authority or self.headers.get('Origin') != 'http://' + authority:
+                            return self._responder(403, {'erro': 'origem recusada'})
+                        if self.headers.get('Content-Type','').split(';')[0].strip()!='application/json':
+                            return self._responder(415, {'erro': 'JSON requerido'})
                     return self._responder(200, prog.api(rota, dados))
                 except ValueError as e:
                     self._responder(400, {'erro': str(e)})
@@ -291,6 +297,9 @@ class Programa:
         return r
 
     def api(self, rota, d):
+        if rota == '/api/scanner/portatil' and self.nome == 'roboficina':
+            from scanner_portable import route
+            return route(self.dados, d)
         if rota == '/api/estado/ler':
             return {'estado': ler_json(os.path.join(self.dados, self._nome_estado(d)), None)}
         if rota == '/api/estado/gravar':
@@ -424,10 +433,28 @@ class Programa:
         try:
             import webview
             icone = os.path.join(self.web, 'icone.ico')
-            self.janela = webview.create_window(self.titulo, url, width=1440, height=920, min_size=(1024, 680),
-                                                background_color='#101a24', text_select=False)
-            webview.start(private_mode=False, storage_path=os.path.join(self.dados, 'webview'),
-                          icon=icone if os.path.exists(icone) else None)
+            if self.nome == 'roboficina' and sys.platform == 'win32':
+                from pathlib import Path
+                from robo_native_chrome import install_chrome
+                self.janela = webview.create_window(self.titulo, url, width=1440, height=920, min_size=(1024, 680),
+                                                    background_color='#0f1a26', text_select=False,frameless=True,
+                                                    easy_drag=False,resizable=True,shadow=False)
+                errors = []
+                def prepare():
+                    try: install_chrome(self.janela.native, Path(icone))
+                    except Exception: errors.append(traceback.format_exc())
+                def shown():
+                    if errors:
+                        print('ROBOFICINA chrome: '+errors[-1],flush=True)
+                        self.janela.destroy()
+                self.janela.events.before_show += prepare
+                self.janela.events.shown += shown
+                webview.start(gui='edgechromium',private_mode=False,storage_path=os.path.join(self.dados,'webview'))
+            else:
+                self.janela = webview.create_window(self.titulo, url, width=1440, height=920, min_size=(1024, 680),
+                                                    background_color='#101a24', text_select=False)
+                webview.start(private_mode=False, storage_path=os.path.join(self.dados, 'webview'),
+                              icon=icone if os.path.exists(icone) else None)
         except Exception as e:
             print('A janela do programa não abriu:', e, flush=True)
             avisar_sem_janela(self.titulo, e)

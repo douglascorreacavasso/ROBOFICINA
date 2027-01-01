@@ -1,0 +1,36 @@
+name: R64 scanner portátil
+on:
+  pull_request:
+    paths: ['PROGRAMA/nucleo/**','PROGRAMA/web/estudio/**','.github/workflows/r64-scanner-portatil.yml']
+  push:
+    branches: ['work/r64-scanner-hub-portatil']
+permissions:
+  contents: read
+jobs:
+  r64:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA/nucleo
+            PROGRAMA/web/estudio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install Pillow
+      - run: python -m unittest test_scanner_r64 -v
+        working-directory: PROGRAMA/nucleo
+      - run: python -c "import ast,pathlib; [ast.parse(pathlib.Path(p).read_text(encoding='utf8')) for p in ['nucleo_app.py','robo_native_chrome.py','scanner_memoria.py','scanner_portable.py']]"
+        working-directory: PROGRAMA/nucleo
+      - run: |
+          node --input-type=module --check < PROGRAMA/web/estudio/escanear.js
+          node --input-type=module --check < PROGRAMA/web/estudio/hub.js
+          node --input-type=module --check < PROGRAMA/web/estudio/estudio.js
+        shell: bash
