@@ -9,6 +9,8 @@ def patch(data):
         if s.count(a)!=1:raise ValueError('HOLD: native anchor ambiguous')
         s=s.replace(a,b,1)
     one("import {showNativePreviewIn} from './native-preview.mjs';","import {showNativePreviewIn} from './native-preview.mjs';\nimport {mountR75Repair} from './mount-r75-repair.mjs';")
+    one(" const doc=host.ownerDocument,make=", " const {selecionarFoco}=await import('../foco-estudo.mjs');\n const {LOCAL_FOCUS_PLANS}=await import('../foco-estudo-local.mjs');\n const foco=selecionarFoco(project,LOCAL_FOCUS_PLANS);\n ensure(!isCat||foco,'Robocat sentado exige plano de foco local verificado');\n const doc=host.ownerDocument,make=")
+    one("for(const [i,m] of imp.malhas.entries()){const opt=", "for(const [i,m] of imp.malhas.entries()){if(foco&&m!==foco.mesh)continue;const opt=")
     one(" let generation=0;"," let generation=0, repairMount=null;")
     one(" const drop=()=>{generation++;"," const drop=()=>{generation++;repairMount?.drop();")
     one(" host.append(panel);return panel;"," repairMount=mountR75Repair({panel,previewHost:resultHost,state,PJ,CAD,T});\n host.append(panel);return panel;")
