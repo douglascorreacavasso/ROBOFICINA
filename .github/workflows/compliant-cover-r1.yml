@@ -1,0 +1,32 @@
+name: ROBOFICINA compliant cover candidate
+on:
+  push:
+    paths:
+      - 'candidates/compliant-cover-r1/**'
+      - '.github/workflows/compliant-cover-r1.yml'
+  pull_request:
+    paths:
+      - 'candidates/compliant-cover-r1/**'
+      - '.github/workflows/compliant-cover-r1.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: candidates/compliant-cover-r1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts three@0.160.0 playwright@1.51.1
+      - run: npx playwright install chromium
+      - run: node test.mjs
+      - run: node browser-test.mjs
