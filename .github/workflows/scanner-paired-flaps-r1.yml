@@ -19,3 +19,4 @@ jobs:
           node-version: '24'
       - run: node --check candidate/scanner-paired-flaps-r1/paired-flaps-worker.mjs
       - run: node --test candidate/scanner-paired-flaps-r1/paired-flaps-preview.test.mjs
+      - run: node --test candidate/scanner-paired-flaps-r1/native-repair-preview.test.mjs
