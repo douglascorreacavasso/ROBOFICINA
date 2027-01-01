@@ -26,7 +26,7 @@ try{const page=await browser.newPage({viewport:{width:1100,height:800}});const e
  await page.goto('http://fixture.invalid/');await page.waitForFunction(()=>window.ready===true);
  assert.equal(await page.locator('article[data-ref]').count(),91);assert.equal(await page.locator('[data-ab]').count(),0);
  await page.locator('#q').fill('referencia 90');assert.equal(await page.locator('article[data-ref]').count(),1);await page.getByRole('button',{name:'Consultar referência',exact:true}).click();assert.ok(await page.getByText('Licença / direitos: Licença fixture').isVisible());
- await page.locator('#q').fill('referencia 0');await page.getByRole('button',{name:'Consultar referência',exact:true}).click();assert.equal(await page.locator('#modal a[href^="javascript:"]').count(),0);
+ await page.locator('#q').fill('referencia 0');await page.locator('article').filter({has:page.getByRole('heading',{name:'Referência 0',exact:true})}).getByRole('button',{name:'Consultar referência',exact:true}).click();assert.equal(await page.locator('#modal a[href^="javascript:"]').count(),0);
  await page.locator('#q').fill('');await page.locator('#table').click();assert.equal(await page.locator('tr[data-ref]').count(),91);
  await page.locator('#refs').click();assert.equal(await page.locator('tr[data-ref]').count(),91);
  assert.equal(await page.locator('#mx').isDisabled(),true);assert.equal(await page.locator('#im').isDisabled(),true);assert.equal(await page.locator('#pr').isDisabled(),true);
