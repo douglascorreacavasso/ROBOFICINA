@@ -17,6 +17,14 @@ export function articularDorso(r,junta,add,config){
  const pivot=junta(r,config.joint,P,0,pivotY,pivotZ,'x',-limit,limit,40,'Dorso articulado — estudo virtual');
  const R=new T.Group();R.position.set(0,-pivotY,-pivotZ);pivot.add(R);
  const transfer=o=>R.add(o);
+ // The native add() records posMontada when registering each mesh, and its
+ // view controller restores that position for mounted, X-ray and exploded
+ // views. Geometry moved to body-local coordinates must update this record.
+ const syncMounted=o=>{
+  if(!o.userData.peca)throw Error('Registered shell part required');
+  if(o.userData.posMontada?.isVector3)o.userData.posMontada.copy(o.position);
+  else o.userData.posMontada=o.position.clone();
+ };
  transfer(rear);
  for(const name of config.rearJoints){const j=r.juntas[name];if(!j||j.obj.parent!==P)throw Error('Rear joint owner invalid');transfer(j.obj)}
  for(const o of [...P.children]){
@@ -29,13 +37,13 @@ export function articularDorso(r,junta,add,config){
   for(let i=0;i<seg;i++)for(let j=0;j<rad;j++){const a=i*rad+j,b=i*rad+(j+1)%rad,c=a+rad,d=b+rad;idx.push(a,b,c,b,d,c)}
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
   // Intentional exterior of study. Ends mate with the flexible cover, not printable.
-  o.geometry=geo;o.position.set(0,0,0);o.scale.set(1,1,1);
+  o.geometry=geo;o.position.set(0,0,0);o.scale.set(1,1,1);syncMounted(o);
  }
  section(front,f,fEdge,f.cz+f.rz-.02);section(rear,b,b.cz-b.rz+.02,bEdge);
- core.scale.z=coreRadius;core.position.z=coreZ;
+ core.scale.z=coreRadius;core.position.z=coreZ;syncMounted(core);
  const lid=find(config.hatch);
- if(lid){const dz=b.cz+hatchOffset,shift=dz-lid.position.z;lid.position.z=dz;lid.position.y=b.cy+b.ry*Math.sqrt(1-((dz-b.cz)/b.rz)**2)-5;
-  for(const o of r.pecas){const n=o.userData.peca?.nome||'';if(n.startsWith(config.hatchFinPrefix)){o.position.z+=shift;o.position.y=lid.position.y+11}if(n===config.hatchPort){o.position.z+=shift;o.position.y=lid.position.y+2}}
+ if(lid){const dz=b.cz+hatchOffset,shift=dz-lid.position.z;lid.position.z=dz;lid.position.y=b.cy+b.ry*Math.sqrt(1-((dz-b.cz)/b.rz)**2)-5;syncMounted(lid);
+  for(const o of r.pecas){const n=o.userData.peca?.nome||'';if(n.startsWith(config.hatchFinPrefix)){o.position.z+=shift;o.position.y=lid.position.y+11;syncMounted(o)}if(n===config.hatchPort){o.position.z+=shift;o.position.y=lid.position.y+2;syncMounted(o)}}
  }
  const a=new T.Group();a.position.set(0,f.cy,fEdge);P.add(a);const c=new T.Group();c.position.set(0,b.cy,bEdge);R.add(c);
  const radii=(e,z)=>[e.rx,e.ry].map(v=>v*Math.sqrt(1-((z-e.cz)/e.rz)**2));
