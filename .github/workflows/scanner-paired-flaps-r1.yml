@@ -23,3 +23,4 @@ jobs:
       - run: node --check candidate/scanner-paired-flaps-r1/surface-screen-worker.mjs
       - run: node --test candidate/scanner-paired-flaps-r1/surface-screen.test.mjs
       - run: node --test candidate/scanner-paired-flaps-r1/surface-bvh.test.mjs
+      - run: python -B candidate/scanner-paired-flaps-r1/patch-kit-e972-test.py
