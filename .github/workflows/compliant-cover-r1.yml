@@ -29,4 +29,5 @@ jobs:
       - run: npm install --no-save --ignore-scripts three@0.160.0 playwright@1.51.1
       - run: npx playwright install chromium
       - run: node test.mjs
+      - run: node native-views-test.mjs
       - run: node browser-test.mjs
